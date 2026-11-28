@@ -4,11 +4,14 @@ import client from '../api/client';
 import Modal from '../components/Modal';
 import FreeCallInviteCard from '../components/FreeCallInviteCard';
 import FreeCallSettings from './FreeCallSettings';
+import { Pager } from '../components/ConsultationList';
 import { prettyClock } from '../utils/freeCallClock';
 
 // The free introductory call: list and management of bookings.
 // Offer configuration has been separated into its own section at /free-call-settings.
 
+const PAGE_SIZE = 25;
+const FETCH_LIMIT = 500; // the most the endpoint returns
 const STATUSES = ['booked', 'completed', 'missed', 'cancelled'];
 const STATUS_LABEL = {
   booked: 'Upcoming / Booked',
@@ -84,6 +87,7 @@ export default function FreeCallBookings() {
   const navigate = useNavigate();
   const [offer, setOffer] = useState(null);
   const [rows, setRows] = useState([]);
+  const [matching, setMatching] = useState(0); // how many the server has for these filters
   const [loading, setLoading] = useState(true);
   const [tableMissing, setTableMissing] = useState(false);
 
@@ -120,7 +124,8 @@ export default function FreeCallBookings() {
     try {
       // Booked calls ONLY. Instant calls live in the same table but belong to the Free
       // Instant Call Offer page; mixing them in here made them look like bookings.
-      const params = { kind: 'scheduled' };
+      // Everything at once (the cards above count across all of it); paged on screen.
+      const params = { kind: 'scheduled', limit: FETCH_LIMIT };
       if (statusFilter) params.status = statusFilter;
       if (from) params.from = from;
       if (to) params.to = to;
@@ -128,6 +133,7 @@ export default function FreeCallBookings() {
       if (assigneeFilter) params.astrologerId = assigneeFilter;
       const { data } = await client.get('/api/admin/free-call-bookings', { params });
       setRows(data.bookings || []);
+      setMatching(data.total || 0);
       setTableMissing(!!data.tableMissing);
     } catch (e) {
       console.error('load free-call bookings failed:', e.message);
@@ -292,6 +298,13 @@ export default function FreeCallBookings() {
       .sort((a, b) => new Date(b.slot_start) - new Date(a.slot_start));
     return [...future, ...past];
   }, [filteredByDatePreset, upcomingFirst]);
+
+  // The page number belongs to one set of filters: changing any filter is back to page 1.
+  const filterKey = JSON.stringify([search, statusFilter, from, to, assigneeFilter, datePreset, upcomingFirst]);
+  const [paging, setPaging] = useState({ key: filterKey, page: 1 });
+  const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  const page = Math.min(paging.key === filterKey ? paging.page : 1, pages);
+  const pageRows = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const counts = useMemo(() => {
     const c = { booked: 0, completed: 0, missed: 0, cancelled: 0, unassigned: 0, today: 0 };
@@ -633,7 +646,7 @@ export default function FreeCallBookings() {
               </tr>
             </thead>
             <tbody>
-              {sorted.map((r) => {
+              {pageRows.map((r) => {
                 const isToday = istDayKey(r.slot_start) === todayKey;
                 const isPast = new Date(r.slot_start).getTime() < Date.now();
                 // `kind` only exists after sql/free_call_instant.sql; every pre-existing
@@ -881,6 +894,21 @@ export default function FreeCallBookings() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {!loading && (
+        <Pager
+          page={page}
+          pages={pages}
+          total={sorted.length}
+          unit="bookings"
+          onPage={(n) => setPaging({ key: filterKey, page: n })}
+        />
+      )}
+      {!loading && matching > rows.length && (
+        <p className="muted" style={{ textAlign: 'center' }}>
+          Only the newest {rows.length} of {matching} bookings are loaded. Use the date or status filters to reach older ones.
+        </p>
       )}
 
       {rescheduling && (

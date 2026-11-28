@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import client from '../api/client';
 import { mixSides } from '../lib/mixCallAudio';
+import { Pager } from '../components/ConsultationList';
 
 // Every recorded call, newest first, split into Free and Paid, filterable by day, astrologer
 // and customer. Click a name on any call to see all of that person's recordings.
@@ -122,6 +123,7 @@ function Side({ side, name }) {
 
 const nameButton = { background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', color: 'inherit', textDecoration: 'underline' };
 const EMPTY_COUNTS = { all: 0, free: 0, paid: 0 };
+const PAGE_SIZE = 25; // must match LIST_PAGE on the server
 
 export default function CallRecordings() {
   const [type, setType] = useState('all');
@@ -137,17 +139,23 @@ export default function CallRecordings() {
   const [counts, setCounts] = useState(EMPTY_COUNTS);
   const [astrologers, setAstrologers] = useState([]);
   const [total, setTotal] = useState(0);
-  const [nextOffset, setNextOffset] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [rec, setRec] = useState(null);
   const latest = useRef(0); // ignore the answer to a request a newer one has replaced
 
-  const load = async (offset = 0) => {
+  // The page number belongs to one set of filters: changing any filter is back to page 1.
+  const filterKey = JSON.stringify([type, range, day, astrologerId, customer, person?.id, flagged]);
+  const [paging, setPaging] = useState({ key: filterKey, page: 1 });
+  const page = paging.key === filterKey ? paging.page : 1;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const goToPage = (n) => { setPaging({ key: filterKey, page: n }); window.scrollTo(0, 0); };
+
+  const load = async () => {
     const ticket = ++latest.current;
     setLoading(true);
     setError('');
-    if (!offset) setCalls([]);
+    setCalls([]);
     try {
       const { data } = await client.get('/api/admin/call-recordings', {
         params: {
@@ -157,20 +165,19 @@ export default function CallRecordings() {
           customerId: person?.id,
           customer: person ? undefined : customer || undefined,
           flagged: flagged || undefined,
-          offset,
+          offset: (page - 1) * PAGE_SIZE,
         },
       });
       if (ticket !== latest.current) return;
-      setCalls((old) => {
-        if (!offset) return data.data || [];
-        // A call recorded while paging shifts the pages by one; do not show it twice.
-        const seen = new Set(old.map((c) => c.sessionId));
-        return [...old, ...(data.data || []).filter((c) => !seen.has(c.sessionId))];
-      });
+      // Old recordings expire, so the page being viewed can stop existing.
+      if (!data.data?.length && data.total > 0 && page > 1) {
+        setPaging({ key: filterKey, page: Math.ceil(data.total / PAGE_SIZE) });
+        return;
+      }
+      setCalls(data.data || []);
       setCounts(data.counts || EMPTY_COUNTS);
       setAstrologers(data.astrologers || []);
       setTotal(data.total || 0);
-      setNextOffset(data.nextOffset);
     } catch (e) {
       if (ticket !== latest.current) return;
       setError(e.response?.data?.message || e.message || 'Could not load recordings.');
@@ -178,7 +185,7 @@ export default function CallRecordings() {
     setLoading(false);
   };
 
-  useEffect(() => { load(); }, [type, range, day, astrologerId, customer, person, flagged]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { load(); }, [filterKey, page]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     client.get('/api/admin/call-recordings/status').then(({ data }) => setRec(data)).catch(() => setRec(null));
   }, []);
@@ -248,7 +255,11 @@ export default function CallRecordings() {
           {range !== 'all' && <button className="btn secondary" onClick={() => setRange('all')}>Look in all 14 days</button>}
         </div>
       )}
-      {calls.length > 0 && <p className="muted">Showing {calls.length} of {total} calls. Click a name to see all their calls.</p>}
+      {calls.length > 0 && (
+        <p className="muted">
+          Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + calls.length} of {total} calls. Click a name to see all their calls.
+        </p>
+      )}
 
       {calls.map((c, i) => {
         const at = c.startedAt || c.createdAt;
@@ -282,9 +293,7 @@ export default function CallRecordings() {
       })}
 
       {loading && <div className="muted">Loading…</div>}
-      {!loading && nextOffset !== null && nextOffset !== undefined && (
-        <button className="btn secondary" onClick={() => load(nextOffset)}>Load more</button>
-      )}
+      {!loading && <Pager page={page} pages={pages} total={total} onPage={goToPage} unit="calls" />}
     </div>
   );
 }
