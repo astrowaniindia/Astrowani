@@ -11,6 +11,7 @@
 //                                                astrologer, customer and flagged filters
 //   GET  /api/admin/call-recordings/status    -> is it switched on / is storage configured
 //   GET  /api/admin/call-recordings/:id/audio -> short-lived playback URL (admin only)
+//   GET  /api/admin/call-recordings/:id/file  -> the audio bytes (admin only)
 //
 // SAFE BY DEFAULT: nothing is issued unless app_settings.call_recording_enabled = 'true'
 // AND storage is configured. Every "off" answer is HTTP 200 {enabled:false}, so an app
@@ -220,6 +221,7 @@ function groupBySession(rows, sessions) {
     call.sides.push({
       id: r.id,
       role: r.role,
+      startedAt: r.created_at, // used to line the two sides up when mixing them
       status: r.status,
       durationMs: r.duration_ms,
       // A row is created BEFORE the upload, so a key alone does not mean there is a file:
@@ -419,6 +421,19 @@ module.exports = function registerCallRecordingRoutes(app) {
   }));
 
   // Short-lived playback link. Read-only, admin only; the bucket itself stays private.
+  // The audio bytes themselves, for the admin's "play full call": the browser has to read both
+  // files to mix them, which it cannot do from a presigned R2 link without opening the bucket
+  // to cross-origin reads.
+  app.get('/api/admin/call-recordings/:id/file', requireAdmin, h(async (req, res) => {
+    if (!isUuid(req.params.id)) return res.status(404).json({ success: false, message: 'Not found' });
+    const { data: row } = await db.from('call_recordings').select('storage_key, mime').eq('id', req.params.id).maybeSingle();
+    if (!row) return res.status(404).json({ success: false, message: 'Not found' });
+    if (!row.storage_key) return res.status(410).json({ success: false, message: 'Recording was deleted (retention expired)' });
+    const buf = await storage.getBuffer(row.storage_key);
+    res.set({ 'Content-Type': row.mime || 'audio/aac', 'Cache-Control': 'private, no-store' });
+    return res.send(buf);
+  }));
+
   app.get('/api/admin/call-recordings/:id/audio', requireAdmin, h(async (req, res) => {
     const { data: row } = await db.from('call_recordings').select('storage_key').eq('id', req.params.id).maybeSingle();
     if (!row) return res.status(404).json({ success: false, message: 'Not found' });

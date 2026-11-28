@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import client from '../api/client';
+import { mixSides } from '../lib/mixCallAudio';
 
 // Every recorded call, newest first, split into Free and Paid, filterable by day, astrologer
 // and customer. Click a name on any call to see all of that person's recordings.
@@ -41,6 +42,45 @@ const STATUS_LABEL = {
 
 // Only one recording plays at a time.
 const pauseOthers = (e) => document.querySelectorAll('audio').forEach((a) => { if (a !== e.target) a.pause(); });
+
+// Both voices in one player. Each phone records only its own microphone, so the two files are
+// downloaded and mixed here, in the browser.
+function FullCall({ sides }) {
+  const [mixed, setMixed] = useState(null); // { url, shortSides }
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => () => { if (mixed) URL.revokeObjectURL(mixed.url); }, [mixed]);
+
+  const load = async () => {
+    setBusy(true);
+    try {
+      const files = await Promise.all(sides.map(async (s) => {
+        const { data } = await client.get(`/api/admin/call-recordings/${s.id}/file`, { responseType: 'arraybuffer' });
+        return { role: s.role, startedAt: s.startedAt, durationMs: s.durationMs, data };
+      }));
+      const { blob, shortSides } = await mixSides(files);
+      setMixed({ url: URL.createObjectURL(blob), shortSides });
+    } catch (e) { window.alert('Could not combine the two recordings. You can still play each side below.'); }
+    setBusy(false);
+  };
+
+  return (
+    <div style={{ marginTop: 8 }}>
+      {!mixed && (
+        <button className="btn" onClick={load} disabled={busy}>
+          {busy ? 'Combining both voices…' : '▶ Play full call (both voices)'}
+        </button>
+      )}
+      {mixed && <audio controls autoPlay src={mixed.url} onPlay={pauseOthers} style={{ display: 'block', width: '100%', maxWidth: 520 }} />}
+      {mixed && mixed.shortSides.length > 0 && (
+        <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
+          Muted for part of the call: {mixed.shortSides.join(' and ')}. After a mute, that voice may play earlier than it
+          was really said.
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Side({ side, name }) {
   const [url, setUrl] = useState('');
@@ -232,6 +272,7 @@ export default function CallRecordings() {
                 {c.callType && <span className="badge">{c.callType === 'video' ? 'Video' : 'Voice'}</span>}
                 {c.flagged && <span className="badge red">Flagged</span>}
               </div>
+              {c.sides.filter((s) => s.hasAudio).length === 2 && <FullCall sides={c.sides.filter((s) => s.hasAudio)} />}
               {c.sides.map((s) => (
                 <Side key={s.id} side={s} name={s.role === 'astrologer' ? c.astrologer.name : c.customer.name} />
               ))}

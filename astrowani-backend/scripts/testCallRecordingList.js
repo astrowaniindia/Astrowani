@@ -100,7 +100,7 @@ const ok = (c, m, extra) => { if (c) pass++; else { fail++; console.log(`FAIL  $
     // Customer search and customer filter, on a real customer attached to one test row.
     const { data: person } = await db.from('customers').select('id, mobile').ilike('mobile', '%9999999999').limit(1).maybeSingle();
     if (person) {
-      await db.from('call_recordings').update({ customer_id: person.id }).eq('session_id', single);
+      await db.from('call_recordings').update({ customer_id: person.id }).eq('session_id', single).eq('astrologer_id', astro.id);
       const byPhone = await get(`?${A}&customer=${encodeURIComponent(person.mobile)}`);
       ok(byPhone.body.total === 1 && byPhone.body.data[0].sessionId === single, 'customer search by number', byPhone.body.total);
       const byId = await get(`?${A}&customerId=${person.id}`);
@@ -108,6 +108,14 @@ const ok = (c, m, extra) => { if (c) pass++; else { fail++; console.log(`FAIL  $
     } else {
       ok(false, 'no reviewer customer row to test the customer filter with');
     }
+
+    // The audio-bytes route (needs R2 keys to return a file, so only its refusals are checked here).
+    const file = async (rid, auth) => (await fetch(`${base}/api/admin/call-recordings/${rid}/file`,
+      { headers: auth ? { Authorization: `Bearer ${auth}` } : {} })).status;
+    ok(await file(crypto.randomUUID(), null) === 401, 'audio bytes need an admin login');
+    ok(await file(crypto.randomUUID(), token) === 404, 'unknown recording is a 404');
+    ok(await file('not-an-id', token) === 404, 'a malformed id is a 404');
+    ok((await get(`?astrologerId=${astro.id}`)).body.data.every((c) => c.sides.every((s) => s.startedAt)), 'each side carries its start time');
   } catch (e) {
     fail++; console.log('FAIL  threw:', e.message);
   } finally {
