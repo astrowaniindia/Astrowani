@@ -158,7 +158,7 @@ async function purgeExpired() {
     for (const r of data || []) {
       try {
         await storage.remove(r.storage_key);
-        // Retention applies to the audio AND its transcript (90 days by default). What a
+        // Retention applies to the audio AND its transcript (14 days by default, 2026-11-29: keeps audio inside R2's free 10 GB). What a
         // flag quoted (session_flags.excerpt) stays as the record of the violation itself.
         await db.from('call_recordings').update({ storage_key: null, transcript: null }).eq('id', r.id);
       } catch (e) { console.error('[call-recordings] purge failed for', r.id, e.message); }

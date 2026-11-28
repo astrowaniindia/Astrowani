@@ -108,6 +108,13 @@ jobs:
           # reverse) fails BadDeviceToken - the single most common cause of iOS push
           # appearing to do nothing at all.
           APNS_PRODUCTION: ${{ secrets.APNS_PRODUCTION }}
+          # -- Call recording storage (private R2 bucket, src/objectStorage.js) --
+          # Recording stays off until all four exist AND app_settings.call_recording_enabled
+          # = 'true'. Use a token scoped to the call bucket only, not the OTA one.
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_CALL_BUCKET: ${{ secrets.R2_CALL_BUCKET }}
+          R2_CALL_ACCESS_KEY_ID: ${{ secrets.R2_CALL_ACCESS_KEY_ID }}
+          R2_CALL_SECRET_ACCESS_KEY: ${{ secrets.R2_CALL_SECRET_ACCESS_KEY }}
         run: |
           set -e
           KEYS="SENTRY_WEBHOOK_SECRET SENTRY_AUTH_TOKEN GITHUB_ALERT_TOKEN ENABLE_SESSION_MANAGER"
@@ -127,7 +134,8 @@ jobs:
                      BREVO_API_KEY ALERT_EMAIL_TO ALERT_EMAIL_FROM \
                      RAZORPAY_WEBHOOK_SECRET_ALERTS \
                      APNS_KEY_ID APNS_TEAM_ID APNS_PRIVATE_KEY \
-                     APNS_VOIP_TOPIC APNS_PRODUCTION; do
+                     APNS_VOIP_TOPIC APNS_PRODUCTION \
+                     R2_ENDPOINT R2_CALL_BUCKET R2_CALL_ACCESS_KEY_ID R2_CALL_SECRET_ACCESS_KEY; do
             if [ -n "${!opt}" ]; then KEYS="$KEYS $opt"; fi
           done
           echo "writing: $KEYS"

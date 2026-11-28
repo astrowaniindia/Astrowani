@@ -5670,3 +5670,9 @@ record: [`MD files/Website-Launch-Runbook-2026-11-20.md`](MD%20files/Website-Lau
   in the last 3 min — but `created_at` is the PHONE clock. AI replies/fallbacks/per-model come
   from `freeChatAi.liveStatus()` (in-memory: reset at IST midnight and on restart). The
   funnel panel is PostHog (people, today vs same minutes yesterday) and fails alone.
+
+### Call recording retention is 14 days (2026-11-29) -- supersedes "90 days" above
+Owner wants R2 to stay free. Measured: up to ~5,200 call minutes/week, 32 kbps, two sides =
+~0.36 GB/day, so 14 days is ~5 GB; OTA bundles already use 1.45 GB of the account-wide 10 GB.
+The default lives on `call_recordings.expires_at`; the privacy policy states 14 days. If call
+minutes grow by about half, shorten it or accept R2 charges, and keep pruning OTA bundles.
