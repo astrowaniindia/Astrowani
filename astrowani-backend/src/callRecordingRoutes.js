@@ -7,6 +7,8 @@
 //
 //   POST /api/call-recordings/start           -> {enabled:false} or {recordingId, uploadUrl, ...}
 //   POST /api/call-recordings/:id/complete    -> phone says the upload finished; transcription runs
+//   GET  /api/admin/call-recordings           -> recorded calls, newest first; date, free/paid,
+//                                                astrologer, customer and flagged filters
 //   GET  /api/admin/call-recordings/status    -> is it switched on / is storage configured
 //   GET  /api/admin/call-recordings/:id/audio -> short-lived playback URL (admin only)
 //
@@ -24,6 +26,7 @@ const { createClient } = require('@supabase/supabase-js');
 const storage = require('./objectStorage');
 const { analyze } = require('./contactLeakDetector');
 const { findCustomerByPhone } = require('./customerLookup');
+const { isUuid, quoteLikePattern } = require('./pgrstFilter');
 
 const db = createClient(
   process.env.SUPABASE_URL || 'https://fxpoustnddrgumhwdcma.supabase.co',
@@ -166,6 +169,153 @@ async function purgeExpired() {
   } catch (_) { /* table missing or transient -- try again next hour */ }
 }
 
+// ── Admin list ─────────────────────────────────────────────────────────────────
+// Free/paid lives on chat_sessions, not on the recording, so the list reads a small index of
+// every recording in the date range, filters and counts it here, then loads full rows for one
+// page only. Retention is 14 days, which bounds the index to a few thousand rows.
+const LIST_PAGE = 25;      // calls per page
+const DB_PAGE = 1000;      // PostgREST's row cap
+const MAX_INDEX = 20000;   // safety stop
+const ID_CHUNK = 150;      // uuids per .in() filter
+
+const LIST_COLUMNS = 'id, session_id, call_type, role, astrologer_id, customer_id, status, duration_ms, ' +
+  'bytes, transcript, flagged, error, created_at, storage_key, ' +
+  'astrologers(first_name, last_name, phone_number), customers(name, mobile)';
+
+/** Ids of the customers whose name or number matches the search text. */
+async function searchCustomers(term) {
+  const like = quoteLikePattern(term);
+  const { data, error } = await db.from('customers').select('id').or(`name.ilike.${like},mobile.ilike.${like}`).limit(100);
+  if (error) throw error;
+  return (data || []).map((r) => r.id).filter(isUuid);
+}
+
+/** Rows -> one entry per call, each holding both sides. Newest first. */
+function groupBySession(rows, sessions) {
+  const calls = new Map();
+  for (const r of rows) {
+    let call = calls.get(r.session_id);
+    if (!call) {
+      const s = sessions.get(String(r.session_id)) || null;
+      call = {
+        sessionId: r.session_id,
+        callType: r.call_type,
+        createdAt: r.created_at,
+        startedAt: s?.started_at || null,
+        endedAt: s?.ended_at || null,
+        isFree: s ? !!s.is_free : null,
+        flagged: false,
+        astrologer: {
+          id: r.astrologer_id,
+          name: `${r.astrologers?.first_name || ''} ${r.astrologers?.last_name || ''}`.trim() || 'Astrologer',
+          phone: r.astrologers?.phone_number || null,
+        },
+        customer: { id: r.customer_id, name: r.customers?.name || 'Customer', mobile: r.customers?.mobile || null },
+        sides: [],
+      };
+      calls.set(r.session_id, call);
+    }
+    if (r.created_at < call.createdAt) call.createdAt = r.created_at;
+    if (r.flagged) call.flagged = true;
+    call.sides.push({
+      id: r.id,
+      role: r.role,
+      status: r.status,
+      durationMs: r.duration_ms,
+      // A row is created BEFORE the upload, so a key alone does not mean there is a file:
+      // bytes is only set once the upload has been confirmed. Purged rows lose the key.
+      hasAudio: !!r.storage_key && Number(r.bytes) > 0,
+      transcript: r.transcript,
+      flagged: r.flagged,
+      error: r.error,
+    });
+  }
+  const list = [...calls.values()];
+  for (const c of list) c.sides.sort((x, y) => x.role.localeCompare(y.role));
+  return list;
+}
+
+async function inChunks(table, columns, column, ids) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += ID_CHUNK) {
+    const { data, error } = await db.from(table).select(columns).in(column, ids.slice(i, i + ID_CHUNK));
+    if (error) throw error;
+    out.push(...(data || []));
+  }
+  return out;
+}
+
+async function readIndex({ from, to, customerIds }) {
+  const rows = [];
+  for (let at = 0; at < MAX_INDEX; at += DB_PAGE) {
+    let query = db.from('call_recordings').select('id, session_id, astrologer_id, flagged, created_at')
+      .order('created_at', { ascending: false }).order('id', { ascending: true }).range(at, at + DB_PAGE - 1);
+    if (from) query = query.gte('created_at', from);
+    if (to) query = query.lt('created_at', to);
+    if (customerIds) query = query.in('customer_id', customerIds);
+    const { data, error } = await query;
+    if (error) throw error;
+    rows.push(...(data || []));
+    if (!data || data.length < DB_PAGE) break;
+  }
+  return rows;
+}
+
+async function listCalls({ from, to, type, astrologerId, customerId, customer, flagged, offset }) {
+  const empty = { calls: [], total: 0, counts: { all: 0, free: 0, paid: 0 }, astrologers: [], nextOffset: null };
+  let customerIds = customerId ? [customerId] : null;
+  if (!customerIds && customer) {
+    customerIds = await searchCustomers(customer);
+    if (!customerIds.length) return empty;
+  }
+
+  const calls = new Map(); // session_id -> { sessionId, astrologerId, flagged }, newest first
+  for (const r of await readIndex({ from, to, customerIds })) {
+    const c = calls.get(r.session_id) || { sessionId: r.session_id, astrologerId: r.astrologer_id, flagged: false };
+    c.flagged = c.flagged || r.flagged;
+    calls.set(r.session_id, c);
+  }
+  let list = [...calls.values()].filter((c) => !flagged || c.flagged);
+  const sessionRows = await inChunks('chat_sessions', 'id, started_at, ended_at, is_free', 'id',
+    list.map((c) => c.sessionId).filter(isUuid));
+  const sessions = new Map(sessionRows.map((s) => [String(s.id), s]));
+  const isFree = (c) => { const s = sessions.get(String(c.sessionId)); return s ? !!s.is_free : null; };
+
+  // The astrologer picker lists everyone with a call under the other filters, so it is
+  // built before the astrologer filter is applied (otherwise it would only offer one).
+  const perAstrologer = new Map();
+  for (const c of list) {
+    if (c.astrologerId && (type === 'all' || isFree(c) === (type === 'free'))) {
+      perAstrologer.set(c.astrologerId, (perAstrologer.get(c.astrologerId) || 0) + 1);
+    }
+  }
+  if (astrologerId) list = list.filter((c) => c.astrologerId === astrologerId);
+  const counts = {
+    all: list.length,
+    free: list.filter((c) => isFree(c) === true).length,
+    paid: list.filter((c) => isFree(c) === false).length,
+  };
+  if (type !== 'all') list = list.filter((c) => isFree(c) === (type === 'free'));
+
+  const pickerIds = [...perAstrologer.keys()];
+  if (astrologerId && !perAstrologer.has(astrologerId)) pickerIds.push(astrologerId);
+  const people = await inChunks('astrologers', 'id, first_name, last_name', 'id', pickerIds);
+  const astrologers = people
+    .map((a) => ({ id: a.id, name: `${a.first_name || ''} ${a.last_name || ''}`.trim() || 'Astrologer', count: perAstrologer.get(a.id) || 0 }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  const ids = list.slice(offset, offset + LIST_PAGE).map((c) => c.sessionId);
+  const recs = ids.length ? await inChunks('call_recordings', LIST_COLUMNS, 'session_id', ids) : [];
+  const byId = new Map(groupBySession(recs, sessions).map((c) => [c.sessionId, c]));
+  return {
+    calls: ids.map((id) => byId.get(id)).filter(Boolean),
+    total: list.length,
+    counts,
+    astrologers,
+    nextOffset: offset + LIST_PAGE < list.length ? offset + LIST_PAGE : null,
+  };
+}
+
 module.exports = function registerCallRecordingRoutes(app) {
   const { requireAdmin } = require('./adminRoutes');
   const h = (fn) => (req, res) => Promise.resolve(fn(req, res)).catch((e) => {
@@ -233,6 +383,30 @@ module.exports = function registerCallRecordingRoutes(app) {
     res.json({ success: true });
     // After the response: the phone does not wait for transcription.
     if (updated) processRecording(updated);
+  }));
+
+  app.get('/api/admin/call-recordings', requireAdmin, h(async (req, res) => {
+    const when = (v) => (Number.isNaN(Date.parse(String(v || ''))) ? null : new Date(String(v)).toISOString());
+    const id = (v) => (isUuid(v) ? String(v) : null);
+    try {
+      const out = await listCalls({
+        from: when(req.query.from),
+        to: when(req.query.to),
+        type: ['free', 'paid'].includes(req.query.type) ? req.query.type : 'all',
+        astrologerId: id(req.query.astrologerId),
+        customerId: id(req.query.customerId),
+        customer: String(req.query.customer || '').trim().slice(0, 60),
+        flagged: req.query.flagged === 'true',
+        offset: Math.max(0, parseInt(req.query.offset, 10) || 0),
+      });
+      const { calls, ...rest } = out;
+      return res.json({ success: true, data: calls, ...rest });
+    } catch (e) {
+      if (isMissingTable(e)) {
+        return res.json({ success: true, data: [], total: 0, counts: { all: 0, free: 0, paid: 0 }, astrologers: [], nextOffset: null });
+      }
+      throw e;
+    }
   }));
 
   app.get('/api/admin/call-recordings/status', requireAdmin, h(async (req, res) => {

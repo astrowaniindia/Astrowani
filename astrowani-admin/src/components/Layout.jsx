@@ -104,6 +104,7 @@ const ALL_GROUPS = [
       { to: '/live', label: 'Live Video Streams' },
       { to: '/moderation', label: 'Moderation (Reports)' },
       { to: '/session-flags', label: 'Off-platform Contact Flags' },
+      { to: '/call-recordings', label: 'Call Recordings' },
       { to: '/offer-guard', label: 'Offer Abuse Guard' },
       { to: '/recharge-offers', label: 'Recharge Offers' },
       { to: '/live-aarti', label: 'Live Aarti & Pooja' },
