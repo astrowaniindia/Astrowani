@@ -47,7 +47,7 @@ export default function FreeCallScheduleCard() {
   );
 
   const runNow = () => {
-    if (!window.confirm(`Switch the free call ON for ${offNow} astrologer(s) now?\n\nThey cannot switch it off themselves until they have completed the minimum number of free calls.`)) return;
+    if (!window.confirm(`Switch the free call ON for ${offNow} astrologer(s) now?`)) return;
     send(
       () => client.post('/api/admin/free-call-schedule/run', form),
       (d) => `Switched on for ${d.switchedOnNow} astrologer(s).`,
