@@ -19,6 +19,13 @@ const { CallRecording } = NativeModules;
 const available = Platform.OS === 'android' && !!CallRecording;
 
 let current = null; // { recordingId, uploadUrl, sessionId }
+// What the mute button says, kept even when nothing is being recorded yet: a mute
+// pressed while recording is still starting must not be lost.
+let wantMuted = false;
+
+function applyMuted() {
+  try { CallRecording.setMuted(wantMuted); } catch (_) { /* ignore */ }
+}
 
 async function authHeaders() {
   const token = await AsyncStorage.getItem('token');
@@ -37,8 +44,11 @@ export async function startCallRecording(sessionId, callType) {
     );
     const d = res.data || {};
     if (!d.enabled || !d.recordingId || !d.uploadUrl) return false;
+    applyMuted();
     const started = await CallRecording.start(String(sessionId));
     if (!started) return false;
+    // Again: builds made before this fix un-mute the recorder inside start().
+    applyMuted();
     current = { recordingId: d.recordingId, uploadUrl: d.uploadUrl, sessionId: String(sessionId) };
     return true;
   } catch (_) {
@@ -46,10 +56,10 @@ export async function startCallRecording(sessionId, callType) {
   }
 }
 
-/** Keep in step with the mic mute button: buffers are dropped while muted. */
+/** Keep in step with the mic mute button: nothing of the voice is recorded while muted. */
 export function setCallRecordingMuted(muted) {
-  if (!available || !current) return;
-  try { CallRecording.setMuted(!!muted); } catch (_) { /* ignore */ }
+  wantMuted = !!muted;
+  if (available) applyMuted();
 }
 
 function putFile(url, path) {
@@ -67,6 +77,7 @@ function putFile(url, path) {
 export async function stopAndUploadCallRecording() {
   const cur = current;
   current = null;
+  wantMuted = false; // the next call starts un-muted
   if (!available || !cur) return;
   let path = null;
   try {

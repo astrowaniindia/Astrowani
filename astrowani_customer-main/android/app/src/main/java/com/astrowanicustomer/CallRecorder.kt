@@ -19,7 +19,10 @@ import java.util.concurrent.TimeUnit
  *
  * THE MUTE RULE, load-bearing: the callback receives the RAW hardware microphone, before WebRTC
  * applies the app's mute. Without [setMuted] a user who muted themselves would still be recorded.
- * The call screens call setMuted on every mute toggle, and buffers are DROPPED while muted.
+ * The call screens call setMuted on every mute toggle, and while muted SILENCE is written in
+ * place of the microphone. Silence rather than nothing: dropping the buffers made this file
+ * shorter than the call, so everything after a mute played too early when the two sides were
+ * mixed.
  *
  * onSamples runs on WebRTC's audio thread, so it only copies the buffer into a bounded queue; a
  * separate thread encodes and writes. If the queue is full the buffer is dropped rather than
@@ -36,8 +39,9 @@ object CallRecorder {
   /** Called from the audio thread for every captured microphone buffer. */
   fun onSamples(samples: JavaAudioDeviceModule.AudioSamples) {
     val s = active ?: return
-    if (muted) return
-    s.offer(samples.data.copyOf(), samples.sampleRate, samples.channelCount)
+    // A new ByteArray is all zeros, which is silence of the same length.
+    val data = if (muted) ByteArray(samples.data.size) else samples.data.copyOf()
+    s.offer(data, samples.sampleRate, samples.channelCount)
   }
 
   fun setMuted(value: Boolean) { muted = value }
@@ -47,7 +51,6 @@ object CallRecorder {
     return try {
       file.parentFile?.mkdirs()
       val session = Session(file)
-      muted = false
       active = session
       session.begin()
       true
@@ -58,7 +61,7 @@ object CallRecorder {
   }
 
   /** Finishes the file. Returns (bytes, durationMs) or null if nothing was being recorded. */
-  fun stop(): Pair<Long, Long>? = stopAndJoin()
+  fun stop(): Pair<Long, Long>? = stopAndJoin().also { muted = false }
 
   private fun stopAndJoin(): Pair<Long, Long>? {
     val s = active ?: return null
