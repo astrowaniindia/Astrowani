@@ -21,15 +21,29 @@ const PAGE_SIZE = 50;
 
 export function Pager({ page, pages, total, onPage, unit = 'rows' }) {
   if (!total) return null;
+  // Five page numbers around the current one: 1 2 3 4 5, then 4 5 6 7 8 further on.
+  const shown = Math.min(5, pages);
+  const start = Math.max(1, Math.min(page - 2, pages - shown + 1));
+  const numbers = Array.from({ length: shown }, (_, i) => start + i);
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
       <button className="btn secondary sm" disabled={page <= 1} onClick={() => onPage(1)}>« First</button>
       <button className="btn secondary sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>← Previous</button>
-      <span className="muted" style={{ fontSize: 13 }}>
-        Page {page} of {pages} · {total.toLocaleString('en-IN')} {unit}
-      </span>
+      {numbers.map((n) => (
+        <button
+          key={n}
+          className={n === page ? 'btn sm' : 'btn secondary sm'}
+          aria-current={n === page ? 'page' : undefined}
+          onClick={() => n !== page && onPage(n)}
+        >
+          {n}
+        </button>
+      ))}
       <button className="btn secondary sm" disabled={page >= pages} onClick={() => onPage(page + 1)}>Next →</button>
       <button className="btn secondary sm" disabled={page >= pages} onClick={() => onPage(pages)}>Last »</button>
+      <span className="muted" style={{ fontSize: 13, width: '100%', textAlign: 'center' }}>
+        Page {page} of {pages} · {total.toLocaleString('en-IN')} {unit}
+      </span>
     </div>
   );
 }
