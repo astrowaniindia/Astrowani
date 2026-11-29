@@ -104,6 +104,7 @@ export default function SessionFlags() {
       `Session: ${fmt(c.session?.started_at)} to ${fmt(c.session?.ended_at)}`,
       '',
       ...c.messages.map((m) => `[${fmt(m.created_at)}] ${m.name}: ${m.message}${m.isFlagged ? '   <-- FLAGGED' : ''}`),
+      ...(c.voiceNote ? [`[${fmt(c.voiceNote.createdAt)}] Voice note from ${c.astrologer.name}: ${c.voiceNote.transcript || '(not transcribed)'}   <-- FLAGGED`] : []),
     ];
     try { await navigator.clipboard.writeText(lines.join('\n')); window.alert('Proof copied.'); }
     catch (_) { window.alert('Could not copy.'); }
@@ -189,7 +190,11 @@ export default function SessionFlags() {
             {!loading && !error && rows.map((r) => (
               <Fragment key={r.id}>
                 <tr>
-                  <td style={{ maxWidth: 300 }}>“{r.excerpt || '—'}”</td>
+                  <td style={{ maxWidth: 300 }}>
+                    {r.source === 'voice_note' && <span className="badge amber" style={{ marginRight: 6 }}>Voice note</span>}
+                    {r.source === 'call' && <span className="badge amber" style={{ marginRight: 6 }}>Call</span>}
+                    “{r.excerpt || '—'}”
+                  </td>
                   <td>{(r.kinds || []).map((k) => (
                     <span key={k} className={`badge ${r.severity === 'high' ? 'red' : 'amber'}`} style={{ marginRight: 4 }}>
                       {KIND_LABEL[k] || k}
@@ -201,7 +206,7 @@ export default function SessionFlags() {
                   <td>{statusBadge(r.status)}{r.admin_note && <><br /><span className="muted">{r.admin_note}</span></>}</td>
                   <td className="muted">{new Date(r.created_at).toLocaleString()}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>
-                    {r.session_id && (
+                    {(r.session_id || r.source === 'voice_note') && (
                       <button className="btn secondary" style={{ marginRight: 6 }} onClick={() => toggleContext(r)}>
                         {open === r.id ? 'Hide proof' : 'View proof'}
                       </button>
@@ -227,6 +232,17 @@ export default function SessionFlags() {
                             {' · '}<b>Session:</b> <span className="muted">{fmt(context.session?.started_at)} → {fmt(context.session?.ended_at)}</span>
                             <button className="btn secondary" style={{ marginLeft: 12 }} onClick={() => copyProof(context)}>Copy proof</button>
                           </div>
+                          {context.voiceNote && (
+                            <div style={{ padding: '6px 8px', marginBottom: 6, borderRadius: 4, background: 'rgba(192,57,43,0.12)', borderLeft: '3px solid #c0392b' }}>
+                              <b>Voice note · {context.astrologer?.name}</b>{' '}
+                              <span className="muted">
+                                {context.voiceNote.durationSeconds ? `${context.voiceNote.durationSeconds}s · ` : ''}sent {fmt(context.voiceNote.createdAt)}
+                                {' · '}{context.voiceNote.listenedAt ? `customer listened ${fmt(context.voiceNote.listenedAt)}` : 'not listened to yet'}
+                              </span>
+                              {context.voiceNote.audioUrl && <audio controls preload="none" src={context.voiceNote.audioUrl} style={{ display: 'block', marginTop: 6 }} />}
+                              <div style={{ marginTop: 6, whiteSpace: 'pre-wrap' }}>{context.voiceNote.transcript || 'Not transcribed yet.'}</div>
+                            </div>
+                          )}
                           {(context.recordings || []).map((rc) => (
                             <div
                               key={rc.id}
@@ -250,7 +266,7 @@ export default function SessionFlags() {
                               </div>
                             </div>
                           ))}
-                          {context.messages.length === 0 && !(context.recordings || []).length && (
+                          {context.messages.length === 0 && !(context.recordings || []).length && !context.voiceNote && (
                             <span className="muted">No saved conversation for this flag.</span>
                           )}
                           {context.messages.map((m) => (

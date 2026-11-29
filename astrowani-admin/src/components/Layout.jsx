@@ -105,6 +105,7 @@ const ALL_GROUPS = [
       { to: '/moderation', label: 'Moderation (Reports)' },
       { to: '/session-flags', label: 'Off-platform Contact Flags' },
       { to: '/call-recordings', label: 'Call Recordings' },
+      { to: '/voice-notes', label: 'Voice Notes' },
       { to: '/offer-guard', label: 'Offer Abuse Guard' },
       { to: '/recharge-offers', label: 'Recharge Offers' },
       { to: '/live-aarti', label: 'Live Aarti & Pooja' },

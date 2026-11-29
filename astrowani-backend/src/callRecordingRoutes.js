@@ -445,3 +445,4 @@ module.exports = function registerCallRecordingRoutes(app) {
 module.exports.processRecording = processRecording;
 module.exports.flaggedSentences = flaggedSentences;
 module.exports.purgeExpired = purgeExpired;
+module.exports.transcribe = transcribe;

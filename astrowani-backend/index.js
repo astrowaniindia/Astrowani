@@ -1108,6 +1108,7 @@ try { require('./src/freeCallSchedule')(app); } catch (err) {
 contactLeak(app); // off-platform contact flags: admin review queue
 require('./src/offerGuardRoutes')(app); // offer abuse guard: admin view
 require('./src/callRecordingRoutes')(app); // call audio: upload authorisation, transcription, flags
+require('./src/voiceNoteTranscripts').register(app); // voice notes: admin list with transcripts
 require('./src/consultationRoutes')(app); // consultation record: per-session earnings, transcripts, chat retention
 require('./src/bugAgentRoutes')(app);
 require('./src/postHogRoutes')(app);
@@ -8805,5 +8806,8 @@ server.listen(PORT, () => {
   // a developer machine that boots index.js by accident to fire a campaign. The
   // flag already means "this process is the real production one".
   require('./src/notifications/worker').start(io);
+
+  // Voice-note transcripts and contact flags. Production only (gated inside start()).
+  require('./src/voiceNoteTranscripts').start();
 });
 

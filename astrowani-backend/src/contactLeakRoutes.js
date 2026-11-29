@@ -144,9 +144,28 @@ module.exports = function registerContactLeakRoutes(app) {
         isFlagged: String(r.id) === String(flag.message_id),
       }));
     }
+    // A voice-note flag has no session: the proof is the note itself.
+    let voiceNote = null;
+    if (flag.source === 'voice_note' && flag.message_id) {
+      const { data: note } = await db.from('voice_notes')
+        .select('id, audio_url, duration_seconds, created_at, transcript, listened_at')
+        .eq('id', flag.message_id).maybeSingle();
+      if (note) {
+        const { allowedAudioUrl } = require('./voiceNoteTranscripts');
+        voiceNote = {
+          id: note.id,
+          audioUrl: allowedAudioUrl(note.audio_url) ? note.audio_url : null,
+          durationSeconds: note.duration_seconds,
+          createdAt: note.created_at,
+          listenedAt: note.listened_at,
+          transcript: note.transcript,
+        };
+      }
+    }
     return res.json({
       success: true,
       data: {
+        voiceNote,
         recordings,
         flag: {
           id: flag.id, source: flag.source, severity: flag.severity, kinds: flag.kinds,

@@ -21,6 +21,7 @@ import Live from './pages/Live';
 import Moderation from './pages/Moderation';
 import SessionFlags from './pages/SessionFlags';
 import CallRecordings from './pages/CallRecordings';
+import VoiceNotes from './pages/VoiceNotes';
 import OfferGuard from './pages/OfferGuard';
 import RechargeOffers from './pages/RechargeOffers';
 import Missed from './pages/Missed';
@@ -78,6 +79,7 @@ export default function App() {
         <Route path="moderation" element={<Moderation />} />
         <Route path="session-flags" element={<SessionFlags />} />
         <Route path="call-recordings" element={<CallRecordings />} />
+        <Route path="voice-notes" element={<VoiceNotes />} />
         <Route path="offer-guard" element={<OfferGuard />} />
         <Route path="recharge-offers" element={<RechargeOffers />} />
         <Route path="missed" element={<Missed />} />
