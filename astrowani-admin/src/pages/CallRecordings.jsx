@@ -5,7 +5,7 @@ import { Pager } from '../components/ConsultationList';
 
 // Every recorded call, newest first, split into Free and Paid, filterable by day, astrologer
 // and customer. Click a name on any call to see all of that person's recordings.
-// Audio is deleted 14 days after the call, so this list only reaches back that far.
+// Audio is deleted 10 days after the call, so this list only reaches back that far.
 // The on/off switch for recording lives on the Off-platform Contact Flags page.
 
 const IST_MS = 5.5 * 3600 * 1000;
@@ -18,7 +18,7 @@ const RANGES = [
   { key: 'today', label: 'Today', bounds: () => ({ from: iso(istDayStart(0)) }) },
   { key: 'yesterday', label: 'Yesterday', bounds: () => ({ from: iso(istDayStart(1)), to: iso(istDayStart(0)) }) },
   { key: 'week', label: 'Last 7 days', bounds: () => ({ from: iso(istDayStart(6)) }) },
-  { key: 'all', label: 'All 14 days', bounds: () => ({}) },
+  { key: 'all', label: 'All 10 days', bounds: () => ({}) },
 ];
 const boundsFor = (range, day) => {
   if (range !== 'date') return RANGES.find((r) => r.key === range).bounds();
@@ -204,7 +204,7 @@ export default function CallRecordings() {
       <h1>Call Recordings</h1>
       <p className="muted">
         Audio only, from Android phones. Each side is recorded by that person&apos;s own phone, so a call can have one
-        or two recordings. Deleted after 14 days.{' '}
+        or two recordings. Deleted after 10 days.{' '}
         {rec && <span className={`badge ${on ? 'green' : 'amber'}`}>Recording {on ? 'ON' : 'OFF'}</span>}
       </p>
 
@@ -252,7 +252,7 @@ export default function CallRecordings() {
       {!error && !loading && calls.length === 0 && (
         <div className="card">
           No recordings here.{' '}
-          {range !== 'all' && <button className="btn secondary" onClick={() => setRange('all')}>Look in all 14 days</button>}
+          {range !== 'all' && <button className="btn secondary" onClick={() => setRange('all')}>Look in all 10 days</button>}
         </div>
       )}
       {calls.length > 0 && (

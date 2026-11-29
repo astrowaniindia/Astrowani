@@ -162,7 +162,7 @@ async function purgeExpired() {
     for (const r of data || []) {
       try {
         await storage.remove(r.storage_key);
-        // Retention applies to the audio AND its transcript (14 days by default, 2026-11-29: keeps audio inside R2's free 10 GB). What a
+        // Retention applies to the audio AND its transcript (10 days by default since 2026-11-29: keeps audio inside R2's free 10 GB). What a
         // flag quoted (session_flags.excerpt) stays as the record of the violation itself.
         await db.from('call_recordings').update({ storage_key: null, transcript: null }).eq('id', r.id);
       } catch (e) { console.error('[call-recordings] purge failed for', r.id, e.message); }
@@ -173,7 +173,7 @@ async function purgeExpired() {
 // ── Admin list ─────────────────────────────────────────────────────────────────
 // Free/paid lives on chat_sessions, not on the recording, so the list reads a small index of
 // every recording in the date range, filters and counts it here, then loads full rows for one
-// page only. Retention is 14 days, which bounds the index to a few thousand rows.
+// page only. Retention is 10 days, which bounds the index to a few thousand rows.
 const LIST_PAGE = 25;      // calls per page
 const DB_PAGE = 1000;      // PostgREST's row cap
 const MAX_INDEX = 20000;   // safety stop

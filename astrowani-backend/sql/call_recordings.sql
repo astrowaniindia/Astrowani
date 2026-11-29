@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS public.call_recordings (
   error             text,
   created_at        timestamptz NOT NULL DEFAULT now(),
   uploaded_at       timestamptz,
-  expires_at        timestamptz NOT NULL DEFAULT (now() + interval '14 days')
+  expires_at        timestamptz NOT NULL DEFAULT (now() + interval '10 days')
 );
 
 CREATE INDEX IF NOT EXISTS call_recordings_session_idx ON public.call_recordings (session_id);
