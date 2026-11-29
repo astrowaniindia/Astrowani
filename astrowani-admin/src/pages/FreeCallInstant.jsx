@@ -1,4 +1,5 @@
 import FreeCallSettings from './FreeCallSettings';
+import FreeCallScheduleCard from '../components/FreeCallScheduleCard';
 import FreeCallAnalytics from '../components/FreeCallAnalytics';
 import MetroCampaignPanel from '../components/MetroCampaignPanel';
 import FreeCallSignupFunnel from '../components/FreeCallSignupFunnel';
@@ -51,6 +52,8 @@ export default function FreeCallInstant() {
           </p>
         </div>
       </div>
+
+      <FreeCallScheduleCard />
 
       <FreeCallSettings flow="instant" />
 

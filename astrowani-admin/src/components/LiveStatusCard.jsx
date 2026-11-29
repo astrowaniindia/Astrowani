@@ -16,8 +16,11 @@ const STATUS = {
   live: { label: 'Live stream', bg: '#ede9fe', fg: '#6d28d9' },
   ringing: { label: 'Ringing', bg: '#fef3c7', fg: '#b45309' },
   held: { label: 'Reserved', bg: '#fef3c7', fg: '#b45309' },
-  free: { label: 'Free', bg: '#dcfce7', fg: '#15803d' },
+  free: { label: 'Available', bg: '#dcfce7', fg: '#15803d' },
   offline: { label: 'Offline', bg: '#f3f4f6', fg: '#6b7280' },
+  switch_off: { label: 'Free-call switch OFF', bg: '#ffedd5', fg: '#c2410c' },
+  suspended: { label: 'Suspended', bg: '#fee2e2', fg: '#b91c1c' },
+  hidden: { label: 'Hidden from customers', bg: '#f3f4f6', fg: '#6b7280' },
 };
 
 const TYPE_LABEL = { chat: '💬 Chat', audio: '📞 Call', video: '🎥 Video' };
@@ -97,16 +100,16 @@ export default function LiveStatusCard() {
 
   const cards = [
     { label: 'Online now', value: v(s?.online), icon: '🟢', foot: s ? `of ${s.approved} approved` : '' },
-    { label: 'Busy on call', value: v(s?.talking), icon: '🗣️', foot: s ? `${s.talkingPaid} paid · ${s.talkingFree} free` : '', highlight: true },
-    { label: 'Free to take a request', value: v(s?.freeNow), icon: '✅', foot: s ? `${s.ringing} ringing right now` : '' },
+    { label: 'Busy on call', value: v(s?.talking), icon: '🗣️', foot: s ? `${s.talkingPaid} paid · ${s.talkingFree} free calls` : '', highlight: true },
+    { label: 'Available now', value: v(s?.freeNow), icon: '✅', foot: s ? `${s.ringing} ringing right now` : '' },
     { label: 'Live streaming', value: v(s?.live), icon: '📡', foot: 'broadcasting to viewers' },
     { label: 'Chat · Call · Video', value: s ? `${s.chat} · ${s.audio} · ${s.video}` : '…', icon: '📊', foot: s?.connecting ? `${s.connecting} still connecting` : 'by type, in progress' },
     {
-      label: 'Free-call astrologers online',
-      value: fc ? String(fc.online) : '…',
+      label: 'Can take a free call now',
+      value: fc ? String(fc.freeNow) : '…',
       icon: '🎁',
       foot: fc
-        ? `of ${fc.switchedOn} switched on${fc.selected !== null ? ` · ${fc.selected} selected` : ''}${fc.enabled === false ? ' · offer OFF' : ''}`
+        ? `${fc.selected !== null ? `${fc.selected} selected · ` : ''}${fc.switchedOn} switched on${fc.enabled === false ? ' · offer OFF' : ''}`
         : '',
     },
   ];
@@ -150,26 +153,27 @@ export default function LiveStatusCard() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 18 }}>
         <div className="card">
           <h3 style={{ margin: '0 0 4px', fontSize: 15, fontWeight: 700 }}>
-            🎁 Free-call astrologers {fc?.astrologers ? `(${fc.online} online of ${fc.astrologers.length})` : ''}
+            🎁 Your free-call astrologers {fc?.roster ? `(${fc.roster.length})` : ''}
           </h3>
           <p className="muted" style={{ margin: '0 0 12px', fontSize: 11.5 }}>
-            Everyone with the free call switched on. Online ones are what customers see on the free-call screen.
+            {fc?.roster
+              ? `${fc.roster.filter((a) => a.state === 'free').length} available · ${fc.roster.filter((a) => ['talking', 'ringing', 'held', 'live'].includes(a.state)).length} busy · ${fc.roster.filter((a) => a.state === 'offline').length} offline · ${fc.roster.filter((a) => a.state === 'switch_off').length} switch OFF · ${fc.roster.filter((a) => a.state === 'suspended').length} suspended. Customers only see those who are switched on and online.`
+              : ''}
           </p>
-          {!fc?.astrologers ? <p className="muted">Loading…</p> : fc.astrologers.length === 0 ? (
-            <p className="muted" style={{ margin: 0 }}>No astrologer has the free call switched on.</p>
+          {!fc?.roster ? <p className="muted">Loading…</p> : fc.roster.length === 0 ? (
+            <p className="muted" style={{ margin: 0 }}>No astrologer is selected or switched on.</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 420, overflowY: 'auto' }}>
-              {fc.astrologers.map((a) => (
-                <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 10, opacity: a.status === 'offline' ? 0.55 : 1 }}>
+              {fc.roster.map((a) => (
+                <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <Avatar src={a.image} name={a.name} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: 13.5 }}>
-                      {a.name}
-                      {!a.visible ? <span className="muted" style={{ fontWeight: 400, fontSize: 11.5 }}> · hidden from customers</span> : null}
-                    </div>
-                    <TalkLine t={talkBy.get(a.id)} />
+                    <div style={{ fontWeight: 700, fontSize: 13.5 }}>{a.name}</div>
+                    {talkBy.get(a.id) ? <TalkLine t={talkBy.get(a.id)} /> : (
+                      <div className="muted" style={{ fontSize: 11.5 }}>{a.online ? 'App online' : 'App offline'}</div>
+                    )}
                   </div>
-                  <Chip status={a.status} />
+                  <Chip status={a.state} />
                 </div>
               ))}
             </div>
@@ -181,11 +185,11 @@ export default function LiveStatusCard() {
             <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>Online astrologers {data ? `(${data.online.length})` : ''}</h3>
             <select value={filter} onChange={(e) => setFilter(e.target.value)} style={{ fontSize: 12.5, padding: '4px 8px', borderRadius: 8 }}>
               <option value="all">All online</option>
-              <option value="free">Free</option>
+              <option value="free">Available</option>
               <option value="talking">Busy on call</option>
               <option value="ringing">Ringing</option>
               <option value="live">Live stream</option>
-              <option value="pool">In free-call pool</option>
+              <option value="pool">Can get free calls</option>
             </select>
           </div>
           {!data ? <p className="muted">Loading…</p> : online.length === 0 ? (
@@ -211,7 +215,7 @@ export default function LiveStatusCard() {
             </div>
           )}
           <p className="muted" style={{ margin: '12px 0 0', fontSize: 11.5 }}>
-            🎁 = in the free-call pool. "Online" is the astrologer's own toggle; a phone that died without going offline can still show here for a while.
+            🎁 = can get free calls. "Available" means not busy right now. "Online" is the astrologer's own toggle; a phone that died without going offline can still show here for a while.
           </p>
         </div>
       </div>

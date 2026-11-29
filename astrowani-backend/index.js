@@ -1101,6 +1101,10 @@ require('./src/adminRoutes')(app);
 try { require('./src/adminLiveStatusRoutes')(app); } catch (err) {
   console.error('[startup] admin live-status route not registered:', err.message);
 }
+// Daily "switch the free call on" schedule set from the admin. Guarded like the card above.
+try { require('./src/freeCallSchedule')(app); } catch (err) {
+  console.error('[startup] free-call schedule not registered:', err.message);
+}
 contactLeak(app); // off-platform contact flags: admin review queue
 require('./src/offerGuardRoutes')(app); // offer abuse guard: admin view
 require('./src/callRecordingRoutes')(app); // call audio: upload authorisation, transcription, flags

@@ -48,28 +48,33 @@ async function freeCallPool() {
     const { loadOffer } = require('./freeCallRoutes');
     const offer = await loadOffer();
     let selected = null;
+    let selectedIds = null;
     const vis = await safe(db.from('app_settings').select('value').eq('key', 'free_intro_call_visibility').limit(1), []);
     try {
       const raw = vis[0]?.value;
       const v = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : {};
-      if (v.mode === 'selected') selected = Array.isArray(v.allowedAstrologerIds) ? v.allowedAstrologerIds.length : 0;
+      if (v.mode === 'selected') {
+        selectedIds = Array.isArray(v.allowedAstrologerIds) ? v.allowedAstrologerIds : [];
+        selected = selectedIds.length;
+      }
     } catch (_) { /* leave null = everyone */ }
     return {
       enabled: !!offer.enabled,
       mode: offer.mode,
       selected,
+      selectedIds,
       poolIds: Array.isArray(offer.effectiveInstantPool) ? offer.effectiveInstantPool : [],
     };
   } catch (err) {
     console.warn('[adminLiveStatus] free-call pool unavailable:', err.message);
-    return { enabled: null, mode: null, selected: null, poolIds: [] };
+    return { enabled: null, mode: null, selected: null, selectedIds: null, poolIds: [] };
   }
 }
 
 async function buildStatus() {
   const [astros, sessions, liveRows, busyMap, pool] = await Promise.all([
     safe(db.from('astrologers')
-      .select('id, first_name, last_name, profile_pic_url, is_online, is_available, is_live, is_chat_enabled, is_call_enabled, is_video_call_enabled, approval_status, is_suspended, hidden_from_customers')
+      .select('id, first_name, last_name, profile_pic_url, is_online, is_available, is_live, is_chat_enabled, is_call_enabled, is_video_call_enabled, approval_status, is_suspended, hidden_from_customers, free_intro_call_enabled')
       .eq('approval_status', 'approved')
       .limit(1000), []),
     safe(db.from('chat_sessions')
@@ -151,6 +156,21 @@ async function buildStatus() {
   const poolRows = pool.poolIds.map((id) => byId.get(id)).filter((a) => a && a.is_suspended !== true);
   const poolOnline = poolRows.filter((a) => a.is_online === true && a.hidden_from_customers !== true);
 
+  // EVERY astrologer the admin picked (plus anyone else in the pool), each with the one
+  // reason a customer can or cannot reach them. Listing only the switched-on ones hid
+  // most of the admin's own choices.
+  const rosterIds = [...new Set([...(pool.selectedIds || []), ...pool.poolIds])];
+  const roster = rosterIds.map((id) => byId.get(id)).filter(Boolean).map((a) => {
+    let state;
+    if (a.is_suspended === true) state = 'suspended';
+    else if (a.hidden_from_customers === true) state = 'hidden';
+    else if (!pool.poolIds.includes(a.id)) state = 'switch_off';
+    else state = statusOf(a);
+    return { id: a.id, name: nameOf(a), image: avatarUrl(a.profile_pic_url) || '', state, online: a.is_online === true };
+  });
+  const order = { free: 0, talking: 1, ringing: 1, held: 1, live: 1, offline: 2, switch_off: 3, hidden: 4, suspended: 5 };
+  roster.sort((x, y) => order[x.state] - order[y.state] || Number(y.online) - Number(x.online) || x.name.localeCompare(y.name));
+
   const count = (pred) => talking.filter(pred).length;
   return {
     success: true,
@@ -176,6 +196,7 @@ async function buildStatus() {
       switchedOn: poolRows.length,
       online: poolOnline.length,
       freeNow: poolOnline.filter((a) => statusOf(a) === 'free').length,
+      roster,
       // Every astrologer who has the free call switched on, by name, online ones first,
       // so the admin can see exactly WHO a customer will find on the free-call screen.
       astrologers: poolRows
