@@ -90,6 +90,7 @@ import useDraggableMarquee from '../../hooks/useDraggableMarquee';
 import useFreeServicePurchase from '../../hooks/useFreeServicePurchase';
 import { astroServiceLabel } from '../../utils/astroServiceLabel';
 import { orderForSection } from '../../utils/astrologerAvailability';
+import HomeVideosSection from '../Videos/HomeVideosSection';
 
 // Module-level so this prop is a stable reference — a fresh [] on every render
 // would be a new dependency value for the marquee's memo on each pass.
@@ -1846,6 +1847,10 @@ const Home = ({navigation}) => {
             "Video Call With Astrologers"). */}
         <View style={styles.separator} />
         <ShopCategoryCircles navigation={navigation} />
+
+        {/* Katha & Gyan videos, above "Video Call With Astrologers". The dividing
+            line is passed in so it only appears when the section does. */}
+        <HomeVideosSection navigation={navigation} divider={<View style={styles.separator} />} />
 
         {/* Video Call With Astrologers — moved up here (directly under "India's
             Best Astrologers", above "Astrowani's Categories") at the user's

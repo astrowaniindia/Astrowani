@@ -1,0 +1,1678 @@
+{
+ "categories": [
+  {
+   "id": "krishna",
+   "set": "story",
+   "en": "Krishna Leela",
+   "hi": "कृष्ण लीला"
+  },
+  {
+   "id": "shiv",
+   "set": "story",
+   "en": "Shiv, Devi & Ganesh",
+   "hi": "शिव, देवी और गणेश"
+  },
+  {
+   "id": "ramayan",
+   "set": "story",
+   "en": "Ramayan & Hanuman",
+   "hi": "रामायण और हनुमान"
+  },
+  {
+   "id": "mahabharat",
+   "set": "story",
+   "en": "Mahabharat",
+   "hi": "महाभारत"
+  },
+  {
+   "id": "vishnu",
+   "set": "story",
+   "en": "Vishnu Avatars",
+   "hi": "विष्णु अवतार"
+  },
+  {
+   "id": "bhakt",
+   "set": "story",
+   "en": "Devotees & Legends",
+   "hi": "भक्त कथाएँ"
+  },
+  {
+   "id": "kundli",
+   "set": "astro",
+   "en": "Kundli Basics",
+   "hi": "कुंडली की बातें"
+  },
+  {
+   "id": "grah",
+   "set": "astro",
+   "en": "Planets",
+   "hi": "ग्रह"
+  },
+  {
+   "id": "rashi",
+   "set": "astro",
+   "en": "Rashi & Nakshatra",
+   "hi": "राशि और नक्षत्र"
+  },
+  {
+   "id": "panchang",
+   "set": "astro",
+   "en": "Panchang & Muhurat",
+   "hi": "पंचांग और मुहूर्त"
+  },
+  {
+   "id": "tyohar",
+   "set": "astro",
+   "en": "Festivals & Rituals",
+   "hi": "व्रत और त्योहार"
+  },
+  {
+   "id": "yog",
+   "set": "astro",
+   "en": "Yog & Dosh",
+   "hi": "योग और दोष"
+  }
+ ],
+ "videos": [
+  {
+   "id": "story-3",
+   "category": "krishna",
+   "title": "यशोदा की रस्सी दो अंगुल छोटी क्यों रही",
+   "file": "v/story-3-2098f30e.mp4",
+   "cover": "c/story-3-2098f30e.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "story-6",
+   "category": "krishna",
+   "title": "सुदामा की मुट्ठी भर भेंट",
+   "file": "v/story-6-76f95906.mp4",
+   "cover": "c/story-6-76f95906.jpg",
+   "seconds": 52
+  },
+  {
+   "id": "story-7",
+   "category": "krishna",
+   "title": "कृष्ण ने गोवर्धन पर्वत क्यों उठाया",
+   "file": "v/story-7-0e9ca99b.mp4",
+   "cover": "c/story-7-0e9ca99b.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "story-9",
+   "category": "krishna",
+   "title": "कालिया के फनों पर कृष्ण का नृत्य",
+   "file": "v/story-9-0c80b23f.mp4",
+   "cover": "c/story-9-0c80b23f.jpg",
+   "seconds": 53
+  },
+  {
+   "id": "story-21",
+   "category": "krishna",
+   "title": "कृष्ण जन्म की रात और यमुना पार की यात्रा",
+   "file": "v/story-21-8a078276.mp4",
+   "cover": "c/story-21-8a078276.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-22",
+   "category": "krishna",
+   "title": "पूतना कृष्ण को हानि पहुँचाने आई थी",
+   "file": "v/story-22-6fd0acf0.mp4",
+   "cover": "c/story-22-6fd0acf0.jpg",
+   "seconds": 53
+  },
+  {
+   "id": "story-23",
+   "category": "krishna",
+   "title": "आँधी बनकर आया तृणावर्त",
+   "file": "v/story-23-cd6a7c23.mp4",
+   "cover": "c/story-23-cd6a7c23.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-24",
+   "category": "krishna",
+   "title": "यशोदा ने कृष्ण के मुख में ब्रह्मांड देखा",
+   "file": "v/story-24-cc26cc82.mp4",
+   "cover": "c/story-24-cc26cc82.jpg",
+   "seconds": 52
+  },
+  {
+   "id": "story-25",
+   "category": "krishna",
+   "title": "ऊखल खींचते कृष्ण ने दो वृक्षों को मुक्त किया",
+   "file": "v/story-25-c7eeae36.mp4",
+   "cover": "c/story-25-c7eeae36.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-26",
+   "category": "krishna",
+   "title": "ब्रह्मा ने ग्वालबाल छिपाए तो कृष्ण ने क्या किया",
+   "file": "v/story-26-da9a3d82.mp4",
+   "cover": "c/story-26-da9a3d82.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "story-27",
+   "category": "krishna",
+   "title": "गुफा समझकर बच्चे अघासुर के मुँह में चले गए",
+   "file": "v/story-27-69ff437e.mp4",
+   "cover": "c/story-27-69ff437e.jpg",
+   "seconds": 57
+  },
+  {
+   "id": "story-28",
+   "category": "krishna",
+   "title": "बलराम ने तालवन का डर समाप्त किया",
+   "file": "v/story-28-2daff7ca.mp4",
+   "cover": "c/story-28-2daff7ca.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "story-29",
+   "category": "krishna",
+   "title": "खेल में शामिल हुआ असुर और बलराम",
+   "file": "v/story-29-eed518e8.mp4",
+   "cover": "c/story-29-eed518e8.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-30",
+   "category": "krishna",
+   "title": "कृष्ण ने जंगल की आग कैसे बुझाई",
+   "file": "v/story-30-5ea09bb9.mp4",
+   "cover": "c/story-30-5ea09bb9.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "story-31",
+   "category": "krishna",
+   "title": "फलवाली की टोकरी में रत्न कैसे आए",
+   "file": "v/story-31-dd7baeba.mp4",
+   "cover": "c/story-31-dd7baeba.jpg",
+   "seconds": 68
+  },
+  {
+   "id": "story-32",
+   "category": "krishna",
+   "title": "कृष्ण के भूखे मित्रों के लिए कौन भोजन लाया",
+   "file": "v/story-32-fbb4c6dd.mp4",
+   "cover": "c/story-32-fbb4c6dd.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "story-33",
+   "category": "krishna",
+   "title": "मथुरा के द्वार पर कृष्ण और विशाल हाथी",
+   "file": "v/story-33-77576fed.mp4",
+   "cover": "c/story-33-77576fed.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-34",
+   "category": "krishna",
+   "title": "कंस का भय आखिर सच हो गया",
+   "file": "v/story-34-4d560bf1.mp4",
+   "cover": "c/story-34-4d560bf1.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "story-35",
+   "category": "krishna",
+   "title": "कृष्ण और कुब्जा का चंदन",
+   "file": "v/story-35-d39c20d6.mp4",
+   "cover": "c/story-35-d39c20d6.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "story-36",
+   "category": "krishna",
+   "title": "कृष्ण ने गुरु को अनोखी दक्षिणा दी",
+   "file": "v/story-36-a7d0b850.mp4",
+   "cover": "c/story-36-a7d0b850.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-37",
+   "category": "krishna",
+   "title": "रुक्मिणी का संदेश और कृष्ण का रथ",
+   "file": "v/story-37-f2b14446.mp4",
+   "cover": "c/story-37-f2b14446.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "story-38",
+   "category": "krishna",
+   "title": "पारिजात का वृक्ष द्वारका कैसे पहुँचा",
+   "file": "v/story-38-4e583ef2.mp4",
+   "cover": "c/story-38-4e583ef2.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-39",
+   "category": "krishna",
+   "title": "स्यमंतक मणि की खोज में कृष्ण और जाम्बवान",
+   "file": "v/story-39-0117ba50.mp4",
+   "cover": "c/story-39-0117ba50.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "story-40",
+   "category": "krishna",
+   "title": "राजसूय यज्ञ में शिशुपाल का अंत",
+   "file": "v/story-40-c34e572b.mp4",
+   "cover": "c/story-40-c34e572b.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-41",
+   "category": "krishna",
+   "title": "नरकासुर की कैद से मुक्त हुई स्त्रियाँ",
+   "file": "v/story-41-64afe6d7.mp4",
+   "cover": "c/story-41-64afe6d7.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-42",
+   "category": "krishna",
+   "title": "उषा के स्वप्न से अनिरुद्ध की खोज तक",
+   "file": "v/story-42-722a0a4f.mp4",
+   "cover": "c/story-42-722a0a4f.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-43",
+   "category": "krishna",
+   "title": "मुचुकुंद की नींद और कालयवन का अंत",
+   "file": "v/story-43-a24760d1.mp4",
+   "cover": "c/story-43-a24760d1.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-44",
+   "category": "krishna",
+   "title": "दानवीर राजा नृग कुएँ में गिरगिट कैसे बने",
+   "file": "v/story-44-0b52ba41.mp4",
+   "cover": "c/story-44-0b52ba41.jpg",
+   "seconds": 67
+  },
+  {
+   "id": "story-45",
+   "category": "krishna",
+   "title": "केशी घोड़े का विशाल मुँह और कृष्ण",
+   "file": "v/story-45-03ff1dc5.mp4",
+   "cover": "c/story-45-03ff1dc5.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-47",
+   "category": "krishna",
+   "title": "बकासुर ने कृष्ण को निगल लिया",
+   "file": "v/story-47-5e937a9d.mp4",
+   "cover": "c/story-47-5e937a9d.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-58",
+   "category": "krishna",
+   "title": "नंद बाबा वरुण के लोक कैसे पहुँच गए",
+   "file": "v/story-58-a115a0bc.mp4",
+   "cover": "c/story-58-a115a0bc.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "story-1",
+   "category": "shiv",
+   "title": "महादेव नीलकंठ कैसे बने",
+   "file": "v/story-1-dbcef593.mp4",
+   "cover": "c/story-1-dbcef593.jpg",
+   "seconds": 46
+  },
+  {
+   "id": "story-10",
+   "category": "shiv",
+   "title": "गणेश को हाथी का सिर कैसे मिला",
+   "file": "v/story-10-b5e44cbb.mp4",
+   "cover": "c/story-10-b5e44cbb.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "story-11",
+   "category": "shiv",
+   "title": "गणेश ने माता पिता की परिक्रमा क्यों की",
+   "file": "v/story-11-4eba3e7e.mp4",
+   "cover": "c/story-11-4eba3e7e.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "story-12",
+   "category": "shiv",
+   "title": "कार्तिकेय ने तारकासुर को कैसे हराया",
+   "file": "v/story-12-c3cc033c.mp4",
+   "cover": "c/story-12-c3cc033c.jpg",
+   "seconds": 57
+  },
+  {
+   "id": "story-13",
+   "category": "shiv",
+   "title": "दुर्गा ने महिषासुर का अंत कैसे किया",
+   "file": "v/story-13-3f0fb248.mp4",
+   "cover": "c/story-13-3f0fb248.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-14",
+   "category": "shiv",
+   "title": "रक्तबीज की हर बूँद से नया असुर",
+   "file": "v/story-14-4bd7cf92.mp4",
+   "cover": "c/story-14-4bd7cf92.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-15",
+   "category": "shiv",
+   "title": "काली को चामुंडा नाम कैसे मिला",
+   "file": "v/story-15-bbb49dd0.mp4",
+   "cover": "c/story-15-bbb49dd0.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "story-16",
+   "category": "shiv",
+   "title": "देवी ने अपनी सारी शक्तियाँ वापस बुला लीं",
+   "file": "v/story-16-e4f95dd5.mp4",
+   "cover": "c/story-16-e4f95dd5.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "story-18",
+   "category": "shiv",
+   "title": "शिव के अनंत ज्योति स्तंभ का रहस्य",
+   "file": "v/story-18-b3ef4066.mp4",
+   "cover": "c/story-18-b3ef4066.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "story-19",
+   "category": "shiv",
+   "title": "वृकासुर का वरदान उसी पर भारी पड़ा",
+   "file": "v/story-19-6eb1cbb3.mp4",
+   "cover": "c/story-19-6eb1cbb3.jpg",
+   "seconds": 52
+  },
+  {
+   "id": "story-20",
+   "category": "shiv",
+   "title": "मार्कंडेय को लेने आए यमराज और प्रकट हुए शिव",
+   "file": "v/story-20-00d30aa0.mp4",
+   "cover": "c/story-20-00d30aa0.jpg",
+   "seconds": 51
+  },
+  {
+   "id": "story-50",
+   "category": "shiv",
+   "title": "दक्ष के यज्ञ में सती का अपमान",
+   "file": "v/story-50-0a56b682.mp4",
+   "cover": "c/story-50-0a56b682.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "story-66",
+   "category": "shiv",
+   "title": "चंद्रमा का क्षय और सोमनाथ की कथा",
+   "file": "v/story-66-58b2c5cd.mp4",
+   "cover": "c/story-66-58b2c5cd.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "story-4",
+   "category": "ramayan",
+   "title": "जाम्बवान ने हनुमान को उनकी शक्ति याद दिलाई",
+   "file": "v/story-4-c11f606e.mp4",
+   "cover": "c/story-4-c11f606e.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-68",
+   "category": "ramayan",
+   "title": "सोने का हिरण रावण की चाल था",
+   "file": "v/story-68-33c3c182.mp4",
+   "cover": "c/story-68-33c3c182.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-69",
+   "category": "ramayan",
+   "title": "हनुमान की हथेली में राम की अंगूठी",
+   "file": "v/story-69-6e4e472a.mp4",
+   "cover": "c/story-69-6e4e472a.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-86",
+   "category": "ramayan",
+   "title": "राम ने शिव धनुष उठाया और वह टूट गया",
+   "file": "v/story-86-09efe6ee.mp4",
+   "cover": "c/story-86-09efe6ee.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-87",
+   "category": "ramayan",
+   "title": "अहल्या की प्रतीक्षा राम के चरणों से पूरी हुई",
+   "file": "v/story-87-e1c8279d.mp4",
+   "cover": "c/story-87-e1c8279d.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "story-88",
+   "category": "ramayan",
+   "title": "शबरी के आश्रम में पहुँचे राम",
+   "file": "v/story-88-3ba6470a.mp4",
+   "cover": "c/story-88-3ba6470a.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-89",
+   "category": "ramayan",
+   "title": "केवट ने राम के चरण क्यों धोए",
+   "file": "v/story-89-5a085c6b.mp4",
+   "cover": "c/story-89-5a085c6b.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-90",
+   "category": "ramayan",
+   "title": "भरत ने सिंहासन पर राम की पादुकाएँ रखीं",
+   "file": "v/story-90-0599a5aa.mp4",
+   "cover": "c/story-90-0599a5aa.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "story-91",
+   "category": "ramayan",
+   "title": "जटायु ने रावण को क्यों ललकारा",
+   "file": "v/story-91-1ba2ee8b.mp4",
+   "cover": "c/story-91-1ba2ee8b.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-92",
+   "category": "ramayan",
+   "title": "सुरसा की परीक्षा हनुमान ने बुद्धि से जीती",
+   "file": "v/story-92-6e8d1dd3.mp4",
+   "cover": "c/story-92-6e8d1dd3.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-93",
+   "category": "ramayan",
+   "title": "हनुमान की जलती पूँछ से लंका में आग",
+   "file": "v/story-93-3410f8e9.mp4",
+   "cover": "c/story-93-3410f8e9.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-94",
+   "category": "ramayan",
+   "title": "हनुमान औषधि की जगह पर्वत उठा लाए",
+   "file": "v/story-94-7f24f221.mp4",
+   "cover": "c/story-94-7f24f221.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "story-95",
+   "category": "ramayan",
+   "title": "राम ने रावण के भाई को शरण दी",
+   "file": "v/story-95-9dc0269f.mp4",
+   "cover": "c/story-95-9dc0269f.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-96",
+   "category": "ramayan",
+   "title": "रामसेतु बनाने में गिलहरी की छोटी सी सेवा",
+   "file": "v/story-96-ca5618ef.mp4",
+   "cover": "c/story-96-ca5618ef.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-97",
+   "category": "ramayan",
+   "title": "वाल्मीकि का शोक पहला श्लोक कैसे बना",
+   "file": "v/story-97-56231b51.mp4",
+   "cover": "c/story-97-56231b51.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "story-98",
+   "category": "ramayan",
+   "title": "श्रवण कुमार की अंतिम पुकार",
+   "file": "v/story-98-c1971e07.mp4",
+   "cover": "c/story-98-c1971e07.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "story-99",
+   "category": "ramayan",
+   "title": "रावण की सभा में अंगद का अडिग पैर",
+   "file": "v/story-99-1afaf6fc.mp4",
+   "cover": "c/story-99-1afaf6fc.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "story-100",
+   "category": "ramayan",
+   "title": "संपाती ने वानरों को सीता का पता बताया",
+   "file": "v/story-100-2db67e65.mp4",
+   "cover": "c/story-100-2db67e65.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-46",
+   "category": "mahabharat",
+   "title": "द्रौपदी की पुकार और बढ़ता गया वस्त्र",
+   "file": "v/story-46-b2fceb99.mp4",
+   "cover": "c/story-46-b2fceb99.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "story-48",
+   "category": "mahabharat",
+   "title": "अर्जुन ने कृष्ण को चुना और दुर्योधन ने सेना",
+   "file": "v/story-48-e4543bed.mp4",
+   "cover": "c/story-48-e4543bed.jpg",
+   "seconds": 52
+  },
+  {
+   "id": "story-65",
+   "category": "mahabharat",
+   "title": "व्यास की कथा लिखने के लिए गणेश की शर्त",
+   "file": "v/story-65-6db9ba44.mp4",
+   "cover": "c/story-65-6db9ba44.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "story-70",
+   "category": "mahabharat",
+   "title": "एकलव्य और मिट्टी के गुरु की प्रतिमा",
+   "file": "v/story-70-a26441e5.mp4",
+   "cover": "c/story-70-a26441e5.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-71",
+   "category": "mahabharat",
+   "title": "अर्जुन को केवल चिड़िया की आँख दिखाई दी",
+   "file": "v/story-71-f31ab6e9.mp4",
+   "cover": "c/story-71-f31ab6e9.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-72",
+   "category": "mahabharat",
+   "title": "देवव्रत भीष्म कैसे कहलाए",
+   "file": "v/story-72-fb4b65b7.mp4",
+   "cover": "c/story-72-fb4b65b7.jpg",
+   "seconds": 69
+  },
+  {
+   "id": "story-73",
+   "category": "mahabharat",
+   "title": "कर्ण ने अपना कवच कुंडल दान कर दिया",
+   "file": "v/story-73-55f45cec.mp4",
+   "cover": "c/story-73-55f45cec.jpg",
+   "seconds": 67
+  },
+  {
+   "id": "story-74",
+   "category": "mahabharat",
+   "title": "यक्ष ने कहा केवल एक भाई को जीवित चुनो",
+   "file": "v/story-74-6f2fc40c.mp4",
+   "cover": "c/story-74-6f2fc40c.jpg",
+   "seconds": 72
+  },
+  {
+   "id": "story-75",
+   "category": "mahabharat",
+   "title": "भीम हनुमान की पूँछ क्यों नहीं उठा पाए",
+   "file": "v/story-75-2919c776.mp4",
+   "cover": "c/story-75-2919c776.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "story-76",
+   "category": "mahabharat",
+   "title": "वनवास में पांडवों को मिला अक्षय पात्र",
+   "file": "v/story-76-f23acbc8.mp4",
+   "cover": "c/story-76-f23acbc8.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "story-77",
+   "category": "mahabharat",
+   "title": "कृष्ण ने एक कण खाया और सबकी भूख मिट गई",
+   "file": "v/story-77-62dc1998.mp4",
+   "cover": "c/story-77-62dc1998.jpg",
+   "seconds": 67
+  },
+  {
+   "id": "story-78",
+   "category": "mahabharat",
+   "title": "अर्जुन के झुके धनुष से शुरू हुई गीता",
+   "file": "v/story-78-e59eb361.mp4",
+   "cover": "c/story-78-e59eb361.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "story-79",
+   "category": "mahabharat",
+   "title": "अभिमन्यु अकेले चक्रव्यूह में कैसे फँस गए",
+   "file": "v/story-79-c0145761.mp4",
+   "cover": "c/story-79-c0145761.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "story-80",
+   "category": "mahabharat",
+   "title": "अर्जुन ने शिकारी से युद्ध किया और सामने आए शिव",
+   "file": "v/story-80-96af3a3e.mp4",
+   "cover": "c/story-80-96af3a3e.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "story-81",
+   "category": "mahabharat",
+   "title": "नारायणास्त्र के सामने कृष्ण ने शस्त्र रखवा दिए",
+   "file": "v/story-81-46d830da.mp4",
+   "cover": "c/story-81-46d830da.jpg",
+   "seconds": 67
+  },
+  {
+   "id": "story-82",
+   "category": "mahabharat",
+   "title": "भीष्म बाणों की शय्या पर कैसे पहुँचे",
+   "file": "v/story-82-4bc747ec.mp4",
+   "cover": "c/story-82-4bc747ec.jpg",
+   "seconds": 67
+  },
+  {
+   "id": "story-83",
+   "category": "mahabharat",
+   "title": "युधिष्ठिर ने स्वर्ग के लिए कुत्ते को नहीं छोड़ा",
+   "file": "v/story-83-660c75b2.mp4",
+   "cover": "c/story-83-660c75b2.jpg",
+   "seconds": 57
+  },
+  {
+   "id": "story-84",
+   "category": "mahabharat",
+   "title": "परीक्षित ने अपने बचे सात दिन कैसे बिताए",
+   "file": "v/story-84-3acb7092.mp4",
+   "cover": "c/story-84-3acb7092.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-85",
+   "category": "mahabharat",
+   "title": "आस्तीक ने जनमेजय का सर्प यज्ञ रुकवाया",
+   "file": "v/story-85-66bb5d59.mp4",
+   "cover": "c/story-85-66bb5d59.jpg",
+   "seconds": 72
+  },
+  {
+   "id": "story-2",
+   "category": "vishnu",
+   "title": "वामन के तीसरे कदम के लिए बलि ने क्या दिया",
+   "file": "v/story-2-00824441.mp4",
+   "cover": "c/story-2-00824441.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-5",
+   "category": "vishnu",
+   "title": "प्रह्लाद और खंभे से प्रकट हुए नरसिंह",
+   "file": "v/story-5-d7235834.mp4",
+   "cover": "c/story-5-d7235834.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "story-8",
+   "category": "vishnu",
+   "title": "गजेंद्र की पुकार पर आए विष्णु",
+   "file": "v/story-8-8a36720e.mp4",
+   "cover": "c/story-8-8a36720e.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "story-51",
+   "category": "vishnu",
+   "title": "छोटी मछली से विराट मत्स्य अवतार",
+   "file": "v/story-51-fddb166b.mp4",
+   "cover": "c/story-51-fddb166b.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "story-52",
+   "category": "vishnu",
+   "title": "वराह ने धरती को जल से बाहर उठाया",
+   "file": "v/story-52-eef65e9d.mp4",
+   "cover": "c/story-52-eef65e9d.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "story-53",
+   "category": "vishnu",
+   "title": "मंदराचल डूबा तो विष्णु कूर्म बने",
+   "file": "v/story-53-6e9ba348.mp4",
+   "cover": "c/story-53-6e9ba348.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "story-54",
+   "category": "vishnu",
+   "title": "मोहिनी ने अमृत कैसे बाँटा",
+   "file": "v/story-54-0327946d.mp4",
+   "cover": "c/story-54-0327946d.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-55",
+   "category": "vishnu",
+   "title": "राहु का सिर अमर कैसे हो गया",
+   "file": "v/story-55-a167fe6e.mp4",
+   "cover": "c/story-55-a167fe6e.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-56",
+   "category": "vishnu",
+   "title": "अंबरीष के पीछे नहीं दुर्वासा के पीछे दौड़ा चक्र",
+   "file": "v/story-56-6895f5dc.mp4",
+   "cover": "c/story-56-6895f5dc.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "story-57",
+   "category": "vishnu",
+   "title": "अजामिल ने अपने पुत्र को पुकारा नारायण",
+   "file": "v/story-57-47d11f19.mp4",
+   "cover": "c/story-57-47d11f19.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-17",
+   "category": "bhakt",
+   "title": "भगीरथ गंगा को धरती पर कैसे लाए",
+   "file": "v/story-17-99f45cad.mp4",
+   "cover": "c/story-17-99f45cad.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "story-49",
+   "category": "bhakt",
+   "title": "ध्रुव को आकाश में अटल स्थान कैसे मिला",
+   "file": "v/story-49-c156a230.mp4",
+   "cover": "c/story-49-c156a230.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-59",
+   "category": "bhakt",
+   "title": "रंतिदेव ने अपना अंतिम जल भी दे दिया",
+   "file": "v/story-59-6b436558.mp4",
+   "cover": "c/story-59-6b436558.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "story-60",
+   "category": "bhakt",
+   "title": "श्मशान में हरिश्चंद्र की सबसे कठिन परीक्षा",
+   "file": "v/story-60-df4ab086.mp4",
+   "cover": "c/story-60-df4ab086.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "story-61",
+   "category": "bhakt",
+   "title": "सावित्री ने यमराज से सत्यवान का जीवन माँगा",
+   "file": "v/story-61-be280968.mp4",
+   "cover": "c/story-61-be280968.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "story-62",
+   "category": "bhakt",
+   "title": "दमयंती ने पाँच एक जैसे चेहरों में नल को पहचाना",
+   "file": "v/story-62-8168287b.mp4",
+   "cover": "c/story-62-8168287b.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "story-63",
+   "category": "bhakt",
+   "title": "राजा शिबि और कबूतर का अनोखा भार",
+   "file": "v/story-63-fb097985.mp4",
+   "cover": "c/story-63-fb097985.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "story-64",
+   "category": "bhakt",
+   "title": "दधीचि की अस्थियों से बना इंद्र का वज्र",
+   "file": "v/story-64-f08596fa.mp4",
+   "cover": "c/story-64-f08596fa.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "story-67",
+   "category": "bhakt",
+   "title": "नचिकेता ने यमराज से क्या पूछा",
+   "file": "v/story-67-b63e56a9.mp4",
+   "cover": "c/story-67-b63e56a9.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-1",
+   "category": "kundli",
+   "title": "ज्योतिषी जन्म का समय क्यों पूछते हैं",
+   "file": "v/astro-1-0e39c709.mp4",
+   "cover": "c/astro-1-0e39c709.jpg",
+   "seconds": 74
+  },
+  {
+   "id": "astro-2",
+   "category": "kundli",
+   "title": "जन्मस्थान",
+   "file": "v/astro-2-d9fc1745.mp4",
+   "cover": "c/astro-2-d9fc1745.jpg",
+   "seconds": 43
+  },
+  {
+   "id": "astro-5",
+   "category": "kundli",
+   "title": "कुंडली में क्या होता है",
+   "file": "v/astro-5-12a478dd.mp4",
+   "cover": "c/astro-5-12a478dd.jpg",
+   "seconds": 73
+  },
+  {
+   "id": "astro-6",
+   "category": "kundli",
+   "title": "जन्म तिथि बनाम जन्म तिथि",
+   "file": "v/astro-6-1ab170e5.mp4",
+   "cover": "c/astro-6-1ab170e5.jpg",
+   "seconds": 68
+  },
+  {
+   "id": "astro-8",
+   "category": "kundli",
+   "title": "सुबह हो या शाम जन्म",
+   "file": "v/astro-8-29fe9f99.mp4",
+   "cover": "c/astro-8-29fe9f99.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "astro-9",
+   "category": "kundli",
+   "title": "अज्ञात जन्म समय",
+   "file": "v/astro-9-f00c78a8.mp4",
+   "cover": "c/astro-9-f00c78a8.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-10",
+   "category": "kundli",
+   "title": "जन्म समय को पूर्णांकित किया गया",
+   "file": "v/astro-10-d19dec4d.mp4",
+   "cover": "c/astro-10-d19dec4d.jpg",
+   "seconds": 68
+  },
+  {
+   "id": "astro-11",
+   "category": "kundli",
+   "title": "एक दिन में लग्न क्यों बदलता है",
+   "file": "v/astro-11-0951e235.mp4",
+   "cover": "c/astro-11-0951e235.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "astro-18",
+   "category": "kundli",
+   "title": "नवांश दूसरी जन्मकुंडली नहीं",
+   "file": "v/astro-18-21ac9de0.mp4",
+   "cover": "c/astro-18-21ac9de0.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "astro-20",
+   "category": "kundli",
+   "title": "कुंडली का दसवाँ भाव केवल नौकरी नहीं",
+   "file": "v/astro-20-a735cf0a.mp4",
+   "cover": "c/astro-20-a735cf0a.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "astro-34",
+   "category": "kundli",
+   "title": "दशा और गोचर दो अलग घड़ियाँ",
+   "file": "v/astro-34-8f10f0e4.mp4",
+   "cover": "c/astro-34-8f10f0e4.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-46",
+   "category": "kundli",
+   "title": "केन्द्र भाव चार ही क्यों",
+   "file": "v/astro-46-7553da97.mp4",
+   "cover": "c/astro-46-7553da97.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-49",
+   "category": "kundli",
+   "title": "अष्टकवर्ग के बिंदु क्या गिनते हैं",
+   "file": "v/astro-49-aaf10b7b.mp4",
+   "cover": "c/astro-49-aaf10b7b.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-68",
+   "category": "kundli",
+   "title": "बारहवाँ भाव केवल नुकसान क्यों नहीं",
+   "file": "v/astro-68-54f986ea.mp4",
+   "cover": "c/astro-68-54f986ea.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-71",
+   "category": "kundli",
+   "title": "विंशोत्तरी में एक सौ बीस साल",
+   "file": "v/astro-71-409a94ab.mp4",
+   "cover": "c/astro-71-409a94ab.jpg",
+   "seconds": 57
+  },
+  {
+   "id": "astro-82",
+   "category": "kundli",
+   "title": "धन और आय के लिए दो भाव",
+   "file": "v/astro-82-44acf48f.mp4",
+   "cover": "c/astro-82-44acf48f.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "astro-91",
+   "category": "kundli",
+   "title": "तीसरा भाव और अपने प्रयास",
+   "file": "v/astro-91-d257c8cb.mp4",
+   "cover": "c/astro-91-d257c8cb.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "astro-3",
+   "category": "grah",
+   "title": "स्पष्ट प्रतिगामी",
+   "file": "v/astro-3-2805acd8.mp4",
+   "cover": "c/astro-3-2805acd8.jpg",
+   "seconds": 37
+  },
+  {
+   "id": "astro-7",
+   "category": "grah",
+   "title": "स्थिर ग्रह",
+   "file": "v/astro-7-5d1e0105.mp4",
+   "cover": "c/astro-7-5d1e0105.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "astro-25",
+   "category": "grah",
+   "title": "बुध का संबंध वाणी से क्यों बताया जाता है",
+   "file": "v/astro-25-a5ce131c.mp4",
+   "cover": "c/astro-25-a5ce131c.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "astro-26",
+   "category": "grah",
+   "title": "होरा का ग्रह क्रम सप्ताह जैसा क्यों नहीं",
+   "file": "v/astro-26-fe068045.mp4",
+   "cover": "c/astro-26-fe068045.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-27",
+   "category": "grah",
+   "title": "नवग्रह में पृथ्वी क्यों नहीं",
+   "file": "v/astro-27-46353c84.mp4",
+   "cover": "c/astro-27-46353c84.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "astro-28",
+   "category": "grah",
+   "title": "उच्च ग्रह सचमुच ऊपर नहीं होता",
+   "file": "v/astro-28-56448bf0.mp4",
+   "cover": "c/astro-28-56448bf0.jpg",
+   "seconds": 50
+  },
+  {
+   "id": "astro-30",
+   "category": "grah",
+   "title": "राहु केतु दिखाई क्यों नहीं देते",
+   "file": "v/astro-30-d1d8afbf.mp4",
+   "cover": "c/astro-30-d1d8afbf.jpg",
+   "seconds": 57
+  },
+  {
+   "id": "astro-31",
+   "category": "grah",
+   "title": "ग्रहों के रंग और असली तस्वीरें",
+   "file": "v/astro-31-a4ca2e42.mp4",
+   "cover": "c/astro-31-a4ca2e42.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "astro-36",
+   "category": "grah",
+   "title": "अस्त ग्रह आकाश से मिट नहीं जाता",
+   "file": "v/astro-36-507369e3.mp4",
+   "cover": "c/astro-36-507369e3.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-38",
+   "category": "grah",
+   "title": "शुक्र की चर्चा में कला क्यों आती है",
+   "file": "v/astro-38-a187fd56.mp4",
+   "cover": "c/astro-38-a187fd56.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "astro-41",
+   "category": "grah",
+   "title": "नवग्रह प्रतिमाएँ आकाश का नक्शा नहीं",
+   "file": "v/astro-41-4c22ef29.mp4",
+   "cover": "c/astro-41-4c22ef29.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-44",
+   "category": "grah",
+   "title": "मूलत्रिकोण अपना घर होने से अलग कैसे",
+   "file": "v/astro-44-b367097c.mp4",
+   "cover": "c/astro-44-b367097c.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "astro-56",
+   "category": "grah",
+   "title": "षड्बल की छह ताकतें",
+   "file": "v/astro-56-711edb6e.mp4",
+   "cover": "c/astro-56-711edb6e.jpg",
+   "seconds": 67
+  },
+  {
+   "id": "astro-60",
+   "category": "grah",
+   "title": "चंद्रमा और समुद्र का ज्वार",
+   "file": "v/astro-60-d82f6cb5.mp4",
+   "cover": "c/astro-60-d82f6cb5.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-61",
+   "category": "grah",
+   "title": "ग्रह का स्वराशि में होना",
+   "file": "v/astro-61-c63b8e75.mp4",
+   "cover": "c/astro-61-c63b8e75.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-72",
+   "category": "grah",
+   "title": "सोमवार में सोम कौन",
+   "file": "v/astro-72-2f875531.mp4",
+   "cover": "c/astro-72-2f875531.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-76",
+   "category": "grah",
+   "title": "चंद्रमा का एक ही चेहरा क्यों",
+   "file": "v/astro-76-e88e4aeb.mp4",
+   "cover": "c/astro-76-e88e4aeb.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-78",
+   "category": "grah",
+   "title": "नवरत्न में नौ अलग रत्न",
+   "file": "v/astro-78-5c63d3b2.mp4",
+   "cover": "c/astro-78-5c63d3b2.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "astro-79",
+   "category": "grah",
+   "title": "युति में ग्रह चिपके नहीं होते",
+   "file": "v/astro-79-4647d2ca.mp4",
+   "cover": "c/astro-79-4647d2ca.jpg",
+   "seconds": 53
+  },
+  {
+   "id": "astro-96",
+   "category": "grah",
+   "title": "दिग्बल में दिशा कैसे मापते हैं",
+   "file": "v/astro-96-69c18e68.mp4",
+   "cover": "c/astro-96-69c18e68.jpg",
+   "seconds": 52
+  },
+  {
+   "id": "astro-98",
+   "category": "grah",
+   "title": "भोर का तारा शुक्र है तो तारा क्यों कहते हैं",
+   "file": "v/astro-98-6128ff12.mp4",
+   "cover": "c/astro-98-6128ff12.jpg",
+   "seconds": 50
+  },
+  {
+   "id": "astro-4",
+   "category": "rashi",
+   "title": "अपनी राशि कैसे पहचानें",
+   "file": "v/astro-4-a80234b3.mp4",
+   "cover": "c/astro-4-a80234b3.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-23",
+   "category": "rashi",
+   "title": "राशियों के पशु प्रतीक",
+   "file": "v/astro-23-e522ba42.mp4",
+   "cover": "c/astro-23-e522ba42.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-37",
+   "category": "rashi",
+   "title": "सत्ताईस या अट्ठाईस नक्षत्र",
+   "file": "v/astro-37-1af9f008.mp4",
+   "cover": "c/astro-37-1af9f008.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "astro-40",
+   "category": "rashi",
+   "title": "नक्षत्र केवल चमकता तारा नहीं",
+   "file": "v/astro-40-4d90a7ff.mp4",
+   "cover": "c/astro-40-4d90a7ff.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "astro-43",
+   "category": "rashi",
+   "title": "तुला का चिह्न तराजू क्यों",
+   "file": "v/astro-43-6054ac8b.mp4",
+   "cover": "c/astro-43-6054ac8b.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-48",
+   "category": "rashi",
+   "title": "श्रवण नक्षत्र और सुनने का प्रतीक",
+   "file": "v/astro-48-b59db958.mp4",
+   "cover": "c/astro-48-b59db958.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "astro-58",
+   "category": "rashi",
+   "title": "रोहिणी को आकाश में कैसे पहचानते हैं",
+   "file": "v/astro-58-9e62513b.mp4",
+   "cover": "c/astro-58-9e62513b.jpg",
+   "seconds": 65
+  },
+  {
+   "id": "astro-66",
+   "category": "rashi",
+   "title": "नक्षत्र के अधिदेवता का अर्थ",
+   "file": "v/astro-66-1d5a408b.mp4",
+   "cover": "c/astro-66-1d5a408b.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-73",
+   "category": "rashi",
+   "title": "राशियों के चार तत्त्व",
+   "file": "v/astro-73-4148ca6f.mp4",
+   "cover": "c/astro-73-4148ca6f.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "astro-83",
+   "category": "rashi",
+   "title": "पुष्य का पोषण वाला प्रतीक",
+   "file": "v/astro-83-ddfdafd0.mp4",
+   "cover": "c/astro-83-ddfdafd0.jpg",
+   "seconds": 52
+  },
+  {
+   "id": "astro-90",
+   "category": "rashi",
+   "title": "गंडांत किस जोड़ का नाम",
+   "file": "v/astro-90-26212957.mp4",
+   "cover": "c/astro-90-26212957.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-95",
+   "category": "rashi",
+   "title": "हस्त नक्षत्र का हाथ वाला चिह्न",
+   "file": "v/astro-95-3d44c732.mp4",
+   "cover": "c/astro-95-3d44c732.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "astro-99",
+   "category": "rashi",
+   "title": "चर स्थिर और द्विस्वभाव राशियाँ",
+   "file": "v/astro-99-e17e3c85.mp4",
+   "cover": "c/astro-99-e17e3c85.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-14",
+   "category": "panchang",
+   "title": "अमावस्या को चंद्रमा कहाँ जाता है",
+   "file": "v/astro-14-2be7a5ce.mp4",
+   "cover": "c/astro-14-2be7a5ce.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "astro-15",
+   "category": "panchang",
+   "title": "राहुकाल घड़ी का स्थायी समय नहीं",
+   "file": "v/astro-15-d6eef1c9.mp4",
+   "cover": "c/astro-15-d6eef1c9.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-17",
+   "category": "panchang",
+   "title": "ग्रहण हर महीने क्यों नहीं होता",
+   "file": "v/astro-17-cac802c3.mp4",
+   "cover": "c/astro-17-cac802c3.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "astro-22",
+   "category": "panchang",
+   "title": "पंचांग के पाँच अंग",
+   "file": "v/astro-22-76c5a6b8.mp4",
+   "cover": "c/astro-22-76c5a6b8.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "astro-24",
+   "category": "panchang",
+   "title": "अधिक मास में अतिरिक्त महीना कैसे",
+   "file": "v/astro-24-ed2c99ba.mp4",
+   "cover": "c/astro-24-ed2c99ba.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "astro-33",
+   "category": "panchang",
+   "title": "उत्तरायण में सूर्य उत्तर कैसे जाता है",
+   "file": "v/astro-33-6d02ccb7.mp4",
+   "cover": "c/astro-33-6d02ccb7.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-42",
+   "category": "panchang",
+   "title": "चंद्रग्रहण में चाँद लाल क्यों",
+   "file": "v/astro-42-938463be.mp4",
+   "cover": "c/astro-42-938463be.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-53",
+   "category": "panchang",
+   "title": "धूपघड़ी छाया से समय कैसे बताती है",
+   "file": "v/astro-53-dc29f43f.mp4",
+   "cover": "c/astro-53-dc29f43f.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-54",
+   "category": "panchang",
+   "title": "भारतीय कैलेंडर की छह ऋतुएँ",
+   "file": "v/astro-54-bb378e28.mp4",
+   "cover": "c/astro-54-bb378e28.jpg",
+   "seconds": 66
+  },
+  {
+   "id": "astro-59",
+   "category": "panchang",
+   "title": "भद्रा कोई अलग ग्रह नहीं",
+   "file": "v/astro-59-408d4cd1.mp4",
+   "cover": "c/astro-59-408d4cd1.jpg",
+   "seconds": 53
+  },
+  {
+   "id": "astro-63",
+   "category": "panchang",
+   "title": "अयनांश किस अंतर का नाम है",
+   "file": "v/astro-63-bc9f163e.mp4",
+   "cover": "c/astro-63-bc9f163e.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-65",
+   "category": "panchang",
+   "title": "अभिजित मुहूर्त और अभिजित नक्षत्र",
+   "file": "v/astro-65-8a8207ce.mp4",
+   "cover": "c/astro-65-8a8207ce.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-70",
+   "category": "panchang",
+   "title": "ताराबल में नौ की गिनती",
+   "file": "v/astro-70-810f73d3.mp4",
+   "cover": "c/astro-70-810f73d3.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "astro-80",
+   "category": "panchang",
+   "title": "विषुव पर दिन और रात की बात",
+   "file": "v/astro-80-027f3a4b.mp4",
+   "cover": "c/astro-80-027f3a4b.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-81",
+   "category": "panchang",
+   "title": "शक और विक्रम संवत के अलग अंक",
+   "file": "v/astro-81-2686009c.mp4",
+   "cover": "c/astro-81-2686009c.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-84",
+   "category": "panchang",
+   "title": "खगोलीय यंत्र और पूजा का यंत्र",
+   "file": "v/astro-84-153bd773.mp4",
+   "cover": "c/astro-84-153bd773.jpg",
+   "seconds": 64
+  },
+  {
+   "id": "astro-86",
+   "category": "panchang",
+   "title": "ब्रह्ममुहूर्त हर जगह चार बजे नहीं",
+   "file": "v/astro-86-0ec95a0a.mp4",
+   "cover": "c/astro-86-0ec95a0a.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-87",
+   "category": "panchang",
+   "title": "द्रिक पंचांग में द्रिक का अर्थ",
+   "file": "v/astro-87-1e61466b.mp4",
+   "cover": "c/astro-87-1e61466b.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-92",
+   "category": "panchang",
+   "title": "सूर्यसिद्धांत में सिद्धांत का अर्थ",
+   "file": "v/astro-92-c39e304e.mp4",
+   "cover": "c/astro-92-c39e304e.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-93",
+   "category": "panchang",
+   "title": "पंचक में पाँच क्या गिनते हैं",
+   "file": "v/astro-93-0728e879.mp4",
+   "cover": "c/astro-93-0728e879.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-19",
+   "category": "tyohar",
+   "title": "मकर संक्रांति में संक्रांति का मतलब",
+   "file": "v/astro-19-6c31256e.mp4",
+   "cover": "c/astro-19-6c31256e.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-21",
+   "category": "tyohar",
+   "title": "नामकरण में नक्षत्र का अक्षर",
+   "file": "v/astro-21-f9a4fed5.mp4",
+   "cover": "c/astro-21-f9a4fed5.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-29",
+   "category": "tyohar",
+   "title": "एकादशी महीने में दो बार क्यों",
+   "file": "v/astro-29-cd6868a8.mp4",
+   "cover": "c/astro-29-cd6868a8.jpg",
+   "seconds": 57
+  },
+  {
+   "id": "astro-35",
+   "category": "tyohar",
+   "title": "गुरु पूर्णिमा और आषाढ़ का रिश्ता",
+   "file": "v/astro-35-3b36d64b.mp4",
+   "cover": "c/astro-35-3b36d64b.jpg",
+   "seconds": 56
+  },
+  {
+   "id": "astro-39",
+   "category": "tyohar",
+   "title": "पितृपक्ष में पक्ष शब्द क्यों",
+   "file": "v/astro-39-7913d385.mp4",
+   "cover": "c/astro-39-7913d385.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-45",
+   "category": "tyohar",
+   "title": "प्रदोष व्रत में शाम क्यों देखते हैं",
+   "file": "v/astro-45-dbb82a45.mp4",
+   "cover": "c/astro-45-dbb82a45.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-47",
+   "category": "tyohar",
+   "title": "मासिक शिवरात्रि और महाशिवरात्रि",
+   "file": "v/astro-47-1e2f7425.mp4",
+   "cover": "c/astro-47-1e2f7425.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "astro-50",
+   "category": "tyohar",
+   "title": "गुरुवार को पीले रंग की परंपरा",
+   "file": "v/astro-50-f4776a04.mp4",
+   "cover": "c/astro-50-f4776a04.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-52",
+   "category": "tyohar",
+   "title": "अन्नप्राशन में पहला अन्न",
+   "file": "v/astro-52-2465db78.mp4",
+   "cover": "c/astro-52-2465db78.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-55",
+   "category": "tyohar",
+   "title": "दो नवरात्रि अलग ऋतुओं में",
+   "file": "v/astro-55-8c4862f3.mp4",
+   "cover": "c/astro-55-8c4862f3.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "astro-57",
+   "category": "tyohar",
+   "title": "करवा चौथ में चंद्रोदय और चाँद दिखना",
+   "file": "v/astro-57-c309b85e.mp4",
+   "cover": "c/astro-57-c309b85e.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "astro-62",
+   "category": "tyohar",
+   "title": "गृहप्रवेश केवल दरवाजा खोलना नहीं",
+   "file": "v/astro-62-29d051e9.mp4",
+   "cover": "c/astro-62-29d051e9.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-64",
+   "category": "tyohar",
+   "title": "चातुर्मास के चार महीने",
+   "file": "v/astro-64-261b3e58.mp4",
+   "cover": "c/astro-64-261b3e58.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "astro-67",
+   "category": "tyohar",
+   "title": "भारत में नए साल की अलग शुरुआतें",
+   "file": "v/astro-67-ad204a64.mp4",
+   "cover": "c/astro-67-ad204a64.jpg",
+   "seconds": 51
+  },
+  {
+   "id": "astro-75",
+   "category": "tyohar",
+   "title": "अक्षय तृतीया में अक्षय का अर्थ",
+   "file": "v/astro-75-cc550389.mp4",
+   "cover": "c/astro-75-cc550389.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-85",
+   "category": "tyohar",
+   "title": "व्रत का पारण क्या होता है",
+   "file": "v/astro-85-c75e4a87.mp4",
+   "cover": "c/astro-85-c75e4a87.jpg",
+   "seconds": 54
+  },
+  {
+   "id": "astro-88",
+   "category": "tyohar",
+   "title": "सूर्य को अर्घ्य देने का अर्थ",
+   "file": "v/astro-88-dcb50bf5.mp4",
+   "cover": "c/astro-88-dcb50bf5.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-89",
+   "category": "tyohar",
+   "title": "गणेश विसर्जन सबका एक दिन नहीं",
+   "file": "v/astro-89-73a08a19.mp4",
+   "cover": "c/astro-89-73a08a19.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-94",
+   "category": "tyohar",
+   "title": "नवग्रह शांति में शांति शब्द",
+   "file": "v/astro-94-7f39d811.mp4",
+   "cover": "c/astro-94-7f39d811.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-97",
+   "category": "tyohar",
+   "title": "छठ में डूबते और उगते सूर्य को अर्घ्य",
+   "file": "v/astro-97-45279ab5.mp4",
+   "cover": "c/astro-97-45279ab5.jpg",
+   "seconds": 60
+  },
+  {
+   "id": "astro-12",
+   "category": "yog",
+   "title": "साढ़ेसाती में साढ़े सात साल क्यों",
+   "file": "v/astro-12-e8923896.mp4",
+   "cover": "c/astro-12-e8923896.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "astro-13",
+   "category": "yog",
+   "title": "विवाह मिलान में छत्तीस गुण",
+   "file": "v/astro-13-9225fb12.mp4",
+   "cover": "c/astro-13-9225fb12.jpg",
+   "seconds": 63
+  },
+  {
+   "id": "astro-16",
+   "category": "yog",
+   "title": "मंगल दोष में मंगल कहाँ देखा जाता है",
+   "file": "v/astro-16-11999b59.mp4",
+   "cover": "c/astro-16-11999b59.jpg",
+   "seconds": 58
+  },
+  {
+   "id": "astro-32",
+   "category": "yog",
+   "title": "गण मिलान में राक्षस का मतलब",
+   "file": "v/astro-32-bba4163d.mp4",
+   "cover": "c/astro-32-bba4163d.jpg",
+   "seconds": 61
+  },
+  {
+   "id": "astro-51",
+   "category": "yog",
+   "title": "गजकेसरी योग में हाथी और शेर",
+   "file": "v/astro-51-a1044a86.mp4",
+   "cover": "c/astro-51-a1044a86.jpg",
+   "seconds": 68
+  },
+  {
+   "id": "astro-69",
+   "category": "yog",
+   "title": "राजयोग का मतलब राजा बनना ही नहीं",
+   "file": "v/astro-69-fba1de75.mp4",
+   "cover": "c/astro-69-fba1de75.jpg",
+   "seconds": 59
+  },
+  {
+   "id": "astro-74",
+   "category": "yog",
+   "title": "पंचमहापुरुष योग के पाँच नाम",
+   "file": "v/astro-74-993cf0ed.mp4",
+   "cover": "c/astro-74-993cf0ed.jpg",
+   "seconds": 62
+  },
+  {
+   "id": "astro-77",
+   "category": "yog",
+   "title": "बुधादित्य योग का नाम कहाँ से",
+   "file": "v/astro-77-a6a601f8.mp4",
+   "cover": "c/astro-77-a6a601f8.jpg",
+   "seconds": 55
+  },
+  {
+   "id": "astro-100",
+   "category": "yog",
+   "title": "विपरीत राजयोग में उलटी बात क्या",
+   "file": "v/astro-100-cb98b13e.mp4",
+   "cover": "c/astro-100-cb98b13e.jpg",
+   "seconds": 58
+  }
+ ]
+}

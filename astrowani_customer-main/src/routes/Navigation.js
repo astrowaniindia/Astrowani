@@ -71,6 +71,8 @@ import AstrologerInfo from '../screens/Home/AstrologerInfo';
 
 import BlogList from '../screens/Home/BlogList';
 import BlogScreen from '../screens/Home/BlogScreen';
+import VideosScreen from '../screens/Videos/VideosScreen';
+import VideoPlayerScreen from '../screens/Videos/VideoPlayerScreen';
 import SearchScreen from '../screens/Home/SearchScreen';
 import NotificationScreen from '../screens/Home/NotificationScreen';
 import AddReview from '../screens/Home/AddReview';
@@ -1145,6 +1147,27 @@ function HomeStack({ navigation }) {
           headerTitleStyle: {
             fontSize: moderateScale(18),
           },
+          headerTintColor: '#fff',
+        }}
+      />
+
+      <Stack.Screen
+        name="Videos"
+        component={VideosScreen}
+        options={{
+          headerShown: true,
+          title: 'Katha & Gyan',
+          headerStyle: { backgroundColor: COLORS.AstroMaroon },
+          headerTintColor: '#fff',
+        }}
+      />
+      <Stack.Screen
+        name="VideoPlayer"
+        component={VideoPlayerScreen}
+        options={{
+          headerShown: true,
+          title: '',
+          headerStyle: { backgroundColor: COLORS.AstroMaroon },
           headerTintColor: '#fff',
         }}
       />

@@ -397,7 +397,16 @@ export function handleNotificationTap(remoteMessage) {
   // navigating nowhere, which is what a typo would otherwise do.
   const deepLink = resolveDeepLink(remoteMessage?.data?.deepLink);
   if (deepLink) {
-    navigate(deepLink);
+    // The player with no video asked for means today's katha. `id: undefined` is
+    // deliberate: without it, a player already open would keep its old video.
+    const params = deepLink === 'VideoPlayer' ? { id: undefined } : undefined;
+    if (navigationRef.isReady()) {
+      navigationRef.navigate(deepLink, params);
+    } else {
+      // Tapped while the app was closed: there is no navigator yet. Navigation.js
+      // picks this up as soon as it is ready.
+      AsyncStorage.setItem('pendingSessionNavigation', JSON.stringify({ screen: deepLink, params })).catch(() => {});
+    }
     return;
   }
 

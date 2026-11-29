@@ -250,7 +250,7 @@ export const DEEP_LINK_SCREENS = new Set([
   'Home', 'Wallet', 'MyOrders', 'Chat', 'Call', 'Video', 'Live', 'Store', 'Remedies',
   'BlogList', 'ReferFriend', 'Horoscope', 'NotificationScreen', 'FreeService',
   'CoinStore', 'GamificationHub', 'FavoriteScreen', 'SupportScreen', 'Settings',
-  'VoiceNotes', 'InstantAstrologers',
+  'VoiceNotes', 'InstantAstrologers', 'Videos', 'VideoPlayer',
 ]);
 
 export function resolveDeepLink(value) {

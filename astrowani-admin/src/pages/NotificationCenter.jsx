@@ -103,6 +103,8 @@ const DEEP_LINKS = [
   ['GamificationHub', 'Rewards hub'],
   ['ReferFriend', 'Refer and earn'],
   ['BlogList', 'Articles'],
+  ['Videos', 'Katha & Gyan videos'],
+  ['VideoPlayer', "Today's katha (plays it directly)"],
   ['FavoriteScreen', 'Favourites'],
   ['VoiceNotes', 'Voice notes'],
   ['SupportScreen', 'Help and support'],

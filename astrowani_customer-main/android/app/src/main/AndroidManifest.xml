@@ -33,6 +33,9 @@
          broken" rather than "we forgot to declare a query".
          RECORD_AUDIO itself is already declared above, for calls. -->
     <queries>
+        <!-- Lets the video screen open WhatsApp directly with the video file. -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
