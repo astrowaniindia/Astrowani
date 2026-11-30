@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import client from '../api/client';
+import OnlineTimeCard, { formatOnline } from './OnlineTimeCard';
 
 /**
  * "Live right now" — who is online, who is talking, who is live-streaming, and the
@@ -68,7 +69,21 @@ export default function LiveStatusCard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('all');
+  const [todayOnline, setTodayOnline] = useState({});
   const timer = useRef(null);
+
+  // Today's online time per astrologer, for the pill on each online row. Once a minute.
+  useEffect(() => {
+    const loadTime = () => {
+      if (document.hidden) return;
+      client.get('/api/admin/astrologer-online-time', { params: { range: 'today' } })
+        .then(({ data: d }) => setTodayOnline(Object.fromEntries((d.astrologers || []).map((a) => [a.id, a.seconds]))))
+        .catch(() => {});
+    };
+    loadTime();
+    const t = setInterval(loadTime, 60000);
+    return () => clearInterval(t);
+  }, []);
 
   const load = useCallback(() => {
     client.get('/api/admin/live-status')
@@ -209,6 +224,11 @@ export default function LiveStatusCard() {
                       </div>
                     )}
                   </div>
+                  {todayOnline[a.id] !== undefined && (
+                    <span title="Time online today (IST)" style={{ border: '1px solid var(--border, #d1d5db)', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 20, whiteSpace: 'nowrap' }}>
+                      online {formatOnline(todayOnline[a.id])}
+                    </span>
+                  )}
                   <Chip status={a.status} />
                 </div>
               ))}
@@ -219,6 +239,7 @@ export default function LiveStatusCard() {
           </p>
         </div>
       </div>
+      <OnlineTimeCard />
     </div>
   );
 }

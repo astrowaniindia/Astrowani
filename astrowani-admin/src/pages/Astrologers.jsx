@@ -4,6 +4,7 @@ import Modal from '../components/Modal';
 import ImageField from '../components/ImageField';
 import ActionMenu from '../components/ActionMenu';
 import AstrologerHistory from '../components/AstrologerHistory';
+import AstrologerNotesModal from '../components/AstrologerNotesModal';
 
 function StatusBadge({ s, isSuspended }) {
   if (isSuspended) return <span className="badge red"><span className="badge-dot" /> Suspended</span>;
@@ -79,6 +80,27 @@ export default function Astrologers() {
   const [viewTab, setViewTab] = useState('consultations');
   const [sortBy, setSortBy] = useState('default'); // 'default' | 'balance'
   const openDetails = (r, tab = 'consultations') => { setViewTab(tab); setViewing(r); };
+  const [notesFor, setNotesFor] = useState(null);
+  const [noteCounts, setNoteCounts] = useState({});
+  useEffect(() => {
+    client.get('/api/admin/astrologer-notes/counts')
+      .then(({ data }) => setNoteCounts(data.counts || {}))
+      .catch(() => {});
+  }, []);
+  const notesButton = (r) => {
+    const n = noteCounts[r.id] || 0;
+    return (
+      <button
+        type="button"
+        className="btn sm secondary"
+        onClick={() => setNotesFor(r)}
+        title={n ? `${n} note${n === 1 ? '' : 's'}` : 'Add a note about this astrologer'}
+        style={{ whiteSpace: 'nowrap', ...(n ? { color: '#b91c1c', borderColor: '#fca5a5' } : {}) }}
+      >
+        📝 Notes{n ? ` (${n})` : ''}
+      </button>
+    );
+  };
 
   const load = async () => {
     setLoading(true);
@@ -482,6 +504,7 @@ export default function Astrologers() {
                       ✓ Approve
                     </button>
                   ) : null}
+                  {notesButton(r)}
                   <button
                     type="button"
                     className="btn sm secondary"
@@ -582,6 +605,7 @@ export default function Astrologers() {
                           Unsuspend
                         </button>
                       )}
+                      {notesButton(r)}
                       <button type="button" className="btn sm secondary" onClick={() => openEdit(r)}>Edit</button>
                       <ActionMenu items={[
                         r.approval_status !== 'approved' && { label: 'Approve Profile', onClick: () => patch(r.id, { approval_status: 'approved' }) },
@@ -809,6 +833,16 @@ export default function Astrologers() {
             <button className="btn" disabled={busy} onClick={saveNew}>Create Astrologer</button>
           </div>
         </Modal>
+      )}
+
+      {notesFor && (
+        <AstrologerNotesModal
+          astrologer={notesFor}
+          name={name(notesFor)}
+          legacyNote={notesFor.admin_notes}
+          onClose={() => setNotesFor(null)}
+          onCountChange={(id, n) => setNoteCounts((c) => ({ ...c, [id]: n }))}
+        />
       )}
 
       {/* Adjust Wallet Modal */}

@@ -1101,6 +1101,10 @@ require('./src/adminRoutes')(app);
 try { require('./src/adminLiveStatusRoutes')(app); } catch (err) {
   console.error('[startup] admin live-status route not registered:', err.message);
 }
+// Admin: online time per astrologer per day + per-astrologer notes. Guarded like the card above.
+try { require('./src/adminAstrologerTimeNotesRoutes')(app); } catch (err) {
+  console.error('[startup] astrologer online-time/notes routes not registered:', err.message);
+}
 // Daily "switch the free call on" schedule set from the admin. Guarded like the card above.
 try { require('./src/freeCallSchedule')(app); } catch (err) {
   console.error('[startup] free-call schedule not registered:', err.message);
