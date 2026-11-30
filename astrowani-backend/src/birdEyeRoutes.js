@@ -37,6 +37,7 @@ const { createClient } = require('@supabase/supabase-js');
 const { pagedSelect } = require('./pagedSelect');
 const { withoutExcluded } = require('./analyticsExclusions');
 const { runHogQL, isConfigured, ENV_FILTER } = require('./postHogRoutes');
+const { DISPLAY_CHANNELS, displayChannelOf } = require('./acquisition');
 
 const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
@@ -491,7 +492,52 @@ module.exports = function registerBirdEyeRoutes(app) {
     });
   }));
 
-  console.log('[birdEye] Registered GET /api/admin/bird-eye/{pulse,today,trends,signup-trend}');
+  // ───────────────────────────────────────────────────────────────────────────
+  // 5. WHERE TODAY'S SIGNUPS CAME FROM — one bar per channel, today against the same
+  //    hours of yesterday. From customers.acquisition_source (written at signup from
+  //    the Play install referrer), so it is the database's own count, not PostHog's.
+  // ───────────────────────────────────────────────────────────────────────────
+  app.get('/api/admin/bird-eye/channels', requireAdmin, h(async (req, res) => {
+    const todayStart = istMidnight(0);
+    const yesterdayStart = istMidnight(1);
+    const yesterdayCutoff = new Date(Date.now() - 86400000).toISOString();
+
+    const result = await pagedSelect(() => db.from('customers')
+      .select('id, created_at, acquisition_source, acquisition_raw, signup_platform')
+      .gte('created_at', yesterdayStart)
+      .order('created_at'));
+
+    const counts = new Map(DISPLAY_CHANNELS.map((c) => [c.key, { ...c, today: 0, yesterday: 0 }]));
+    const otherSources = new Map();
+    for (const c of withoutExcluded(result.rows, 'id')) {
+      const iso = new Date(c.created_at).toISOString();
+      const bucket = iso >= todayStart ? 'today' : iso < yesterdayCutoff ? 'yesterday' : null;
+      if (!bucket) continue;
+      const key = displayChannelOf(c.acquisition_source, c.acquisition_raw, c.signup_platform);
+      counts.get(key)[bucket] += 1;
+      if (key === 'other' && bucket === 'today') {
+        otherSources.set(c.acquisition_source, (otherSources.get(c.acquisition_source) || 0) + 1);
+      }
+    }
+
+    const channels = [...counts.values()]
+      .filter((c) => c.today || c.yesterday)
+      .sort((a, b) => b.today - a.today || b.yesterday - a.yesterday);
+
+    return res.json({
+      success: true,
+      at: new Date().toISOString(),
+      channels,
+      totalToday: channels.reduce((s, c) => s + c.today, 0),
+      totalYesterday: channels.reduce((s, c) => s + c.yesterday, 0),
+      // The actual source strings behind "Other link", so a new channel shows up by name.
+      otherSources: [...otherSources.entries()].map(([source, n]) => ({ source, n }))
+        .sort((a, b) => b.n - a.n).slice(0, 8),
+      truncated: result.truncated,
+    });
+  }));
+
+  console.log('[birdEye] Registered GET /api/admin/bird-eye/{pulse,today,trends,signup-trend,channels}');
 };
 
 module.exports.istDay = istDay;

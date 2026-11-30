@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
+  ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, BarChart, Bar,
 } from 'recharts';
 import {
   money, num, compactMoney, useLivePoll, Delta, Tile, PANEL, PANEL_TITLE, chartTooltip,
@@ -81,6 +81,7 @@ export default function BirdEye() {
   const today = useLivePoll('/api/admin/bird-eye/today', TODAY_MS, { paused });
   const trends = useLivePoll('/api/admin/bird-eye/trends', TREND_MS, { paused });
   const signup = useLivePoll('/api/admin/bird-eye/signup-trend', TREND_MS, { paused });
+  const channels = useLivePoll('/api/admin/bird-eye/channels', TODAY_MS, { paused });
 
   const a = pulse.data?.astrologers || {};
   const s = pulse.data?.sessions || {};
@@ -103,6 +104,8 @@ export default function BirdEye() {
   // "the day just started". Dots are turned on while the day is too young for a line.
   const signupPoints = signup.data?.points || [];
   const trendPoints = trends.data?.points || [];
+  const channelRows = channels.data?.channels || [];
+  const otherLine = (channels.data?.otherSources || []).map((o) => `${o.source} (${o.n})`).join(', ');
   const dotFor = (points) => (points.length <= 2 ? { r: 2.6 } : false);
 
   const toggle = (key) => setSeries((prev) => {
@@ -111,7 +114,7 @@ export default function BirdEye() {
     return next;
   });
 
-  const refreshAll = () => { pulse.reload(); today.reload(); trends.reload(); signup.reload(); };
+  const refreshAll = () => { pulse.reload(); today.reload(); trends.reload(); signup.reload(); channels.reload(); };
 
   return (
     <>
@@ -239,8 +242,8 @@ export default function BirdEye() {
           />
         </div>
 
-        {/* ── Two charts, sharing whatever height is left ───────────────────── */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, minHeight: 0 }}>
+        {/* ── Three charts, sharing whatever height is left ─────────────────── */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 0.85fr', gap: 8, minHeight: 0 }}>
           {/* Sign-up flow — LINES, not a funnel. A funnel answers "where do people drop
               out", which you ask once while tuning; these answer "is it better or worse
               than yesterday", which is what a live screen is for. */}
@@ -335,6 +338,50 @@ export default function BirdEye() {
                 </ResponsiveContainer>
               )}
             </div>
+          </div>
+
+          {/* Where today's signups came from — one bar per channel, today against the
+              same hours of yesterday. From the database (acquisition_source). */}
+          <div style={PANEL}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
+              <h2 style={PANEL_TITLE}>Where signups came from · today</h2>
+              <div style={{ flex: 1 }} />
+              {[['Today', 'var(--indigo)'], ['Yesterday (same hours)', 'var(--border-dark)']].map(([label, colour]) => (
+                <span key={label} style={{
+                  fontSize: 9.5, fontWeight: 700, color: 'var(--text-secondary)',
+                  display: 'inline-flex', alignItems: 'center', gap: 3, whiteSpace: 'nowrap',
+                }}>
+                  <span style={{ width: 7, height: 7, borderRadius: 2, background: colour }} />
+                  {label}
+                </span>
+              ))}
+            </div>
+            <div style={{ flex: 1, minHeight: 0 }}>
+              {channels.error && !channels.data ? (
+                <div style={{ fontSize: 11, color: 'var(--crimson)', padding: 8 }}>{channels.error}</div>
+              ) : !channelRows.length ? (
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: 8 }}>
+                  {channels.loading ? 'Loading…' : 'No signups yet today.'}
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={channelRows} layout="vertical" margin={{ top: 2, right: 26, left: 4, bottom: 0 }} barCategoryGap="18%">
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" horizontal={false} />
+                    <XAxis type="number" allowDecimals={false} tick={{ fontSize: 9.5 }} stroke="var(--text-light)" />
+                    <YAxis type="category" dataKey="label" tick={{ fontSize: 9.5 }} stroke="var(--text-light)" width={104} interval={0} />
+                    <Tooltip {...chartTooltip} formatter={(v, name) => [num(v), name]} />
+                    <Bar dataKey="today" name="Today" fill="var(--indigo)" radius={[0, 3, 3, 0]} isAnimationActive={false}
+                      label={{ position: 'right', fontSize: 9.5, fill: 'var(--text-secondary)' }} />
+                    <Bar dataKey="yesterday" name="Yesterday (same hours)" fill="var(--border-dark)" radius={[0, 3, 3, 0]} isAnimationActive={false} />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
+            </div>
+            {otherLine && (
+              <div title={otherLine} style={{ fontSize: 9.5, color: 'var(--text-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                Other: {otherLine}
+              </div>
+            )}
           </div>
         </div>
 

@@ -178,6 +178,50 @@ function channelOf(source) {
   return 'other';
 }
 
+/**
+ * Finer channel for the Bird Eye "where did today's signups come from" chart.
+ *
+ * Separate from channelOf() on purpose: channelOf's buckets are used by reports and
+ * audience rules, and splitting 'google' or 'other' there would change their meaning.
+ * This one only names what an operator wants to see on a chart. Social apps are matched
+ * on the source AND the raw referrer, because a Meta install referrer arrives as
+ * `utm_source=apps.facebook.com` / `apps.instagram.com` and a hand-made link may say
+ * `ig` or `fb`. A missing source on an iPhone is its own bar: iOS has no install
+ * referrer, so "not trackable" is the truth there, not "unknown".
+ */
+const DISPLAY_CHANNELS = [
+  { key: 'google_ads', label: 'Google Ads' },
+  { key: 'play', label: 'Play Store search' },
+  { key: 'google_search', label: 'Google search' },
+  { key: 'instagram', label: 'Instagram' },
+  { key: 'facebook', label: 'Facebook / Meta' },
+  { key: 'youtube', label: 'YouTube' },
+  { key: 'whatsapp', label: 'WhatsApp' },
+  { key: 'web', label: 'Website' },
+  { key: 'qr', label: 'QR posters' },
+  { key: 'other', label: 'Other link' },
+  { key: 'notset', label: 'Play: not set' },
+  { key: 'iphone', label: 'iPhone (not trackable)' },
+  { key: 'unknown', label: 'Unknown' },
+];
+
+function displayChannelOf(source, raw, platform) {
+  if (!source) return platform === 'ios' ? 'iphone' : 'unknown';
+  if (isGoogleAdsSource(source)) return 'google_ads';
+  if (source === 'google-play') return 'play';
+  if (source === 'notset') return 'notset';
+  if (isQrSource(source)) return 'qr';
+  if (isWebSource(source)) return 'web';
+  const text = `${source} ${typeof raw === 'string' ? raw : ''}`.toLowerCase();
+  const word = (re) => re.test(text);
+  if (word(/instagram|(^|[^a-z])ig([^a-z]|$)/)) return 'instagram';
+  if (word(/facebook|(^|[^a-z])(fb|meta)([^a-z0-9]|$)|fb4a/)) return 'facebook';
+  if (word(/youtube|(^|[^a-z])yt([^a-z]|$)/)) return 'youtube';
+  if (word(/whatsapp|(^|[^a-z])wa([^a-z]|$)/)) return 'whatsapp';
+  if (/^google/.test(source)) return 'google_search';
+  return 'other';
+}
+
 module.exports = {
   QR_PREFIX,
   WEB_PREFIX,
@@ -192,4 +236,6 @@ module.exports = {
   isGoogleAdsSource,
   campaignIdOf,
   channelOf,
+  DISPLAY_CHANNELS,
+  displayChannelOf,
 };
