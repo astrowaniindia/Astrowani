@@ -9,7 +9,9 @@
 //   PATCH  /api/admin/astrologer-notes/:noteId                 { body?, pinned? }
 //   DELETE /api/admin/astrologer-notes/:noteId
 //
-// Days are IST calendar days. History only exists from 2026-12-01 (nothing recorded it before).
+// Days are IST calendar days. Exact recording began 2026-12-01 01:08 IST; 4 Sep - 1 Dec was
+// rebuilt from PostHog switch events (scripts/importOnlineHistoryFromPostHog.js) and is
+// flagged `estimated`.
 
 const { createClient } = require('@supabase/supabase-js');
 const { requireAdmin } = require('./adminAuth');
@@ -89,12 +91,15 @@ module.exports = function register(app) {
           sessions: s ? Number(s.sessions) : 0,
           firstOn: s?.first_on || null,
           lastOff: s?.last_off || null,
+          estimated: s?.estimated === true,
         };
       }).sort((x, y) => y.seconds - x.seconds || x.name.localeCompare(y.name));
       return res.json({
         success: true,
         range: { ...r, from: new Date(r.from).toISOString(), to: new Date(r.to).toISOString(), days },
         trackingSince: '2026-12-01',
+        historySince: '2026-09-04',
+        estimated: rows.some((x) => x.estimated === true),
         astrologers: list,
       });
     } catch (err) {
@@ -115,7 +120,7 @@ module.exports = function register(app) {
         return onlineSeconds(from, from + DAY_MS).then((rows) => ({ from, row: rows.find((x) => x.astrologer_id === req.params.id) }));
       }));
       for (const { from, row } of results) {
-        out.push({ date: istDateString(from), seconds: row ? Number(row.seconds) : 0, sessions: row ? Number(row.sessions) : 0 });
+        out.push({ date: istDateString(from), seconds: row ? Number(row.seconds) : 0, sessions: row ? Number(row.sessions) : 0, estimated: row?.estimated === true });
       }
       return res.json({ success: true, days: out });
     } catch (err) {

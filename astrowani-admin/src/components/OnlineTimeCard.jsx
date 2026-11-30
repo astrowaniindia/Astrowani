@@ -4,7 +4,8 @@ import client from '../api/client';
 /**
  * How long each astrologer was online, for a chosen day or range.
  * Reads GET /api/admin/astrologer-online-time (adminAstrologerTimeNotesRoutes.js).
- * Recording started 2026-12-01; earlier days read as zero.
+ * Exact recording started 2026-12-01 01:08 IST. 4 Sep to then is ESTIMATED, rebuilt from
+ * the app's switch events, and labelled so in the card.
  */
 export function formatOnline(sec) {
   const s = Math.max(0, Math.round(sec || 0));
@@ -74,7 +75,7 @@ export default function OnlineTimeCard() {
             <option value="date">Pick a date…</option>
           </select>
           {range === 'date' && (
-            <input type="date" value={date} max={todayIst()} min="2026-12-01" onChange={(e) => setDate(e.target.value)} style={{ fontSize: 12.5, padding: '3px 6px', borderRadius: 8, width: 'auto' }} />
+            <input type="date" value={date} max={todayIst()} min="2026-09-04" onChange={(e) => setDate(e.target.value)} style={{ fontSize: 12.5, padding: '3px 6px', borderRadius: 8, width: 'auto' }} />
           )}
           <select value={show} onChange={(e) => setShow(e.target.value)} style={{ fontSize: 12.5, padding: '4px 8px', borderRadius: 8, width: 'auto' }}>
             <option value="online">Only who came online</option>
@@ -85,7 +86,7 @@ export default function OnlineTimeCard() {
       </div>
       <p className="muted" style={{ margin: '0 0 12px', fontSize: 11.5 }}>
         {error ? `Could not load: ${error}` : data
-          ? `${withTime} astrologers came online · ${formatOnline(total)} in total${multiDay ? ` · daily average shown per person` : ''}. Recording started 1 Dec 2026.`
+          ? `${withTime} astrologers came online · ${formatOnline(total)} in total${multiDay ? ` · daily average shown per person` : ''}.${data.estimated ? ' ≈ Includes estimated time from before 1 Dec 2026 (rebuilt from the app’s Online switch history; may miss some offline moments).' : ''}`
           : 'Loading…'}
       </p>
       {!data ? null : list.length === 0 ? (
@@ -109,7 +110,7 @@ export default function OnlineTimeCard() {
                 </div>
               </div>
               <span style={{ background: a.seconds > 0 ? '#dcfce7' : '#f3f4f6', color: a.seconds > 0 ? '#15803d' : '#6b7280', fontSize: 12, fontWeight: 800, padding: '3px 10px', borderRadius: 20, whiteSpace: 'nowrap' }}>
-                {formatOnline(a.seconds)}
+                {a.estimated ? '≈ ' : ''}{formatOnline(a.seconds)}
               </span>
             </div>
           ))}

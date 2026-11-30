@@ -110,3 +110,26 @@ begin
     raise exception 'notes/online tables are readable by a client role';
   end if;
 end $$;
+
+-- ── Added 2026-12-01 (APPLIED): `estimated` marks sessions rebuilt from PostHog's
+-- availability_toggled events (scripts/importOnlineHistoryFromPostHog.js) rather than
+-- recorded by the trigger. The RPC reports it so the admin can label those days.
+alter table public.astrologer_online_sessions add column if not exists estimated boolean not null default false;
+drop function if exists public.astrologer_online_seconds(timestamptz, timestamptz);
+create function public.astrologer_online_seconds(p_from timestamptz, p_to timestamptz)
+returns table (astrologer_id uuid, seconds bigint, sessions bigint, first_on timestamptz, last_off timestamptz, open_now boolean, estimated boolean)
+language sql stable security definer set search_path = public as $$
+  select s.astrologer_id,
+         sum(greatest(0, extract(epoch from (least(coalesce(s.ended_at, now()), p_to) - greatest(s.started_at, p_from)))))::bigint,
+         count(*)::bigint,
+         min(greatest(s.started_at, p_from)),
+         max(s.ended_at) filter (where s.ended_at is not null and s.ended_at < p_to),
+         bool_or(s.ended_at is null),
+         bool_or(s.estimated)
+    from astrologer_online_sessions s
+   where s.started_at < p_to
+     and coalesce(s.ended_at, now()) > p_from
+   group by s.astrologer_id
+$$;
+revoke all on function public.astrologer_online_seconds(timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function public.astrologer_online_seconds(timestamptz, timestamptz) to service_role;

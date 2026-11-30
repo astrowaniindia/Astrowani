@@ -128,14 +128,14 @@ export default function AstrologerNotesModal({ astrologer, name, legacyNote, onC
         <div style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>⏱️ Time online, last 14 days</div>
         {!days ? <p className="muted">Loading…</p> : (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {days.filter((d) => d.date >= '2026-12-01').map((d) => (
+            {days.map((d) => (
               <span key={d.date} title={`${d.sessions} time(s) online`} style={{ fontSize: 11.5, padding: '3px 8px', borderRadius: 8, background: d.seconds > 0 ? '#dcfce7' : '#f3f4f6', color: d.seconds > 0 ? '#15803d' : '#6b7280' }}>
-                {new Date(`${d.date}T00:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })}: <b>{formatOnline(d.seconds)}</b>
+                {new Date(`${d.date}T00:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })}: <b>{d.estimated ? '≈ ' : ''}{formatOnline(d.seconds)}</b>
               </span>
             ))}
           </div>
         )}
-        <p className="muted" style={{ fontSize: 11, margin: '6px 0 0' }}>Recording started 1 Dec 2026.</p>
+        <p className="muted" style={{ fontSize: 11, margin: '6px 0 0' }}>≈ = estimated (before 1 Dec 2026, rebuilt from the app's Online switch history).</p>
       </div>
     </Modal>
   );
