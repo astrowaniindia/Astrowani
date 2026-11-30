@@ -498,20 +498,37 @@ module.exports = function registerBirdEyeRoutes(app) {
   //    the Play install referrer), so it is the database's own count, not PostHog's.
   // ───────────────────────────────────────────────────────────────────────────
   app.get('/api/admin/bird-eye/channels', requireAdmin, h(async (req, res) => {
-    const todayStart = istMidnight(0);
-    const yesterdayStart = istMidnight(1);
-    const yesterdayCutoff = new Date(Date.now() - 86400000).toISOString();
+    // ?range= picks the window; it is matched against this whitelist and never
+    // interpolated anywhere. Each window is compared with the window of EQUAL LENGTH just
+    // before it, so a partial day is never set against a full one.
+    const DAY = 86400000;
+    const now = Date.now();
+    const RANGES = {
+      today: { start: istMidnight(0), end: new Date(now).toISOString(), span: DAY, label: 'Today', prevLabel: 'Yesterday (same hours)' },
+      yesterday: { start: istMidnight(1), end: istMidnight(0), span: DAY, label: 'Yesterday', prevLabel: 'Day before' },
+      '7d': { start: istMidnight(6), end: new Date(now).toISOString(), span: 7 * DAY, label: 'Last 7 days', prevLabel: '7 days before' },
+      '30d': { start: istMidnight(29), end: new Date(now).toISOString(), span: 30 * DAY, label: 'Last 30 days', prevLabel: '30 days before' },
+    };
+    const range = Object.prototype.hasOwnProperty.call(RANGES, req.query.range) ? req.query.range : 'today';
+    const win = RANGES[range];
+    const shift = (iso) => new Date(new Date(iso).getTime() - win.span).toISOString();
+    const curStart = win.start;
+    const curEnd = win.end;
+    const prevStart = shift(curStart);
+    const prevEnd = shift(curEnd);
 
     const result = await pagedSelect(() => db.from('customers')
       .select('id, created_at, acquisition_source, acquisition_raw, signup_platform')
-      .gte('created_at', yesterdayStart)
+      .gte('created_at', prevStart)
+      .lt('created_at', curEnd)
       .order('created_at'));
 
     const counts = new Map(DISPLAY_CHANNELS.map((c) => [c.key, { ...c, today: 0, yesterday: 0 }]));
     const otherSources = new Map();
     for (const c of withoutExcluded(result.rows, 'id')) {
       const iso = new Date(c.created_at).toISOString();
-      const bucket = iso >= todayStart ? 'today' : iso < yesterdayCutoff ? 'yesterday' : null;
+      const bucket = iso >= curStart && iso < curEnd ? 'today'
+        : iso >= prevStart && iso < prevEnd ? 'yesterday' : null;
       if (!bucket) continue;
       const key = displayChannelOf(c.acquisition_source, c.acquisition_raw, c.signup_platform);
       counts.get(key)[bucket] += 1;
@@ -527,6 +544,11 @@ module.exports = function registerBirdEyeRoutes(app) {
     return res.json({
       success: true,
       at: new Date().toISOString(),
+      // `today`/`yesterday` on each channel mean "this window"/"the window before"; the
+      // labels say which.
+      range,
+      label: win.label,
+      prevLabel: win.prevLabel,
       channels,
       totalToday: channels.reduce((s, c) => s + c.today, 0),
       totalYesterday: channels.reduce((s, c) => s + c.yesterday, 0),

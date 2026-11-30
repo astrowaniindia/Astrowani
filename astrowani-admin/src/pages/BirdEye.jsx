@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, BarChart, Bar,
@@ -81,7 +81,11 @@ export default function BirdEye() {
   const today = useLivePoll('/api/admin/bird-eye/today', TODAY_MS, { paused });
   const trends = useLivePoll('/api/admin/bird-eye/trends', TREND_MS, { paused });
   const signup = useLivePoll('/api/admin/bird-eye/signup-trend', TREND_MS, { paused });
-  const channels = useLivePoll('/api/admin/bird-eye/channels', TODAY_MS, { paused });
+  const [channelRange, setChannelRange] = useState('today');
+  const channels = useLivePoll('/api/admin/bird-eye/channels', TODAY_MS, { paused, params: { range: channelRange } });
+  // useLivePoll does not refetch when params change, so a new range asks for it here.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { channels.reload(); }, [channelRange]);
 
   const a = pulse.data?.astrologers || {};
   const s = pulse.data?.sessions || {};
@@ -104,8 +108,13 @@ export default function BirdEye() {
   // "the day just started". Dots are turned on while the day is too young for a line.
   const signupPoints = signup.data?.points || [];
   const trendPoints = trends.data?.points || [];
-  const channelRows = channels.data?.channels || [];
-  const otherLine = (channels.data?.otherSources || []).map((o) => `${o.source} (${o.n})`).join(', ');
+  // Until the new range's answer arrives, show nothing rather than the old range's bars
+  // under the new range's name.
+  const channelsFresh = channels.data?.range === channelRange;
+  const channelRows = channelsFresh ? (channels.data?.channels || []) : [];
+  const curLabel = channels.data?.label || 'Today';
+  const prevLabel = channels.data?.prevLabel || 'Yesterday (same hours)';
+  const otherLine = (!channelsFresh ? [] : channels.data?.otherSources || []).map((o) => `${o.source} (${o.n})`).join(', ');
   const dotFor = (points) => (points.length <= 2 ? { r: 2.6 } : false);
 
   const toggle = (key) => setSeries((prev) => {
@@ -344,9 +353,24 @@ export default function BirdEye() {
               same hours of yesterday. From the database (acquisition_source). */}
           <div style={PANEL}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
-              <h2 style={PANEL_TITLE}>Where signups came from · today</h2>
+              <h2 style={PANEL_TITLE}>Where signups came from</h2>
+              <select
+                value={channelRange}
+                onChange={(e) => setChannelRange(e.target.value)}
+                title="Which days to show"
+                style={{
+                  fontSize: 10, fontWeight: 700, padding: '1px 4px', borderRadius: 6,
+                  border: '1px solid var(--border-dark)', background: 'var(--surface)',
+                  color: 'var(--text-secondary)', cursor: 'pointer',
+                }}
+              >
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+              </select>
               <div style={{ flex: 1 }} />
-              {[['Today', 'var(--indigo)'], ['Yesterday (same hours)', 'var(--border-dark)']].map(([label, colour]) => (
+              {[[curLabel, 'var(--indigo)'], [prevLabel, 'var(--border-dark)']].map(([label, colour]) => (
                 <span key={label} style={{
                   fontSize: 9.5, fontWeight: 700, color: 'var(--text-secondary)',
                   display: 'inline-flex', alignItems: 'center', gap: 3, whiteSpace: 'nowrap',
@@ -361,7 +385,7 @@ export default function BirdEye() {
                 <div style={{ fontSize: 11, color: 'var(--crimson)', padding: 8 }}>{channels.error}</div>
               ) : !channelRows.length ? (
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: 8 }}>
-                  {channels.loading ? 'Loading…' : 'No signups yet today.'}
+                  {channels.loading || !channelsFresh ? 'Loading…' : 'No signups in this period.'}
                 </div>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
@@ -370,9 +394,9 @@ export default function BirdEye() {
                     <XAxis type="number" allowDecimals={false} tick={{ fontSize: 9.5 }} stroke="var(--text-light)" />
                     <YAxis type="category" dataKey="label" tick={{ fontSize: 9.5 }} stroke="var(--text-light)" width={104} interval={0} />
                     <Tooltip {...chartTooltip} formatter={(v, name) => [num(v), name]} />
-                    <Bar dataKey="today" name="Today" fill="var(--indigo)" radius={[0, 3, 3, 0]} isAnimationActive={false}
+                    <Bar dataKey="today" name={curLabel} fill="var(--indigo)" radius={[0, 3, 3, 0]} isAnimationActive={false}
                       label={{ position: 'right', fontSize: 9.5, fill: 'var(--text-secondary)' }} />
-                    <Bar dataKey="yesterday" name="Yesterday (same hours)" fill="var(--border-dark)" radius={[0, 3, 3, 0]} isAnimationActive={false} />
+                    <Bar dataKey="yesterday" name={prevLabel} fill="var(--border-dark)" radius={[0, 3, 3, 0]} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
