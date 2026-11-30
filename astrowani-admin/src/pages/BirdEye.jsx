@@ -44,6 +44,15 @@ const TREND_MS = 120_000;
 // points answers "how has the month gone", which is Analytics' question and reads as a
 // contradiction sitting under twelve tiles that all say "today".
 
+/** The screen's range filter. Keys match RANGE_DEFS in src/birdEyeRoutes.js. */
+const RANGE_KEYS = ['today', 'yesterday', '7d', '30d'];
+const RANGE_TEXT = {
+  today: { button: 'Today', short: 'today', word: 'today', chart: 'today by hour', subtitle: 'Today so far, against the same hours yesterday' },
+  yesterday: { button: 'Yesterday', short: 'yesterday', word: 'yesterday', chart: 'yesterday by hour', subtitle: 'Yesterday, against the day before' },
+  '7d': { button: '7 days', short: 'last 7 days', word: 'in 7 days', chart: 'last 7 days by day', wideAxis: true, subtitle: 'Last 7 days, against the 7 days before' },
+  '30d': { button: '30 days', short: 'last 30 days', word: 'in 30 days', chart: 'last 30 days by day', wideAxis: true, subtitle: 'Last 30 days, against the 30 days before' },
+};
+
 /** The six sign-up-flow lines. Two start off: they sit on top of a neighbour. */
 const SIGNUP_SERIES = [
   { key: 'shown', label: 'Gift shown', colour: '#9aa5b1', on: true },
@@ -78,39 +87,48 @@ export default function BirdEye() {
   useBirdEyeBody();
 
   const pulse = useLivePoll('/api/admin/bird-eye/pulse', PULSE_MS, { paused });
-  const today = useLivePoll('/api/admin/bird-eye/today', TODAY_MS, { paused });
-  const trends = useLivePoll('/api/admin/bird-eye/trends', TREND_MS, { paused });
-  const signup = useLivePoll('/api/admin/bird-eye/signup-trend', TREND_MS, { paused });
-  const [channelRange, setChannelRange] = useState('today');
-  const channels = useLivePoll('/api/admin/bird-eye/channels', TODAY_MS, { paused, params: { range: channelRange } });
+  // ONE range for the whole screen. The four live tiles and the queue strip ignore it on
+  // purpose: they describe this moment, not a period.
+  const [range, setRange] = useState('today');
+  const rangeParams = { range };
+  const today = useLivePoll('/api/admin/bird-eye/today', TODAY_MS, { paused, params: rangeParams });
+  const trends = useLivePoll('/api/admin/bird-eye/trends', TREND_MS, { paused, params: rangeParams });
+  const signup = useLivePoll('/api/admin/bird-eye/signup-trend', TREND_MS, { paused, params: rangeParams });
+  const channels = useLivePoll('/api/admin/bird-eye/channels', TODAY_MS, { paused, params: rangeParams });
   // useLivePoll does not refetch when params change, so a new range asks for it here.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { channels.reload(); }, [channelRange]);
+  useEffect(() => {
+    today.reload(); trends.reload(); signup.reload(); channels.reload();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [range]);
+  // Until a panel's answer for the NEW range arrives it shows nothing, rather than the
+  // old range's numbers under the new range's name.
+  const fresh = (poll) => poll.data?.range === range;
+  const period = RANGE_TEXT[range];
 
   const a = pulse.data?.astrologers || {};
   const s = pulse.data?.sessions || {};
   const ring = pulse.data?.ringing || {};
   const live = pulse.data?.live || {};
 
-  const t = today.data?.today || {};
-  const y = today.data?.yesterday || {};
-  const health = today.data?.health || {};
+  const t = (fresh(today) && today.data?.today) || {};
+  const y = (fresh(today) && today.data?.yesterday) || {};
+  const health = (fresh(today) && today.data?.health) || {};
   const queues = today.data?.queues || [];
   const waiting = queues.reduce((sum, q) => sum + (q.count || 0), 0);
   const connectRate = health.calls ? Math.round((health.connected / health.calls) * 100) : null;
 
   const dash = pulse.loading ? '…' : null;
-  const tDash = today.loading ? '…' : null;
+  const tDash = today.loading || !fresh(today) ? '…' : null;
 
   // A line needs two points. In the first hour after midnight IST each chart holds
   // exactly one, and with dot={false} recharts draws literally nothing — so every night
   // the panels would sit blank for an hour and read as "the feed is broken" rather than
   // "the day just started". Dots are turned on while the day is too young for a line.
-  const signupPoints = signup.data?.points || [];
-  const trendPoints = trends.data?.points || [];
+  const signupPoints = (fresh(signup) && signup.data?.points) || [];
+  const trendPoints = (fresh(trends) && trends.data?.points) || [];
   // Until the new range's answer arrives, show nothing rather than the old range's bars
   // under the new range's name.
-  const channelsFresh = channels.data?.range === channelRange;
+  const channelsFresh = fresh(channels);
   const channelRows = channelsFresh ? (channels.data?.channels || []) : [];
   const curLabel = channels.data?.label || 'Today';
   const prevLabel = channels.data?.prevLabel || 'Yesterday (same hours)';
@@ -145,7 +163,31 @@ export default function BirdEye() {
         {/* ── Header ───────────────────────────────────────────────────────── */}
         <BirdEyeHeader
           title="Bird Eye"
-          subtitle="Today so far, against the same hours yesterday"
+          subtitle={period.subtitle}
+          extra={(
+            <div style={{ display: 'inline-flex', gap: 2, padding: 2, borderRadius: 999, background: 'var(--border-light)', flexShrink: 0 }}>
+              {RANGE_KEYS.map((key) => {
+                const on = range === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setRange(key)}
+                    title={`Show ${RANGE_TEXT[key].button.toLowerCase()}`}
+                    style={{
+                      cursor: 'pointer', border: 'none', borderRadius: 999,
+                      padding: '3px 10px', fontSize: 11, fontWeight: 700, lineHeight: 1.3,
+                      width: 'auto', whiteSpace: 'nowrap',
+                      background: on ? 'var(--maroon)' : 'transparent',
+                      color: on ? '#fff' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {RANGE_TEXT[key].button}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           paused={paused}
           onTogglePause={() => setPaused((p) => !p)}
           onRefresh={refreshAll}
@@ -208,7 +250,7 @@ export default function BirdEye() {
             value={tDash || num(t.signups)}
             accent="var(--sky)"
             delta={<Delta now={t.signups} before={y.signups} />}
-            sub="new accounts today"
+            sub={`new accounts ${period.word}`}
           />
           <Tile
             label="Consultations"
@@ -246,7 +288,7 @@ export default function BirdEye() {
                 : connectRate >= 75 ? 'var(--amber)' : 'var(--crimson)'}
             sub={health.calls
               ? `${num(health.connected)}/${num(health.calls)} carried audio`
-              : 'no calls yet today'}
+              : `no calls ${period.word}`}
             subColour={connectRate !== null && connectRate < 75 ? 'var(--crimson)' : undefined}
           />
         </div>
@@ -258,7 +300,7 @@ export default function BirdEye() {
               than yesterday", which is what a live screen is for. */}
           <div style={PANEL}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
-              <h2 style={PANEL_TITLE}>Sign-up flow · today by hour</h2>
+              <h2 style={PANEL_TITLE}>Sign-up flow · {period.chart}</h2>
               <div style={{ flex: 1 }} />
               {SIGNUP_SERIES.map((sr) => {
                 const on = series.has(sr.key);
@@ -293,7 +335,7 @@ export default function BirdEye() {
                 </div>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={signupPoints} margin={{ top: 4, right: 6, left: -22, bottom: 0 }}>
+                  <LineChart data={signupPoints} margin={{ top: 4, right: 6, left: period.wideAxis ? -6 : -22, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
                     <XAxis dataKey="label" tick={{ fontSize: 9.5 }} stroke="var(--text-light)" interval="preserveStartEnd" minTickGap={26} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 9.5 }} stroke="var(--text-light)" width={42} />
@@ -311,7 +353,7 @@ export default function BirdEye() {
               magnitude, and on one axis the people lines flatten into the floor. */}
           <div style={PANEL}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
-              <h2 style={PANEL_TITLE}>Money &amp; demand · today by hour</h2>
+              <h2 style={PANEL_TITLE}>Money &amp; demand · {period.chart}</h2>
               <div style={{ flex: 1 }} />
               {[
                 ['Recharges', 'var(--emerald)'],
@@ -333,7 +375,7 @@ export default function BirdEye() {
                 <div style={{ fontSize: 11, color: 'var(--crimson)', padding: 8 }}>{trends.error}</div>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={trendPoints} margin={{ top: 4, right: 2, left: -18, bottom: 0 }}>
+                  <LineChart data={trendPoints} margin={{ top: 4, right: 2, left: period.wideAxis ? -6 : -18, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
                     <XAxis dataKey="label" tick={{ fontSize: 9.5 }} stroke="var(--text-light)" interval="preserveStartEnd" minTickGap={26} />
                     <YAxis yAxisId="money" tick={{ fontSize: 9.5 }} stroke="var(--text-light)" width={44} tickFormatter={compactMoney} />
@@ -353,22 +395,7 @@ export default function BirdEye() {
               same hours of yesterday. From the database (acquisition_source). */}
           <div style={PANEL}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
-              <h2 style={PANEL_TITLE}>Where signups came from</h2>
-              <select
-                value={channelRange}
-                onChange={(e) => setChannelRange(e.target.value)}
-                title="Which days to show"
-                style={{
-                  fontSize: 10, fontWeight: 700, padding: '1px 4px', borderRadius: 6,
-                  border: '1px solid var(--border-dark)', background: 'var(--surface)',
-                  color: 'var(--text-secondary)', cursor: 'pointer',
-                }}
-              >
-                <option value="today">Today</option>
-                <option value="yesterday">Yesterday</option>
-                <option value="7d">Last 7 days</option>
-                <option value="30d">Last 30 days</option>
-              </select>
+              <h2 style={PANEL_TITLE}>Where signups came from · {period.short}</h2>
               <div style={{ flex: 1 }} />
               {[[curLabel, 'var(--indigo)'], [prevLabel, 'var(--border-dark)']].map(([label, colour]) => (
                 <span key={label} style={{

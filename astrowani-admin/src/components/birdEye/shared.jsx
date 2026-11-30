@@ -258,7 +258,7 @@ export function BirdEyeStyles() {
 }
 
 /** The header every Bird Eye shares: title, screen switcher, live badge, pause, refresh. */
-export function BirdEyeHeader({ title, subtitle, paused, onTogglePause, onRefresh, at }) {
+export function BirdEyeHeader({ title, subtitle, extra, paused, onTogglePause, onRefresh, at }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
       <span style={{ fontSize: 15 }}>🦅</span>
@@ -275,6 +275,7 @@ export function BirdEyeHeader({ title, subtitle, paused, onTogglePause, onRefres
       <span style={{ fontSize: 11, color: 'var(--text-light)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
         {subtitle}
       </span>
+      {extra}
       <div style={{ flex: 1 }} />
       <span style={{
         display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 700,

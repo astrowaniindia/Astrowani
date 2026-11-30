@@ -112,6 +112,67 @@ const h = (fn) => (req, res) => fn(req, res).catch((err) => {
 });
 
 /**
+ * THE SCREEN'S RANGE. `?range=` on /today, /trends, /signup-trend and /channels — one of
+ * the keys below, matched against this whitelist and never interpolated anywhere; any
+ * other value (or none) is `today`, which is exactly what these routes did before the
+ * filter existed.
+ *
+ * Every window is compared with the window of EQUAL LENGTH just before it, so a partial
+ * day is never set against a full one: today against the same hours of yesterday,
+ * yesterday against the day before, the last 7/30 days against the 7/30 before them.
+ * Today and yesterday chart by hour; 7 and 30 days chart by IST day.
+ */
+const DAY_MS = 86400000;
+const RANGE_DEFS = {
+  today: { days: 1, label: 'Today', prevLabel: 'Yesterday (same hours)', byDay: false },
+  yesterday: { days: 1, label: 'Yesterday', prevLabel: 'Day before', byDay: false },
+  '7d': { days: 7, label: 'Last 7 days', prevLabel: '7 days before', byDay: true },
+  '30d': { days: 30, label: 'Last 30 days', prevLabel: '30 days before', byDay: true },
+};
+
+function rangeWindow(raw) {
+  const range = Object.prototype.hasOwnProperty.call(RANGE_DEFS, raw) ? raw : 'today';
+  const def = RANGE_DEFS[range];
+  const nowIso = new Date().toISOString();
+  const curStart = range === 'yesterday' ? istMidnight(1) : istMidnight(def.days - 1);
+  const curEnd = range === 'yesterday' ? istMidnight(0) : nowIso;
+  const span = def.days * DAY_MS;
+  const back = (iso) => new Date(new Date(iso).getTime() - span).toISOString();
+  return {
+    range, ...def, curStart, curEnd, prevStart: back(curStart), prevEnd: back(curEnd),
+  };
+}
+
+/** Whether an instant falls in [start, end), compared by time value, not by string. */
+function inRange(value, startIso, endIso) {
+  if (!value) return false;
+  const t = new Date(value).getTime();
+  return t >= new Date(startIso).getTime() && t < new Date(endIso).getTime();
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayLabel = (ymd) => `${Number(ymd.slice(8, 10))} ${MONTHS[Number(ymd.slice(5, 7)) - 1]}`;
+
+/**
+ * The chart buckets for a window, seeded at zero, plus the function that files an
+ * instant into one. Today stops at the current hour (see seedTodayHours); yesterday has
+ * all 24 hours; the day ranges have one bucket per IST day, oldest first.
+ */
+function seedBuckets(win, fields) {
+  if (win.range === 'today') return { byKey: seedTodayHours(fields), keyOf: istHour };
+  const byKey = new Map();
+  if (!win.byDay) {
+    for (let hr = 0; hr < 24; hr += 1) byKey.set(hr, { hour: hr, label: hourLabel(hr), ...fields });
+    return { byKey, keyOf: istHour };
+  }
+  for (let i = win.days - 1; i >= 0; i -= 1) {
+    const day = istDay(istMidnight(i));
+    byKey.set(day, { day, label: dayLabel(day), ...fields });
+  }
+  return { byKey, keyOf: istDay };
+}
+
+/**
  * A head-only COUNT that degrades instead of taking the whole band down with it.
  *
  * The queues counted here include some of the newest tables in the schema, and a
@@ -249,32 +310,29 @@ module.exports = function registerBirdEyeRoutes(app) {
   //    yesterday, plus the operational queues and today's connection health.
   // ───────────────────────────────────────────────────────────────────────────
   app.get('/api/admin/bird-eye/today', requireAdmin, h(async (req, res) => {
-    const todayStart = istMidnight(0);
-    const yesterdayStart = istMidnight(1);
-    // Yesterday, cut off at this same time of day. Comparing against yesterday's FULL
-    // total would show every morning as a crash and tell an operator nothing.
-    const yesterdayCutoff = new Date(Date.now() - 86400000).toISOString();
-
-    const inWindow = (iso, startIso, endIso) => {
-      if (!iso) return false;
-      return iso >= startIso && (!endIso || iso < endIso);
-    };
+    // For `today` (the default) the comparison is yesterday cut off at this same time of
+    // day. Comparing against yesterday's FULL total would show every morning as a crash
+    // and tell an operator nothing. See rangeWindow() for the other ranges.
+    const win = rangeWindow(req.query.range);
+    const todayStart = win.curStart;
+    const yesterdayStart = win.prevStart;
+    const inWindow = inRange;
 
     const [
       signupRows, rechargeRows, sessionRows, debitRows, platformRows, freeCallRows,
       pendingAstro, pendingPayout, pendingFlags, pendingReports, pendingLiveReports,
       openTickets, openOrders,
     ] = await Promise.all([
-      pagedSelect(() => db.from('customers').select('id, created_at').gte('created_at', yesterdayStart).order('created_at')),
-      pagedSelect(() => db.from('wallet_recharges').select('amount, status, created_at, paid_at, customer_id').gte('created_at', yesterdayStart).order('created_at')),
-      pagedSelect(() => db.from('chat_sessions').select('caller_id, call_type, is_free, started_at, ended_at, next_billing_at').gte('started_at', yesterdayStart).order('started_at')),
-      pagedSelect(() => db.from('wallet_transactions').select('amount, user_id, created_at').eq('type', 'debit').gte('created_at', yesterdayStart).order('created_at')),
-      pagedSelect(() => db.from('admin_wallet_transactions').select('amount, type, customer_id, created_at').gte('created_at', yesterdayStart).order('created_at')),
+      pagedSelect(() => db.from('customers').select('id, created_at').gte('created_at', yesterdayStart).lt('created_at', win.curEnd).order('created_at')),
+      pagedSelect(() => db.from('wallet_recharges').select('amount, status, created_at, paid_at, customer_id').gte('created_at', yesterdayStart).lt('created_at', win.curEnd).order('created_at')),
+      pagedSelect(() => db.from('chat_sessions').select('caller_id, call_type, is_free, started_at, ended_at, next_billing_at').gte('started_at', yesterdayStart).lt('started_at', win.curEnd).order('started_at')),
+      pagedSelect(() => db.from('wallet_transactions').select('amount, user_id, created_at').eq('type', 'debit').gte('created_at', yesterdayStart).lt('created_at', win.curEnd).order('created_at')),
+      pagedSelect(() => db.from('admin_wallet_transactions').select('amount, type, customer_id, created_at').gte('created_at', yesterdayStart).lt('created_at', win.curEnd).order('created_at')),
       // Keyed on call_started_at, NOT created_at. A scheduled booking can be made days
       // before the call happens, so filtering on when the row was created would drop
       // exactly the scheduled half of this offer from today's count. `.gte` also drops
       // the NULLs, which is right: a booking with no call_started_at never happened.
-      pagedSelect(() => db.from('free_call_bookings').select('customer_id, status, call_started_at').gte('call_started_at', yesterdayStart).order('call_started_at')),
+      pagedSelect(() => db.from('free_call_bookings').select('customer_id, status, call_started_at').gte('call_started_at', yesterdayStart).lt('call_started_at', win.curEnd).order('call_started_at')),
 
       safeCount('astrologers pending', () => db.from('astrologers').select('id', { count: 'exact', head: true }).eq('approval_status', 'pending')),
       safeCount('withdrawals pending', () => db.from('withdrawal_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending')),
@@ -339,15 +397,15 @@ module.exports = function registerBirdEyeRoutes(app) {
       };
     };
 
-    const today = slice(todayStart, null);
-    const yesterday = slice(yesterdayStart, yesterdayCutoff);
+    const today = slice(win.curStart, win.curEnd);
+    const yesterday = slice(win.prevStart, win.prevEnd);
 
     // CONNECTION HEALTH — the metric the 2026-10-21 fault was invisible without. 14% of
     // calls were being killed by a watchdog while the microphone dialog was still open,
     // and nothing on any admin screen would have shown it: the sessions existed, the
     // astrologers were online, and no error was logged anywhere. Chat is excluded
     // because it opens no media and cannot fail this way.
-    const todayCalls = sessions.filter((s) => s.call_type !== 'chat' && inWindow(s.started_at, todayStart, null));
+    const todayCalls = sessions.filter((s) => s.call_type !== 'chat' && inWindow(s.started_at, win.curStart, win.curEnd));
     const connected = todayCalls.filter((s) => s[CONNECTED_COLUMN]).length;
     const diedEarly = todayCalls.filter((s) => (
       s.ended_at && (new Date(s.ended_at) - new Date(s.started_at)) < 60000
@@ -372,6 +430,10 @@ module.exports = function registerBirdEyeRoutes(app) {
       success: true,
       at: new Date().toISOString(),
       dayStart: todayStart,
+      // `today`/`yesterday` below mean "the chosen window"/"the window before it".
+      range: win.range,
+      label: win.label,
+      prevLabel: win.prevLabel,
       today,
       yesterday,
       health: {
@@ -398,17 +460,19 @@ module.exports = function registerBirdEyeRoutes(app) {
   //    thing that just broke broke an hour ago.
   // ───────────────────────────────────────────────────────────────────────────
   app.get('/api/admin/bird-eye/trends', requireAdmin, h(async (req, res) => {
-    const dayStart = istMidnight(0);
+    const win = rangeWindow(req.query.range);
+    const dayStart = win.curStart;
+    const end = win.curEnd;
 
     const [signupRows, rechargeRows, sessionRows] = await Promise.all([
-      pagedSelect(() => db.from('customers').select('id, created_at').gte('created_at', dayStart).order('created_at')),
-      pagedSelect(() => db.from('wallet_recharges').select('amount, customer_id, paid_at').eq('status', 'paid').gte('paid_at', dayStart).order('paid_at')),
-      pagedSelect(() => db.from('chat_sessions').select('caller_id, is_free, started_at').gte('started_at', dayStart).order('started_at')),
+      pagedSelect(() => db.from('customers').select('id, created_at').gte('created_at', dayStart).lt('created_at', end).order('created_at')),
+      pagedSelect(() => db.from('wallet_recharges').select('amount, customer_id, paid_at').eq('status', 'paid').gte('paid_at', dayStart).lt('paid_at', end).order('paid_at')),
+      pagedSelect(() => db.from('chat_sessions').select('caller_id, is_free, started_at').gte('started_at', dayStart).lt('started_at', end).order('started_at')),
     ]);
 
-    const byHour = seedTodayHours({ revenue: 0, signups: 0, consultations: 0, paidConsultations: 0 });
+    const { byKey: byHour, keyOf } = seedBuckets(win, { revenue: 0, signups: 0, consultations: 0, paidConsultations: 0 });
     const bump = (iso, fn) => {
-      const entry = byHour.get(istHour(iso));
+      const entry = byHour.get(keyOf(iso));
       if (entry) fn(entry);
     };
 
@@ -428,6 +492,8 @@ module.exports = function registerBirdEyeRoutes(app) {
       success: true,
       day: istDay(dayStart),
       throughHour: currentIstHour(),
+      range: win.range,
+      byDay: win.byDay,
       points,
       truncated: [signupRows, rechargeRows, sessionRows].some((r) => r.truncated),
     });
@@ -447,7 +513,12 @@ module.exports = function registerBirdEyeRoutes(app) {
     if (!isConfigured()) {
       return res.status(503).json({ success: false, message: 'PostHog is not configured on this server.' });
     }
-    const day = istDay(istMidnight(0));
+    const win = rangeWindow(req.query.range);
+    const day = istDay(win.curStart);
+    const lastDay = istDay(new Date(new Date(win.curEnd).getTime() - 1));
+    const bucketExpr = win.byDay
+      ? "toString(toDate(toTimeZone(timestamp, 'Asia/Kolkata')))"
+      : "toHour(toTimeZone(timestamp, 'Asia/Kolkata'))";
 
     // Distinct PEOPLE per hour, not events: somebody who retypes a wrong OTP three times
     // fires the submit event three times, and on an event basis that line would sit
@@ -458,7 +529,7 @@ module.exports = function registerBirdEyeRoutes(app) {
     // nothing of the caller's in this query string.
     const rows = await runHogQL(`
       SELECT
-        toHour(toTimeZone(timestamp, 'Asia/Kolkata')) AS hour,
+        ${bucketExpr} AS hour,
         count(DISTINCT if(event = 'campaign_gift_reveal_shown', person_id, NULL)) AS shown,
         count(DISTINCT if(event = 'campaign_gift_reveal_opened', person_id, NULL)) AS opened,
         count(DISTINCT if(event = 'signup_gate_shown', person_id, NULL)) AS card,
@@ -467,13 +538,14 @@ module.exports = function registerBirdEyeRoutes(app) {
         count(DISTINCT if(event = 'free_call_instant_answered', person_id, NULL)) AS answered
       FROM events
       WHERE properties.app = 'customer' AND ${ENV_FILTER}
-        AND toDate(toTimeZone(timestamp, 'Asia/Kolkata')) = toDate('${day}')
+        AND toDate(toTimeZone(timestamp, 'Asia/Kolkata')) >= toDate('${day}')
+        AND toDate(toTimeZone(timestamp, 'Asia/Kolkata')) <= toDate('${lastDay}')
       GROUP BY hour ORDER BY hour
     `);
 
-    const byHour = seedTodayHours({ shown: 0, opened: 0, card: 0, signedIn: 0, rang: 0, answered: 0 });
+    const { byKey: byHour } = seedBuckets(win, { shown: 0, opened: 0, card: 0, signedIn: 0, rang: 0, answered: 0 });
     for (const row of rows || []) {
-      const entry = byHour.get(Number(row[0]));
+      const entry = byHour.get(win.byDay ? String(row[0]) : Number(row[0]));
       if (!entry) continue;
       entry.shown = Number(row[1]) || 0;
       entry.opened = Number(row[2]) || 0;
@@ -487,6 +559,8 @@ module.exports = function registerBirdEyeRoutes(app) {
       success: true,
       basis: 'persons',
       day,
+      range: win.range,
+      byDay: win.byDay,
       throughHour: currentIstHour(),
       points: [...byHour.values()],
     });
@@ -501,21 +575,12 @@ module.exports = function registerBirdEyeRoutes(app) {
     // ?range= picks the window; it is matched against this whitelist and never
     // interpolated anywhere. Each window is compared with the window of EQUAL LENGTH just
     // before it, so a partial day is never set against a full one.
-    const DAY = 86400000;
-    const now = Date.now();
-    const RANGES = {
-      today: { start: istMidnight(0), end: new Date(now).toISOString(), span: DAY, label: 'Today', prevLabel: 'Yesterday (same hours)' },
-      yesterday: { start: istMidnight(1), end: istMidnight(0), span: DAY, label: 'Yesterday', prevLabel: 'Day before' },
-      '7d': { start: istMidnight(6), end: new Date(now).toISOString(), span: 7 * DAY, label: 'Last 7 days', prevLabel: '7 days before' },
-      '30d': { start: istMidnight(29), end: new Date(now).toISOString(), span: 30 * DAY, label: 'Last 30 days', prevLabel: '30 days before' },
-    };
-    const range = Object.prototype.hasOwnProperty.call(RANGES, req.query.range) ? req.query.range : 'today';
-    const win = RANGES[range];
-    const shift = (iso) => new Date(new Date(iso).getTime() - win.span).toISOString();
-    const curStart = win.start;
-    const curEnd = win.end;
-    const prevStart = shift(curStart);
-    const prevEnd = shift(curEnd);
+    const win = rangeWindow(req.query.range);
+    const range = win.range;
+    const curStart = win.curStart;
+    const curEnd = win.curEnd;
+    const prevStart = win.prevStart;
+    const prevEnd = win.prevEnd;
 
     const result = await pagedSelect(() => db.from('customers')
       .select('id, created_at, acquisition_source, acquisition_raw, signup_platform')
