@@ -18,7 +18,8 @@ import {moderateScale, scale, verticalScale} from '../utils/Scaling';
 import useNotificationBadgeSync from '../hooks/useNotificationBadgeSync';
 import useWalletBalance, { refreshWalletBalance } from '../hooks/useWalletBalance';
 
-import { LanguageContext } from '../context/LanguageContext';
+import { LanguageContext, shortLabelFor } from '../context/LanguageContext';
+import LanguagePickerModal from '../components/LanguagePickerModal';
 import CartButton from '../components/shop/CartButton';
 import { captureEvent } from '../utils/Analytics';
 
@@ -42,7 +43,7 @@ const CustomHeader = ({title, showLanguage, showCart}) => {
   const walletBalance = walletBalanceValue === null ? '…' : walletBalanceValue;
   const [unreadCount, setUnreadCount] = useState(0);
   const [customerId, setCustomerId] = useState(null);
-  const { language, changeLanguage } = React.useContext(LanguageContext);
+  const { language, t } = React.useContext(LanguageContext);
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', refreshWalletBalance);
@@ -92,16 +93,9 @@ const CustomHeader = ({title, showLanguage, showCart}) => {
     });
   });
 
-  const toggleLanguage = () => {
-    // Which language people actually switch TO, app-wide. This drives whether Hindi
-    // copy is worth the effort on every future screen, so it is worth one event.
-    captureEvent('language_toggled', {
-      from: language,
-      to: language === 'Hindi' ? 'English' : 'Hindi',
-      screen: 'header',
-    });
-    changeLanguage(language === 'Hindi' ? 'English' : 'Hindi');
-  };
+  // The pill opens a picker (six languages) instead of flipping EN <-> हिं.
+  // The 'language_toggled' event is captured by the picker itself.
+  const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
 
   // This header is shared between bottom-tab screens (Chat/Video/Call/Live — no back
   // needed, they're tab roots) and the SAME screens reached as a drawer detour
@@ -133,10 +127,13 @@ const CustomHeader = ({title, showLanguage, showCart}) => {
               <Text style={styles.balanceText}>₹ {walletBalance}</Text>
               <Ionicons name="wallet-outline" color="white" size={24} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={toggleLanguage} style={styles.langPill} activeOpacity={0.7}>
-              <Text style={[styles.langPillText, language === 'English' && styles.langPillTextActive]}>EN</Text>
-              <Text style={styles.langPillDivider}>|</Text>
-              <Text style={[styles.langPillText, language === 'Hindi' && styles.langPillTextActive]}>हिं</Text>
+            <TouchableOpacity
+              onPress={() => setLanguagePickerOpen(true)}
+              style={styles.langPill}
+              activeOpacity={0.7}
+              accessibilityLabel={t('common.language')}>
+              <Text style={[styles.langPillText, styles.langPillTextActive]}>{shortLabelFor(language)}</Text>
+              <Ionicons name="chevron-down" color="white" size={moderateScale(11)} style={{marginLeft: scale(2)}} />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => { captureEvent('header_tapped', {action: 'notifications'}); navigation.navigate('NotificationScreen'); }} style={{position: 'relative'}}>
               <MaterialIcons
@@ -155,6 +152,13 @@ const CustomHeader = ({title, showLanguage, showCart}) => {
           </View>
         )}
       </View>
+      {showLanguage && (
+        <LanguagePickerModal
+          visible={languagePickerOpen}
+          onClose={() => setLanguagePickerOpen(false)}
+          source="header"
+        />
+      )}
     </View>
   );
 };

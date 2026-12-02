@@ -44,7 +44,7 @@ for (const rel of SHARED) {
 }
 
 // The i18n keys these files look up must exist in BOTH apps, under the shared
-// `chatImage.` prefix and in BOTH languages — a component rendering t('chatImage.x')
+// `chatImage.` prefix and in EVERY language — a component rendering t('chatImage.x')
 // in an app that has never heard of that key shows the raw key to a paying user.
 const keyRe = /'(chatImage\.[A-Za-z_]+)'/g;
 const usedKeys = new Set();
@@ -66,14 +66,20 @@ for (const extra of [
 // as a literal and have to be named here by hand.
 ['chatImage.tab_crop', 'chatImage.tab_draw', 'chatImage.tab_text'].forEach((k) => usedKeys.add(k));
 
+// Checked across all six UI languages (English, Hindi, Tamil, Telugu, Kannada,
+// Malayalam) by loading the real dictionaries, not by counting occurrences in the
+// source — the four South Indian languages live in src/context/locales/*.js.
+const loadTranslations = require('./loadTranslations');
 for (const [label, root] of [['customer', CUSTOMER], ['astrologer', VENDOR]]) {
-  const src = fs.readFileSync(path.join(root, 'src/context/LanguageContext.js'), 'utf8');
-  const missing = [...usedKeys].filter((k) => !src.includes(`'${k}':`));
-  // Twice = once in English, once in Hindi. Anything else is a one-sided key.
-  const oneSided = [...usedKeys].filter((k) => (src.split(`'${k}':`).length - 1) === 1);
+  const dict = loadTranslations(root);
+  const missing = [...usedKeys].filter((k) => !(k in dict.English));
+  const oneSided = [];
+  for (const lang of loadTranslations.LANGUAGE_IDS) {
+    for (const k of usedKeys) if (k in dict.English && !(k in (dict[lang] || {}))) oneSided.push(`${k} (${lang})`);
+  }
   if (missing.length) { console.log(`  ✗ ${label}: missing keys — ${missing.join(', ')}`); bad += 1; }
-  if (oneSided.length) { console.log(`  ✗ ${label}: keys in only one language — ${oneSided.join(', ')}`); bad += 1; }
-  if (!missing.length && !oneSided.length) console.log(`  ✓ ${label}: all ${usedKeys.size} chatImage keys present in both languages`);
+  if (oneSided.length) { console.log(`  ✗ ${label}: keys missing from a language — ${oneSided.join(', ')}`); bad += 1; }
+  if (!missing.length && !oneSided.length) console.log(`  ✓ ${label}: all ${usedKeys.size} chatImage keys present in all ${loadTranslations.LANGUAGE_IDS.length} languages`);
 }
 
 // The WEBSITE posts the same edit spec to the same endpoint, so its copy of the

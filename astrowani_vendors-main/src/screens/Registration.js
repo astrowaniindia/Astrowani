@@ -229,9 +229,17 @@ const Registration = ({ navigation }) => {
     { label: t('registration.other'), value: 'other' },
   ];
 
+  // The languages the astrologer CONSULTS in (stored in astrologers.languages and
+  // shown on their customer-facing card), not the app's UI language. The four South
+  // Indian languages were added with the 2026-12 South India expansion; the value is
+  // the English name, matching what EditProfile's free-text field already stores.
   const languageOptions = [
     { label: 'Hindi', value: 'Hindi' },
     { label: 'English', value: 'English' },
+    { label: 'Tamil', value: 'Tamil' },
+    { label: 'Telugu', value: 'Telugu' },
+    { label: 'Kannada', value: 'Kannada' },
+    { label: 'Malayalam', value: 'Malayalam' },
   ];
 
   const mobileOptions = [

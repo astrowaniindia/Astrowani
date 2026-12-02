@@ -1,10 +1,10 @@
-// Hindi/English toggle for the vendor app — mirrors astrowani_customer-main's
-// LanguageContext.js pattern (namespaced keys, AsyncStorage-persisted choice, t() lookup
-// with English fallback). Astrologers skew heavily towards Hindi, so this exists to let
-// them use the app in their preferred language.
+// UI language for the vendor app — English, Hindi, Tamil, Telugu, Kannada, Malayalam.
+// Mirrors astrowani_customer-main's LanguageContext.js pattern (namespaced keys,
+// AsyncStorage-persisted choice, t() lookup with English fallback). English and Hindi
+// live inline below; the four South Indian languages live in ./locales/*.js.
 //
-// COVERAGE NOTE: this is a real, working toggle (drawer footer buttons + the header
-// language icon on Home, both call changeLanguage()), and translation coverage covers
+// COVERAGE NOTE: this is a real, working picker (drawer footer grid + the header
+// language icon on Home + the floating LanguageToggle, all call changeLanguage()), and
 // the drawer menu and the HomeScreen dashboard (online/offline, service toggles, go
 // live, profile-completion banner, session history button) — not every screen in the
 // app yet. Extend `translations` below with more namespaced keys (e.g. 'wallet.balance')
@@ -12,6 +12,10 @@
 // switching mechanism itself doesn't need to change.
 import React, { createContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ta from './locales/ta';
+import te from './locales/te';
+import kn from './locales/kn';
+import ml from './locales/ml';
 
 // NOTE: the context itself is created *below* `translations`, because its default
 // value needs to read from it. See the comment there.
@@ -1282,7 +1286,40 @@ const translations = {
     'editProfile.updatedTitle': "प्रोफ़ाइल अपडेट हो गई",
     'editProfile.chargesLockedBody': "आपके अन्य विवरण सहेज लिए गए, लेकिन आपके चैट/कॉल/वीडियो शुल्क लॉक हैं और अब केवल एडमिन टीम ही इन्हें बदल सकती है — बदलाव चाहिए तो उनसे संपर्क करें।",
   },
+  Tamil: ta,
+  Telugu: te,
+  Kannada: kn,
+  Malayalam: ml,
 };
+
+// ---------------------------------------------------------------------------
+// Supported languages. `id` is what is stored in AsyncStorage and compared
+// against everywhere (`language === 'Hindi'`), so the two original ids must
+// never change. The four South Indian languages live in ./locales/*.js to keep
+// this file readable; they carry the SAME key set as English (verified by
+// scripts/checkTranslations.js). Any key missing from the chosen language
+// falls back to English, never to Hindi.
+//   native — the language's own name in its own script, shown in the picker.
+//   short  — the compact label used on header / login pills.
+//   locale — ISO 639-1 code (what notificationDevice.js reports to the backend).
+// ---------------------------------------------------------------------------
+export const LANGUAGES = [
+  { id: 'English', native: 'English', short: 'EN', locale: 'en' },
+  { id: 'Hindi', native: 'हिन्दी', short: 'हिं', locale: 'hi' },
+  { id: 'Tamil', native: 'தமிழ்', short: 'த', locale: 'ta' },
+  { id: 'Telugu', native: 'తెలుగు', short: 'తె', locale: 'te' },
+  { id: 'Kannada', native: 'ಕನ್ನಡ', short: 'ಕ', locale: 'kn' },
+  { id: 'Malayalam', native: 'മലയാളം', short: 'മ', locale: 'ml' },
+];
+
+const LANGUAGE_IDS = LANGUAGES.map((l) => l.id);
+export const isSupportedLanguage = (id) => LANGUAGE_IDS.includes(id);
+
+/** 'en' | 'hi' | 'ta' | 'te' | 'kn' | 'ml' for a stored language id (English if unknown). */
+export const localeFor = (id) => (LANGUAGES.find((l) => l.id === id) || LANGUAGES[0]).locale;
+
+/** The pill label (EN, हिं, த, …) for a language id. */
+export const shortLabelFor = (id) => (LANGUAGES.find((l) => l.id === id) || LANGUAGES[0]).short;
 
 // A missing Provider must never be fatal. `createContext()` with no default
 // returns undefined, so every one of the ~23 consumers doing
@@ -1337,7 +1374,9 @@ export const LanguageProvider = ({ children }) => {
     const loadLanguage = async () => {
       try {
         const savedLang = await AsyncStorage.getItem('vendorAppLanguage');
-        if (savedLang) {
+        // Ignore anything that is not a language this build ships (e.g. a value
+        // written by a future build that was then rolled back by OTA).
+        if (savedLang && isSupportedLanguage(savedLang)) {
           setLanguage(savedLang);
           currentLanguage = savedLang; // keep the standalone translate() in step
         }

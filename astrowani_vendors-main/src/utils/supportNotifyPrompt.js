@@ -28,7 +28,7 @@ import messaging from '@react-native-firebase/messaging';
 import { showStatusPopup } from '../components/StatusPopup';
 import { requestUserPermission } from './Firebase';
 import { syncNotificationDevice } from './notificationDevice';
-import { getCurrentLanguage } from '../context/LanguageContext';
+import { getCurrentLanguage, localeFor } from '../context/LanguageContext';
 import { captureEvent } from './Analytics';
 
 const COPY = {
@@ -48,9 +48,42 @@ const COPY = {
     settingsBody: 'Astrowani के नोटिफ़िकेशन बंद हैं, इसलिए जवाब आने पर आपको पता नहीं चलेगा। सेटिंग्स खोलकर इन्हें चालू करें।',
     openSettings: 'सेटिंग्स खोलें',
   },
+  ta: {
+    title: 'எங்கள் பதிலை உங்கள் போனில் பெறுங்கள்',
+    body: 'நாங்கள் இங்கே உங்களுக்குப் பதிலளிப்போம். நாங்கள் பதிலளித்த உடனே தெரிந்துகொள்ள அறிவிப்புகளை இயக்குங்கள் — app மூடியிருந்தாலும் கூட.',
+    allow: 'அறிவிப்புகளை இயக்கு',
+    later: 'இப்போது வேண்டாம்',
+    settingsBody: 'Astrowani-க்கு அறிவிப்புகள் அணைக்கப்பட்டுள்ளன, அதனால் நாங்கள் பதிலளிப்பது உங்களுக்குத் தெரியாது. அமைப்புகளைத் திறந்து அவற்றை இயக்குங்கள்.',
+    openSettings: 'அமைப்புகளைத் திற',
+  },
+  te: {
+    title: 'మా జవాబును మీ ఫోన్‌లోనే పొందండి',
+    body: 'మేము ఇక్కడే మీకు జవాబు ఇస్తాము. యాప్ మూసి ఉన్నా, మేము జవాబు ఇచ్చిన వెంటనే మీకు తెలిసేలా నోటిఫికేషన్లు ఆన్ చేయండి.',
+    allow: 'నోటిఫికేషన్లు ఆన్ చేయండి',
+    later: 'ఇప్పుడు వద్దు',
+    settingsBody: 'Astrowani కు నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి, కాబట్టి మేము జవాబు ఇచ్చినప్పుడు మీకు తెలియదు. సెట్టింగ్‌లు తెరిచి వాటిని ఆన్ చేయండి.',
+    openSettings: 'సెట్టింగ్‌లు తెరవండి',
+  },
+  kn: {
+    title: 'ನಮ್ಮ ಉತ್ತರವನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಪಡೆಯಿರಿ',
+    body: 'ನಾವು ಇಲ್ಲಿಯೇ ಉತ್ತರಿಸುತ್ತೇವೆ. ಆ್ಯಪ್ ಮುಚ್ಚಿದ್ದರೂ ನಾವು ಉತ್ತರಿಸಿದ ತಕ್ಷಣ ತಿಳಿಯಲು ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ.',
+    allow: 'ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ',
+    later: 'ಈಗ ಬೇಡ',
+    settingsBody: 'Astrowani ಗೆ ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ, ಆದ್ದರಿಂದ ನಾವು ಉತ್ತರಿಸಿದಾಗ ನಿಮಗೆ ತಿಳಿಯುವುದಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆದು ಅವನ್ನು ಆನ್ ಮಾಡಿ.',
+    openSettings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
+  },
+  ml: {
+    title: 'ഞങ്ങളുടെ മറുപടി നിങ്ങളുടെ ഫോണിൽ ലഭിക്കാൻ',
+    body: 'ഞങ്ങൾ ഇവിടെ മറുപടി നൽകും. ആപ്പ് അടച്ചിരിക്കുമ്പോഴും ഞങ്ങൾ മറുപടി നൽകുന്ന ഉടൻ അറിയാൻ അറിയിപ്പുകൾ ഓൺ ചെയ്യുക.',
+    allow: 'അറിയിപ്പുകൾ ഓൺ ചെയ്യുക',
+    later: 'ഇപ്പോൾ വേണ്ട',
+    settingsBody: 'Astrowani-യുടെ അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ ഞങ്ങൾ മറുപടി നൽകുമ്പോൾ നിങ്ങൾ അറിയില്ല. ക്രമീകരണങ്ങൾ തുറന്ന് അവ ഓൺ ചെയ്യുക.',
+    openSettings: 'ക്രമീകരണങ്ങൾ തുറക്കുക',
+  },
 };
 
-const copy = () => (String(getCurrentLanguage() || '').toLowerCase().startsWith('hi') ? COPY.hi : COPY.en);
+// Keyed by locale ('en' | 'hi' | 'ta' | 'te' | 'kn' | 'ml'); anything unknown reads English.
+const copy = () => COPY[localeFor(getCurrentLanguage())] || COPY.en;
 const promptedKey = (id) => `support_notif_prompted_${id}`;
 const shownThisRun = new Set();
 

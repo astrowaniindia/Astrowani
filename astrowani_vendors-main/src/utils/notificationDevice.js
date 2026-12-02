@@ -129,6 +129,12 @@ export async function syncNotificationDevice({ token, force = false, asked = fal
     }
 
     const lang = String(getCurrentLanguage() || '').toLowerCase();
+    // Tamil / Telugu / Kannada / Malayalam readers are DELIBERATELY reported as 'en'.
+    // The backend (notifications/devices.js normaliseLocale, vendorDevices.js) only
+    // stores 'hi' | 'en' and silently skips anything else -- which would leave a
+    // device that switched Hindi -> Tamil still marked 'hi' and receiving Hindi
+    // campaign copy. Campaigns have no South Indian copy yet, so English is the
+    // right fallback; report the real locale once the backend accepts it.
     const locale = lang.startsWith('hi') ? 'hi' : 'en';
 
     const { data } = await Instance.post(

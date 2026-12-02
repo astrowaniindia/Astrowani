@@ -24,7 +24,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {resetAnalyticsIdentity} from '../utils/Analytics';
 import { fetchAstrologerRow } from '../utils/vendorProfile';
-import { LanguageContext } from '../context/LanguageContext';
+import { LanguageContext, LANGUAGES } from '../context/LanguageContext';
 import { SOCIAL_LINKS } from '../config/api';
 
 // Opening a social profile must never be able to crash the drawer. Linking
@@ -310,20 +310,24 @@ function CustomDrawer(props) {
         />
       </View>
 
-      {/* Language toggle */}
+      {/* Language picker */}
       <View style={styles.languageSection}>
         <Text style={styles.languageLabel}>{t('drawer.language')}</Text>
+        {/* Six languages, each in its own script, as a 3-per-row grid. */}
         <View style={styles.languageButtons}>
-          <TouchableOpacity
-            style={[styles.langBtn, language === 'English' && styles.langBtnActive]}
-            onPress={() => changeLanguage('English')}>
-            <Text style={[styles.langBtnText, language === 'English' && styles.langBtnTextActive]}>English</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.langBtn, language === 'Hindi' && styles.langBtnActive]}
-            onPress={() => changeLanguage('Hindi')}>
-            <Text style={[styles.langBtnText, language === 'Hindi' && styles.langBtnTextActive]}>हिंदी</Text>
-          </TouchableOpacity>
+          {LANGUAGES.map(l => (
+            <TouchableOpacity
+              key={l.id}
+              style={[styles.langBtn, language === l.id && styles.langBtnActive]}
+              onPress={() => changeLanguage(l.id)}
+              accessibilityLabel={l.id === 'English' ? 'English' : `${l.native} (${l.id})`}>
+              <Text
+                style={[styles.langBtnText, language === l.id && styles.langBtnTextActive]}
+                numberOfLines={1}>
+                {l.native}
+              </Text>
+            </TouchableOpacity>
+          ))}
         </View>
       </View>
 
@@ -408,10 +412,11 @@ const styles = StyleSheet.create({
   },
   languageButtons: {
     flexDirection: 'row',
-    gap: scale(10),
+    flexWrap: 'wrap',
+    gap: scale(6),
   },
   langBtn: {
-    flex: 1,
+    width: '31%',
     paddingVertical: verticalScale(8),
     borderRadius: moderateScale(8),
     borderWidth: 1,

@@ -24,7 +24,9 @@ import {moderateScale, scale, verticalScale} from '../../utils/Scaling';
 import FeaturedAstrologerRow from '../../components/FeaturedAstrologerRow';
 import Instance from '../../api/ApiCall';
 import { showAlert } from '../../Component/CustomAlert';
-import { LanguageContext } from '../../context/LanguageContext';
+import { LanguageContext, shortLabelFor } from '../../context/LanguageContext';
+import LanguagePickerModal from '../../components/LanguagePickerModal';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { captureEvent } from '../../utils/Analytics';
 import {apiFailureReason, isConnectivityError} from '../../utils/apiFailureReason';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -39,9 +41,14 @@ const FREE_CALL_MINUTES = 7;
 const FREE_CALL_TOPIC_KEYS = ['login.topicLove', 'login.topicCareer', 'login.topicMoney', 'login.topicFamily'];
 
 const Login = ({navigation, route}) => {
-  const { t, language, changeLanguage } = React.useContext(LanguageContext);
+  const { t, language } = React.useContext(LanguageContext);
   const insets = useSafeAreaInsets();
-  const toggleLanguage = () => changeLanguage(language === 'Hindi' ? 'English' : 'Hindi');
+  // Both language pills open the six-language picker; it logs 'language_toggled'.
+  const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
+  const openLanguagePicker = (screen) => {
+    captureEvent('language_picker_opened', { from: language, screen });
+    setLanguagePickerOpen(true);
+  };
   // Set only by CampaignGiftReveal's ACCEPT path. Pressing the cross there, and every
   // other route into this screen, leaves it undefined and renders the ordinary login
   // below -- so the free-call promise is only ever repeated to somebody who just took it.
@@ -273,14 +280,12 @@ const Login = ({navigation, route}) => {
             </View>
             <TouchableOpacity
               onPress={() => {
-                captureEvent('language_toggled', { from: language, screen: 'login_free_call' });
-                toggleLanguage();
+                openLanguagePicker('login_free_call');
               }}
               activeOpacity={0.7}
               style={styles.fcLangPill}>
-              <Text style={[styles.langPillText, language === 'English' && styles.langPillTextActive]}>EN</Text>
-              <Text style={styles.langPillDivider}>|</Text>
-              <Text style={[styles.langPillText, language === 'Hindi' && styles.langPillTextActive]}>हिं</Text>
+              <Text style={[styles.langPillText, styles.langPillTextActive]}>{shortLabelFor(language)}</Text>
+              <Ionicons name="chevron-down" color="white" size={moderateScale(11)} style={styles.langPillChevron} />
             </TouchableOpacity>
           </View>
 
@@ -479,6 +484,11 @@ const Login = ({navigation, route}) => {
           </View>
 
         </View>
+        <LanguagePickerModal
+          visible={languagePickerOpen}
+          onClose={() => setLanguagePickerOpen(false)}
+          source="login_free_call"
+        />
       </KeyboardAvoidingView>
     );
   }
@@ -498,14 +508,12 @@ const Login = ({navigation, route}) => {
 
       <TouchableOpacity
         onPress={() => {
-          captureEvent('language_toggled', { from: language, screen: 'login' });
-          toggleLanguage();
+          openLanguagePicker('login');
         }}
         activeOpacity={0.7}
         style={[styles.langPill, { top: insets.top + verticalScale(12) }]}>
-        <Text style={[styles.langPillText, language === 'English' && styles.langPillTextActive]}>EN</Text>
-        <Text style={styles.langPillDivider}>|</Text>
-        <Text style={[styles.langPillText, language === 'Hindi' && styles.langPillTextActive]}>हिं</Text>
+        <Text style={[styles.langPillText, styles.langPillTextActive]}>{shortLabelFor(language)}</Text>
+        <Ionicons name="chevron-down" color="white" size={moderateScale(11)} style={styles.langPillChevron} />
       </TouchableOpacity>
 
       {/* style={{flex:1}} is required on iOS, not just contentContainerStyle -- without
@@ -707,6 +715,11 @@ const Login = ({navigation, route}) => {
           button it started as. Only the look changed: this is still the one screen
           that both signs in and signs up, so a new number is still registered rather
           than dead-ended, and the keyboard/clipping fixes stay as they are. */}
+      <LanguagePickerModal
+        visible={languagePickerOpen}
+        onClose={() => setLanguagePickerOpen(false)}
+        source="login"
+      />
     </KeyboardAvoidingView>
   );
 };
@@ -986,10 +999,8 @@ const styles = StyleSheet.create({
   langPillTextActive: {
     color: 'white',
   },
-  langPillDivider: {
-    color: 'rgba(255,255,255,0.4)',
-    fontSize: moderateScale(12),
-    marginHorizontal: scale(4),
+  langPillChevron: {
+    marginLeft: scale(3),
   },
   scrollView: {
     flex: 1,

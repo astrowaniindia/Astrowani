@@ -19,7 +19,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {fetchUnreadNotificationCount} from '../api/NotificationsApi';
 import {fetchAstrologerRow} from '../utils/vendorProfile';
 import useNotificationBadgeSync from '../utils/useNotificationBadgeSync';
-import {LanguageContext} from '../context/LanguageContext';
+import {LanguageContext, LANGUAGES} from '../context/LanguageContext';
 
 const CustomHeader = ({title, showLanguage}) => {
   const navigation = useNavigation();
@@ -151,25 +151,18 @@ const CustomHeader = ({title, showLanguage}) => {
           <TouchableOpacity style={styles.modalContent} activeOpacity={1}>
             <Text style={styles.modalTitle}>{t('drawer.language')}</Text>
 
-            <TouchableOpacity
-              style={styles.languageOption}
-              onPress={() => selectLanguage('English')}>
-              <View style={styles.roundIcon}>
-                {language === 'English' && (
-                  <View style={styles.point} />
-                )}
-              </View>
-              <Text style={styles.languageText}>English</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.languageOption}
-              onPress={() => selectLanguage('Hindi')}>
-              <View style={styles.roundIcon}>
-                {language === 'Hindi' && <View style={styles.point} />}
-              </View>
-              <Text style={styles.languageText}>हिंदी</Text>
-            </TouchableOpacity>
+            {LANGUAGES.map(l => (
+              <TouchableOpacity
+                key={l.id}
+                style={styles.languageOption}
+                onPress={() => selectLanguage(l.id)}
+                accessibilityLabel={l.id === 'English' ? 'English' : `${l.native} (${l.id})`}>
+                <View style={styles.roundIcon}>
+                  {language === l.id && <View style={styles.point} />}
+                </View>
+                <Text style={styles.languageText}>{l.native}</Text>
+              </TouchableOpacity>
+            ))}
           </TouchableOpacity>
         </TouchableOpacity>
       </Modal>

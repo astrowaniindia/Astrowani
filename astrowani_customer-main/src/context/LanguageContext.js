@@ -1,5 +1,9 @@
 import React, { createContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ta from './locales/ta';
+import te from './locales/te';
+import kn from './locales/kn';
+import ml from './locales/ml';
 
 // NOTE: the context itself is created *below* `translations`, because its default
 // value needs to read from it. See the comment there.
@@ -3438,7 +3442,40 @@ const translations = {
     'freeCall.callsOnYourNumber': 'हमारे ज्योतिषी आपके नंबर पर कॉल करेंगे। आपको और कुछ नहीं करना है।',
     'freeCall.connectRightAway': 'ज्योतिषी चुनें और हम आपको तुरंत जोड़ देंगे।',
   },
+  Tamil: ta,
+  Telugu: te,
+  Kannada: kn,
+  Malayalam: ml,
 };
+
+// ---------------------------------------------------------------------------
+// Supported languages. `id` is what is stored in AsyncStorage and compared
+// against everywhere (`language === 'Hindi'`), so the two original ids must
+// never change. The four South Indian languages live in ./locales/*.js to keep
+// this file readable; they carry the SAME key set as English (verified by
+// scripts/checkTranslations.js). Any key missing from the chosen language
+// falls back to English, never to Hindi.
+//   native — the language's own name in its own script, shown in the picker.
+//   short  — the compact label used on header / login pills.
+//   locale — ISO 639-1 code (what notificationDevice.js reports to the backend).
+// ---------------------------------------------------------------------------
+export const LANGUAGES = [
+  { id: 'English', native: 'English', short: 'EN', locale: 'en' },
+  { id: 'Hindi', native: 'हिन्दी', short: 'हिं', locale: 'hi' },
+  { id: 'Tamil', native: 'தமிழ்', short: 'த', locale: 'ta' },
+  { id: 'Telugu', native: 'తెలుగు', short: 'తె', locale: 'te' },
+  { id: 'Kannada', native: 'ಕನ್ನಡ', short: 'ಕ', locale: 'kn' },
+  { id: 'Malayalam', native: 'മലയാളം', short: 'മ', locale: 'ml' },
+];
+
+const LANGUAGE_IDS = LANGUAGES.map((l) => l.id);
+export const isSupportedLanguage = (id) => LANGUAGE_IDS.includes(id);
+
+/** 'en' | 'hi' | 'ta' | 'te' | 'kn' | 'ml' for a stored language id (English if unknown). */
+export const localeFor = (id) => (LANGUAGES.find((l) => l.id === id) || LANGUAGES[0]).locale;
+
+/** The pill label (EN, हिं, த, …) for a language id. */
+export const shortLabelFor = (id) => (LANGUAGES.find((l) => l.id === id) || LANGUAGES[0]).short;
 
 // Resolve a key against the English table, applying the same {{param}}
 // interpolation the Provider's own t() does. Shared by the context default
@@ -3502,7 +3539,9 @@ export const LanguageProvider = ({ children }) => {
     const loadLanguage = async () => {
       try {
         const savedLang = await AsyncStorage.getItem('appLanguage');
-        if (savedLang) {
+        // Ignore anything that is not a language this build ships (e.g. a value
+        // written by a future build that was then rolled back by OTA).
+        if (savedLang && isSupportedLanguage(savedLang)) {
           setLanguage(savedLang);
           currentLanguage = savedLang; // keep the standalone translate() in step
         }
