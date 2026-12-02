@@ -113,7 +113,7 @@ const WORDS = {
     more: 'இது போன்றவை மேலும்',
     failed: 'வீடியோக்களை ஏற்ற முடியவில்லை. மீண்டும் முயல தட்டவும்.',
     shareFailed: 'இந்த வீடியோவைப் பகிர முடியவில்லை. மீண்டும் முயலவும்.',
-    shareText: 'Astrowani app-இல் மேலும் பாருங்கள்',
+    shareText: 'Astrowani ஆப்பில் மேலும் பாருங்கள்',
     whatsapp: 'WhatsApp',
     save: 'சேமி',
     savedTab: 'சேமித்தவை',
