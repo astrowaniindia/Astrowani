@@ -480,28 +480,36 @@ const styles = StyleSheet.create({
   modalButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: scale(8),
   },
   cancelButton: {
     paddingVertical: verticalScale(10),
     paddingHorizontal: scale(20),
     backgroundColor: '#ddd',
     borderRadius: scale(5),
+    flexShrink: 1,
+    alignItems: 'center',
   },
   cancelText: {
     fontSize: moderateScale(14),
     fontFamily: 'Lato-Regular',
     color: '#000',
+    textAlign: 'center',
   },
   confirmButton: {
     paddingVertical: verticalScale(10),
     paddingHorizontal: scale(20),
     backgroundColor: 'red',
     borderRadius: scale(5),
+    flexShrink: 1,
+    alignItems: 'center',
   },
   confirmText: {
     fontSize: moderateScale(14),
     fontFamily: 'Lato-Regular',
     color: '#fff',
+    textAlign: 'center',
   },
   // Greyed while the delete preview is still loading, or while the request is in
   // flight, so the destructive button is never live on an unknown state.

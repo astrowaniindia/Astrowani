@@ -1401,14 +1401,14 @@ const styles = StyleSheet.create({
   reviewComment: { fontSize: moderateScale(13), color: '#555', fontFamily: 'Lato-Regular', marginLeft: scale(45) },
   adminReplyText: { fontSize: moderateScale(12), color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold', marginLeft: scale(45), marginTop: verticalScale(4), fontStyle: 'italic' },
   reviewDivider: { height: 1, backgroundColor: '#f0f0f0', marginTop: verticalScale(15), marginLeft: scale(45) },
-  reviewActionRow: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(10) },
+  reviewActionRow: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(10), flexWrap: 'wrap' },
   actionTextBtn: { color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold', fontSize: moderateScale(13) },
   addReviewBtn: {
     backgroundColor: COLORS.AstroMaroon,
     paddingHorizontal: scale(16), paddingVertical: verticalScale(8),
     borderRadius: moderateScale(20),
   },
-  addReviewTxt: { color: '#FFF', fontFamily: 'Lato-Bold', fontSize: moderateScale(12) },
+  addReviewTxt: { color: '#FFF', fontFamily: 'Lato-Bold', fontSize: moderateScale(12), textAlign: 'center' },
   floatingDock: {
     position: 'absolute', bottom: verticalScale(20), left: scale(15), right: scale(15),
     flexDirection: 'row', backgroundColor: '#fff', borderRadius: moderateScale(30),
@@ -1491,7 +1491,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
     minHeight: verticalScale(70),
   },
-  reportModalButtons: { flexDirection: 'row', justifyContent: 'flex-end' },
+  reportModalButtons: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap' },
   reportCancelBtn: { paddingVertical: verticalScale(10), paddingHorizontal: scale(16), marginRight: scale(8) },
   reportCancelText: { color: '#777', fontSize: moderateScale(14) },
   reportSubmitBtn: {
@@ -1501,8 +1501,9 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(10),
     minWidth: scale(80),
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  reportSubmitText: { color: '#fff', fontSize: moderateScale(14), fontFamily: 'Lato-Bold' },
+  reportSubmitText: { color: '#fff', fontSize: moderateScale(14), fontFamily: 'Lato-Bold', textAlign: 'center' },
 });
 
 export default AstrologerInfo;

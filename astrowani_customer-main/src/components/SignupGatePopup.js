@@ -530,16 +530,18 @@ export default function SignupGatePopup({ visible, onDone }) {
                       : <Text style={styles.ctaTxt}>{t('signupGate.sendCode')}</Text>}
                   </TouchableOpacity>
 
-                  <View style={styles.terms}>
-                    <Text style={styles.termsTxt}>{t('login.agreeTerms')} </Text>
-                    <TouchableOpacity onPress={() => openExternalUrl(LEGAL_LINKS.termsOfUse)}>
-                      <Text style={styles.termsLink}>{t('settings.termsOfUse')}</Text>
-                    </TouchableOpacity>
-                    <Text style={styles.termsTxt}> {t('login.and')} </Text>
-                    <TouchableOpacity onPress={() => openExternalUrl(LEGAL_LINKS.privacyPolicy)}>
-                      <Text style={styles.termsLink}>{t('settings.privacyPolicy')}</Text>
-                    </TouchableOpacity>
-                  </View>
+                  {/* One Text, so a long translation wraps as a sentence instead of
+                      separate boxes landing on different rows. */}
+                  <Text style={[styles.terms, styles.termsTxt]}>
+                    {t('login.agreeTerms').trim()}{' '}
+                    <Text style={styles.termsLink} onPress={() => openExternalUrl(LEGAL_LINKS.termsOfUse)}>
+                      {t('settings.termsOfUse')}
+                    </Text>
+                    {' '}{t('login.and').trim()}{' '}
+                    <Text style={styles.termsLink} onPress={() => openExternalUrl(LEGAL_LINKS.privacyPolicy)}>
+                      {t('settings.privacyPolicy')}
+                    </Text>
+                  </Text>
                 </>
               )}
 
@@ -859,9 +861,8 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(13),
   },
   terms: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    textAlign: 'center',
+    lineHeight: moderateScale(16),
     marginTop: verticalScale(11),
   },
   termsTxt: {

@@ -374,6 +374,7 @@ const styles = StyleSheet.create({
     borderRadius: scale(48),
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: scale(6),
   },
   declineBtn: {
     backgroundColor: '#C0392B',
@@ -382,12 +383,14 @@ const styles = StyleSheet.create({
     borderRadius: scale(48),
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: scale(6),
   },
   actionLabel: {
     color: '#fff',
     fontSize: moderateScale(12),
     fontWeight: '600',
     marginTop: verticalScale(4),
+    textAlign: 'center',
   },
   foot: {
     color: 'rgba(255,255,255,0.55)',

@@ -238,6 +238,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: SHOP.border,
     paddingTop: verticalScale(9),
+    flexWrap: 'wrap',
   },
   actionBtn: { flexDirection: 'row', alignItems: 'center', marginRight: scale(22) },
   actionText: {

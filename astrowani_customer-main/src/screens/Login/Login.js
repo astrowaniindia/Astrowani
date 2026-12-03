@@ -463,24 +463,27 @@ const Login = ({navigation, route}) => {
               <Text style={styles.fcReassure} maxFontSizeMultiplier={1.2}>{t('login.verifyOnly')}</Text>
             </View>
 
-            <View style={styles.fcTermsRow}>
-              <Text style={styles.fcTermsText}>{t('login.agreeTerms')}</Text>
-              <TouchableOpacity
+            {/* One Text, so a long translation wraps as a sentence. */}
+            <Text style={[styles.fcTermsRow, styles.fcTermsText]}>
+              {t('login.agreeTerms').trim()}{' '}
+              <Text
+                style={styles.fcTermsLink}
                 onPress={() => {
                   captureEvent('legal_link_opened', { link: 'terms', screen: 'login_free_call' });
                   openExternalUrl(LEGAL_LINKS.termsOfUse);
                 }}>
-                <Text style={styles.fcTermsLink}>{t('settings.termsOfUse')}</Text>
-              </TouchableOpacity>
-              <Text style={styles.fcTermsText}>{t('login.and')}</Text>
-              <TouchableOpacity
+                {t('settings.termsOfUse')}
+              </Text>
+              {' '}{t('login.and').trim()}{' '}
+              <Text
+                style={styles.fcTermsLink}
                 onPress={() => {
                   captureEvent('legal_link_opened', { link: 'privacy', screen: 'login_free_call' });
                   openExternalUrl(LEGAL_LINKS.privacyPolicy);
                 }}>
-                <Text style={styles.fcTermsLink}>{t('settings.privacyPolicy')}</Text>
-              </TouchableOpacity>
-            </View>
+                {t('settings.privacyPolicy')}
+              </Text>
+            </Text>
           </View>
 
         </View>
@@ -679,28 +682,26 @@ const Login = ({navigation, route}) => {
 
           {/* Both links were TouchableOpacity with no onPress — they rendered as
               links and did nothing on tap. */}
-          <View style={styles.termsView}>
-            <Text style={styles.termsText}>
-              {t('login.agreeShort')}
-            </Text>
-            <TouchableOpacity
-              style={styles.termsLink}
+          <Text style={[styles.termsView, styles.termsText]}>
+            {t('login.agreeShort').trim()}{' '}
+            <Text
+              style={styles.linktext}
               onPress={() => {
                 captureEvent('legal_link_opened', { link: 'terms', screen: 'login' });
                 openExternalUrl(LEGAL_LINKS.termsOfUse);
               }}>
-              <Text style={styles.linktext}>{t('login.termsShort')}</Text>
-            </TouchableOpacity>
-            <Text style={styles.termsText}>{t('login.and')}</Text>
-            <TouchableOpacity
-              style={styles.termsLink}
+              {t('login.termsShort')}
+            </Text>
+            {' '}{t('login.and').trim()}{' '}
+            <Text
+              style={styles.linktext}
               onPress={() => {
                 captureEvent('legal_link_opened', { link: 'privacy', screen: 'login' });
                 openExternalUrl(LEGAL_LINKS.privacyPolicy);
               }}>
-              <Text style={styles.linktext}>{t('login.privacyShort')}</Text>
-            </TouchableOpacity>
-          </View>
+              {t('login.privacyShort')}
+            </Text>
+          </Text>
 
           {/* No separate Register link: this screen signs up a new number itself. The
               empty footer that used to sit here is gone: it carried `marginTop: 'auto'`,
@@ -951,9 +952,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   fcTermsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    textAlign: 'center',
+    lineHeight: moderateScale(13),
     marginTop: verticalScale(9),
   },
   // The quietest line on the screen, deliberately. Kept at 0.72 / full cream rather
@@ -1240,9 +1240,8 @@ const styles = StyleSheet.create({
   },
   termsView: {
     flexShrink: 0,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    textAlign: 'center',
+    lineHeight: moderateScale(14),
     marginBottom: verticalScale(14),
   },
   // Sized to keep the whole sentence on ONE line: at 12 it wrapped, and the second

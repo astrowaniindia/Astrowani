@@ -852,8 +852,9 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.AstroMaroon,
     borderRadius: moderateScale(22),
     paddingVertical: verticalScale(11),
+    paddingHorizontal: scale(8),
   },
-  primaryActionText: { color: '#fff', fontSize: moderateScale(12.5), fontWeight: '700' },
+  primaryActionText: { color: '#fff', fontSize: moderateScale(12.5), fontWeight: '700', flexShrink: 1, textAlign: 'center' },
   secondaryAction: {
     flex: 1,
     flexDirection: 'row',
@@ -865,8 +866,9 @@ const styles = StyleSheet.create({
     borderColor: '#EBD6BA',
     borderRadius: moderateScale(22),
     paddingVertical: verticalScale(11),
+    paddingHorizontal: scale(8),
   },
-  secondaryActionText: { color: COLORS.AstroMaroon, fontSize: moderateScale(12.5), fontWeight: '700' },
+  secondaryActionText: { color: COLORS.AstroMaroon, fontSize: moderateScale(12.5), fontWeight: '700', flexShrink: 1, textAlign: 'center' },
 
   emptyCard: { alignItems: 'center', backgroundColor: '#fff', borderRadius: moderateScale(16), padding: scale(22), ...CARD_SHADOW },
   emptyTitle: { fontSize: moderateScale(15), fontWeight: '700', color: '#2B6B3A', marginTop: verticalScale(8) },

@@ -290,12 +290,14 @@ const styles = StyleSheet.create({
   btn: {
     flex: 1, paddingVertical: verticalScale(12), borderRadius: moderateScale(11),
     alignItems: 'center', justifyContent: 'center',
+    paddingHorizontal: scale(8),
+    minHeight: verticalScale(44),
   },
   cancelBtn: { backgroundColor: '#f1e8e3', marginRight: scale(8) },
   submitBtn: { backgroundColor: COLORS.AstroMaroon },
   btnDisabled: { opacity: 0.5 },
-  cancelText: { color: '#6b5a50', fontFamily: 'Lato-Bold', fontWeight: 'bold', fontSize: moderateScale(14) },
-  submitText: { color: '#fff', fontFamily: 'Lato-Bold', fontWeight: 'bold', fontSize: moderateScale(14) },
+  cancelText: { color: '#6b5a50', fontFamily: 'Lato-Bold', fontWeight: 'bold', fontSize: moderateScale(14), textAlign: 'center' },
+  submitText: { color: '#fff', fontFamily: 'Lato-Bold', fontWeight: 'bold', fontSize: moderateScale(14), textAlign: 'center' },
   justBlock: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     marginTop: verticalScale(12), paddingVertical: verticalScale(6), flexShrink: 0,

@@ -154,6 +154,9 @@ export function StatusPopupHost() {
   const v = VARIANTS[state.variant] || VARIANTS.info;
   const isConfirm = !!state.onConfirm;
   const isThreeButton = isConfirm && !!state.onExtra;
+  const stacked =
+    isConfirm &&
+    Math.max(String(state.confirmText || '').length, String(state.cancelText || '').length) > 12;
 
   const close = () => {
     const { onClose } = state;
@@ -209,13 +212,25 @@ export function StatusPopupHost() {
                 <Text style={styles.ghostButtonText}>{state.cancelText}</Text>
               </TouchableOpacity>
             </View>
+          ) : isConfirm && stacked ? (
+            // Side by side only while both labels are short. A long label (in any
+            // language) wraps inside half a card and the pair goes lopsided, so then
+            // they stack: the main action on top, full width.
+            <View style={styles.stackedButtons}>
+              <TouchableOpacity style={styles.button} activeOpacity={0.85} onPress={handleConfirm}>
+                <Text style={styles.buttonText}>{state.confirmText}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.button, styles.cancelButtonStacked]} activeOpacity={0.85} onPress={handleCancel}>
+                <Text style={[styles.buttonText, styles.cancelButtonText]}>{state.cancelText}</Text>
+              </TouchableOpacity>
+            </View>
           ) : isConfirm ? (
             <View style={styles.buttonRow}>
               <TouchableOpacity style={[styles.button, styles.cancelButton]} activeOpacity={0.85} onPress={handleCancel}>
-                <Text style={[styles.buttonText, styles.cancelButtonText]}>{state.cancelText}</Text>
+                <Text style={[styles.buttonText, styles.cancelButtonText]} numberOfLines={1} adjustsFontSizeToFit>{state.cancelText}</Text>
               </TouchableOpacity>
               <TouchableOpacity style={[styles.button, styles.confirmButton]} activeOpacity={0.85} onPress={handleConfirm}>
-                <Text style={styles.buttonText}>{state.confirmText}</Text>
+                <Text style={styles.buttonText} numberOfLines={1} adjustsFontSizeToFit>{state.confirmText}</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -283,14 +298,18 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.AstroMaroon,
     borderRadius: moderateScale(25),
     paddingVertical: verticalScale(11),
+    paddingHorizontal: scale(14),
+    minHeight: verticalScale(44),
     width: '100%',
     alignItems: 'center',
+    justifyContent: 'center',
   },
   buttonText: {
     color: '#fff',
     fontWeight: 'bold',
     fontSize: moderateScale(15),
     fontFamily: 'Lato-Bold',
+    textAlign: 'center',
   },
   buttonRow: {
     flexDirection: 'row',
@@ -310,6 +329,10 @@ const styles = StyleSheet.create({
   },
   stackedButtons: {
     width: '100%',
+  },
+  cancelButtonStacked: {
+    marginTop: verticalScale(10),
+    backgroundColor: '#f1f1f1',
   },
   extraButton: {
     marginTop: verticalScale(12),

@@ -58,9 +58,9 @@ const styles = StyleSheet.create({
   callerName: { fontSize: 24, fontWeight: 'bold', color: '#FFD700', marginBottom: 5 },
   message: { fontSize: 16, color: '#bbb', textAlign: 'center', marginBottom: 30 },
   actions: { flexDirection: 'row', justifyContent: 'space-between', width: '100%' },
-  acceptButton: { backgroundColor: '#4CAF50', paddingVertical: 12, borderRadius: 30, width: '45%', alignItems: 'center', flexDirection: 'row', justifyContent: 'center', shadowColor: '#4CAF50', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 5 },
-  cancelButton: { backgroundColor: '#F44336', paddingVertical: 12, borderRadius: 30, width: '45%', alignItems: 'center', flexDirection: 'row', justifyContent: 'center', shadowColor: '#F44336', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 5 },
-  buttonText: { color: 'white', fontWeight: 'bold', fontSize: 16, marginLeft: 8 },
+  acceptButton: { backgroundColor: '#4CAF50', paddingVertical: 12, borderRadius: 30, width: '45%', alignItems: 'center', flexDirection: 'row', justifyContent: 'center', shadowColor: '#4CAF50', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 5, paddingHorizontal: 10 },
+  cancelButton: { backgroundColor: '#F44336', paddingVertical: 12, borderRadius: 30, width: '45%', alignItems: 'center', flexDirection: 'row', justifyContent: 'center', shadowColor: '#F44336', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 5, paddingHorizontal: 10 },
+  buttonText: { color: 'white', fontWeight: 'bold', fontSize: 16, marginLeft: 8, flexShrink: 1, textAlign: 'center' },
 });
 
 export default NotificationPopup;

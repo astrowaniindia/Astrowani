@@ -565,10 +565,10 @@ const styles = StyleSheet.create({
     backgroundColor: ASTRO.parchmentDeep,
   },
   sunRow: {flexDirection: 'row', alignItems: 'center'},
-  sunEnd: {alignItems: 'center', width: scale(64)},
+  sunEnd: {alignItems: 'center', minWidth: scale(64), maxWidth: scale(100)},
   sunLabel: {
     fontSize: moderateScale(9), fontFamily: 'Lato-Bold', color: ASTRO.muted,
-    textTransform: 'uppercase', letterSpacing: 0.3, marginTop: 2,
+    textTransform: 'uppercase', letterSpacing: 0.3, marginTop: 2, textAlign: 'center',
   },
   sunTime: {fontSize: moderateScale(11), fontFamily: 'Lato-Bold', color: ASTRO.ink},
   sunTrackWrap: {flex: 1, paddingHorizontal: scale(6)},
