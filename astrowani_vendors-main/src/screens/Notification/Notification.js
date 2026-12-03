@@ -6,19 +6,19 @@ import { fetchNotificationList } from '../../api/NotificationsApi';
 import Instance from '../../api/ApiCall';
 import { COLORS } from '../../Theme/Colors';
 import useNotificationBadgeSync from '../../utils/useNotificationBadgeSync';
-import { LanguageContext } from '../../context/LanguageContext';
+import { LanguageContext, translate } from '../../context/LanguageContext';
 import { navigationRef } from '../../utils/navigationRef';
 import { trackNotification, resolveDeepLink } from '../../utils/notificationDevice';
 
 function timeAgo(dateStr) {
   const diffMs = Date.now() - new Date(dateStr).getTime();
   const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return 'Just now';
-  if (mins < 60) return `${mins} min ago`;
+  if (mins < 1) return translate('ago.justNow');
+  if (mins < 60) return translate('ago.mins', { n: mins });
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+  if (hours < 24) return translate(hours > 1 ? 'ago.hours' : 'ago.hour', { n: hours });
   const days = Math.floor(hours / 24);
-  return `${days} day${days > 1 ? 's' : ''} ago`;
+  return translate(days > 1 ? 'ago.days' : 'ago.day', { n: days });
 }
 
 export default function Notification() {

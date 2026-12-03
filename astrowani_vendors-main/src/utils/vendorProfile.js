@@ -6,6 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert } from 'react-native';
 import Instance from '../api/ApiCall';
+import { translate } from '../context/LanguageContext';
 
 const s = (v) => (v == null ? '' : String(v)).trim();
 
@@ -49,11 +50,11 @@ export const ensureVendorProfileComplete = async (navigation) => {
   const row = await fetchAstrologerRow();
   if (isVendorProfileComplete(row)) return true;
   Alert.alert(
-    'Complete Your Profile',
-    'Please complete your profile — photo, experience, languages and at least one service charge — so customers can find you. Your profile stays hidden until then.',
+    translate('vprofile.completeTitle'),
+    translate('vprofile.completeBody'),
     [
-      { text: 'Later', style: 'cancel' },
-      { text: 'Complete Now', onPress: () => { try { navigation.navigate('EditProfile'); } catch (_) {} } },
+      { text: translate('prompt.later'), style: 'cancel' },
+      { text: translate('vprofile.completeNow'), onPress: () => { try { navigation.navigate('EditProfile'); } catch (_) {} } },
     ],
   );
   return false;

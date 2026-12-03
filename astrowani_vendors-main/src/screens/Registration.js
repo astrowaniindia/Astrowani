@@ -198,8 +198,8 @@ const Registration = ({ navigation }) => {
         });
       } else if (data?.code === 'ACCOUNT_EXISTS') {
         Alert.alert(
-          'Account Already Exists',
-          'An account already exists for this number. Please log in instead.'
+          t('signup.existsTitle'),
+          t('signup.existsBody')
         );
         navigation.navigate('Login');
       } else {
@@ -211,8 +211,8 @@ const Registration = ({ navigation }) => {
         // out of the user's face.
         console.error('Registration error:', error?.response?.status, data || error.message);
         Alert.alert(
-          'Registration Failed',
-          data?.message || 'Something went wrong. Please try again.',
+          t('signup.failedTitle'),
+          data?.message || t('signup.failedBody'),
         );
       }
     } finally {

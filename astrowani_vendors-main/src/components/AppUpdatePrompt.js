@@ -126,7 +126,7 @@ export function AppUpdatePromptHost() {
 
   if (!visible || !info) return null;
 
-  const copy = localizedCopy(override || info, language, FALLBACK_TITLE, FALLBACK_MESSAGE);
+  const copy = localizedCopy(override || info, language, t('update.fallbackTitle'), t('update.fallbackMessage'));
 
   const body = (
     <View style={styles.overlay}>
@@ -161,7 +161,7 @@ export function AppUpdatePromptHost() {
               color="#fff"
               style={{ marginRight: scale(8) }}
             />
-            <Text style={styles.buttonText}>{opening ? 'Opening Play Store…' : 'Update now'}</Text>
+            <Text style={styles.buttonText}>{opening ? t('update.opening') : t('update.now')}</Text>
           </TouchableOpacity>
 
           {!forced && (

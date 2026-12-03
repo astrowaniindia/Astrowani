@@ -54,8 +54,8 @@ export default function Profile({ navigation }) {
           userId: {
             firstName: astroData.first_name || '',
             lastName: astroData.last_name || '',
-            gender: astroData.gender || 'Not specified',
-            phoneNumber: astroData.phone_number || astroData.mobile || 'Not specified',
+            gender: astroData.gender || t('profile.notSpecified'),
+            phoneNumber: astroData.phone_number || astroData.mobile || t('profile.notSpecified'),
           }
         });
       } else {
@@ -130,8 +130,8 @@ export default function Profile({ navigation }) {
               <Icon name="account-circle" size={100} color={COLORS.AstroMaroon} />
             )}
           </View>
-          <Text style={styles.profileName}>{data?.name || 'Name not available'}</Text>
-          <Text style={styles.profileEmail}>{data?.email || 'Email not available'}</Text>
+          <Text style={styles.profileName}>{data?.name || t('profile.noName')}</Text>
+          <Text style={styles.profileEmail}>{data?.email || t('profile.noEmail')}</Text>
           
           <View style={styles.headerActions}>
             <TouchableOpacity style={styles.editButton} onPress={() => navigation.navigate('EditProfile')}>

@@ -367,8 +367,8 @@ const EnxScreenVideo: React.FC<Props> = ({route, navigation}) => {
             // and RECORD_AUDIO/CAMERA already granted — Android rejects starting this
             // type of service from the background.
             startCallForegroundService(
-              'Call in progress',
-              callerName ? `On a call with ${callerName}` : 'Tap to return to your call',
+              t('call.inProgress'),
+              callerName ? t('call.onCallWith', {name: callerName}) : t('call.tapToReturn'),
               'video',
             );
             stopRipple();

@@ -22,10 +22,10 @@ const STATUS_COLORS = {
 // Same icon language as SessionHistory.js so a vendor sees the same call-type visuals in
 // both places — a "Chat with Ansh Sharma" row here should look like the chat tab there.
 const CALL_TYPE_ICONS = {
-  chat: { name: 'chatbubble', color: '#5C6BC0', label: 'Chat' },
-  audio: { name: 'call', color: '#2E7D32', label: 'Call' },
-  voice: { name: 'call', color: '#2E7D32', label: 'Call' },
-  video: { name: 'videocam', color: '#6A1B9A', label: 'Video call' },
+  chat: { name: 'chatbubble', color: '#5C6BC0', labelKey: 'report.typeChat' },
+  audio: { name: 'call', color: '#2E7D32', labelKey: 'report.typeCall' },
+  voice: { name: 'call', color: '#2E7D32', labelKey: 'report.typeCall' },
+  video: { name: 'videocam', color: '#6A1B9A', labelKey: 'report.typeVideo' },
 };
 
 // Exact date AND time — the vague date-only stamp this replaced was the #1 complaint
@@ -123,11 +123,11 @@ export default function Wallet() {
   const openWithdrawModal = () => {
     if (!hasPayoutDetails) {
       Alert.alert(
-        'Payout Details Required',
-        'Please add your bank account or UPI ID in Edit Profile before requesting a withdrawal.',
+        t('report.payoutTitle'),
+        t('report.payoutBody'),
         [
-          { text: 'Cancel', style: 'cancel' },
-          { text: 'Go to Edit Profile', onPress: () => navigation.navigate('EditProfile') },
+          { text: t('common.cancel'), style: 'cancel' },
+          { text: t('report.goEditProfile'), onPress: () => navigation.navigate('EditProfile') },
         ]
       );
       return;
@@ -219,7 +219,9 @@ export default function Wallet() {
     // raw description only when there's truly no customer to attribute it to (withdrawals,
     // refunds, admin corrections).
     const title = item.customerName
-      ? (typeIcon ? `${typeIcon.label} with ${item.customerName}` : `${item.description} from ${item.customerName}`)
+      ? (typeIcon
+        ? t('report.rowWith', { type: t(typeIcon.labelKey), name: item.customerName })
+        : t('report.rowFrom', { what: item.description, name: item.customerName }))
       : item.description;
     const icon = typeIcon || (item.isCredit
       ? { name: 'add-circle', color: '#2E7D32' }

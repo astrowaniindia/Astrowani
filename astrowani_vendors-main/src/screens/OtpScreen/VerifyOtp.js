@@ -75,7 +75,7 @@ const VerifyOtp = ({navigation, route}) => {
   // account's phone_number instead of trusting the client-submitted registrationData.
   const finishRegistration = async (preRegToken) => {
     if (!registrationData) {
-      Alert.alert(t('login.error'), 'Missing registration details. Please fill the form again.');
+      Alert.alert(t('login.error'), t('signup.missingDetails'));
       navigation.navigate('Registration');
       return;
     }

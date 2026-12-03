@@ -171,7 +171,9 @@ const MyCustomers = () => {
           <View style={styles.recommendSheet}>
             <View style={styles.recommendHeader}>
               <Text style={styles.recommendTitle} numberOfLines={1}>
-                {recommendSentFor ? 'Recommended' : `Recommend to ${recommendTarget?.name || 'customer'}`}
+                {recommendSentFor
+                  ? t('customers.recommended')
+                  : t('customers.recommendTo', { name: recommendTarget?.name || t('customers.aCustomer') })}
               </Text>
               <TouchableOpacity onPress={() => setRecommendTarget(null)} hitSlop={10}>
                 <Icon name="close" size={22} color="#7A6B64" />
@@ -183,13 +185,13 @@ const MyCustomers = () => {
                 <Icon name="checkmark-circle" size={moderateScale(44)} color="#1D6B4E" />
                 <Text style={styles.recommendDoneTitle}>{recommendSentFor.title}</Text>
                 <Text style={styles.recommendDoneBody}>
-                  {recommendTarget?.name || 'The customer'} will see this marked as recommended by you.
+                  {t('customers.recommendSeen', { name: recommendTarget?.name || t('customers.theCustomer') })}{' '}
                   {recommendSentFor.percent > 0
-                    ? ` If they buy it within ${recommendSentFor.days} days you earn ${recommendSentFor.percent}% — paid once it's delivered.`
-                    : ' Commission is currently switched off for this category.'}
+                    ? t('customers.recommendCommission', { days: recommendSentFor.days, percent: recommendSentFor.percent })
+                    : t('customers.recommendNoCommission')}
                 </Text>
                 <TouchableOpacity style={styles.recommendDoneBtn} onPress={() => setRecommendTarget(null)}>
-                  <Text style={styles.recommendDoneBtnTxt}>Done</Text>
+                  <Text style={styles.recommendDoneBtnTxt}>{t('common.done')}</Text>
                 </TouchableOpacity>
               </View>
             ) : remedyLoading ? (

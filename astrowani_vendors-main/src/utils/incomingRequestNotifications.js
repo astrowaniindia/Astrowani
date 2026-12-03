@@ -5,6 +5,7 @@
 import { Platform } from 'react-native';
 import notifee, { AndroidImportance, AndroidVisibility, AndroidCategory, AndroidStyle } from '@notifee/react-native';
 import { startRinging, stopRinging } from './incomingRingtone';
+import { translate } from '../context/LanguageContext';
 
 const IS_IOS = Platform.OS === 'ios';
 
@@ -62,11 +63,11 @@ function ensureIosCategories() {
           actions: [
             // destructive => rendered in red, and does NOT open the app, which is what a
             // decline should do.
-            { id: 'reject', title: 'Reject', destructive: true },
+            { id: 'reject', title: translate('common.reject'), destructive: true },
             // foreground: true brings the app up, mirroring the Android action's
             // `launchActivity: 'default'`. Accept has to open the app — it navigates
             // straight into the consultation.
-            { id: 'accept', title: 'Accept', foreground: true },
+            { id: 'accept', title: translate('common.accept'), foreground: true },
           ],
         },
       ])
@@ -258,8 +259,8 @@ export async function displayIncomingRequestNotification(payload, { foreground =
       largeIcon: 'ic_launcher',
       pressAction: { id: 'default', launchActivity: 'default' },
       actions: [
-        { title: 'Reject', pressAction: { id: 'reject' } },
-        { title: 'Accept', pressAction: { id: 'accept', launchActivity: 'default' } },
+        { title: translate('common.reject'), pressAction: { id: 'reject' } },
+        { title: translate('common.accept'), pressAction: { id: 'accept', launchActivity: 'default' } },
       ],
     },
   });

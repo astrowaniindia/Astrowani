@@ -120,10 +120,7 @@ const RemedyReferrals = () => {
           <View style={styles.empty}>
             <Icon name="sparkles-outline" size={moderateScale(46)} color="rgba(89,42,25,0.25)" />
             <Text style={styles.emptyTitle}>{t('referrals.empty')}</Text>
-            <Text style={styles.emptyBody}>
-              Open “My Customers”, pick someone you’ve consulted, and tap “Recommend a remedy”.
-              If they buy it, your commission appears here.
-            </Text>
+            <Text style={styles.emptyBody}>{t('referrals.emptyBody')}</Text>
           </View>
         }
       />

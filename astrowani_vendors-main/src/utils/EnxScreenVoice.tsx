@@ -339,8 +339,8 @@ const EnxScreenVoice: React.FC<Props> = ({route, navigation}) => {
             // screen is guaranteed foregrounded and RECORD_AUDIO already granted —
             // Android rejects starting this type of service from the background.
             startCallForegroundService(
-              'Call in progress',
-              callerName ? `On a call with ${callerName}` : 'Tap to return to your call',
+              t('call.inProgress'),
+              callerName ? t('call.onCallWith', {name: callerName}) : t('call.tapToReturn'),
             );
             stopRipple();
             startCallTimer();
@@ -555,9 +555,9 @@ const EnxScreenVoice: React.FC<Props> = ({route, navigation}) => {
       <View style={[StyleSheet.absoluteFillObject, styles.bgOverlay]} />
 
       <View style={styles.header}>
-        <Text style={styles.headerLabel}>{freeCall ? 'Free intro call' : t('call.audioCall')}</Text>
+        <Text style={styles.headerLabel}>{freeCall ? t('call.freeIntro') : t('call.audioCall')}</Text>
         {freeCall
-          ? <Text style={styles.rateLabel}>Free</Text>
+          ? <Text style={styles.rateLabel}>{t('common.free')}</Text>
           : perMinuteCharge > 0 && <Text style={styles.rateLabel}>{t('call.customerRate', {amount: perMinuteCharge})}</Text>}
       </View>
 

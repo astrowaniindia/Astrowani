@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useContext } from 'react';
 import {
   Modal,
   View,
@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { COLORS } from '../Theme/Colors';
+import { LanguageContext } from '../context/LanguageContext';
 import { checkOverlayPermission, requestOverlayPermission } from '../utils/ringingForegroundService';
 import { scale, verticalScale, moderateScale } from '../utils/Scaling';
 
@@ -26,6 +27,9 @@ import { scale, verticalScale, moderateScale } from '../utils/Scaling';
  * and dismisses the popup if granted.
  */
 export default function OverlayPermissionModal({ visibleOverride, onPermissionGranted }) {
+  const { t } = useContext(LanguageContext);
+  // The setting name is drawn bold inside the sentence; word order differs by language.
+  const subtitleParts = t('overlay.subtitle').split('{{setting}}');
   const [visible, setVisible] = useState(false);
   const [dismissedSession, setDismissedSession] = useState(false);
   const scaleAnim = React.useRef(new Animated.Value(0.9)).current;
@@ -101,24 +105,26 @@ export default function OverlayPermissionModal({ visibleOverride, onPermissionGr
           </View>
 
           {/* Title & Description */}
-          <Text style={styles.title}>Enable Call Alerts</Text>
+          <Text style={styles.title}>{t('overlay.title')}</Text>
           <Text style={styles.subtitle}>
-            To receive incoming consultation calls and chat requests while using other apps or when your screen is locked, please allow <Text style={styles.boldText}>"Display over other apps"</Text>.
+            {subtitleParts[0]}
+            <Text style={styles.boldText}>{t('overlay.setting')}</Text>
+            {subtitleParts[1]}
           </Text>
 
           {/* Feature Highlight List */}
           <View style={styles.featureBox}>
             <View style={styles.featureRow}>
               <MaterialIcons name="check-circle" size={moderateScale(18)} color="#27AE60" style={styles.featureIcon} />
-              <Text style={styles.featureText}>Persistent banner on incoming calls</Text>
+              <Text style={styles.featureText}>{t('overlay.f1')}</Text>
             </View>
             <View style={styles.featureRow}>
               <MaterialIcons name="check-circle" size={moderateScale(18)} color="#27AE60" style={styles.featureIcon} />
-              <Text style={styles.featureText}>Instant 1-tap Accept / Reject buttons</Text>
+              <Text style={styles.featureText}>{t('overlay.f2')}</Text>
             </View>
             <View style={styles.featureRow}>
               <MaterialIcons name="check-circle" size={moderateScale(18)} color="#27AE60" style={styles.featureIcon} />
-              <Text style={styles.featureText}>Never miss a paid client consultation</Text>
+              <Text style={styles.featureText}>{t('overlay.f3')}</Text>
             </View>
           </View>
 
@@ -128,7 +134,7 @@ export default function OverlayPermissionModal({ visibleOverride, onPermissionGr
             style={styles.primaryButton}
             onPress={handleAllow}
           >
-            <Text style={styles.primaryButtonText}>Allow in Settings</Text>
+            <Text style={styles.primaryButtonText}>{t('overlay.allow')}</Text>
             <MaterialIcons name="arrow-forward" size={moderateScale(18)} color="#FFFFFF" />
           </TouchableOpacity>
 
@@ -137,7 +143,7 @@ export default function OverlayPermissionModal({ visibleOverride, onPermissionGr
             style={styles.secondaryButton}
             onPress={handleDismiss}
           >
-            <Text style={styles.secondaryButtonText}>Not Now</Text>
+            <Text style={styles.secondaryButtonText}>{t('overlay.notNow')}</Text>
           </TouchableOpacity>
         </Animated.View>
       </View>
