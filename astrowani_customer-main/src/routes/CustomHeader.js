@@ -19,6 +19,7 @@ import useNotificationBadgeSync from '../hooks/useNotificationBadgeSync';
 import useWalletBalance, { refreshWalletBalance } from '../hooks/useWalletBalance';
 
 import { LanguageContext, shortLabelFor } from '../context/LanguageContext';
+import { navTitle } from '../utils/navTitle';
 import LanguagePickerModal from '../components/LanguagePickerModal';
 import CartButton from '../components/shop/CartButton';
 import { captureEvent } from '../utils/Analytics';
@@ -116,7 +117,7 @@ const CustomHeader = ({title, showLanguage, showCart}) => {
           }}>
             <Ionicons name={isDrawerDetour ? 'arrow-back' : 'menu'} color="white" size={28} />
           </TouchableOpacity>
-          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.title}>{navTitle(title, t)}</Text>
         </View>
         {(showLanguage || showCart) && (
           <View style={showLanguage ? styles.notificationView : styles.rightSlot}>

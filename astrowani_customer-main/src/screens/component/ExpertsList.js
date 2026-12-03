@@ -38,7 +38,7 @@ import { ensureProfileComplete } from '../../utils/profileGate';
 import { formatBusyLabel } from '../../utils/busyLabel';
 import { requestNotifyMe } from '../../utils/notifyMe';
 import { LanguageContext } from '../../context/LanguageContext';
-import { specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
+import { experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import { REQUEST_RING_TIMEOUT_MS } from '../../utils/requestTimeouts';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
@@ -336,7 +336,7 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
         onPress={() => (config.enabled ? handlers[kind](item) : showUnavailable(item, config.key))}
       >
         <MaterialIcons name={config.enabled ? config.icon : config.offIcon} size={moderateScale(16)} color="#fff" />
-        <Text style={styles.actionBtnText}>{config.enabled ? config.label : t('profile.off')}</Text>
+        <Text style={styles.actionBtnText} numberOfLines={2}>{config.enabled ? config.label : t('profile.off')}</Text>
       </TouchableOpacity>
     );
   };
@@ -371,7 +371,7 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
               <MaterialIcons name="language" size={moderateScale(11)} color={COLORS.AstroMaroon} /> {languages}
             </Text>
             <Text style={styles.meta}>
-              <MaterialIcons name="work-outline" size={moderateScale(11)} color={COLORS.AstroMaroon} /> {t('common.exp')}: {item.experience ?? '0'} {t('common.yrs')}
+              <MaterialIcons name="work-outline" size={moderateScale(11)} color={COLORS.AstroMaroon} /> {experienceLabel(item.experience, language, t)}
             </Text>
             <Text style={styles.offer}>{item.pricing ? `₹${item.pricing}/min` : t('common.free')}</Text>
           </View>
@@ -384,7 +384,7 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
                 onPress={() => showUnreachable(item, unreachableState(item))}
               >
                 <MaterialIcons name={unreachableIcon(unreachableState(item))} size={moderateScale(16)} color="#fff" />
-                <Text style={styles.actionBtnText}>{t(unreachableLabelKey(unreachableState(item)))}</Text>
+                <Text style={styles.actionBtnText} numberOfLines={2}>{t(unreachableLabelKey(unreachableState(item)))}</Text>
               </TouchableOpacity>
             ) : item.isBusy === true && item.busyReason === 'live' ? (
               <TouchableOpacity
@@ -400,7 +400,7 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
                 }}
               >
                 <MaterialIcons name="live-tv" size={moderateScale(16)} color="#fff" />
-                <Text style={styles.actionBtnText}>{t('expertsList.liveNow')}</Text>
+                <Text style={styles.actionBtnText} numberOfLines={2}>{t('expertsList.liveNow')}</Text>
               </TouchableOpacity>
             ) : item.isBusy === true ? (
               <TouchableOpacity
@@ -415,7 +415,7 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
                 }}
               >
                 <MaterialIcons name="schedule" size={moderateScale(16)} color="#fff" />
-                <Text style={styles.actionBtnText}>
+                <Text style={styles.actionBtnText} numberOfLines={2}>
                   {formatBusyLabel(item.busySince ? Math.max(0, Math.floor((Date.now() - new Date(item.busySince).getTime()) / 1000)) : 0)}
                 </Text>
               </TouchableOpacity>
@@ -504,14 +504,15 @@ const styles = StyleSheet.create({
   specialization: { fontSize: moderateScale(12.5), color: COLORS.ARSENIC, fontFamily: 'Lato-Regular', marginBottom: verticalScale(3) },
   meta: { fontSize: moderateScale(11.5), fontFamily: 'Lato-Regular', color: '#666', marginBottom: verticalScale(2) },
   offer: { fontSize: moderateScale(13), color: COLORS.green, fontFamily: 'Lato-Bold', fontWeight: 'bold', marginTop: verticalScale(3) },
-  actionsCol: { justifyContent: 'center', marginLeft: scale(4) },
+  actionsCol: { justifyContent: 'center', marginLeft: scale(6), maxWidth: '36%', flexShrink: 0 },
   actionBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    borderRadius: moderateScale(20), paddingHorizontal: scale(12), paddingVertical: verticalScale(7),
+    borderRadius: moderateScale(20), paddingHorizontal: scale(9), paddingVertical: verticalScale(7),
     marginVertical: verticalScale(3), minWidth: scale(86),
   },
-  actionBtnText: { color: '#fff', fontFamily: 'Lato-Bold', fontSize: moderateScale(12.5), fontWeight: 'bold', marginLeft: scale(4) },
-  offlineBtn: { backgroundColor: '#C0392B', minWidth: scale(86) },
+  actionBtnText: { color: '#fff', fontFamily: 'Lato-Bold', fontSize: moderateScale(12.5), fontWeight: 'bold', marginLeft: scale(4), flexShrink: 1, textAlign: 'center' },
+  // Icon above the label: 'offline' / 'unavailable' run long in some languages.
+  offlineBtn: { backgroundColor: '#C0392B', minWidth: scale(86), flexDirection: 'column' },
   busyBtn: { backgroundColor: '#E67E22', minWidth: scale(86) },
   liveBtn: { backgroundColor: '#C0392B', minWidth: scale(86) },
   emptyBox: { alignItems: 'center', marginTop: verticalScale(60) },

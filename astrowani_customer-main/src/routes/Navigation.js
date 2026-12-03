@@ -21,6 +21,7 @@ import CustomHeader from './CustomHeader';
 import HeaderBackButton, { HeaderIconButton } from './HeaderBackButton';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LanguageContext } from '../context/LanguageContext';
+import { navTitle } from '../utils/navTitle';
 import Chat from '../screens/chat/Chat';
 import CustomDrawerContent from './CustomDrawerContent'; // Your custom drawer content
 import ErrorBoundary from '../components/ErrorBoundary';
@@ -126,6 +127,7 @@ const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 
 export default function Navigation({ initialRoute, initialParams, onReady }) {
+  const { t } = React.useContext(LanguageContext);
   useEffect(() => {
     applySessionReplaySetting();
     loadAnalyticsEnvironment();
@@ -262,23 +264,23 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
         <Stack.Screen options={{ headerShown: false }} name="CompleteBirthDetails" component={CompleteBirthDetails} />
 
         <Stack.Screen options={{ headerShown: false, contentStyle: { backgroundColor: COLORS.AstroMaroon } }} name="VerifyOtp" component={VerifyOtp} />
-        <Stack.Screen options={{ title: 'Verify Phone', headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, }} name="OtpScreen" component={OtpScreen} />
-        <Stack.Screen options={{ title: 'Verify Email', headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, }} name="EmailOtpScreen" component={EmailOtpScreen} />
+        <Stack.Screen options={{ title: navTitle('Verify Phone', t), headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, }} name="OtpScreen" component={OtpScreen} />
+        <Stack.Screen options={{ title: navTitle('Verify Email', t), headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, }} name="EmailOtpScreen" component={EmailOtpScreen} />
         <Stack.Screen options={{ headerShown: false }} name="DrawerNavigator" component={DrawerNavigator} />
 
-        <Stack.Screen name="UserProfileScreen" component={UserProfileScreen} options={{ title: 'Profile', headerBackTitleVisible: false, headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, }} />
-        <Stack.Screen name="NotificationSettings" component={NotificationSettings} options={({ navigation }) => ({ title: 'Notifications', headerStyle: { backgroundColor: COLORS.AstroMaroon }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18) }, headerBackVisible: false, headerLeft: () => <HeaderBackButton navigation={navigation} /> })} />
-        <Stack.Screen name="BlockedAstrologers" component={BlockedAstrologersScreen} options={({ navigation }) => ({ title: 'Blocked astrologers', headerStyle: { backgroundColor: COLORS.AstroMaroon }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18) }, headerBackVisible: false, headerLeft: () => <HeaderBackButton navigation={navigation} /> })} />
+        <Stack.Screen name="UserProfileScreen" component={UserProfileScreen} options={{ title: navTitle('Profile', t), headerBackTitleVisible: false, headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, }} />
+        <Stack.Screen name="NotificationSettings" component={NotificationSettings} options={({ navigation }) => ({ title: navTitle('Notifications', t), headerStyle: { backgroundColor: COLORS.AstroMaroon }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18) }, headerBackVisible: false, headerLeft: () => <HeaderBackButton navigation={navigation} /> })} />
+        <Stack.Screen name="BlockedAstrologers" component={BlockedAstrologersScreen} options={({ navigation }) => ({ title: navTitle('Blocked astrologers', t), headerStyle: { backgroundColor: COLORS.AstroMaroon }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18) }, headerBackVisible: false, headerLeft: () => <HeaderBackButton navigation={navigation} /> })} />
 
         <Stack.Screen name="AstrologerInfo" component={AstrologerInfo} options={({ route, navigation }) => ({ title: route.params?.person.name, headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, headerBackVisible: false, headerLeft: () => <HeaderBackButton navigation={navigation} />, tabBarStyle: { display: 'none' }, })} />
-        <Stack.Screen name="AddReview" component={AddReview} options={{ title: 'Add Review', headerStyle: { backgroundColor: COLORS.AstroMaroon }, headerTintColor: '#fff' }} />
-        <Stack.Screen name="Kundali Details" component={KundaliDetails} options={({ route }) => ({ title: 'Kundali Details', headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, tabBarStyle: { display: 'none' }, })} />
-        <Stack.Screen name="KundaliMatchScreen" component={KundaliMatchScreen} options={({ route }) => ({ title: 'Match Kundali', headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, tabBarStyle: { display: 'none' }, })} />
+        <Stack.Screen name="AddReview" component={AddReview} options={{ title: navTitle('Add Review', t), headerStyle: { backgroundColor: COLORS.AstroMaroon }, headerTintColor: '#fff' }} />
+        <Stack.Screen name="Kundali Details" component={KundaliDetails} options={({ route }) => ({ title: navTitle('Kundali Details', t), headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, tabBarStyle: { display: 'none' }, })} />
+        <Stack.Screen name="KundaliMatchScreen" component={KundaliMatchScreen} options={({ route }) => ({ title: navTitle('Match Kundali', t), headerStyle: { backgroundColor: COLORS.AstroMaroon, }, headerTintColor: '#fff', headerTitleStyle: { fontSize: moderateScale(18), }, tabBarStyle: { display: 'none' }, })} />
         <Stack.Screen
           name="KundaliMatchingReport"
           component={KundaliMatchingReport}
           options={({ route }) => ({
-            title: 'Match Result',
+            title: navTitle('Match Result', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -293,7 +295,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="KundaliMatchingDetailsResult"
           component={KundaliMatchingReportDetails}
           options={({ route }) => ({
-            title: 'Kundali Deatils',
+            title: navTitle('Kundali Deatils', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -308,7 +310,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="Horoscope"
           component={Horoscope}
           options={({ route }) => ({
-            title: 'Horoscope',
+            title: navTitle('Horoscope', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -323,7 +325,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="HoroscopeDetails"
           component={HoroscopeDetails}
           options={({ route }) => ({
-            title: 'Horoscope Details',
+            title: navTitle('Horoscope Details', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -338,7 +340,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="ShubhMuhurat"
           component={ShubhMuhurat}
           options={({ route }) => ({
-            title: 'Shubh Muhurat',
+            title: navTitle('Shubh Muhurat', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -353,7 +355,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="ReferFriend"
           component={ReferAndEarnScreen}
           options={{
-            title: 'Refer a friend',
+            title: navTitle('Refer a friend', t),
 
             headerBackTitleVisible: false,
             headerStyle: {
@@ -379,7 +381,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="FeatureIntro"
           component={FeatureIntroScreen}
           options={{
-            title: 'Coming soon',
+            title: navTitle('Coming soon', t),
             headerStyle: {backgroundColor: COLORS.AstroMaroon},
             headerTintColor: '#fff',
             headerTitleStyle: {fontSize: moderateScale(18)},
@@ -389,7 +391,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="MyOrders"
           component={MyOrdersScreen}
           options={{
-            title: 'My Orders',
+            title: navTitle('My Orders', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -399,7 +401,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="VoiceNotes"
           component={VoiceNotesScreen}
           options={{
-            title: 'Voice Notes',
+            title: navTitle('Voice Notes', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -409,7 +411,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="ChatHistory"
           component={ChatHistoryScreen}
           options={{
-            title: 'Chat History',
+            title: navTitle('Chat History', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -422,7 +424,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="ChatHistoryThread"
           component={ChatHistoryThreadScreen}
           options={{
-            title: 'Chat History',
+            title: navTitle('Chat History', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -432,7 +434,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="Settings"
           component={Settings}
           options={({ route }) => ({
-            title: 'Settings',
+            title: navTitle('Settings', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -447,7 +449,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="FreeService"
           component={FreeServicesScreen}
           options={{
-            title: 'Free Astrology ',
+            title: navTitle('Free Astrology ', t),
 
             headerBackTitleVisible: false,
             headerStyle: {
@@ -463,7 +465,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="PanchangScreen"
           component={PanchangScreen}
           options={({ route }) => ({
-            title: 'Punchang',
+            title: navTitle('Punchang', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -478,7 +480,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="JanamKundaliScreen"
           component={JanamKundaliScreen}
           options={({ route }) => ({
-            title: 'Janam Kundali',
+            title: navTitle('Janam Kundali', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -542,7 +544,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="AboutUsScreen"
           component={AboutUsScreen}
           options={({ route }) => ({
-            title: 'About us',
+            title: navTitle('About us', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -557,7 +559,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="FaqScreen"
           component={FaqScreen}
           options={({ route }) => ({
-            title: 'FAQs',
+            title: navTitle('FAQs', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -577,7 +579,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="SupportScreen"
           component={SupportScreen}
           options={({ route }) => ({
-            title: 'Support',
+            title: navTitle('Support', t),
             headerStyle: {
               backgroundColor: COLORS.AstroMaroon,
             },
@@ -679,7 +681,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="Cart"
           component={CartScreen}
           options={{
-            title: 'Cart',
+            title: navTitle('Cart', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -690,7 +692,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="Addresses"
           component={AddressList}
           options={{
-            title: 'Delivery Address',
+            title: navTitle('Delivery Address', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -712,7 +714,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="Payment"
           component={PaymentScreen}
           options={{
-            title: 'Payment',
+            title: navTitle('Payment', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -733,7 +735,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="FavoriteScreen"
           component={FavoriteScreen}
           options={{
-            title: 'My Favorites',
+            title: navTitle('My Favorites', t),
 
             headerBackTitleVisible: false,
             headerStyle: {
@@ -782,7 +784,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           name="History"
           component={History}
           options={{
-            title: 'Transaction History',
+            title: navTitle('Transaction History', t),
 
             headerBackTitleVisible: false,
             headerStyle: {
@@ -1115,6 +1117,7 @@ function BottomTabNavigator() {
 }
 
 function HomeStack({ navigation }) {
+  const { t } = React.useContext(LanguageContext);
   return (
     <Stack.Navigator screenOptions={{ animation: 'slide_from_right', contentStyle: { backgroundColor: COLORS.AstroSoftOrange } }}>
       <Stack.Screen
@@ -1129,7 +1132,7 @@ function HomeStack({ navigation }) {
         component={NotificationScreen}
         options={{
           headerShown: true,
-          title: 'Notifications',
+          title: navTitle('Notifications', t),
           headerStyle: { backgroundColor: COLORS.AstroMaroon },
           headerTintColor: '#fff'
         }}
@@ -1138,7 +1141,7 @@ function HomeStack({ navigation }) {
         name="BlogList"
         component={BlogList}
         options={{
-          title: 'Our Blogs',
+          title: navTitle('Our Blogs', t),
 
           headerBackTitleVisible: false,
           headerStyle: {
@@ -1156,7 +1159,7 @@ function HomeStack({ navigation }) {
         component={VideosScreen}
         options={{
           headerShown: true,
-          title: 'Katha & Gyan',
+          title: navTitle('Katha & Gyan', t),
           headerStyle: { backgroundColor: COLORS.AstroMaroon },
           headerTintColor: '#fff',
         }}
@@ -1177,7 +1180,7 @@ function HomeStack({ navigation }) {
         component={SearchScreen}
         // options={{headerShown: false}}
         options={({ route }) => ({
-          title: 'Search Astrologer',
+          title: navTitle('Search Astrologer', t),
           headerStyle: {
             backgroundColor: COLORS.AstroMaroon,
           },
@@ -1281,13 +1284,14 @@ function RemediesStack() {
 }
 
 function SessionStack() {
+  const { t } = React.useContext(LanguageContext);
   return (
     <Stack.Navigator screenOptions={{ animation: 'slide_from_right', contentStyle: { backgroundColor: COLORS.AstroSoftOrange } }}>
       <Stack.Screen
         name="SessionScreen"
         component={MySessionScreen}
         options={({ navigation }) => ({
-          title: 'My Sessions',
+          title: navTitle('My Sessions', t),
           headerBackTitleVisible: false,
           headerTitleAlign: 'center',
           headerStyle: {

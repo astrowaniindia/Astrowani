@@ -18,7 +18,7 @@ import { useNavigation } from '@react-navigation/native';
 import StarRating from '../../components/StarRating';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { LanguageContext } from '../../context/LanguageContext';
-import { specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
+import { experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import { formatBusyLabel } from '../../utils/busyLabel';
 import { requestNotifyMe } from '../../utils/notifyMe';
 import { ensureProfileComplete } from '../../utils/profileGate';
@@ -120,12 +120,12 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
       return (
         <View style={styles.buttonContainer}>
           <TouchableOpacity
-            style={[styles.actionBtnUnavailableChat, styles.smallButton]}
+            style={[styles.actionBtnUnavailableChat, styles.smallButton, styles.stackedBtn]}
             activeOpacity={0.8}
             onPress={() => showUnreachable(item, unreachable)}
           >
             <MaterialIcons name={unreachableIcon(unreachable)} size={moderateScale(16)} color="#fff" style={{marginRight: 2}} />
-            <Text style={styles.chatText}>{t(unreachableLabelKey(unreachable))}</Text>
+            <Text style={styles.chatText} numberOfLines={2}>{t(unreachableLabelKey(unreachable))}</Text>
           </TouchableOpacity>
         </View>
       );
@@ -139,7 +139,7 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
             onPress={() => goToLive(item)}
           >
             <MaterialIcons name="live-tv" size={moderateScale(16)} color="#fff" style={{marginRight: 2}} />
-            <Text style={styles.chatText}>Live now</Text>
+            <Text style={styles.chatText} numberOfLines={2}>Live now</Text>
           </TouchableOpacity>
         </View>
       );
@@ -156,7 +156,7 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
             onPress={() => handleNotifyMeTap(item)}
           >
             <MaterialIcons name="schedule" size={moderateScale(16)} color="#fff" style={{marginRight: 2}} />
-            <Text style={styles.chatText}>{formatBusyLabel(elapsed)}</Text>
+            <Text style={styles.chatText} numberOfLines={2}>{formatBusyLabel(elapsed)}</Text>
           </TouchableOpacity>
         </View>
       );
@@ -168,12 +168,12 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
         return (
           <View style={styles.buttonContainer}>
             <TouchableOpacity
-              style={[enabled ? styles.actionBtnChat : styles.actionBtnUnavailableChat, styles.smallButton]}
+              style={[enabled ? styles.actionBtnChat : styles.actionBtnUnavailableChat, styles.smallButton, !enabled && styles.stackedBtn]}
               activeOpacity={0.8}
               onPress={() => handleActionPress(item, 'video', enabled)}
             >
               <MaterialIcons name={enabled ? 'videocam' : 'videocam-off'} size={moderateScale(16)} color="#fff" style={{marginRight: 2}} />
-              <Text style={styles.chatText}>{enabled ? t('common.video') : t('alerts.unavailable')}</Text>
+              <Text style={styles.chatText} numberOfLines={2}>{enabled ? t('common.video') : t('alerts.unavailable')}</Text>
             </TouchableOpacity>
           </View>
         );
@@ -184,12 +184,12 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
         return (
           <View style={styles.buttonContainer}>
             <TouchableOpacity
-              style={[enabled ? styles.actionBtnChat : styles.actionBtnUnavailableChat, styles.smallButton]}
+              style={[enabled ? styles.actionBtnChat : styles.actionBtnUnavailableChat, styles.smallButton, !enabled && styles.stackedBtn]}
               activeOpacity={0.8}
               onPress={() => handleActionPress(item, 'call', enabled)}
             >
               <MaterialIcons name={enabled ? 'call' : 'phone-disabled'} size={moderateScale(16)} color="#fff" style={{marginRight: 2}} />
-              <Text style={styles.chatText}>{enabled ? t('common.call') : t('alerts.unavailable')}</Text>
+              <Text style={styles.chatText} numberOfLines={2}>{enabled ? t('common.call') : t('alerts.unavailable')}</Text>
             </TouchableOpacity>
           </View>
         );
@@ -214,12 +214,12 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
         return (
           <View style={styles.buttonContainer}>
             <TouchableOpacity
-              style={[enabled ? styles.actionBtnChat : styles.actionBtnUnavailableChat, styles.smallButton]}
+              style={[enabled ? styles.actionBtnChat : styles.actionBtnUnavailableChat, styles.smallButton, !enabled && styles.stackedBtn]}
               activeOpacity={0.8}
               onPress={() => handleActionPress(item, 'chat', enabled)}
             >
               <MaterialIcons name={enabled ? 'chat' : 'speaker-notes-off'} size={moderateScale(16)} color="#fff" style={{marginRight: 2}} />
-              <Text style={styles.chatText}>{enabled ? t('common.chat') : t('alerts.unavailable')}</Text>
+              <Text style={styles.chatText} numberOfLines={2}>{enabled ? t('common.chat') : t('alerts.unavailable')}</Text>
             </TouchableOpacity>
           </View>
         );
@@ -272,7 +272,7 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
             </Text>
 
             <Text style={styles.experience}>
-              <MaterialIcons name="work-outline" size={moderateScale(12)} color={COLORS.AstroMaroon} /> {t('common.exp')}: {item.experience ?? '0'} {t('common.yrs')}
+              <MaterialIcons name="work-outline" size={moderateScale(12)} color={COLORS.AstroMaroon} /> {experienceLabel(item.experience, language, t)}
             </Text>
 
             <View style={styles.priceRow}>
@@ -468,11 +468,14 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     flexDirection: 'column',
+    maxWidth: '36%',
+    flexShrink: 0,
+    marginLeft: scale(6),
     alignItems: 'center',
     justifyContent: 'center',
   },
   smallButton: {
-    paddingHorizontal: scale(12),
+    paddingHorizontal: scale(9),
     paddingVertical: verticalScale(8),
     borderRadius: moderateScale(20),
     marginVertical: verticalScale(4),
@@ -519,6 +522,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     opacity: 0.85,
   },
+  // Red states carry a long label in some languages (Telugu అందుబాటులో లేరు):
+  // icon above the text gives the words the full width of a narrow button.
+  stackedBtn: {
+    flexDirection: 'column',
+    paddingVertical: verticalScale(6),
+  },
   actionBtnUnavailableChat: {
     backgroundColor: '#C0392B',
     opacity: 0.85,
@@ -544,8 +553,10 @@ const styles = StyleSheet.create({
   chatText: {
     color: '#fff',
     fontFamily: 'Lato-Bold',
-    fontSize: moderateScale(13),
+    fontSize: moderateScale(12.5),
     fontWeight: 'bold',
+    flexShrink: 1,
+    textAlign: 'center',
   },
   reviewImageView: {
     alignItems: 'center',
