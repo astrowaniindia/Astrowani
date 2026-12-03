@@ -89,7 +89,7 @@ import useChatRequest from '../../hooks/useChatRequest';
 import useDraggableMarquee from '../../hooks/useDraggableMarquee';
 import useFreeServicePurchase from '../../hooks/useFreeServicePurchase';
 import { astroServiceLabel } from '../../utils/astroServiceLabel';
-import { categoryLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
+import { categoryLabel, experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import { orderForSection } from '../../utils/astrologerAvailability';
 import HomeVideosSection from '../Videos/HomeVideosSection';
 
@@ -199,7 +199,7 @@ const AstrologerItem = ({astrologer, navigation, t, language}) => {
         <View style={styles.liveCardMetaRow}>
           {!!astrologer.experience && (
             <Text style={styles.liveCardMeta} numberOfLines={1}>
-              {t('common.expYears', {count: astrologer.experience})}
+              {experienceLabel(astrologer.experience, language, t)}
             </Text>
           )}
           {!!astrologer.language?.length && (
@@ -1526,7 +1526,7 @@ const Home = ({navigation}) => {
             {specialtyLabel(item, language, t)}
           </Text>
           <Text style={styles.language} numberOfLines={1}>{languages}</Text>
-          <Text style={styles.exp} numberOfLines={1}>{t('common.expYears', {count: item.experience || '0'})}</Text>
+          <Text style={styles.exp} numberOfLines={1}>{experienceLabel(item.experience, language, t)}</Text>
         </View>
         <View style={styles.btnView}>
           {unreachableState(item) ? (

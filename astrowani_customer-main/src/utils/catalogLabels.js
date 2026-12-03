@@ -61,3 +61,14 @@ export function spokenLanguages(list, language, t, fallback = ['Hindi']) {
   });
   return out.join(', ');
 }
+
+/**
+ * "Exp: 8 years". Translated in Hindi only; every other language keeps the
+ * English wording (owner's choice, 2026-12-03), so the number reads the same
+ * on every card.
+ */
+export function experienceLabel(years, language, t) {
+  const count = years || '0';
+  if (language === 'Hindi') return t('common.expYears', {count});
+  return `Exp: ${count} years`;
+}

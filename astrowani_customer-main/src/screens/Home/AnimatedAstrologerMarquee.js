@@ -17,7 +17,7 @@ import { captureEvent } from '../../utils/Analytics';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { orderForSection } from '../../utils/astrologerAvailability';
 import { LanguageContext } from '../../context/LanguageContext';
-import { specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
+import { experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 // Center card + its two peeking neighbors span nearly the full screen width —
@@ -151,7 +151,7 @@ const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCa
               {specialtyLabel(item, language, t)}
             </Text>
             <Text style={styles.meta} numberOfLines={1}>{spokenLanguages(item.language, language, t)}</Text>
-            <Text style={styles.meta} numberOfLines={1}>{t('common.expYears', {count: item.experience || '0'})}</Text>
+            <Text style={styles.meta} numberOfLines={1}>{experienceLabel(item.experience, language, t)}</Text>
           </View>
         </TouchableWithoutFeedback>
         {/* Video, not audio — this carousel was converted to video calling on
