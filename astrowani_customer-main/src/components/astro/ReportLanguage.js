@@ -21,15 +21,30 @@ import React, {useCallback, useContext, useEffect, useRef, useState} from 'react
 import {
   View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, Animated, Easing,
 } from 'react-native';
-import {LanguageContext} from '../../context/LanguageContext';
+import {LanguageContext, shortLabelFor} from '../../context/LanguageContext';
 import {runAstroReport} from '../../api/astroApi';
 import {showStatusPopup} from '../../components/StatusPopup';
 import {moderateScale, scale, verticalScale} from '../../utils/Scaling';
 import {ASTRO} from './AstroUI';
 import { captureEvent } from '../../utils/Analytics';
 
-// The app stores its language as 'English' | 'Hindi'; the API wants 'en' | 'hi'.
-export const apiLang = (language) => (language === 'Hindi' ? 'hi' : 'en');
+// The app stores its language by name; JyotishamAstroAPI wants its own codes.
+// Verified live 2026-12-03: ta, te, ka and ml all return the payload in that
+// script. Kannada is 'ka' there, NOT the ISO 'kn' (which it rejects with
+// 'please enter correct language code'). Both the paid reports and the free
+// services pass this straight through to Jyotisham.
+const API_LANG = {Hindi: 'hi', Tamil: 'ta', Telugu: 'te', Kannada: 'ka', Malayalam: 'ml'};
+export const apiLang = (language) => API_LANG[language] || 'en';
+
+// The report toggle switches between English and ONE other language: the app's
+// language when that is not English, otherwise the last non-English language the
+// reader used (Hindi if none). Remembered here so a Tamil reader who flips a
+// report to English gets EN | த back, not EN | हिं.
+let lastOtherLanguage = 'Hindi';
+const otherLanguageFor = (language) => {
+  if (language && language !== 'English' && API_LANG[language]) lastOtherLanguage = language;
+  return lastOtherLanguage;
+};
 
 /**
  * Owns the report payload and swaps it when the language changes.
@@ -146,7 +161,7 @@ export function useFreeServiceLanguage(navigation) {
     });
   }, [navigation, language, switchTo]);
 
-  // 'en' | 'hi' — what the free-services endpoints expect as ?language=
+  // en, hi, ta, te, ka or ml: what the free-services endpoints expect as ?language=
   return {language, apiLanguage: apiLang(language)};
 }
 
@@ -158,13 +173,14 @@ export function useFreeServiceLanguage(navigation) {
  * by tapping. Here the active half is filled in, so the state is unambiguous.
  */
 export function ReportLanguageToggle({language, busy, onSwitch, disabled}) {
-  const active = language === 'Hindi' ? 'Hindi' : 'English';
-  const slide = useRef(new Animated.Value(active === 'Hindi' ? 1 : 0)).current;
+  const other = otherLanguageFor(language);
+  const active = language === other ? other : 'English';
+  const slide = useRef(new Animated.Value(active === other ? 1 : 0)).current;
 
   const go = (lang) => {
     if (busy || disabled || lang === active) return;
     Animated.timing(slide, {
-      toValue: lang === 'Hindi' ? 1 : 0,
+      toValue: lang === other ? 1 : 0,
       duration: 220,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
@@ -185,8 +201,8 @@ export function ReportLanguageToggle({language, busy, onSwitch, disabled}) {
         <TouchableOpacity style={[styles.half, {width: half}]} onPress={() => { captureEvent('report_language_switched', {to: 'English'}); go('English'); }} activeOpacity={0.8}>
           <Text style={[styles.label, active === 'English' && styles.labelActive]}>EN</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.half, {width: half}]} onPress={() => { captureEvent('report_language_switched', {to: 'Hindi'}); go('Hindi'); }} activeOpacity={0.8}>
-          <Text style={[styles.label, active === 'Hindi' && styles.labelActive]}>हिं</Text>
+        <TouchableOpacity style={[styles.half, {width: half}]} onPress={() => { captureEvent('report_language_switched', {to: other}); go(other); }} activeOpacity={0.8}>
+          <Text style={[styles.label, active === other && styles.labelActive]}>{shortLabelFor(other)}</Text>
         </TouchableOpacity>
       </View>
     </View>

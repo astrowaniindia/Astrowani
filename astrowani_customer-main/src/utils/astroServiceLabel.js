@@ -16,13 +16,15 @@
 
 /**
  * @param service  a row from GET /api/astro-services ({key, name, name_hi, …})
- * @param language 'Hindi' | 'English' — from LanguageContext
+ * @param language a language id from LanguageContext (English, Hindi, Tamil, …)
  * @param t        the translate function from LanguageContext
  */
 export function astroServiceLabel(service, language, t) {
   if (!service) return '';
-  if (language !== 'Hindi') return service.name;
-  if (service.name_hi) return service.name_hi;
+  if (!language || language === 'English') return service.name;
+  // name_hi is Hindi text, so it only wins in Hindi. Tamil, Telugu, Kannada and
+  // Malayalam use the bundled translation (and fall back to English, never Hindi).
+  if (language === 'Hindi' && service.name_hi) return service.name_hi;
 
   // t() returns the KEY ITSELF when it has no entry for it, so this cannot just
   // return t(key) — an admin adding an eleventh service we haven't translated

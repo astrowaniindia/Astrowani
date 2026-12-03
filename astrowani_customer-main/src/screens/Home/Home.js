@@ -89,6 +89,7 @@ import useChatRequest from '../../hooks/useChatRequest';
 import useDraggableMarquee from '../../hooks/useDraggableMarquee';
 import useFreeServicePurchase from '../../hooks/useFreeServicePurchase';
 import { astroServiceLabel } from '../../utils/astroServiceLabel';
+import { categoryLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import { orderForSection } from '../../utils/astrologerAvailability';
 import HomeVideosSection from '../Videos/HomeVideosSection';
 
@@ -129,7 +130,7 @@ const FREE_SERVICE_ROUTES = {
 // React remounts rather than updates a list item when its component reference
 // changes, the pulsing-dot Animated.loop below could visibly restart on any
 // unrelated Home state change, not just when the live list itself changed).
-const AstrologerItem = ({astrologer, navigation, t}) => {
+const AstrologerItem = ({astrologer, navigation, t, language}) => {
   // Pulsing red dot on the LIVE badge — the only cue the old card had that
   // something was actually happening was a flat static label; this makes it
   // read as "live right now" at a glance instead of just a color chip.
@@ -187,7 +188,7 @@ const AstrologerItem = ({astrologer, navigation, t}) => {
       <View style={styles.liveCardInfo}>
         <Text style={styles.liveCardName} numberOfLines={1}>{astrologer.name}</Text>
         {!!astrologer.specialties?.[0]?.name && (
-          <Text style={styles.liveCardTopic} numberOfLines={1}>{astrologer.specialties[0].name}</Text>
+          <Text style={styles.liveCardTopic} numberOfLines={1}>{specialtyLabel(astrologer, language, t)}</Text>
         )}
         <StarRating
           rating={astrologer.rating}
@@ -198,14 +199,14 @@ const AstrologerItem = ({astrologer, navigation, t}) => {
         <View style={styles.liveCardMetaRow}>
           {!!astrologer.experience && (
             <Text style={styles.liveCardMeta} numberOfLines={1}>
-              {astrologer.experience} {astrologer.experience === 1 ? 'yr' : 'yrs'} exp
+              {t('common.expYears', {count: astrologer.experience})}
             </Text>
           )}
           {!!astrologer.language?.length && (
             <>
               <Text style={styles.liveCardMetaDot}>•</Text>
               <Text style={styles.liveCardMeta} numberOfLines={1}>
-                {astrologer.language.join(', ')}
+                {spokenLanguages(astrologer.language, language, t)}
               </Text>
             </>
           )}
@@ -290,11 +291,11 @@ const ConsultBar = React.memo(React.forwardRef(function ConsultBar({ scrollY, on
       style={[styles.fixedBtnView, slideStyle]}>
       <TouchableOpacity onPress={onChat} style={styles.fixedBtn}>
         <MaterialIcons name="wechat" size={22} color={COLORS.AstroMaroon} />
-        <Text style={styles.fixedBtnTxt}>{t('home.chatWithAstrologer')}</Text>
+        <Text style={styles.fixedBtnTxt} numberOfLines={2}>{t('home.chatWithAstrologer')}</Text>
       </TouchableOpacity>
       <TouchableOpacity onPress={onCall} style={styles.fixedBtn}>
         <MaterialIcons name="add-call" size={22} color={COLORS.AstroMaroon} />
-        <Text style={styles.fixedBtnTxt}>{t('home.talkToAstrologer')}</Text>
+        <Text style={styles.fixedBtnTxt} numberOfLines={2}>{t('home.talkToAstrologer')}</Text>
       </TouchableOpacity>
     </Animated.View>
   );
@@ -1497,7 +1498,7 @@ const Home = ({navigation}) => {
   };
 
   const renderAstrologerList = ({item}) => {
-    const languages = item.language?.join(', ');
+    const languages = spokenLanguages(item.language, language, t);
     return (
       <TouchableOpacity
         onPress={() => openAstrologer(item)}
@@ -1521,11 +1522,11 @@ const Home = ({navigation}) => {
         </View>
         <View style={styles.infoWrapper}>
           <Text style={styles.name}>{item.name || 'Name'}</Text>
-          <Text style={styles.specialty}>
-            {item.specialties[0]?.name || 'vedic Astrology'}
+          <Text style={styles.specialty} numberOfLines={1}>
+            {specialtyLabel(item, language, t)}
           </Text>
-          <Text style={styles.exp}>Exp: {item.experience || '0'} years</Text>
-          <Text style={styles.language}>{languages || 'hindi'}</Text>
+          <Text style={styles.language} numberOfLines={1}>{languages}</Text>
+          <Text style={styles.exp} numberOfLines={1}>{t('common.expYears', {count: item.experience || '0'})}</Text>
         </View>
         <View style={styles.btnView}>
           {unreachableState(item) ? (
@@ -1553,7 +1554,7 @@ const Home = ({navigation}) => {
               }}
               style={styles.liveBtn}>
               <MaterialIcons name="live-tv" size={moderateScale(12)} color="white" style={{marginRight: 4}} />
-              <Text style={styles.unavailableBtnTxt}>Live now</Text>
+              <Text style={styles.unavailableBtnTxt}>{t('home.liveNowBtn')}</Text>
             </TouchableOpacity>
           ) : item.isBusy === true ? (
             <TouchableOpacity
@@ -1895,7 +1896,7 @@ const Home = ({navigation}) => {
                       captureEvent('home_screen_click', {section: 'category_tile', label: item.name});
                       navigation.navigate('CategoryAstrologers', {
                         categoryId: item._id,
-                        categoryName: language === 'Hindi' ? (item.hindi?.name || item.name) : item.name,
+                        categoryName: categoryLabel(item, language, t),
                       });
                     }}
                     key={index}
@@ -1910,8 +1911,8 @@ const Home = ({navigation}) => {
                         priority: FastImage.priority.normal,
                       }}
                     />
-                    <Text style={styles.categoryName}>
-                      {language === 'Hindi' ? (item.hindi?.name || item.name) : item.name}
+                    <Text style={styles.categoryName} numberOfLines={2}>
+                      {categoryLabel(item, language, t)}
                     </Text>
                   </TouchableOpacity>
                 ))
@@ -1956,7 +1957,7 @@ const Home = ({navigation}) => {
         {liveAstro && liveAstro.length > 0 ? (
           <FlatList
             data={liveAstro}
-            renderItem={({item}) => <AstrologerItem astrologer={item} navigation={navigation} t={t} />}
+            renderItem={({item}) => <AstrologerItem astrologer={item} navigation={navigation} t={t} language={language} />}
             keyExtractor={item => item.name}
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -2365,7 +2366,10 @@ const styles = StyleSheet.create({
     marginBottom: verticalScale(10),
     justifyContent: 'space-between',
   },
+  // flexShrink lets a long title (Tamil, Malayalam…) wrap onto a second line
+  // instead of pushing the View All button off the screen.
   topAstrologerTxt: {
+    flexShrink: 1,
     color: 'black',
     fontFamily: 'Lato-Bold',
     fontSize: moderateScale(16),
@@ -2440,7 +2444,11 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
   },
   viewAllBtn: {
-    paddingHorizontal: scale(18),
+    // Never squeezed by the title beside it; capped so it cannot take the row either.
+    flexShrink: 0,
+    maxWidth: '48%',
+    marginLeft: scale(10),
+    paddingHorizontal: scale(14),
     paddingVertical: verticalScale(6),
     backgroundColor: COLORS.AstroGold,
     borderRadius: moderateScale(25),
@@ -2453,6 +2461,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
   },
   viewAll: {
+    textAlign: 'center',
     color: COLORS.AstroMaroon,
     fontSize: moderateScale(13),
     fontFamily: 'Lato-Bold',
@@ -3009,7 +3018,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(30),
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: scale(16),
+    paddingHorizontal: scale(12),
     paddingVertical: verticalScale(12),
     elevation: 8,
     shadowColor: '#000',
@@ -3019,8 +3028,14 @@ const styles = StyleSheet.create({
     // Was scale(10) each side (a 20-unit trough between them); scale(3) puts
     // them side by side as one control pair.
     marginHorizontal: scale(3),
+    // Each pill takes at most half the bar, so a long label (Malayalam, Tamil…)
+    // wraps inside its pill instead of running off the screen edge.
+    flexShrink: 1,
+    maxWidth: '49%',
   },
   fixedBtnTxt: {
+    flexShrink: 1,
+    textAlign: 'center',
     color: COLORS.AstroMaroon,
     fontSize: moderateScale(11),
     fontFamily: 'Lato-Bold',

@@ -87,6 +87,9 @@ const styles = StyleSheet.create({
   },
   heading: { flex: 1, color: 'black', fontFamily: 'Lato-Bold', fontSize: moderateScale(16) },
   viewAllBtn: {
+    flexShrink: 0,
+    maxWidth: '48%',
+    marginLeft: scale(10),
     backgroundColor: COLORS.AstroGold,
     borderRadius: moderateScale(25),
     paddingHorizontal: scale(18),

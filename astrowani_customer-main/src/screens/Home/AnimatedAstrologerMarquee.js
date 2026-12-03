@@ -17,6 +17,7 @@ import { captureEvent } from '../../utils/Analytics';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { orderForSection } from '../../utils/astrologerAvailability';
 import { LanguageContext } from '../../context/LanguageContext';
+import { specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 // Center card + its two peeking neighbors span nearly the full screen width —
@@ -97,7 +98,7 @@ function shuffledCopy(arr) {
 // NOTE: ReanimatedUIManager appears in all of those stack traces purely because
 // react-native-reanimated installs a global UIManager wrapper when present. This
 // is RN's own Animated API - nothing on Home imports reanimated.
-const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCallPress, onCardPress, t }) {
+const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCallPress, onCardPress, t, language }) {
   const { cardScale, opacity } = React.useMemo(() => {
     const inputRange = [
       (index - 1) * ITEM_WIDTH,
@@ -147,10 +148,10 @@ const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCa
             </View>
             <Text style={styles.name} numberOfLines={1}>{item.name || 'Astrologer'}</Text>
             <Text style={styles.specialty} numberOfLines={1}>
-              {item.specialties?.[0]?.name || 'Vedic Astrology'}
+              {specialtyLabel(item, language, t)}
             </Text>
+            <Text style={styles.meta} numberOfLines={1}>{spokenLanguages(item.language, language, t)}</Text>
             <Text style={styles.meta} numberOfLines={1}>{t('common.expYears', {count: item.experience || '0'})}</Text>
-            <Text style={styles.meta} numberOfLines={1}>{item.language?.join(', ') || 'Hindi'}</Text>
           </View>
         </TouchableWithoutFeedback>
         {/* Video, not audio — this carousel was converted to video calling on
@@ -172,7 +173,7 @@ const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCa
 // of cards nobody could video-call. Shuffling WITHIN the ranking keeps the
 // variety this carousel was built for without spending the row on dead cards.
 export default function AnimatedAstrologerMarquee({ astrologers, onCallPress, onCardPress, services = [] }) {
-  const { t } = React.useContext(LanguageContext);
+  const { t, language } = React.useContext(LanguageContext);
   // Stable across refetches: Home re-fetches astrologerToShow on focus/Realtime
   // signal, handing this a NEW array reference every time even when the actual
   // set of astrologers hasn't changed — re-shuffling on every one of those was
@@ -265,6 +266,7 @@ export default function AnimatedAstrologerMarquee({ astrologers, onCallPress, on
           onCallPress={onCallPress}
           onCardPress={onCardPress}
           t={t}
+          language={language}
         />
       ))}
     </Animated.View>

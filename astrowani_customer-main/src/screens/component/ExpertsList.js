@@ -38,6 +38,7 @@ import { ensureProfileComplete } from '../../utils/profileGate';
 import { formatBusyLabel } from '../../utils/busyLabel';
 import { requestNotifyMe } from '../../utils/notifyMe';
 import { LanguageContext } from '../../context/LanguageContext';
+import { specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import { REQUEST_RING_TIMEOUT_MS } from '../../utils/requestTimeouts';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
@@ -52,7 +53,7 @@ import { ensureCallPermissions } from '../../utils/callPermissions';
 // call_requests insert, Realtime backup, 45s timeout, vendor-cancel sync).
 const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
   const navigation = useNavigation();
-  const { t } = useContext(LanguageContext);
+  const { t, language } = useContext(LanguageContext);
   const [searchQuery, setSearchQuery] = useState('');
 
   // Chat flow (shared hook owns its own RequestingPopup state)
@@ -341,7 +342,7 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
   };
 
   const renderItem = ({ item }) => {
-    const languages = item.language?.join?.(', ') || item.language;
+    const languages = spokenLanguages(item.language, language, t);
     return (
       <TouchableOpacity style={styles.card} activeOpacity={0.9} onPress={() => goProfile(item)}>
         <View style={styles.row}>
@@ -364,10 +365,10 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
           <View style={styles.details}>
             <Text style={styles.name} numberOfLines={1}>{item.name || t('common.astrologer')}</Text>
             <Text style={styles.specialization} numberOfLines={1}>
-              {item.specialties?.[0]?.name || 'Vedic Astrology'}
+              {specialtyLabel(item, language, t)}
             </Text>
             <Text style={styles.meta} numberOfLines={1}>
-              <MaterialIcons name="language" size={moderateScale(11)} color={COLORS.AstroMaroon} /> {languages || 'Hindi'}
+              <MaterialIcons name="language" size={moderateScale(11)} color={COLORS.AstroMaroon} /> {languages}
             </Text>
             <Text style={styles.meta}>
               <MaterialIcons name="work-outline" size={moderateScale(11)} color={COLORS.AstroMaroon} /> {t('common.exp')}: {item.experience ?? '0'} {t('common.yrs')}

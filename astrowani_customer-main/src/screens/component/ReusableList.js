@@ -18,6 +18,7 @@ import { useNavigation } from '@react-navigation/native';
 import StarRating from '../../components/StarRating';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { LanguageContext } from '../../context/LanguageContext';
+import { specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import { formatBusyLabel } from '../../utils/busyLabel';
 import { requestNotifyMe } from '../../utils/notifyMe';
 import { ensureProfileComplete } from '../../utils/profileGate';
@@ -33,7 +34,7 @@ import {useModalPresence} from '../../utils/modalPresentation';
 
 const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refreshing, onRefresh}) => {
   const navigation = useNavigation();
-  const { t } = React.useContext(LanguageContext);
+  const { t, language } = React.useContext(LanguageContext);
   const [isWaiting, setIsWaiting] = useState(false);
   // Declares this modal to the presentation registry so root-level popups
   // (StatusPopup / CustomAlert / ...) wait for it instead of colliding with
@@ -227,7 +228,7 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
   };
 
   const renderItem = ({item}) => {
-    const languages = item.language?.join(', ');
+    const languages = spokenLanguages(item.language, language, t);
 
     return (
       <TouchableOpacity
@@ -263,11 +264,11 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
             <Text style={styles.name} numberOfLines={1}>{item.name || 'Astrologer'}</Text>
 
             <Text style={styles.specialization} numberOfLines={1}>
-              {item.specialties?.[0]?.name || 'Vedic Astrology'}
+              {specialtyLabel(item, language, t)}
             </Text>
 
             <Text style={styles.languages} numberOfLines={1}>
-              <MaterialIcons name="language" size={moderateScale(12)} color={COLORS.AstroMaroon} /> {languages || 'Hindi'}
+              <MaterialIcons name="language" size={moderateScale(12)} color={COLORS.AstroMaroon} /> {languages}
             </Text>
 
             <Text style={styles.experience}>

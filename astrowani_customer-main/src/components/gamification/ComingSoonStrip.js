@@ -17,11 +17,20 @@ import {View, Text, StyleSheet, ScrollView, TouchableOpacity} from 'react-native
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
 import {FEATURES} from './gamificationFeatures';
+import {LanguageContext} from '../../context/LanguageContext';
 import {GAME} from './gamificationTheme';
 import {moderateScale, scale, verticalScale} from '../../utils/Scaling';
 
 export default function ComingSoonStrip({navigation, onEvent}) {
+  const {t} = React.useContext(LanguageContext);
   if (!FEATURES.length) return null;
+
+  // Feature copy lives in LanguageContext as comingSoon.<id>.title / .tagline; a
+  // feature added later without strings still shows its English text.
+  const tr = (key, english) => {
+    const v = t(key);
+    return v === key ? english : v;
+  };
 
   const open = id => {
     onEvent && onEvent(id);
@@ -31,9 +40,9 @@ export default function ComingSoonStrip({navigation, onEvent}) {
   return (
     <View style={styles.wrap}>
       <View style={styles.head}>
-        <View>
-          <Text style={styles.kicker}>Coming soon</Text>
-          <Text style={styles.title}>What we're building</Text>
+        <View style={styles.headText}>
+          <Text style={styles.kicker}>{t('comingSoon.kicker')}</Text>
+          <Text style={styles.title}>{t('comingSoon.title')}</Text>
         </View>
         <TouchableOpacity
           style={styles.allBtn}
@@ -42,7 +51,7 @@ export default function ComingSoonStrip({navigation, onEvent}) {
             onEvent && onEvent('see_all');
             navigation.navigate('GamificationHub');
           }}>
-          <Text style={styles.allTxt}>See all</Text>
+          <Text style={styles.allTxt}>{t('comingSoon.seeAll')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -63,14 +72,14 @@ export default function ComingSoonStrip({navigation, onEvent}) {
                 color={GAME.brand}
               />
             </View>
-            <Text style={styles.cardTitle} numberOfLines={1}>
-              {f.title}
+            <Text style={styles.cardTitle} numberOfLines={2}>
+              {tr(`comingSoon.${f.id}.title`, f.title)}
             </Text>
             <Text style={styles.cardTag} numberOfLines={3}>
-              {f.tagline}
+              {tr(`comingSoon.${f.id}.tagline`, f.tagline)}
             </Text>
             <View style={styles.peek}>
-              <Text style={styles.peekTxt}>Take a look</Text>
+              <Text style={styles.peekTxt}>{t('comingSoon.takeLook')}</Text>
               <MaterialIcons
                 name="arrow-forward"
                 size={moderateScale(12)}
@@ -93,6 +102,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: scale(15),
     marginBottom: verticalScale(10),
   },
+  // Lets a long title wrap instead of pushing See all off the screen.
+  headText: {flexShrink: 1, marginRight: scale(10)},
   kicker: {
     fontSize: moderateScale(9.5),
     letterSpacing: 1,
@@ -107,6 +118,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(2),
   },
   allBtn: {
+    flexShrink: 0,
     paddingVertical: verticalScale(5),
     paddingHorizontal: scale(12),
     borderRadius: moderateScale(14),

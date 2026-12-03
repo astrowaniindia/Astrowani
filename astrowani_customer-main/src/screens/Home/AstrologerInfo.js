@@ -37,6 +37,7 @@ import {ensureProfileComplete} from '../../utils/profileGate';
 import {getWalletBalance} from '../../utils/wallet';
 import {showInsufficientBalanceAlert} from '../../utils/insufficientBalanceAlert';
 import {LanguageContext} from '../../context/LanguageContext';
+import { specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import useElapsedSeconds from '../../hooks/useElapsedSeconds';
 import {formatBusyLabel} from '../../utils/busyLabel';
 import {requestNotifyMe} from '../../utils/notifyMe';
@@ -60,7 +61,7 @@ const { width } = Dimensions.get('window');
 import { isAstrologerBlocked, refreshBlockedAstrologers, subscribeBlockedAstrologers, unblockAstrologer as unblockAstrologerApi, describeBlockError } from '../../utils/blockedAstrologers';
 
 const AstrologerInfo = ({route, navigation}) => {
-  const { t } = React.useContext(LanguageContext);
+  const { t, language } = React.useContext(LanguageContext);
   const {person} = route.params;
 
   useEffect(() => {
@@ -797,7 +798,7 @@ const AstrologerInfo = ({route, navigation}) => {
     }
   };
 
-  const languages = person.language?.join(', ') || 'Hindi, English';
+  const languages = spokenLanguages(person.language, language, t, ['Hindi', 'English']);
   const specialties = person.specialties?.map(s => s.name).join(', ') || 'Vedic Astrology';
 
   // Service availability — astrologer always shown; a disabled service turns the button
@@ -905,7 +906,7 @@ const AstrologerInfo = ({route, navigation}) => {
                   )}
                 </TouchableOpacity>
               </View>
-              <Text style={styles.specialization} numberOfLines={1}>{person.specialties?.[0]?.name || 'Vedic Astrology'}</Text>
+              <Text style={styles.specialization} numberOfLines={1}>{specialtyLabel(person, language, t)}</Text>
               <Text style={styles.languages} numberOfLines={1}>{languages}</Text>
             </View>
           </View>

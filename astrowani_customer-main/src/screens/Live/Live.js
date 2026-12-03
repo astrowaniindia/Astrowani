@@ -8,11 +8,12 @@ import { COLORS } from '../../Theme/Colors';
 import Instance from '../../api/ApiCall';
 import { ensureProfileComplete } from '../../utils/profileGate';
 import { LanguageContext } from '../../context/LanguageContext';
+import { specialtyLabel } from '../../utils/catalogLabels';
 import useLiveListSync from '../../hooks/useLiveListSync';
 import { captureEvent } from '../../utils/Analytics';
 
 const Live = ({ navigation }) => {
-  const { t } = React.useContext(LanguageContext);
+  const { t, language } = React.useContext(LanguageContext);
   const [liveAstro, setLiveAstro] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -84,7 +85,7 @@ const Live = ({ navigation }) => {
           <FastImage source={{ uri: item.profileImage, priority: FastImage.priority.normal }} style={styles.profileImage} />
           <View style={styles.details}>
             <Text style={styles.name} numberOfLines={1}>{item.name || 'Astrologer'}</Text>
-            <Text style={styles.title} numberOfLines={1}>{item.specialties?.[0]?.name || 'Vedic Astrology'}</Text>
+            <Text style={styles.title} numberOfLines={1}>{specialtyLabel(item, language, t)}</Text>
 
             <Text style={styles.time}>
               <MaterialIcons name="visibility" size={moderateScale(12)} color={COLORS.AstroGold} /> {item.viewerCount || 0} {t('live.watching')}
