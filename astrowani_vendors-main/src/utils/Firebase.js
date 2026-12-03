@@ -7,7 +7,7 @@ import { getDeviceId } from './deviceId';
 import { syncNotificationDevice, trackNotification } from './notificationDevice';
 import { hideOngoingSession } from './ongoingSession';
 import { displayIncomingRequestNotification, cancelIncomingRequestForKey, displayGenericNotification, titleFor, bodyFor } from './incomingRequestNotifications';
-import { translate } from '../context/LanguageContext';
+import { translateAlert } from '../context/LanguageContext';
 import { startRingingService, stopRingingService } from './ringingForegroundService';
 // import PushNotification from 'react-native-push-notification';
 // import { navigationRef } from '../common/component/NavigationService';
@@ -240,8 +240,8 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
       token: data.token || '',
       // Read by the native overlay for its button words (builds before this one ignore
       // them and show English). The language was loaded by the display call above.
-      acceptLabel: translate('common.accept'),
-      rejectLabel: translate('common.reject'),
+      acceptLabel: translateAlert('common.accept'),
+      rejectLabel: translateAlert('common.reject'),
     });
     startRingingService(
       titleFor(data.type),

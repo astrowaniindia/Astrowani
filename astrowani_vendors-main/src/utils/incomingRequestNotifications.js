@@ -5,7 +5,7 @@
 import { Platform } from 'react-native';
 import notifee, { AndroidImportance, AndroidVisibility, AndroidCategory, AndroidStyle } from '@notifee/react-native';
 import { startRinging, stopRinging } from './incomingRingtone';
-import { translate, loadSavedLanguage } from '../context/LanguageContext';
+import { translateAlert as translate, loadSavedLanguage } from '../context/LanguageContext';
 
 const IS_IOS = Platform.OS === 'ios';
 

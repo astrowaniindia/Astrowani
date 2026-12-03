@@ -1480,6 +1480,20 @@ export const translate = (key, params) => {
   return str;
 };
 
+// The incoming call/chat alert (notification, its buttons, the ringing overlay).
+// Hindi astrologers keep it in English, as it always was (owner's decision,
+// 2026-12-03); the South Indian languages get their own. English stays English.
+export const translateAlert = (key, params) => {
+  if (currentLanguage !== 'Hindi') return translate(key, params);
+  let str = translations.English[key] ?? key;
+  if (params) {
+    Object.keys(params).forEach((p) => {
+      str = str.replace(new RegExp(`{{${p}}}`, 'g'), params[p]);
+    });
+  }
+  return str;
+};
+
 export const LanguageContext = createContext({
   language: 'English',
   changeLanguage: () => {},
