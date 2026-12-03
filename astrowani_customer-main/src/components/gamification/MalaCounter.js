@@ -12,10 +12,11 @@
 // blank ring — it fills the sumeru and increments the round count, because in practice
 // people chant several rounds and a ring that empties itself loses their place.
 
-import React, {useEffect, useMemo, useRef} from 'react';
+import React, {useContext, useEffect, useMemo, useRef} from 'react';
 import {View, Text, StyleSheet, Animated, Easing, Pressable} from 'react-native';
 import Svg, {Circle, G} from 'react-native-svg';
 import {GAME} from './gamificationTheme';
+import {LanguageContext} from '../../context/LanguageContext';
 import {moderateScale, verticalScale} from '../../utils/Scaling';
 
 const BEADS = 108;
@@ -30,7 +31,7 @@ const BEADS = 108;
 export default function MalaCounter({
   count = 0,
   rounds = 0,
-  mantra = 'Om Namah Shivaya',
+  mantra,
   size = 260,
   onAdvance,
   onReset,
@@ -73,13 +74,14 @@ export default function MalaCounter({
     return out;
   }, [ringR, size]);
 
+  const {t} = useContext(LanguageContext);
   const complete = count >= BEADS;
 
   return (
     <View style={{alignItems: 'center'}}>
-      <Text style={styles.kicker}>Your mala</Text>
+      <Text style={styles.kicker}>{t('game.mala.kicker')}</Text>
       <Text style={styles.mantra} numberOfLines={2}>
-        {mantra}
+        {mantra || t('game.mala.mantra')}
       </Text>
 
       <Pressable
@@ -115,10 +117,10 @@ export default function MalaCounter({
 
           <View style={[styles.center, {width: size, height: size}]}>
             <Text style={styles.count}>{count}</Text>
-            <Text style={styles.of}>of {BEADS}</Text>
+            <Text style={styles.of}>{t('game.mala.of', {count: BEADS})}</Text>
             {rounds > 0 && (
               <Text style={styles.rounds}>
-                {rounds} {rounds === 1 ? 'round' : 'rounds'} today
+                {t(rounds === 1 ? 'game.mala.roundsOne' : 'game.mala.roundsMany', {count: rounds})}
               </Text>
             )}
           </View>
@@ -127,13 +129,13 @@ export default function MalaCounter({
 
       {complete ? (
         <View style={styles.doneBox}>
-          <Text style={styles.doneText}>Round complete</Text>
+          <Text style={styles.doneText}>{t('game.mala.complete')}</Text>
           <Pressable style={styles.btn} onPress={onReset} android_ripple={{color: GAME.tint}}>
-            <Text style={styles.btnText}>Begin another round</Text>
+            <Text style={styles.btnText}>{t('game.mala.again')}</Text>
           </Pressable>
         </View>
       ) : (
-        <Text style={styles.hint}>Tap the mala for each repetition</Text>
+        <Text style={styles.hint}>{t('game.mala.hint')}</Text>
       )}
     </View>
   );

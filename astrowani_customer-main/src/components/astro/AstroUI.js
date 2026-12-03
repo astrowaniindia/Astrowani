@@ -133,7 +133,7 @@ export function ConsultCta({source = 'report', style}) {
       <View style={styles.consultCard}>
         <View style={styles.consultHead}>
           <View style={styles.consultGlyphBadge}>
-            <Ionicons name="sparkles" size={moderateScale(15)} color={ASTRO.maroon} />
+            <Ionicons name="help-circle" size={moderateScale(17)} color={ASTRO.maroon} />
           </View>
           <View style={{flex: 1}}>
             <Text style={styles.consultTitle}>{t('consult.title')}</Text>
@@ -557,7 +557,7 @@ export function SegmentedTabs({tabs, active, onChange, scrollable = false}) {
 /* ------------------------------------------------------------------ */
 
 /** Tinted panel for the API's summary sentence — the one line worth reading first. */
-export function Callout({children, tone = 'default', icon = 'sparkles'}) {
+export function Callout({children, tone = 'default', icon = 'bulb'}) {
   if (!children) return null;
   const map = {
     good: {bg: '#EDF7ED', bd: '#CDE8CE', fg: ASTRO.good},

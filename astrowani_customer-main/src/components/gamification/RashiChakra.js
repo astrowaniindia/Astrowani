@@ -14,10 +14,11 @@
 // consultation. That costs margin instead of cash and pushes toward the shop, and it means
 // no wallet or currency has to exist before this can ship.
 
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {View, Text, StyleSheet, Animated, Easing, Pressable, ActivityIndicator} from 'react-native';
 import Svg, {Path, Circle, Text as SvgText, G} from 'react-native-svg';
 import {GAME, GAME_MS} from './gamificationTheme';
+import {LanguageContext} from '../../context/LanguageContext';
 import {moderateScale, verticalScale} from '../../utils/Scaling';
 
 const N = 12;
@@ -106,12 +107,13 @@ export default function RashiChakra({
     outputRange: ['0deg', '360deg'],
   });
 
+  const {t} = useContext(LanguageContext);
   const segs = segments.length === N ? segments : new Array(N).fill({short: '—'});
 
   return (
     <View style={styles.wrap}>
       <Text style={styles.kicker}>
-        {available ? 'One free spin every day' : "Today's spin is used"}
+        {available ? t('game.chakra.free') : t('game.chakra.used')}
       </Text>
 
       <View style={[styles.wheelBox, {width: size, height: size}]}>
@@ -163,10 +165,10 @@ export default function RashiChakra({
         ) : settled && resultText ? (
           <Text style={styles.prizeWin}>{resultText}</Text>
         ) : resultIndex !== null ? (
-          <Text style={styles.prize}>The chakra turns…</Text>
+          <Text style={styles.prize}>{t('game.chakra.turning')}</Text>
         ) : (
           <Text style={styles.prize}>
-            {available ? "Spin to see today's blessing" : 'A new spin unlocks at sunrise'}
+            {available ? t('game.chakra.prompt') : t('game.chakra.unlock')}
           </Text>
         )}
       </View>
@@ -177,7 +179,7 @@ export default function RashiChakra({
         onPress={onSpin}
         android_ripple={{color: GAME.tint}}>
         <Text style={styles.btnText}>
-          {available ? 'Spin the chakra' : 'Come back tomorrow'}
+          {available ? t('game.chakra.spin') : t('game.chakra.tomorrow')}
         </Text>
       </Pressable>
     </View>

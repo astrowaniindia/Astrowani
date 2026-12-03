@@ -78,7 +78,7 @@ export default function ChartResultScreen({route, navigation}) {
           title={name}
           subtitle={div ? t('report.divisionalChart', {div: div.toUpperCase()}) : undefined}>
           <SectionCard title={name} glyph="✧" subtitle={div ? div.toUpperCase() : undefined} index={0}>
-            {!!purpose && <Callout icon="sparkles">{purpose}</Callout>}
+            {!!purpose && <Callout icon="bulb">{purpose}</Callout>}
             {data?.chartSvg ? (
               <ZoomableChart svg={data.chartSvg} title={name} />
             ) : (

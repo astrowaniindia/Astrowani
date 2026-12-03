@@ -13,10 +13,11 @@
 // The weights below say what actually matters to a chart. Birth date, time and place carry
 // 60 of the 100 points between them because without those three there is no chart at all.
 
-import React, {useEffect, useMemo, useRef} from 'react';
+import React, {useContext, useEffect, useMemo, useRef} from 'react';
 import {View, Text, StyleSheet, Animated, Easing} from 'react-native';
 import Svg, {Path, Rect, G} from 'react-native-svg';
 import {GAME, GAME_MS} from './gamificationTheme';
+import {LanguageContext} from '../../context/LanguageContext';
 import {moderateScale, verticalScale} from '../../utils/Scaling';
 
 // field key -> [weight, human label, alias keys]. Order is the order they are asked for.
@@ -130,6 +131,7 @@ function House({d, delay, lit}) {
  * @param {boolean} animate  false paints the finished state immediately
  */
 export default function ChartCompleteness({profile, size = 200, animate = true}) {
+  const {t} = useContext(LanguageContext);
   const {percent, missing} = useMemo(() => getChartCompleteness(profile), [profile]);
   const litCount = Math.round((percent / 100) * 12);
 
@@ -152,7 +154,7 @@ export default function ChartCompleteness({profile, size = 200, animate = true})
   return (
     <View>
       <View style={styles.headRow}>
-        <Text style={styles.label}>Chart completeness</Text>
+        <Text style={styles.label}>{t('game.chart.label')}</Text>
         <Text style={styles.pct}>{percent}%</Text>
       </View>
 
@@ -201,7 +203,9 @@ export default function ChartCompleteness({profile, size = 200, animate = true})
 
       {missing.length > 0 && (
         <Text style={styles.caption}>
-          {12 - litCount} {12 - litCount === 1 ? 'house is' : 'houses are'} still dark
+          {t(12 - litCount === 1 ? 'game.chart.darkOne' : 'game.chart.darkMany', {
+            count: 12 - litCount,
+          })}
         </Text>
       )}
     </View>

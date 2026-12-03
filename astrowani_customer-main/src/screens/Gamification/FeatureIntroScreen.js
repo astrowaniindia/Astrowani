@@ -8,7 +8,7 @@
 // customer who spins the wheel and "wins 25% off" must not go looking for a coupon that
 // does not exist. The banner sits above the demo, not below it, so it is read first.
 
-import React, {useEffect, useState} from 'react';
+import React, {useContext, useEffect, useLayoutEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -21,7 +21,8 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import Instance from '../../api/ApiCall';
-import {getFeature} from '../../components/gamification/gamificationFeatures';
+import {getFeature, featureText} from '../../components/gamification/gamificationFeatures';
+import {LanguageContext} from '../../context/LanguageContext';
 import FeatureDemo, {DEMO_USES_REAL_DATA} from '../../components/gamification/FeatureDemo';
 import {GAME} from '../../components/gamification/gamificationTheme';
 import {moderateScale, scale, verticalScale} from '../../utils/Scaling';
@@ -29,6 +30,10 @@ import {moderateScale, scale, verticalScale} from '../../utils/Scaling';
 export default function FeatureIntroScreen({route, navigation}) {
   const id = route?.params?.id;
   const feature = getFeature(id);
+  const {t} = useContext(LanguageContext);
+  useLayoutEffect(() => {
+    navigation.setOptions({title: t('featureIntro.headerTitle')});
+  }, [navigation, t]);
 
   const [profile, setProfile] = useState(null);
   const [referredCount, setReferredCount] = useState(0);
@@ -72,12 +77,13 @@ export default function FeatureIntroScreen({route, navigation}) {
   if (!feature) {
     return (
       <View style={styles.empty}>
-        <Text style={styles.emptyTxt}>This feature is no longer listed.</Text>
+        <Text style={styles.emptyTxt}>{t('featureIntro.notListed')}</Text>
       </View>
     );
   }
 
   const realData = !!DEMO_USES_REAL_DATA[feature.id];
+  const text = featureText(feature, t);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -89,8 +95,8 @@ export default function FeatureIntroScreen({route, navigation}) {
             color={GAME.brand}
           />
         </View>
-        <Text style={styles.title}>{feature.title}</Text>
-        <Text style={styles.tagline}>{feature.tagline}</Text>
+        <Text style={styles.title}>{text.title}</Text>
+        <Text style={styles.tagline}>{text.tagline}</Text>
       </View>
 
       <View style={styles.soonBar}>
@@ -100,15 +106,15 @@ export default function FeatureIntroScreen({route, navigation}) {
           color={GAME.gold}
         />
         <Text style={styles.soonTxt}>
-          Coming soon. You can try it below, but nothing is saved and no reward is given yet.
+          {t('featureIntro.soonBanner')}
         </Text>
       </View>
 
-      <Text style={styles.blurb}>{feature.blurb}</Text>
+      <Text style={styles.blurb}>{text.blurb}</Text>
 
       <View style={styles.demoCard}>
         <Text style={styles.demoLabel}>
-          {realData ? 'Preview · your real numbers' : 'Preview · example only'}
+          {realData ? t('featureIntro.previewReal') : t('featureIntro.previewExample')}
         </Text>
         {loading ? (
           <View style={styles.loading}>
@@ -123,9 +129,9 @@ export default function FeatureIntroScreen({route, navigation}) {
         )}
       </View>
 
-      <Text style={styles.sectionHead}>How it will work</Text>
+      <Text style={styles.sectionHead}>{t('featureIntro.howItWorks')}</Text>
       <View style={styles.howBox}>
-        {feature.how.map((line, i) => (
+        {text.how.map((line, i) => (
           <View key={i} style={styles.howRow}>
             <View style={styles.bullet} />
             <Text style={styles.howTxt}>{line}</Text>
@@ -133,14 +139,14 @@ export default function FeatureIntroScreen({route, navigation}) {
         ))}
       </View>
 
-      {!!feature.note && (
+      {!!text.note && (
         <View style={styles.noteBox}>
           <MaterialIcons
             name="info-outline"
             size={moderateScale(15)}
             color={GAME.textMuted}
           />
-          <Text style={styles.noteTxt}>{feature.note}</Text>
+          <Text style={styles.noteTxt}>{text.note}</Text>
         </View>
       )}
 
@@ -148,7 +154,7 @@ export default function FeatureIntroScreen({route, navigation}) {
         style={styles.backBtn}
         onPress={() => navigation.goBack()}
         activeOpacity={0.85}>
-        <Text style={styles.backTxt}>Back</Text>
+        <Text style={styles.backTxt}>{t('featureIntro.back')}</Text>
       </TouchableOpacity>
 
       <View style={{height: verticalScale(30)}} />

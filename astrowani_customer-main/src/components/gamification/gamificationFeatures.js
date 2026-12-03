@@ -88,3 +88,19 @@ export const FEATURES = [
 ];
 
 export const getFeature = id => FEATURES.find(f => f.id === id) || null;
+
+// The feature's words in the app's language. Each line falls back to the English
+// above, so a feature added here before its translations still reads correctly.
+export function featureText(f, t) {
+  const tr = (key, english) => {
+    const v = t(key);
+    return v === key ? english : v;
+  };
+  return {
+    title: tr(`comingSoon.${f.id}.title`, f.title),
+    tagline: tr(`comingSoon.${f.id}.tagline`, f.tagline),
+    blurb: tr(`feature.${f.id}.blurb`, f.blurb),
+    how: f.how.map((line, i) => tr(`feature.${f.id}.how${i + 1}`, line)),
+    note: f.note ? tr(`feature.${f.id}.note`, f.note) : f.note,
+  };
+}

@@ -6,23 +6,27 @@
 // The list comes from components/gamification/gamificationFeatures.js. When a feature ships
 // for real it leaves that catalogue and this screen shrinks by one row on its own.
 
-import React from 'react';
+import React, {useContext, useLayoutEffect} from 'react';
 import {View, Text, StyleSheet, ScrollView, TouchableOpacity} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
-import {FEATURES} from '../../components/gamification/gamificationFeatures';
+import {FEATURES, featureText} from '../../components/gamification/gamificationFeatures';
+import {LanguageContext} from '../../context/LanguageContext';
 import {GAME} from '../../components/gamification/gamificationTheme';
 import {moderateScale, verticalScale} from '../../utils/Scaling';
 
 export default function GamificationHub({navigation}) {
+  const {t} = useContext(LanguageContext);
+  useLayoutEffect(() => {
+    navigation.setOptions({title: t('hub.headerTitle')});
+  }, [navigation, t]);
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>
-        A few things we are building for Astrowani. Have a look at each one — you can try
-        them, though nothing is live yet.
+        {t('hub.intro')}
       </Text>
 
-      {FEATURES.map(f => (
+      {FEATURES.map(f => ({...f, ...featureText(f, t)})).map(f => (
         <TouchableOpacity
           key={f.id}
           activeOpacity={0.85}
@@ -35,7 +39,7 @@ export default function GamificationHub({navigation}) {
             <View style={styles.titleLine}>
               <Text style={styles.title}>{f.title}</Text>
               <View style={styles.pill}>
-                <Text style={styles.pillTxt}>SOON</Text>
+                <Text style={styles.pillTxt}>{t('hub.soon')}</Text>
               </View>
             </View>
             <Text style={styles.tagline} numberOfLines={2}>
@@ -51,7 +55,7 @@ export default function GamificationHub({navigation}) {
       ))}
 
       <Text style={styles.foot}>
-        Nothing here awards anything yet. We will tell you when each one goes live.
+        {t('hub.foot')}
       </Text>
       <View style={{height: verticalScale(30)}} />
     </ScrollView>

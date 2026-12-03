@@ -14,9 +14,10 @@
 // The flame is a looping native-driver animation on a plain View — no SVG, no image. Seven
 // of them run at once on the Home screen, so it has to cost nothing.
 
-import React, {useEffect, useRef} from 'react';
+import React, {useContext, useEffect, useRef} from 'react';
 import {View, Text, StyleSheet, Animated, Easing, Pressable} from 'react-native';
 import {GAME, GAME_MS} from './gamificationTheme';
+import {LanguageContext} from '../../context/LanguageContext';
 import {moderateScale, verticalScale} from '../../utils/Scaling';
 
 const LAMP_W = moderateScale(24);
@@ -126,21 +127,23 @@ function Lamp({state, label, index, onPress}) {
  */
 export default function DeepakStreak({
   days = [],
-  labels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+  labels,
   streakCount = 0,
   onLightToday,
 }) {
+  const {t} = useContext(LanguageContext);
+  const dayLabels = labels || t('game.deepak.weekdays').split(',');
   const safeDays = days.length === 7 ? days : new Array(7).fill('off');
   const todayIndex = safeDays.indexOf('today');
   const todayUnlit = safeDays.findIndex(d => d === 'pending');
 
   return (
     <View>
-      <Text style={styles.kicker}>Your deepak</Text>
+      <Text style={styles.kicker}>{t('game.deepak.kicker')}</Text>
       <View style={styles.headRow}>
         <Text style={styles.count}>{streakCount}</Text>
         <Text style={styles.countLabel}>
-          {streakCount === 1 ? 'day lit' : 'days lit in a row'}
+          {streakCount === 1 ? t('game.deepak.dayLit') : t('game.deepak.daysLit')}
         </Text>
       </View>
 
@@ -149,7 +152,7 @@ export default function DeepakStreak({
           <Lamp
             key={i}
             index={i}
-            label={labels[i]}
+            label={dayLabels[i]}
             state={state === 'pending' ? 'off' : state}
             onPress={
               state === 'pending' && onLightToday ? onLightToday : undefined
@@ -160,11 +163,11 @@ export default function DeepakStreak({
 
       {todayUnlit >= 0 && onLightToday && (
         <Pressable style={styles.cta} onPress={onLightToday} android_ripple={{color: GAME.tint}}>
-          <Text style={styles.ctaText}>Light today's lamp</Text>
+          <Text style={styles.ctaText}>{t('game.deepak.light')}</Text>
         </Pressable>
       )}
       {todayIndex >= 0 && (
-        <Text style={styles.done}>Today's lamp is lit. Come back tomorrow.</Text>
+        <Text style={styles.done}>{t('game.deepak.done')}</Text>
       )}
     </View>
   );

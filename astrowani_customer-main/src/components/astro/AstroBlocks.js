@@ -803,8 +803,8 @@ export function AggregateMatch({data, title, index = 0}) {
       {(data.ashtakoot !== undefined || data.dashkoot !== undefined) && (
         <>
           <Divider />
-          {data.ashtakoot !== undefined && <ScoreBar label="Ashtakoot" value={data.ashtakoot} max={36} index={0} />}
-          {data.dashkoot !== undefined && <ScoreBar label="Dashakoot" value={data.dashkoot} max={10} index={1} />}
+          {data.ashtakoot !== undefined && <ScoreBar label={t('result.ashtakootMatching')} value={data.ashtakoot} max={36} index={0} />}
+          {data.dashkoot !== undefined && <ScoreBar label={t('result.dashakootMatching')} value={data.dashkoot} max={10} index={1} />}
         </>
       )}
 

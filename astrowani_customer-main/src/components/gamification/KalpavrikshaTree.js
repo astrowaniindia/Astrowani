@@ -20,10 +20,11 @@
 // The trunk is SVG (it never moves); every leaf and fruit is an absolutely-positioned
 // Animated.View over it, so growth runs entirely on the UI thread.
 
-import React, {useEffect, useMemo, useRef} from 'react';
+import React, {useContext, useEffect, useMemo, useRef} from 'react';
 import {View, Text, StyleSheet, Animated, Easing} from 'react-native';
 import Svg, {Line} from 'react-native-svg';
 import {GAME, GAME_MS} from './gamificationTheme';
+import {LanguageContext} from '../../context/LanguageContext';
 import {moderateScale, verticalScale} from '../../utils/Scaling';
 
 // Everything is authored in this coordinate space and scaled to the measured width, so the
@@ -141,6 +142,7 @@ function Leaf({x, y, angle, index, isFruit, delay, size}) {
  * @param {boolean} animate   false renders the finished tree with no growth animation
  */
 export default function KalpavrikshaTree({count = 0, width = 240, animate = true}) {
+  const {t} = useContext(LanguageContext);
   const size = width / VB_W;
   const height = VB_H * size;
 
@@ -212,12 +214,13 @@ export default function KalpavrikshaTree({count = 0, width = 240, animate = true
           on top of the lower branches and collided with the caption underneath it. */}
       {count === 0 ? (
         <Text style={styles.caption}>
-          Your tree is bare. Invite a friend to grow the first leaf.
+          {t('game.tree.bare')}
         </Text>
       ) : nextMilestone ? (
         <Text style={styles.caption}>
-          {nextMilestone - count} more{' '}
-          {nextMilestone - count === 1 ? 'friend' : 'friends'} to the next fruit
+          {t(nextMilestone - count === 1 ? 'game.tree.moreOne' : 'game.tree.moreMany', {
+            count: nextMilestone - count,
+          })}
         </Text>
       ) : null}
     </View>
