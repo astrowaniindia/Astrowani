@@ -20,6 +20,8 @@ import {
 const PULSE_MS = 10_000;
 const TODAY_MS = 30_000;
 const TREND_MS = 120_000;
+const HEALTH_MS = 300_000;
+const HEALTH_RANGES = [7, 14, 30, 60];
 
 const FUNNEL_COLOURS = {
   started: 'var(--indigo)',
@@ -37,6 +39,8 @@ export default function BirdEyeFreeChat() {
   const today = useLivePoll('/api/admin/bird-eye/free-chat/today', TODAY_MS, { paused });
   const trends = useLivePoll('/api/admin/bird-eye/free-chat/trends', TREND_MS, { paused });
   const funnel = useLivePoll('/api/admin/bird-eye/free-chat/funnel', TREND_MS, { paused });
+  const [healthDays, setHealthDays] = useState(14);
+  const health = useLivePoll('/api/admin/bird-eye/free-chat/ai-health', HEALTH_MS, { paused, params: { days: healthDays } });
 
   const p = pulse.data || {};
   const sw = p.switches;
@@ -63,7 +67,12 @@ export default function BirdEyeFreeChat() {
   const typedRate = pct(t.engaged, t.opened);
   const topFallback = ai?.fallbackReasons?.[0];
 
-  const refreshAll = () => { pulse.reload(); today.reload(); trends.reload(); funnel.reload(); };
+  const refreshAll = () => { pulse.reload(); today.reload(); trends.reload(); funnel.reload(); health.reload(); };
+  const pickHealthDays = (d) => { setHealthDays(d); setTimeout(() => health.reload(), 0); };
+
+  const hp = health.data?.points || [];
+  const sum = (k) => hp.reduce((a, p) => a + (Number(p[k]) || 0), 0);
+  const hasNew = hp.some((p) => p.aiReplies !== null || p.scriptedReplies !== null);
 
   return (
     <>
@@ -73,7 +82,7 @@ export default function BirdEyeFreeChat() {
         style={{
           height: '100%',
           display: 'grid',
-          gridTemplateRows: 'auto auto minmax(0, 1fr) auto',
+          gridTemplateRows: 'auto auto minmax(0, 1.15fr) minmax(0, 1fr) auto',
           gap: 8,
           padding: '10px 14px 12px',
           boxSizing: 'border-box',
@@ -271,6 +280,96 @@ export default function BirdEyeFreeChat() {
                 <Bar dataKey="yesterday" name="Yesterday, same hours" fill="var(--sky)" fillOpacity={0.25} isAnimationActive={false} radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
+          </Panel>
+        </div>
+
+        {/* ── AI health, day by day: did the 2026-12-04 key failover fix work? ── */}
+        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 8, minHeight: 0 }}>
+          <Panel
+            title="AI health · day by day"
+            right={(
+              <>
+                <LegendKey label="Chats that got a scripted reply %" colour="var(--crimson)" />
+                <LegendKey label="Replies answered by Gemini %" colour="var(--emerald)" />
+                <span style={{ display: 'inline-flex', gap: 2, marginLeft: 6 }}>
+                  {HEALTH_RANGES.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => pickHealthDays(d)}
+                      style={{
+                        fontSize: 10, padding: '1px 6px', borderRadius: 6, cursor: 'pointer',
+                        border: '1px solid var(--border-dark)',
+                        background: healthDays === d ? 'var(--indigo)' : 'transparent',
+                        color: healthDays === d ? '#fff' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {d}d
+                    </button>
+                  ))}
+                </span>
+              </>
+            )}
+          >
+            {health.error && !health.data ? (
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: 8 }}>
+                {health.error} Only this panel comes from product analytics; everything else on screen is unaffected.
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={hp} margin={{ top: 4, right: 4, left: -22, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
+                  <XAxis dataKey="label" tick={axisTick} stroke="var(--text-light)" interval="preserveStartEnd" minTickGap={18} />
+                  <YAxis domain={[0, 100]} tick={axisTick} stroke="var(--text-light)" width={42} unit="%" />
+                  <Tooltip
+                    {...chartTooltip}
+                    formatter={(v, name) => [v === null || v === undefined ? '—' : `${v}%`, name]}
+                    labelFormatter={(l, items) => {
+                      const p = items?.[0]?.payload;
+                      return p ? `${p.day} · ${num(p.chats)} chats, ${num(p.chatsScripted)} got a scripted reply` : l;
+                    }}
+                  />
+                  <Line type="monotone" dataKey="pctChatsScripted" name="Chats that got a scripted reply" stroke="var(--crimson)" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
+                  <Line type="monotone" dataKey="pctRepliesAi" name="Replies answered by Gemini" stroke="var(--emerald)" strokeWidth={2} dot={{ r: 2 }} connectNulls={false} isAnimationActive={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            )}
+          </Panel>
+
+          <Panel title={`Last ${healthDays} days · where replies came from`}>
+            <div style={{ fontSize: 11, display: 'flex', flexDirection: 'column', gap: 3, overflow: 'auto', height: '100%' }}>
+              {[
+                ['Chats', sum('chats')],
+                ['Chats with a scripted reply', sum('chatsScripted')],
+                ['Gemini replies', hasNew ? sum('aiReplies') : null],
+                ['…saved by another key', hasNew ? sum('keyRescued') : null],
+                ['…saved by asking again', hasNew ? sum('retryRescued') : null],
+                ['Scripted replies', hasNew ? sum('scriptedReplies') : null],
+                ['Chats that gave up on Gemini', hasNew ? sum('gaveUp') : null],
+              ].map(([label, v]) => (
+                <div key={label} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>{label}</span>
+                  <b style={{ fontVariantNumeric: 'tabular-nums' }}>{v === null ? '—' : num(v)}</b>
+                </div>
+              ))}
+              {(health.data?.byKey || []).length > 0 && (
+                <div style={{ marginTop: 4, color: 'var(--text-muted)' }}>
+                  <b style={{ color: 'var(--text-secondary)' }}>Answered by key: </b>
+                  {health.data.byKey.map((k) => `${k.label} ${num(k.replies)}`).join(' · ')}
+                </div>
+              )}
+              {(health.data?.reasons || []).length > 0 && (
+                <div style={{ color: 'var(--text-muted)' }}>
+                  <b style={{ color: 'var(--text-secondary)' }}>Why scripted: </b>
+                  {health.data.reasons.map((r) => `${r.label} ${num(r.count)}`).join(' · ')}
+                </div>
+              )}
+              {!hasNew && !health.loading && (
+                <div style={{ marginTop: 4, color: 'var(--text-light)', fontSize: 10.5 }}>
+                  Key-by-key numbers start once the new backend and app update are live. The red line goes back further, so before and after show on one chart.
+                </div>
+              )}
+            </div>
           </Panel>
         </div>
 

@@ -67,7 +67,11 @@ const FALLBACK_LABEL = {
   safety: 'Safety block',
   blocked: 'Model blocked',
   empty: 'Empty reply',
+  http_503: 'Gemini busy (503)',
+  http_500: 'Gemini error (500)',
+  network: 'Network error',
 };
+const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
 
 /** The two switches a customer needs to see the chat at all. Never fatal. */
 async function loadSwitches() {
@@ -352,5 +356,102 @@ module.exports = function registerBirdEyeFreeChatRoutes(app) {
     return res.json({ success: true, basis: 'persons', day: today, steps });
   }));
 
-  console.log('[birdEyeFreeChat] Registered GET /api/admin/bird-eye/free-chat/{pulse,today,trends,funnel}');
+  // ───────────────────────────────────────────────────────────────────────────
+  // 5. AI HEALTH, DAY BY DAY (PostHog). Did the 2026-12-04 fix work? Two sources:
+  //    - the app: chats started, and chats that got at least one scripted reply
+  //      (free_bot_chat_ai_fallback, one per chat). This goes back before the fix,
+  //      so the before/after is on one line. Plus, from the fixed app on: scripted
+  //      replies, rescues by the second ask, chats that gave up.
+  //    - the server (free_chat_ai_result, one per reply request, from the fixed
+  //      backend on): AI vs scripted, rescues by another key, which key answered.
+  // ───────────────────────────────────────────────────────────────────────────
+  const HEALTH_DAYS = new Set([7, 14, 30, 60]);
+  app.get('/api/admin/bird-eye/free-chat/ai-health', requireAdmin, h(async (req, res) => {
+    if (!isConfigured()) {
+      return res.status(503).json({ success: false, message: 'PostHog is not configured on this server.' });
+    }
+    const asked = Number(req.query.days);
+    const days = HEALTH_DAYS.has(asked) ? asked : 14; // whitelisted: it goes into HogQL
+    const from = istDay(istMidnight(days - 1));
+    const t = "toTimeZone(timestamp, 'Asia/Kolkata')";
+
+    const [appRows, serverRows, keyRows, reasonRows] = await Promise.all([
+      runHogQL(`
+        SELECT toString(toDate(${t})) AS d,
+          countIf(event = 'free_bot_chat_started'),
+          countIf(event = 'free_bot_chat_ai_fallback'),
+          countIf(event = 'free_bot_chat_scripted_reply'),
+          countIf(event = 'free_bot_chat_ai_retry_ok'),
+          countIf(event = 'free_bot_chat_ai_gave_up')
+        FROM events
+        WHERE properties.app = 'customer' AND ${ENV_FILTER}
+          AND event IN ('free_bot_chat_started', 'free_bot_chat_ai_fallback', 'free_bot_chat_scripted_reply',
+                        'free_bot_chat_ai_retry_ok', 'free_bot_chat_ai_gave_up')
+          AND toDate(${t}) >= toDate('${from}')
+        GROUP BY d ORDER BY d`),
+      runHogQL(`
+        SELECT toString(toDate(${t})) AS d,
+          countIf(properties.outcome = 'ai'),
+          countIf(properties.outcome = 'scripted'),
+          countIf(properties.outcome = 'ai' AND properties.rescued = true)
+        FROM events
+        WHERE event = 'free_chat_ai_result' AND ${ENV_FILTER}
+          AND toDate(${t}) >= toDate('${from}')
+        GROUP BY d ORDER BY d`),
+      runHogQL(`
+        SELECT toString(properties.key) AS k, count() AS c
+        FROM events
+        WHERE event = 'free_chat_ai_result' AND properties.outcome = 'ai' AND ${ENV_FILTER}
+          AND toDate(${t}) >= toDate('${from}')
+        GROUP BY k ORDER BY c DESC`),
+      runHogQL(`
+        SELECT toString(properties.reason) AS r, count() AS c
+        FROM events
+        WHERE event = 'free_chat_ai_result' AND properties.outcome = 'scripted' AND ${ENV_FILTER}
+          AND toDate(${t}) >= toDate('${from}')
+        GROUP BY r ORDER BY c DESC LIMIT 6`),
+    ]);
+
+    const byDay = new Map();
+    for (let i = days - 1; i >= 0; i--) {
+      const d = istDay(istMidnight(i));
+      byDay.set(d, {
+        day: d, chats: 0, chatsScripted: 0, scriptedReplies: null, retryRescued: null, gaveUp: null,
+        aiReplies: null, serverScripted: null, keyRescued: null,
+      });
+    }
+    const n = (v) => Number(v) || 0;
+    for (const r of appRows || []) {
+      const row = byDay.get(r[0]);
+      if (!row) continue;
+      row.chats = n(r[1]);
+      row.chatsScripted = n(r[2]);
+      // Zero before the fixed app existed means "not measured", not "none".
+      if (n(r[3]) || n(r[4]) || n(r[5])) {
+        row.scriptedReplies = n(r[3]); row.retryRescued = n(r[4]); row.gaveUp = n(r[5]);
+      }
+    }
+    for (const r of serverRows || []) {
+      const row = byDay.get(r[0]);
+      if (!row) continue;
+      row.aiReplies = n(r[1]); row.serverScripted = n(r[2]); row.keyRescued = n(r[3]);
+    }
+    const points = [...byDay.values()].map((row) => ({
+      ...row,
+      label: row.day.slice(5),
+      pctChatsScripted: pct(row.chatsScripted, row.chats),
+      pctRepliesAi: row.aiReplies === null ? null : pct(row.aiReplies, row.aiReplies + row.serverScripted),
+    }));
+
+    const KEY_LABEL = { free: 'Key 1 (free)', consult: 'Consult', product: 'Product', startup: 'Startup', wasteee006: 'Wasteee006', priya: 'Priya', krish: 'Krish' };
+    return res.json({
+      success: true,
+      days,
+      points,
+      byKey: (keyRows || []).map((r) => ({ key: r[0], label: KEY_LABEL[r[0]] || r[0], replies: n(r[1]) })),
+      reasons: (reasonRows || []).map((r) => ({ reason: r[0], label: FALLBACK_LABEL[r[0]] || r[0], count: n(r[1]) })),
+    });
+  }));
+
+  console.log('[birdEyeFreeChat] Registered GET /api/admin/bird-eye/free-chat/{pulse,today,trends,funnel,ai-health}');
 };

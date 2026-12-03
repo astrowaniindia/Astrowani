@@ -6,7 +6,8 @@
 //
 // THE ONE RULE: this never fails in front of a customer. Every path that is not
 // "Gemini answered with usable text" returns { fallback: true }, and the app
-// switches to the scripted engine for the rest of that chat. That covers the free
+// answers THAT message from the scripted engine, then asks Gemini again on the next
+// one (since 2026-12-04; it used to stay scripted for the rest of the chat). That covers the free
 // tier's daily limit (HTTP 429), timeouts, safety blocks, a missing key, AI being
 // switched off in admin, and anything unexpected.
 //
@@ -29,9 +30,10 @@
 // limits, which is why there is exactly one free key.
 //
 // SEVEN KEYS, 2026-11-09 (owner's decision; was six from 2026-10-03, five from 2026-10-02,
-// four earlier that same day, three from 2026-09-20, two from 2026-09-14). Tried strictly in order, each one only
-// after the one before it is USED UP (every model on it out of quota), with the same model
-// list, in the same order, under exactly the same limits and skipping rules:
+// four earlier that same day, three from 2026-09-20, two from 2026-09-14). Since
+// 2026-12-04 ANY failure on one key moves straight on to the next (busy, slow, quota,
+// network), interleaved with the model list - see attemptPlan(). Before that a key was
+// only left once it was out of quota, so busy/slow errors never reached keys 2-7:
 //
 //   1. GEMINI_API_KEY             - free
 //   2. GEMINI_API_KEY_CONSULT     - the "consult" key, a card-linked account with credit
@@ -77,11 +79,15 @@ const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 // The whole reply, across every model tried. Shorter than the app's AI request
 // timeout (18s), so the app always hears "fall back" from us first.
 const REQUEST_BUDGET_MS = 15000;
-// One model's turn. A healthy model answered in 1-3s on 2026-09-13; waiting
-// longer than this is better spent on the next model in the list.
-const PER_MODEL_TIMEOUT_MS = 6500;
-// Below this much budget left, starting another model cannot finish in time.
-const MIN_ATTEMPT_MS = 2500;
+// One attempt's turn. A healthy model answered in 1-3s on 2026-09-13; waiting
+// longer than this is better spent on the next key. Was 6.5s, which let two slow
+// models eat the whole budget before a second key was ever tried.
+const PER_MODEL_TIMEOUT_MS = 4500;
+// Below this much budget left, starting another attempt cannot finish in time.
+const MIN_ATTEMPT_MS = 2000;
+// A slot that timed out is skipped for this long, so the next customer's reply
+// starts on a key/model that is answering instead of waiting out the same one.
+const SLOW_BLOCK_MS = 60 * 1000;
 const MAX_MODELS = 8;
 const MODEL_NAME_RE = /^[a-z0-9.\-]+$/i;
 // The chat is 5 minutes, but mark-used is fired on screen mount; a little slack
@@ -257,7 +263,7 @@ function stats() {
   const day = istDayKey();
   if (state.statsDay !== day) {
     state.statsDay = day;
-    state.stats = { aiReplies: 0, fallbacks: {}, byModel: {} };
+    state.stats = { aiReplies: 0, rescued: 0, fallbacks: {}, byModel: {} };
     state.perCustomer = new Map();
   }
   return state.stats;
@@ -501,14 +507,80 @@ async function tryModel({ key, tier = 'free', model, system, contents, temperatu
       return { fail: true, reason: `http_${status}`, detail };
     }
     if (err.code === 'ECONNABORTED' || /timeout/i.test(err.message)) {
+      block(blockKey, SLOW_BLOCK_MS, 'slow');
       return { fail: true, reason: 'timeout', detail };
     }
     return { fail: true, reason: status ? `http_${status}` : 'network', detail };
   }
 }
 
+// ── Day-by-day record (Bird Eye → Free Chat → "AI health, day by day") ────────────
+// The counters above live in memory and are gone at midnight, so nothing could show
+// whether a change helped. Every reply request therefore also sends ONE PostHog event,
+// `free_chat_ai_result`: AI or scripted, why, how many tries, which key answered, and
+// whether a later key rescued it. Same project the app reports to; the key below is the
+// public write-only one already inside every APK. Fire-and-forget: a PostHog outage
+// must never slow or fail a customer's reply.
+const POSTHOG_CAPTURE_URL = 'https://us.i.posthog.com/capture/';
+const POSTHOG_PROJECT_API_KEY = process.env.POSTHOG_PROJECT_API_KEY || 'phc_xheDnkQ5TTg5BsjemUVoJyosxqF9hjJQiuyvo6boxetJ';
+// Only the real server counts as production, so a laptop running a test never lands
+// in the admin's charts (every Bird Eye query filters environment = 'production').
+const ANALYTICS_ENV = process.env.ENABLE_SESSION_MANAGER === 'true' ? 'production' : 'development';
+
+function recordResult({ customerId, outcome, reason, attempts = [], model = null, retry = false, opening = false }) {
+  try {
+    const tried = attempts.filter((a) => !a.skipped);
+    const winner = tried.find((a) => a.ok);
+    axios.post(POSTHOG_CAPTURE_URL, {
+      api_key: POSTHOG_PROJECT_API_KEY,
+      event: 'free_chat_ai_result',
+      distinct_id: String(customerId || 'server'),
+      properties: {
+        environment: ANALYTICS_ENV,
+        outcome, // 'ai' | 'scripted'
+        reason: outcome === 'ai' ? null : reason,
+        tries: tried.length,
+        keys_tried: new Set(tried.map((a) => a.tier)).size,
+        rescued: outcome === 'ai' && tried.length > 1,
+        key: winner ? winner.tier : null,
+        model: model || null,
+        retry: !!retry, // the app's second ask for the same message
+        opening: !!opening,
+        $process_person_profile: false,
+      },
+      timestamp: new Date().toISOString(),
+    }, { timeout: 3000 }).catch(() => {});
+  } catch (_) { /* never let analytics touch a reply */ }
+}
+
 /**
- * Walks the model list. Resolves { reply, model, attempts } or
+ * The order attempts are made in, as [keyIndex, modelIndex] pairs, covering every
+ * key x model once. Attempt i goes to key i % K, so consecutive attempts are on
+ * different accounts, and the model shifts as well, so a model that is busy
+ * everywhere is not simply retried on the next key. Attempt 0 is always key 1 with
+ * the admin's first model, exactly as before.
+ */
+function attemptPlan(keyCount, modelCount) {
+  const plan = [];
+  const seen = new Set();
+  const total = keyCount * modelCount;
+  for (let i = 0; i < total; i++) {
+    const k = i % keyCount;
+    const m = (i + Math.floor(i / keyCount)) % modelCount;
+    const id = `${k}:${m}`;
+    if (!seen.has(id)) { seen.add(id); plan.push([k, m]); }
+  }
+  // Anything the formula missed (it should not) is appended, so no slot is lost.
+  for (let k = 0; k < keyCount; k++) {
+    for (let m = 0; m < modelCount; m++) {
+      if (!seen.has(`${k}:${m}`)) { seen.add(`${k}:${m}`); plan.push([k, m]); }
+    }
+  }
+  return plan;
+}
+
+/**
+ * Walks the keys and models. Resolves { reply, model, attempts } or
  * { fallback, reason, detail, attempts }. Never throws.
  */
 async function generate({ config, customer, history, opening, secondsLeft, language, personaName, personaGender, models, ignoreBlocks, onlyTier }) {
@@ -526,58 +598,76 @@ async function generate({ config, customer, history, opening, secondsLeft, langu
   let last = null;
 
   const list = models || config.models;
-  const QUOTA_BLOCK = /limit|credit|billing/;
+  const plan = attemptPlan(keys.length, list.length);
 
-  for (const [keyIndex, { tier, key }] of keys.entries()) {
-    // Move on to the NEXT key only when the one before it is USED UP: every model on it
-    // was out of quota (now, or already known). A slow or overloaded model is not
-    // a reason to start paying — that falls back to the scripted chat as before.
-    // This walks any number of keys, because each one is compared against the key
-    // immediately before it rather than against the free key specifically.
-    if (keyIndex > 0) {
-      const freeTried = attempts.filter((a) => a.tier === keys[keyIndex - 1].tier);
-      const usedUp = freeTried.length > 0 && freeTried.every((a) => (
-        a.reason === 'quota' || (a.skipped && QUOTA_BLOCK.test(a.skipped))
-      ));
-      if (!usedUp) break;
+  // ANY failure moves on to the next attempt, on the NEXT KEY (owner, 2026-12-04:
+  // "for any problem from key 1 switch to key 2"). Until then only a key that was
+  // out of quota handed over, so a busy (503) or slow key 1 sent the customer to the
+  // scripted chat while six other keys sat unused - 267 of 305 fallbacks in the 14
+  // days to 2026-12-03. The plan also changes the MODEL as it changes key, because
+  // "high demand" is usually one model being busy everywhere, not one account.
+  //
+  // Slots blocked for being busy or slow are skipped on the first pass; if that leaves
+  // nothing tried, a second pass tries them anyway, because a two-minute "overloaded"
+  // mark is a guess and a guess must not cost a customer their reply. Quota and
+  // retired-model blocks are always respected.
+  const SOFT_BLOCK = /overloaded|slow/;
+
+  // One attempt. Returns 'reply' | 'stop' (out of time, or a final failure) | 'next'.
+  let won = null;
+  const attempt = async (keyIndex, modelIndex) => {
+    const { tier, key } = keys[keyIndex];
+    const model = list[modelIndex];
+    const name = slot(model, tier);
+    const remaining = deadline - Date.now();
+    if (remaining < MIN_ATTEMPT_MS) {
+      attempts.push({ model: name, tier, skipped: 'out of time' });
+      return 'stop';
     }
-    const isFinalKey = keyIndex === keys.length - 1;
-
-    let stop = false;
-    for (const [index, model] of list.entries()) {
-      const name = slot(model, tier);
-      if (!ignoreBlocks && isBlocked(name)) {
-        attempts.push({ model: name, tier, skipped: state.modelBlocks.get(name).reason });
-        continue;
-      }
-      const remaining = deadline - Date.now();
-      if (remaining < MIN_ATTEMPT_MS) {
-        attempts.push({ model: name, tier, skipped: 'out of time' });
-        stop = true;
-        break;
-      }
-      const startedAt = Date.now();
-      // The very last model on the last key is the final chance before the scripted
-      // chat, so it gets whatever budget is left rather than the short per-model turn.
-      // That also gives a one-model admin test the whole budget, so it shows real speed.
-      const isLast = isFinalKey && index === list.length - 1;
-      const result = await tryModel({
-        key, tier, model, system, contents, temperature: config.temperature,
-        timeoutMs: isLast ? remaining : Math.min(PER_MODEL_TIMEOUT_MS, remaining),
-      });
-      const ms = Date.now() - startedAt;
-
-      if (result.reply) {
-        countModel(name, 'reply');
-        attempts.push({ model: name, tier, ms, ok: true });
-        return { reply: result.reply, model: name, attempts };
-      }
-      countModel(name, result.reason);
-      attempts.push({ model: name, tier, ms, reason: result.reason, detail: String(result.detail || '').slice(0, 200) });
-      last = result;
-      if (result.final) { stop = true; break; }
+    const startedAt = Date.now();
+    const result = await tryModel({
+      key, tier, model, system, contents, temperature: config.temperature,
+      // A one-slot run (the admin's single-key/model test) gets the whole budget, so it
+      // shows the model's real speed rather than a 4.5s cut-off.
+      timeoutMs: plan.length === 1 ? remaining : Math.min(PER_MODEL_TIMEOUT_MS, remaining),
+    });
+    const ms = Date.now() - startedAt;
+    if (result.reply) {
+      countModel(name, 'reply');
+      attempts.push({ model: name, tier, ms, ok: true });
+      won = { reply: result.reply, model: name };
+      return 'reply';
     }
-    if (stop) break;
+    countModel(name, result.reason);
+    attempts.push({ model: name, tier, ms, reason: result.reason, detail: String(result.detail || '').slice(0, 200) });
+    last = result;
+    return result.final ? 'stop' : 'next';
+  };
+
+  // Pass 1: everything not blocked, in plan order.
+  const softSkipped = [];
+  let outcome = 'next';
+  for (const [keyIndex, modelIndex] of plan) {
+    const name = slot(list[modelIndex], keys[keyIndex].tier);
+    if (!ignoreBlocks && isBlocked(name)) {
+      const why = state.modelBlocks.get(name).reason;
+      attempts.push({ model: name, tier: keys[keyIndex].tier, skipped: why });
+      if (SOFT_BLOCK.test(why)) softSkipped.push([keyIndex, modelIndex]);
+      continue;
+    }
+    outcome = await attempt(keyIndex, modelIndex);
+    if (outcome !== 'next') break;
+  }
+  // Pass 2: only if pass 1 found nothing it was allowed to try at all.
+  if (outcome === 'next' && !last && softSkipped.length) {
+    for (const [keyIndex, modelIndex] of softSkipped) {
+      outcome = await attempt(keyIndex, modelIndex);
+      if (outcome !== 'next') break;
+    }
+  }
+  if (won) {
+    if (attempts.some((a) => a.reason)) stats().rescued++;
+    return { ...won, attempts };
   }
 
   if (!last) {
@@ -600,13 +690,16 @@ const h = (fn) => (req, res) => fn(req, res).catch((err) => {
 module.exports = function registerFreeChatAiRoutes(app) {
   // Customer app: next reply in the free chat. Always 200.
   app.post('/api/free-bot-chat/reply', h(async (req, res) => {
-    const fallback = (reason) => {
+    let customerIdForLog = null;
+    const fallback = (reason, attempts) => {
+      recordResult({ customerId: customerIdForLog, outcome: 'scripted', reason, attempts, retry: req.body?.retry === true, opening: req.body?.opening === true });
       countFallback(reason);
       return res.status(200).json({ success: true, fallback: true, reason });
     };
 
     const customer = await resolveCustomer(req);
     if (!customer?.id) return res.status(401).json({ success: false, message: 'Not authenticated' });
+    customerIdForLog = customer.id;
 
     const config = await loadConfig();
     if (!config.enabled) return fallback('disabled');
@@ -653,9 +746,10 @@ module.exports = function registerFreeChatAiRoutes(app) {
         detail: String(result.detail || '').slice(0, 300),
         attempts: result.attempts,
       };
-      return fallback(result.reason);
+      return fallback(result.reason, result.attempts);
     }
     stats().aiReplies++;
+    recordResult({ customerId: customer.id, outcome: 'ai', attempts: result.attempts, model: result.model, retry: body.retry === true, opening: body.opening === true });
     // typingMs is a timing hint the app waits on; it is never shown to the customer.
     return res.status(200).json({ success: true, reply: result.reply, typingMs: typingMsFor(result.reply, config.typing) });
   }));
@@ -815,6 +909,9 @@ module.exports.liveStatus = function liveStatus() {
   return {
     day: state.statsDay,
     aiReplies: s.aiReplies,
+    // Replies that came from a later key/model after an earlier one failed: each is
+    // a customer who would have been sent to the scripted chat before 2026-12-04.
+    rescued: s.rescued || 0,
     fallbacks: { ...s.fallbacks },
     byModel: JSON.parse(JSON.stringify(s.byModel)),
     modelBlocks: blocks,
@@ -822,3 +919,5 @@ module.exports.liveStatus = function liveStatus() {
   };
 };
 module.exports.loadConfig = loadConfig;
+// For scripts/freeChatFailoverCheck.js only.
+module.exports._test = { generate, attemptPlan, state, PER_MODEL_TIMEOUT_MS, REQUEST_BUDGET_MS };

@@ -4,10 +4,16 @@
 // astrologer on the other end.
 //
 // Replies come from Gemini via POST /api/free-bot-chat/reply (backend
-// src/freeChatAi.js, instructions written in admin) while that works. The first
-// time it does not — AI switched off, daily limit reached, timeout, anything — the
-// rest of THIS chat switches to the scripted utils/freeChatBotEngine.js, so the
-// tone never flips back and forth mid-conversation. The next chat tries AI again.
+// src/freeChatAi.js, instructions written in admin). The backend already walks all
+// the Gemini keys on one request. When that still fails, this screen shows a short
+// holding line and ASKS AGAIN: keys that just failed are skipped for a minute, so the
+// second ask reaches the keys not tried yet. Only when both fail does THAT message get
+// a scripted reply (utils/freeChatBotEngine.js); the next message asks Gemini again.
+// After GIVE_UP_AFTER failed messages in a row - Gemini really is down - the rest of
+// the chat is scripted, so the customer is not left waiting 30s on every message.
+// Reasons the server will keep giving all chat (AI off, not in audience, chat window
+// over, daily cap) switch to scripted at once, as before. Until 2026-12-04 the FIRST
+// failure of any kind made the whole rest of the chat scripted: 1 chat in 3.
 // No wallet reward anymore — the moment this screen mounts, POST
 // /api/free-bot-chat/mark-used marks the one-time free chat as used (so it
 // never offers itself again), regardless of how the customer leaves —
@@ -37,6 +43,7 @@ import useElapsedSeconds from '../../hooks/useElapsedSeconds';
 import { FREE_CHAT_PERSONA } from '../../data/freeBotChatPersona';
 import { getOpeningMessage, getBotReply, resetChatSession } from '../../utils/freeChatBotEngine';
 import { captureEvent } from '../../utils/Analytics';
+import { askWithRetry } from '../../utils/freeChatAsk';
 import { showReferralPrompt } from '../../components/ReferralPromptHost';
 import { showStatusPopup } from '../../components/StatusPopup';
 import { LanguageContext } from '../../context/LanguageContext';
@@ -46,21 +53,31 @@ const CHAT_DURATION_SECONDS = 300;
 // Longer than the backend's own 15s budget across its model list, so normally the
 // backend answers "fall back" first; this only catches the backend being slow.
 const AI_REQUEST_TIMEOUT_MS = 18000;
+// Shown while the second ask is in flight. Not sent to Gemini as history.
+function holdingLine(language, gender) {
+  if (language === 'Hindi') {
+    return gender === 'male'
+      ? 'एक पल दीजिए, मैं ध्यान से देख रहा हूँ…'
+      : 'एक पल दीजिए, मैं ध्यान से देख रही हूँ…';
+  }
+  return 'One moment, let me look at this properly…';
+}
 
 /**
  * One AI reply, or null when this chat should switch to the scripted engine.
  * Never throws.
  */
-async function fetchAiReply({ history, opening, secondsLeft, language }) {
+async function fetchAiReply({ history, opening, secondsLeft, language, retry = false }) {
   try {
     const token = await AsyncStorage.getItem('token');
     const { data } = await Instance.post(
       '/api/free-bot-chat/reply',
       {
-        history: history.map((m) => ({ sender: m.sender, message: m.message })),
+        history: history.filter((m) => !m.holding).map((m) => ({ sender: m.sender, message: m.message })),
         opening,
         secondsLeft,
         language: language === 'Hindi' ? 'hi' : 'en',
+        retry,
       },
       { headers: token ? { Authorization: `Bearer ${token}` } : {}, timeout: AI_REQUEST_TIMEOUT_MS },
     );
@@ -85,8 +102,12 @@ async function waitForTyping(typingMs, startedAt, secondsLeft) {
 const FreeBotChatScreen = ({ navigation, route }) => {
   const insets = useSafeAreaInsets();
   const { t, language } = useContext(LanguageContext);
-  // True until the first AI failure in this chat; then scripted for the rest of it.
+  // False once Gemini is given up on for the rest of this chat (see the top of the file).
   const useAiRef = useRef(true);
+  // Kept between messages by utils/freeChatAsk.js: failures in a row, given up, any scripted yet.
+  const askStateRef = useRef({ streak: 0, gaveUp: false, anyScripted: false });
+  const messagesRef = useRef([]);
+  const askStartRef = useRef(0); // when the current reply was first asked for
   const secondsRef = useRef(0);
   // Admin-editable persona passed from Home.js's FreeChatOfferPopup — falls
   // back to the bundled default if navigated to without it.
@@ -111,15 +132,24 @@ const FreeBotChatScreen = ({ navigation, route }) => {
   const pad = (n) => n.toString().padStart(2, '0');
   const nextId = () => `local-${++msgIdRef.current}`;
 
-  const appendMessage = (sender, message) => {
-    setMessages((prev) => [...prev, { id: nextId(), sender, message, created_at: new Date().toISOString() }]);
+  const appendMessage = (sender, message, extra = {}) => {
+    const m = { id: nextId(), sender, message, created_at: new Date().toISOString(), ...extra };
+    messagesRef.current = [...messagesRef.current, m];
+    setMessages((prev) => [...prev, m]);
   };
 
-  // Called once per chat, on the first AI failure.
-  const switchToScripted = (reason) => {
-    if (!useAiRef.current) return;
-    useAiRef.current = false;
-    captureEvent('free_bot_chat_ai_fallback', { reason });
+  /** Gemini's reply (asked up to twice), or null for "scripted reply for this one". */
+  const askAi = async ({ history, opening, secondsLeft, onHolding }) => {
+    const ai = await askWithRetry({
+      state: askStateRef.current,
+      fetchReply: ({ retry }) => fetchAiReply({ history, opening, secondsLeft, language, retry }),
+      capture: captureEvent,
+      onHolding,
+      secondsLeftNow: () => secondsLeft - (Date.now() - askStartRef.current) / 1000,
+      ended: () => hasEndedRef.current,
+    });
+    if (askStateRef.current.gaveUp) useAiRef.current = false;
+    return ai;
   };
 
   // Persist the transcript so Chat History (drawerScreens/ChatHistoryScreen.js) can
@@ -169,18 +199,14 @@ const FreeBotChatScreen = ({ navigation, route }) => {
     const openingTimer = setTimeout(async () => {
       setBotTyping(true);
       const startedAt = Date.now();
-      const ai = await fetchAiReply({
-        history: [],
-        opening: true,
-        secondsLeft: CHAT_DURATION_SECONDS,
-        language,
-      });
+      askStartRef.current = startedAt;
+      // No holding line before a greeting: the typing dots simply stay up while it asks again.
+      const ai = await askAi({ history: [], opening: true, secondsLeft: CHAT_DURATION_SECONDS });
       if (cancelled) return;
-      if (ai.reply) await waitForTyping(ai.typingMs, startedAt, CHAT_DURATION_SECONDS);
-      else switchToScripted(ai.reason);
+      if (ai) await waitForTyping(ai.typingMs, startedAt, CHAT_DURATION_SECONDS);
       if (cancelled) return;
       setBotTyping(false);
-      if (!hasEndedRef.current) appendMessage('bot', ai.reply || getOpeningMessage());
+      if (!hasEndedRef.current) appendMessage('bot', ai?.reply || getOpeningMessage());
     }, 600);
     // Marks the free chat as used the instant the customer actually enters it —
     // not on completion — so it can't be re-offered no matter how they leave.
@@ -280,20 +306,28 @@ const FreeBotChatScreen = ({ navigation, route }) => {
     // exists for what was discussed without giving it away.
     const secondsLeft = Math.max(0, CHAT_DURATION_SECONDS - secondsRef.current);
 
+    // History from the ref, not the render's `messages`: a second message sent while
+    // the first reply was still coming used to be answered without the first one.
+    const history = messagesRef.current;
+    const earlier = history.slice(0, -1).filter((m) => !m.holding);
     let reply = null;
     if (useAiRef.current) {
       const startedAt = Date.now();
-      const ai = await fetchAiReply({
-        history: [...messages, { sender: 'me', message: msg }],
+      askStartRef.current = startedAt;
+      const ai = await askAi({
+        history,
         opening: false,
         secondsLeft,
-        language,
+        onHolding: () => {
+          if (!hasEndedRef.current) appendMessage('bot', holdingLine(language, persona?.gender), { holding: true });
+        },
       });
-      reply = ai.reply;
-      if (reply) await waitForTyping(ai.typingMs, startedAt, secondsLeft);
-      else switchToScripted(ai.reason);
+      if (ai) {
+        reply = ai.reply;
+        await waitForTyping(ai.typingMs, startedAt, secondsLeft);
+      }
     }
-    if (!reply) reply = await getBotReply(msg, messages, { secondsLeft });
+    if (!reply) reply = await getBotReply(msg, earlier, { secondsLeft });
 
     setBotTyping(false);
     if (!hasEndedRef.current) appendMessage('bot', reply);
