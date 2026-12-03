@@ -5,7 +5,7 @@
 import { Platform } from 'react-native';
 import notifee, { AndroidImportance, AndroidVisibility, AndroidCategory, AndroidStyle } from '@notifee/react-native';
 import { startRinging, stopRinging } from './incomingRingtone';
-import { translate } from '../context/LanguageContext';
+import { translate, loadSavedLanguage } from '../context/LanguageContext';
 
 const IS_IOS = Platform.OS === 'ios';
 
@@ -147,10 +147,16 @@ async function ensureChannel(ringing) {
 // Exported so Firebase.js can build a matching title for RingingCallService's own
 // (silent) foreground notification without duplicating this switch.
 export function titleFor(type) {
-  if (type === 'incoming_video_call') return 'Incoming Video Call';
-  if (type === 'incoming_call') return 'Incoming Call';
-  if (type === 'chat_request') return 'New Chat Request';
+  if (type === 'incoming_video_call') return translate('popup.incomingVideoCall');
+  if (type === 'incoming_call') return translate('popup.incomingCall');
+  if (type === 'chat_request') return translate('popup.incomingChat');
   return 'Astrowani';
+}
+
+// "From <name>" under the title, in the app's language. Shared with Firebase.js so the
+// notification and the ringing overlay always say the same thing.
+export function bodyFor(callerName) {
+  return callerName ? translate('popup.fromCaller', { name: callerName }) : undefined;
 }
 
 function callTypeFor(type) {
@@ -172,6 +178,8 @@ function idKeyFor(payload) {
 // use the ringing channel, because our process may be gone a second from now.
 export async function displayIncomingRequestNotification(payload, { foreground = false } = {}) {
   const ringing = !foreground;
+  // Killed app: nothing has read the saved language yet. Must run before any translate().
+  await loadSavedLanguage();
   await ensureChannel(ringing);
   await ensureIosCategories();
   const type = payload.type;
@@ -191,7 +199,7 @@ export async function displayIncomingRequestNotification(payload, { foreground =
   await notifee.displayNotification({
     id: notificationId,
     title: titleFor(type),
-    body: payload.callerName ? `From ${payload.callerName}` : undefined,
+    body: bodyFor(payload.callerName),
     data: requestData,
     ios: {
       // Draws the Reject / Accept buttons registered in ensureIosCategories() above.

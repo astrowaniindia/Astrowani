@@ -638,6 +638,7 @@ const ta = {
   'update.fallbackMessage': 'அழைப்புகளையும் அரட்டைகளையும் தடையின்றிப் பெற ஆப்பைப் புதுப்பிக்கவும்.',
   'update.now': 'இப்போது புதுப்பி',
   'update.opening': 'Play Store திறக்கிறது…',
+  'popup.fromCaller': '{{name}} இடமிருந்து',
 };
 
 export default ta;

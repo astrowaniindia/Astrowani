@@ -720,6 +720,7 @@ const translations = {
     'update.fallbackMessage': 'Update the app to keep receiving calls and chats reliably.',
     'update.now': 'Update now',
     'update.opening': 'Opening Play Store…',
+    'popup.fromCaller': 'From {{name}}',
   },
   Hindi: {
     'drawer.dashboard': 'डैशबोर्ड',
@@ -1387,6 +1388,7 @@ const translations = {
     'update.fallbackMessage': 'कॉल और चैट बिना रुकावट पाते रहने के लिए ऐप अपडेट करें।',
     'update.now': 'अभी अपडेट करें',
     'update.opening': 'Play Store खुल रहा है…',
+    'popup.fromCaller': '{{name}} की ओर से',
   },
   Tamil: ta,
   Telugu: te,
@@ -1453,6 +1455,21 @@ let currentLanguage = 'English';
 // what lets a campaign send Hindi copy to the right people.
 export const getCurrentLanguage = () => currentLanguage;
 
+// A push that wakes a KILLED app runs with no Provider mounted, so currentLanguage is
+// still the English default. Headless code (incoming-request notifications) awaits this
+// first so the banner, its buttons and the ringing overlay come up in the astrologer's
+// own language. Cheap after the first call; never throws.
+let savedLanguageLoaded = false;
+export const loadSavedLanguage = async () => {
+  if (savedLanguageLoaded) return currentLanguage;
+  try {
+    const saved = await AsyncStorage.getItem('vendorAppLanguage');
+    if (saved && isSupportedLanguage(saved)) currentLanguage = saved;
+  } catch (_) {}
+  savedLanguageLoaded = true;
+  return currentLanguage;
+};
+
 export const translate = (key, params) => {
   let str = translations[currentLanguage]?.[key] ?? translations.English[key] ?? key;
   if (params) {
@@ -1492,6 +1509,7 @@ export const LanguageProvider = ({ children }) => {
   const changeLanguage = async (lang) => {
     setLanguage(lang);
     currentLanguage = lang; // keep the standalone translate() in step
+    savedLanguageLoaded = true;
     try {
       await AsyncStorage.setItem('vendorAppLanguage', lang);
     } catch (error) {

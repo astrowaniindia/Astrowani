@@ -31,6 +31,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
+import org.json.JSONObject
 
 /**
  * Plays the real phone ringtone for an incoming call/chat request, and keeps doing so
@@ -262,6 +263,14 @@ class RingingCallService : Service() {
     val density = resources.displayMetrics.density
     fun dp(v: Int) = (v * density + 0.5f).toInt()
 
+    // Button words in the astrologer's app language. JS puts them inside the request
+    // JSON (acceptLabel / rejectLabel) rather than as new start() arguments, so a newer
+    // JS bundle running on an older build never changes the bridge signature. Missing or
+    // unreadable -> English, which is what every build before this one showed.
+    val labels = try { if (requestData.isNullOrEmpty()) null else JSONObject(requestData) } catch (_: Exception) { null }
+    val acceptLabel = labels?.optString("acceptLabel")?.takeIf { it.isNotBlank() } ?: "Accept"
+    val rejectLabel = labels?.optString("rejectLabel")?.takeIf { it.isNotBlank() } ?: "Reject"
+
     // ── Root container ──────────────────────────────────────────────────────
     val root = LinearLayout(ctx).apply {
       orientation = LinearLayout.VERTICAL
@@ -341,12 +350,13 @@ class RingingCallService : Service() {
 
     // Reject button
     val rejectBtn = TextView(ctx).apply {
-      text = "  ✕  Reject  "
+      text = "✕  $rejectLabel"
+      maxLines = 2
       setTextColor(Color.WHITE)
       setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
       typeface = Typeface.DEFAULT_BOLD
       gravity = Gravity.CENTER
-      setPadding(dp(24), dp(14), dp(24), dp(14))
+      setPadding(dp(10), dp(14), dp(10), dp(14))
       background = GradientDrawable().apply {
         setColor(Color.parseColor("#C0392B"))
         cornerRadius = dp(28).toFloat()
@@ -363,12 +373,13 @@ class RingingCallService : Service() {
 
     // Accept button
     val acceptBtn = TextView(ctx).apply {
-      text = "  ✓  Accept  "
+      text = "✓  $acceptLabel"
+      maxLines = 2
       setTextColor(Color.WHITE)
       setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
       typeface = Typeface.DEFAULT_BOLD
       gravity = Gravity.CENTER
-      setPadding(dp(24), dp(14), dp(24), dp(14))
+      setPadding(dp(10), dp(14), dp(10), dp(14))
       background = GradientDrawable().apply {
         setColor(Color.parseColor("#27AE60"))
         cornerRadius = dp(28).toFloat()

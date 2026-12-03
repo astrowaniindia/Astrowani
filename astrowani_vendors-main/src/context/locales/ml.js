@@ -638,6 +638,7 @@ const ml = {
   'update.fallbackMessage': 'കോളുകളും ചാറ്റുകളും തടസ്സമില്ലാതെ ലഭിക്കാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.',
   'update.now': 'ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക',
   'update.opening': 'Play Store തുറക്കുന്നു…',
+  'popup.fromCaller': '{{name}} എന്നയാളിൽ നിന്ന്',
 };
 
 export default ml;

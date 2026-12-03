@@ -638,6 +638,7 @@ const te = {
   'update.fallbackMessage': 'కాల్‌లు, చాట్‌లు నిరంతరం అందుకోవడానికి యాప్‌ను అప్‌డేట్ చేయండి.',
   'update.now': 'ఇప్పుడే అప్‌డేట్ చేయండి',
   'update.opening': 'Play Store తెరుస్తోంది…',
+  'popup.fromCaller': '{{name}} నుండి',
 };
 
 export default te;

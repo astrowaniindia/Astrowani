@@ -638,6 +638,7 @@ const kn = {
   'update.fallbackMessage': 'ಕರೆಗಳು ಮತ್ತು ಚಾಟ್‌ಗಳನ್ನು ತಡೆಯಿಲ್ಲದೆ ಪಡೆಯಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.',
   'update.now': 'ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ',
   'update.opening': 'Play Store ತೆರೆಯುತ್ತಿದೆ…',
+  'popup.fromCaller': '{{name}} ಅವರಿಂದ',
 };
 
 export default kn;
