@@ -81,6 +81,17 @@ export function initAdTracking() {
 }
 
 // ── What gets reported ────────────────────────────────────────────────────────────
+// Astrowani's share of a consultation rupee. Must match the split in
+// astrowani-backend/sql/process_session_billing.sql (50/50 since 2026-09-30, CLAUDE.md DB).
+// If that split ever changes, change this in the same release, or ad ROAS drifts silently.
+const RECHARGE_PLATFORM_SHARE = 0.5;
+
+function netRechargeValue(amount) {
+  const n = Number(amount);
+  if (!Number.isFinite(n)) return n; // forwardToAdPlatforms drops non-numbers below
+  return Math.round(n * RECHARGE_PLATFORM_SHARE * 100) / 100;
+}
+
 // PostHog event name -> what an ad network should see. Return null to send nothing.
 const AD_EVENT_MAP = {
   // Account created and OTP verified. login_completed is deliberately NOT mapped: a
@@ -88,7 +99,15 @@ const AD_EVENT_MAP = {
   signup_completed: () => ({ type: 'registration' }),
 
   // Real money in. Fires only after the backend verified the Razorpay signature.
-  wallet_recharged: (p) => ({ type: 'purchase', amount: p.amount, purchaseType: 'wallet_recharge' }),
+  // The value reported is OUR SHARE, not the recharge: half of every consultation rupee
+  // goes to the astrologer (process_session_billing), so a ₹100 recharge is ₹50 of revenue.
+  // Reporting ₹100 made Google/Meta value-bidding think every customer was worth twice
+  // what they are. PostHog still records the full amount — only the ad value is netted.
+  wallet_recharged: (p) => ({
+    type: 'purchase',
+    amount: netRechargeValue(p.amount),
+    purchaseType: 'wallet_recharge',
+  }),
 
   // A shop order is new money ONLY when paid through Razorpay. A wallet-paid order spends
   // money already reported as a purchase at recharge — reporting it again would double
