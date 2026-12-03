@@ -421,10 +421,14 @@ const styles = StyleSheet.create({
   resendView: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    paddingHorizontal: scale(10),
     marginBottom: verticalScale(15),
   },
   resendText: {
     fontSize: moderateScale(13),
+    textAlign: 'center',
     color: COLORS.gray,
     marginRight: scale(5),
   },

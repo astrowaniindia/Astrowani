@@ -301,6 +301,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     marginTop: verticalScale(10),
+    alignItems: 'center',
+    flexWrap: 'wrap',
   },
   cancelButton: {
     paddingVertical: verticalScale(9),
@@ -319,6 +321,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(6),
     minWidth: scale(90),
     alignItems: 'center',
+    justifyContent: 'center',
   },
   confirmButtonDisabled: {
     backgroundColor: '#d9a49e',
@@ -328,5 +331,6 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(14),
     fontWeight: 'bold',
     fontFamily: 'Lato-Regular',
+    textAlign: 'center',
   },
 });

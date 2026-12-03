@@ -418,6 +418,8 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(8),
     marginHorizontal: scale(8),
     alignItems: 'center',
+    paddingHorizontal: scale(8),
+    justifyContent: 'center',
   },
   cancelButton: {
     backgroundColor: '#E0E0E0',
@@ -429,10 +431,12 @@ const styles = StyleSheet.create({
     color: COLORS.black,
     fontSize: moderateScale(15),
     fontWeight: 'bold',
+    textAlign: 'center',
   },
   confirmButtonText: {
     color: COLORS.white,
     fontSize: moderateScale(15),
     fontWeight: 'bold',
+    textAlign: 'center',
   },
 });

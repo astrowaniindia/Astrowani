@@ -1,5 +1,6 @@
 import React, {useContext, useState} from 'react';
 import {
+  Linking,
   StyleSheet,
   Image,
   Text,
@@ -19,6 +20,7 @@ import Instance from '../../api/ApiCall';
 import {LanguageContext} from '../../context/LanguageContext';
 import LanguageToggle from '../../components/LanguageToggle';
 import {sanitizePhoneInput} from '../../utils/phoneInput';
+import {LEGAL_LINKS} from '../../config/legal';
 
 const Login = ({navigation}) => {
   const {t} = useContext(LanguageContext);
@@ -152,16 +154,22 @@ const Login = ({navigation}) => {
             )}
           </TouchableOpacity>
 
-          <View style={styles.termsView}>
-            <Text style={styles.termsText}>{t('login.termsPrefix')}</Text>
-            <TouchableOpacity style={styles.termsLink}>
-              <Text style={styles.linktext}>{t('login.termsOfUse')}</Text>
-            </TouchableOpacity>
-            <Text style={styles.termsText}>{t('login.and')}</Text>
-            <TouchableOpacity style={styles.termsLink}>
-              <Text style={styles.linktext}>{t('login.privacyPolicy')}</Text>
-            </TouchableOpacity>
-          </View>
+          {/* One Text, so a long translation wraps as a sentence instead of four
+              boxes in a row pushing each other off the screen. */}
+          <Text style={styles.termsView}>
+            {t('login.termsPrefix')}{' '}
+            <Text
+              style={styles.linktext}
+              onPress={() => Linking.openURL(LEGAL_LINKS.termsOfUse).catch(() => {})}>
+              {t('login.termsOfUse')}
+            </Text>
+            {' '}{t('login.and')}{' '}
+            <Text
+              style={styles.linktext}
+              onPress={() => Linking.openURL(LEGAL_LINKS.privacyPolicy).catch(() => {})}>
+              {t('login.privacyPolicy')}
+            </Text>
+          </Text>
 
           <TouchableOpacity onPress={() => navigation.navigate('Registration')}>
             <Text style={styles.register}>{t('login.noAccount')}</Text>
@@ -292,18 +300,12 @@ const styles = StyleSheet.create({
   termsView: {
     marginVertical: verticalScale(10),
     marginHorizontal: scale(15),
-    alignItems: 'center',
-    flexDirection: 'row',
-    alignSelf: 'center',
-  },
-  termsText: {
+    textAlign: 'center',
     fontSize: moderateScale(11),
+    lineHeight: moderateScale(17),
+    color: '#555',
   },
-  termsLink: {
-    marginHorizontal: scale(2),
-    padding: scale(1),
-  },
-  linktext: {fontSize: moderateScale(10), color: COLORS.AstroMaroon},
+  linktext: {color: COLORS.AstroMaroon, fontWeight: '600'},
   register: {
     color: COLORS.AstroMaroon,
     textAlign: 'center',

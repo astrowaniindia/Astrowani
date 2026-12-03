@@ -1129,8 +1129,8 @@ const styles = StyleSheet.create({
     fontFamily: 'Lato-Regular',
   },
   divider: { height: 1, backgroundColor: '#F0F0F0', marginVertical: verticalScale(4) },
-  toggleLeft: { flexDirection: 'row', alignItems: 'center', width: scale(80) },
-  toggleLabel: { fontSize: moderateScale(15), color: '#444', fontWeight: 'bold', marginLeft: scale(8) },
+  toggleLeft: { flexDirection: 'row', alignItems: 'center', flex: 1.2, minWidth: scale(80), paddingRight: scale(6) },
+  toggleLabel: { fontSize: moderateScale(15), color: '#444', fontWeight: 'bold', marginLeft: scale(8), flexShrink: 1 },
   rate: { fontSize: moderateScale(14), color: '#666', flex: 1, textAlign: 'center' },
   toggleRight: { width: scale(56), alignItems: 'flex-end' },
   liveButton: { 

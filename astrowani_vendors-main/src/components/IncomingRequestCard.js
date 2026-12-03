@@ -196,6 +196,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     elevation: 4,
+    paddingHorizontal: 10,
   },
   declineButton: {
     backgroundColor: '#F44336',
@@ -206,12 +207,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     elevation: 4,
+    paddingHorizontal: 10,
   },
   buttonText: {
     color: '#fff',
     fontWeight: 'bold',
     fontSize: 16,
     marginLeft: 8,
+    flexShrink: 1,
+    textAlign: 'center',
   },
 });
 

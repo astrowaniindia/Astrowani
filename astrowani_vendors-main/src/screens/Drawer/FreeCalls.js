@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(6),
     fontStyle: 'italic',
   },
-  actions: { flexDirection: 'row', gap: scale(8), marginTop: verticalScale(12) },
+  actions: { flexDirection: 'row', gap: scale(8), marginTop: verticalScale(12), flexWrap: 'wrap' },
   callBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -364,9 +364,10 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(10),
     paddingHorizontal: scale(14),
     paddingVertical: verticalScale(9),
+    flexShrink: 1,
   },
   callBtnBusy: { opacity: 0.6 },
-  callTxt: { color: '#fff', fontWeight: '700', fontSize: moderateScale(13) },
+  callTxt: { color: '#fff', fontWeight: '700', fontSize: moderateScale(13), flexShrink: 1 },
   secBtn: {
     borderWidth: 1,
     borderColor: '#E2D3C7',
@@ -375,7 +376,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(9),
     justifyContent: 'center',
   },
-  secTxt: { color: COLORS.AstroMaroon, fontWeight: '600', fontSize: moderateScale(12) },
+  secTxt: { color: COLORS.AstroMaroon, fontWeight: '600', fontSize: moderateScale(12), textAlign: 'center' },
   empty: { alignItems: 'center', paddingTop: verticalScale(70), gap: verticalScale(10) },
   emptyTxt: { fontSize: moderateScale(13.5), color: '#8A6A55' },
 });

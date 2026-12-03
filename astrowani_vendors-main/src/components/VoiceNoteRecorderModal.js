@@ -203,11 +203,11 @@ const styles = StyleSheet.create({
   durationText: { marginTop: verticalScale(10), fontSize: moderateScale(13), color: '#666' },
   reRecordText: { marginTop: verticalScale(8), color: COLORS.AstroMaroon, fontWeight: '600', fontSize: moderateScale(13) },
   modalActions: { flexDirection: 'row', justifyContent: 'space-between' },
-  cancelBtn: { flex: 1, paddingVertical: verticalScale(12), borderRadius: moderateScale(8), alignItems: 'center', backgroundColor: '#eee', marginRight: scale(8) },
-  cancelBtnText: { color: '#333', fontWeight: 'bold', fontSize: moderateScale(14) },
-  sendBtn: { flex: 1, paddingVertical: verticalScale(12), borderRadius: moderateScale(8), alignItems: 'center', backgroundColor: COLORS.AstroMaroon, marginLeft: scale(8) },
+  cancelBtn: { flex: 1, paddingVertical: verticalScale(12), borderRadius: moderateScale(8), alignItems: 'center', backgroundColor: '#eee', marginRight: scale(8), paddingHorizontal: scale(8), justifyContent: 'center' },
+  cancelBtnText: { color: '#333', fontWeight: 'bold', fontSize: moderateScale(14), textAlign: 'center' },
+  sendBtn: { flex: 1, paddingVertical: verticalScale(12), borderRadius: moderateScale(8), alignItems: 'center', backgroundColor: COLORS.AstroMaroon, marginLeft: scale(8), paddingHorizontal: scale(8), justifyContent: 'center' },
   sendBtnDisabled: { opacity: 0.5 },
-  sendBtnText: { color: '#fff', fontWeight: 'bold', fontSize: moderateScale(14) },
+  sendBtnText: { color: '#fff', fontWeight: 'bold', fontSize: moderateScale(14), textAlign: 'center' },
 });
 
 export default VoiceNoteRecorderModal;

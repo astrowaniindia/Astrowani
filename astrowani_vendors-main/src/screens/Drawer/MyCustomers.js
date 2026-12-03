@@ -277,12 +277,15 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(8),
     paddingVertical: verticalScale(9),
     marginTop: verticalScale(12),
+    paddingHorizontal: scale(8),
   },
   voiceNoteButtonText: {
     color: '#fff',
     fontSize: moderateScale(13),
     fontWeight: 'bold',
     marginLeft: scale(6),
+    flexShrink: 1,
+    textAlign: 'center',
   },
   emptyText: {
     textAlign: 'center',
@@ -305,12 +308,15 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(8),
     paddingVertical: verticalScale(9),
     marginTop: verticalScale(12),
+    paddingHorizontal: scale(8),
   },
   recommendButtonText: {
     color: COLORS.AstroMaroon,
     fontWeight: '600',
     fontSize: moderateScale(12.5),
     marginLeft: scale(6),
+    flexShrink: 1,
+    textAlign: 'center',
   },
   recommendSheet: {
     width: '88%',

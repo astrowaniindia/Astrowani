@@ -459,9 +459,9 @@ const styles = StyleSheet.create({
     color: COLORS.black,
     backgroundColor: '#fff',
   },
-  modalButtons: { flexDirection: 'row', justifyContent: 'flex-end' },
+  modalButtons: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap' },
   modalCancelButton: { paddingVertical: 10, paddingHorizontal: 16, marginRight: 8 },
-  modalCancelText: { color: '#777', fontSize: 15 },
+  modalCancelText: { color: '#777', fontSize: 15, textAlign: 'center' },
   modalSubmitButton: {
     backgroundColor: COLORS.AstroMaroon,
     paddingVertical: 10,
@@ -469,6 +469,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     minWidth: 80,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  modalSubmitText: { color: '#FFF', fontSize: 15, fontWeight: '600' },
+  modalSubmitText: { color: '#FFF', fontSize: 15, fontWeight: '600', textAlign: 'center' },
 });
