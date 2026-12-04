@@ -139,7 +139,10 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
   crawls as an Android phone), and **not on iPhones** until the iOS app is on the App Store
   (set `AW_APP_STORE_URL`). Skipped on noindex pages, legal pages, astrologer sign-up,
   booking and wallet. `AW_FREE_MIN` must match `free_call_offer.durationMinutes` (7).
-- Homepage hero gained a second button, "🎁 Get a FREE 7-min call in the app". It must
+- Owner's call the same day: the popup has no "Maybe later" (the × closes it), no gift
+  emoji anywhere ("looks cheap"), and the homepage hero has ONE button.
+- The homepage hero's only button is now "Get a FREE 7-min call in the app" ("Talk to an
+  Astrologer" was removed). It must
   NOT carry the `magnetic` class: `aw/account.js` turns every `.btn-gold.magnetic` Play
   link into the website's own Sign-up button.
 - Play links can name their placement with `data-aw-campaign` → `utm_campaign`

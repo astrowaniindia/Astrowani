@@ -55,6 +55,9 @@ const server = http.createServer((req, res) => {
       },
     );
     upstream.on('error', (err) => {
+      // The connection can drop after the response has started streaming; writing
+      // headers again then throws and takes the whole dev server down.
+      if (res.headersSent) { res.destroy(); return; }
       res.writeHead(502, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, message: `Proxy error: ${err.message}` }));
     });

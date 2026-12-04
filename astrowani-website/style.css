@@ -1261,7 +1261,6 @@ html[data-lang="hi"] .lang-en { display: none; }
   animation: awPromoPulse 2.2s ease-in-out infinite;
 }
 .aw-app-promo-cta:hover { filter: brightness(1.05); }
-.aw-app-promo-later { display: block; margin: 10px auto 0; background: none; border: 0; color: #F4D8BC; opacity: .75; font-size: 14px; padding: 6px 10px; cursor: pointer; text-decoration: underline; }
 @keyframes awPromoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
 .aw-app-bar {

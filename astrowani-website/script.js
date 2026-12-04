@@ -1340,8 +1340,7 @@ function awPromoText() {
     body: `Astrowani ऐप डाउनलोड करें और किसी सत्यापित ज्योतिषी से ${AW_FREE_MIN} मिनट फ्री में बात करें। कुछ भी पूछें: प्यार, करियर, शादी, पैसा, परिवार।`,
     points: ['सत्यापित ज्योतिषी', 'हिंदी या अंग्रेज़ी में बात', 'पहली कॉल का कोई चार्ज नहीं'],
     cta: 'ऐप डाउनलोड करें, फ्री कॉल पाएं',
-    later: 'बाद में',
-    bar: `🎁 ${AW_FREE_MIN} मिनट की फ्री कॉल`,
+    bar: `${AW_FREE_MIN} मिनट की फ्री कॉल`,
     barCta: 'ऐप पाएं',
     close: 'बंद करें',
   } : {
@@ -1350,8 +1349,7 @@ function awPromoText() {
     body: `Download the Astrowani app and talk to a verified astrologer free for ${AW_FREE_MIN} minutes. Ask anything: love, career, marriage, money, family.`,
     points: ['Verified astrologers', 'Talk in Hindi or English', 'No charge for your first call'],
     cta: 'Download app & get free call',
-    later: 'Maybe later',
-    bar: `🎁 ${AW_FREE_MIN}-min FREE call`,
+    bar: `${AW_FREE_MIN}-min FREE call`,
     barCta: 'Get the app',
     close: 'Close',
   };
@@ -1417,14 +1415,12 @@ function awShowPromo() {
       <p class="aw-app-promo-body"></p>
       <ul class="aw-app-promo-points"></ul>
       <div class="aw-app-promo-actions"></div>
-      <button type="button" class="aw-app-promo-later"></button>
     </div>`;
   // Text set via textContent, never innerHTML, so nothing here is ever parsed as markup.
   wrap.querySelector('.aw-app-promo-title').textContent = t.title;
   wrap.querySelector('.aw-app-promo-body').textContent = t.body;
   const ul = wrap.querySelector('.aw-app-promo-points');
   t.points.forEach((p) => { const li = document.createElement('li'); li.textContent = p; ul.appendChild(li); });
-  wrap.querySelector('.aw-app-promo-later').textContent = t.later;
   const cta = awPromoStoreLink('promo_popup', 'aw-app-promo-cta',
     '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3 13.8 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1zm11.3 10.8 2.6 2.5-11.2 6.4 8.6-8.9zm3.7-3.6 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-2.8 2.9-2.9zM6.3 2l11.2 6.4-2.6 2.5L6.3 2z"/></svg><span></span>');
   cta.querySelector('span').textContent = t.cta;
@@ -1442,7 +1438,6 @@ function awShowPromo() {
   };
   const onKey = (e) => { if (e.key === 'Escape') close('escape'); };
   wrap.querySelector('.aw-app-promo-x').addEventListener('click', () => close('x'));
-  wrap.querySelector('.aw-app-promo-later').addEventListener('click', () => close('later'));
   wrap.querySelector('.aw-app-promo-scrim').addEventListener('click', () => close('outside'));
   cta.addEventListener('click', () => close('cta'));
   document.addEventListener('keydown', onKey);
