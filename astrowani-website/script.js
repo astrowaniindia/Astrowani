@@ -55,7 +55,11 @@ function awTagPlayLink(a) {
     if (!a || !a.href || !/^https:\/\/play\.google\.com\/store\/apps\/details/.test(a.href)) return;
     const u = new URL(a.href);
     if (u.searchParams.get('id') !== 'com.astrowanicustomer') return;
-    const want = `utm_source=${awWebPageKey()}&utm_medium=website&utm_campaign=site`;
+    // data-aw-campaign names the placement (promo_popup, promo_bar) so an install
+    // can be traced to the popup rather than to an ordinary link; the backend keeps
+    // only utm_source as the channel, the rest is in acquisition_raw.
+    const campaign = /^[a-z0-9_]{1,30}$/.test((a.dataset && a.dataset.awCampaign) || '') ? a.dataset.awCampaign : 'site';
+    const want = `utm_source=${awWebPageKey()}&utm_medium=website&utm_campaign=${campaign}`;
     if (u.searchParams.get('referrer') === want) return;
     u.searchParams.set('referrer', want);
     a.href = u.toString();
@@ -1287,3 +1291,192 @@ function astroFinishHindiPage() {
 // handlers have injected the nav, the footer and the category chips.
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', astroFinishHindiPage);
 else astroFinishHindiPage();
+
+// ---------- "Your first 7-minute call is FREE" — get-the-app popup ----------
+// Added 2026-12-04. The website's job is app installs, so every visitor on an
+// Android phone or a computer is offered the app once, with the free call as the
+// reason. Rules that matter:
+//   - NEVER an automatic redirect to the Play Store. Googlebot crawls as an
+//     Android phone, so a redirect would send Google to the Play Store and drop
+//     the site from search. The visitor taps the button themselves.
+//   - Not straight away, and on a phone it is a bottom sheet, not a full-screen
+//     wall: Google demotes pages that cover the content the moment someone
+//     arrives from search ("intrusive interstitials"). It waits for a scroll or
+//     a few seconds.
+//   - iPhones get nothing: the iOS app is not on the App Store yet, so there is
+//     nothing to send them to. When it is, set AW_APP_STORE_URL.
+//   - Not on pages where someone is in the middle of something or reading a
+//     policy: noindex pages (chat, call, wallet, 404...), the legal pages, the
+//     astrologer sign-up page (that is the other app) and the booking page.
+//   - The free-call length is the live value of app_settings.free_call_offer
+//     .durationMinutes (7 on 2026-12-04). If that changes, change AW_FREE_MIN.
+// After it is closed, phones keep a slim bar at the bottom for the rest of the
+// visit; the popup itself comes back after AW_PROMO_SNOOZE_DAYS.
+const AW_FREE_MIN = 7;
+const AW_APP_STORE_URL = '';
+const AW_PROMO_SNOOZE_DAYS = 2;
+const AW_PROMO_KEY = 'aw-app-promo-dismissed-at';
+
+function awPromoIsIos() {
+  const ua = navigator.userAgent || '';
+  return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+function awPromoAllowedHere() {
+  const robots = document.querySelector('meta[name="robots"]');
+  if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
+  const p = (location.pathname || '/').toLowerCase();
+  if (/privacy|term|refund|delete-account|child-safety|safety-guidelines|report-vulnerability|astrologer-registration|book-call|wallet|concept-hero/.test(p)) return false;
+  if (/(^|\/)(chat|call)(\.html)?$/.test(p)) return false;
+  return true;
+}
+function awPromoHi() {
+  const el = document.documentElement;
+  return el.getAttribute('data-lang') === 'hi' || /^hi/i.test(el.lang || '');
+}
+function awPromoText() {
+  return awPromoHi() ? {
+    badge: 'फ्री',
+    title: `आपकी पहली ${AW_FREE_MIN} मिनट की कॉल बिल्कुल फ्री`,
+    body: `Astrowani ऐप डाउनलोड करें और किसी सत्यापित ज्योतिषी से ${AW_FREE_MIN} मिनट फ्री में बात करें। कुछ भी पूछें — प्यार, करियर, शादी, पैसा, परिवार।`,
+    points: ['सत्यापित ज्योतिषी', 'हिंदी या अंग्रेज़ी में बात', 'पहली कॉल का कोई चार्ज नहीं'],
+    cta: 'ऐप डाउनलोड करें, फ्री कॉल पाएं',
+    later: 'बाद में',
+    bar: `🎁 ${AW_FREE_MIN} मिनट की फ्री कॉल`,
+    barCta: 'ऐप पाएं',
+    close: 'बंद करें',
+  } : {
+    badge: 'FREE',
+    title: `Your first ${AW_FREE_MIN}-minute call is FREE`,
+    body: `Download the Astrowani app and talk to a verified astrologer free for ${AW_FREE_MIN} minutes. Ask anything — love, career, marriage, money, family.`,
+    points: ['Verified astrologers', 'Talk in Hindi or English', 'No charge for your first call'],
+    cta: 'Download app & get free call',
+    later: 'Maybe later',
+    bar: `🎁 ${AW_FREE_MIN}-min FREE call`,
+    barCta: 'Get the app',
+    close: 'Close',
+  };
+}
+function awPromoTrack(name, props) {
+  try { window.dispatchEvent(new CustomEvent('aw-track', { detail: { name, props: props || {} } })); } catch (_) {}
+}
+function awPromoStoreLink(placement, cls, html) {
+  const a = document.createElement('a');
+  a.href = ASTROWANI_APP_LINK;
+  a.className = cls;
+  a.rel = 'noopener';
+  a.dataset.awCampaign = placement;
+  a.dataset.awPlacement = placement;
+  a.innerHTML = html;
+  awTagPlayLink(a);
+  return a;
+}
+function awShowPromoBar() {
+  if (document.getElementById('aw-app-bar')) return;
+  const t = awPromoText();
+  const bar = document.createElement('div');
+  bar.id = 'aw-app-bar';
+  bar.className = 'aw-app-bar';
+  const label = document.createElement('span');
+  label.className = 'aw-app-bar-label';
+  label.textContent = t.bar;
+  bar.appendChild(label);
+  bar.appendChild(awPromoStoreLink('promo_bar', 'aw-app-bar-cta', t.barCta));
+  const x = document.createElement('button');
+  x.type = 'button';
+  x.className = 'aw-app-bar-x';
+  x.setAttribute('aria-label', t.close);
+  x.textContent = '×';
+  x.addEventListener('click', () => { bar.remove(); document.body.classList.remove('aw-has-app-bar'); });
+  bar.appendChild(x);
+  document.body.appendChild(bar);
+  document.body.classList.add('aw-has-app-bar');
+}
+function awShowPromo() {
+  if (document.getElementById('aw-app-promo')) return;
+  // Someone already in the login / consult window is busy: do not stack on top of
+  // it. Try again a little later instead.
+  if (document.querySelector('.aw-overlay')) { setTimeout(awShowPromo, 8000); return; }
+  const t = awPromoText();
+  const wrap = document.createElement('div');
+  wrap.id = 'aw-app-promo';
+  wrap.className = 'aw-app-promo';
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-modal', 'false');
+  wrap.setAttribute('aria-labelledby', 'aw-app-promo-title');
+  wrap.innerHTML = `
+    <div class="aw-app-promo-scrim"></div>
+    <div class="aw-app-promo-card">
+      <button type="button" class="aw-app-promo-x" aria-label="${t.close}">×</button>
+      <div class="aw-app-promo-top">
+        <img src="/assets/mascot.png" alt="" width="72" height="140" class="aw-app-promo-mascot" loading="lazy">
+        <div>
+          <span class="aw-app-promo-badge">${t.badge}</span>
+          <h2 id="aw-app-promo-title" class="aw-app-promo-title"></h2>
+        </div>
+      </div>
+      <p class="aw-app-promo-body"></p>
+      <ul class="aw-app-promo-points"></ul>
+      <div class="aw-app-promo-actions"></div>
+      <button type="button" class="aw-app-promo-later"></button>
+    </div>`;
+  // Text set via textContent, never innerHTML, so nothing here is ever parsed as markup.
+  wrap.querySelector('.aw-app-promo-title').textContent = t.title;
+  wrap.querySelector('.aw-app-promo-body').textContent = t.body;
+  const ul = wrap.querySelector('.aw-app-promo-points');
+  t.points.forEach((p) => { const li = document.createElement('li'); li.textContent = p; ul.appendChild(li); });
+  wrap.querySelector('.aw-app-promo-later').textContent = t.later;
+  const cta = awPromoStoreLink('promo_popup', 'aw-app-promo-cta',
+    '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3 13.8 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1zm11.3 10.8 2.6 2.5-11.2 6.4 8.6-8.9zm3.7-3.6 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-2.8 2.9-2.9zM6.3 2l11.2 6.4-2.6 2.5L6.3 2z"/></svg><span></span>');
+  cta.querySelector('span').textContent = t.cta;
+  wrap.querySelector('.aw-app-promo-actions').appendChild(cta);
+
+  const close = (how) => {
+    try { localStorage.setItem(AW_PROMO_KEY, String(Date.now())); } catch (_) {}
+    wrap.classList.remove('is-open');
+    setTimeout(() => wrap.remove(), 250);
+    document.removeEventListener('keydown', onKey);
+    if (how !== 'cta') {
+      awPromoTrack('app_promo_dismissed', { how });
+      if (window.innerWidth < 960) awShowPromoBar();
+    }
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close('escape'); };
+  wrap.querySelector('.aw-app-promo-x').addEventListener('click', () => close('x'));
+  wrap.querySelector('.aw-app-promo-later').addEventListener('click', () => close('later'));
+  wrap.querySelector('.aw-app-promo-scrim').addEventListener('click', () => close('outside'));
+  cta.addEventListener('click', () => close('cta'));
+  document.addEventListener('keydown', onKey);
+
+  document.body.appendChild(wrap);
+  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('is-open')));
+  awPromoTrack('app_promo_shown', {});
+}
+function awInitAppPromo() {
+  try {
+    if (/[?&]no_app_promo\b/.test(location.search)) return;
+    if (awPromoIsIos() || !awPromoAllowedHere()) return;
+    let snoozed = false;
+    try {
+      const at = Number(localStorage.getItem(AW_PROMO_KEY) || 0);
+      snoozed = at && Date.now() - at < AW_PROMO_SNOOZE_DAYS * 864e5;
+    } catch (_) {}
+    if (snoozed) {
+      // Already closed it recently: the slim bar only, and only on phones.
+      if (window.innerWidth < 960) setTimeout(awShowPromoBar, 2500);
+      return;
+    }
+    let fired = false;
+    const fire = () => {
+      if (fired) return;
+      fired = true;
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(timer);
+      awShowPromo();
+    };
+    const onScroll = () => { if (window.scrollY > Math.min(600, window.innerHeight * 0.6)) fire(); };
+    const timer = setTimeout(fire, 6000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  } catch (_) { /* a promo must never break the page */ }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', awInitAppPromo);
+else awInitAppPromo();

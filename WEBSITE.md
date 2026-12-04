@@ -130,6 +130,28 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
   - The Lighthouse workflow gained an **A/B mode** (`ab_baseline`) that compares the
     homepage against any earlier commit on the same machine.
 
+### 2026-12-04 — app-install push, and the /hi/blog/... chain URLs
+
+- **"Your first 7-minute call is FREE" popup** (`script.js`, `awInitAppPromo`; CSS at the
+  end of `style.css`). Android phones and computers, EN + HI, after a scroll or 6 s.
+  Bottom sheet on phones, centred card on computers. Closing it leaves a slim bottom bar
+  on phones; the popup returns after 2 days. **Never an automatic redirect** (Googlebot
+  crawls as an Android phone), and **not on iPhones** until the iOS app is on the App Store
+  (set `AW_APP_STORE_URL`). Skipped on noindex pages, legal pages, astrologer sign-up,
+  booking and wallet. `AW_FREE_MIN` must match `free_call_offer.durationMinutes` (7).
+- Homepage hero gained a second button, "🎁 Get a FREE 7-min call in the app". It must
+  NOT carry the `magnetic` class: `aw/account.js` turns every `.btn-gold.magnetic` Play
+  link into the website's own Sign-up button.
+- Play links can name their placement with `data-aw-campaign` → `utm_campaign`
+  (`promo_popup`, `promo_bar`, `hero_app`), so installs from each are traceable in
+  `acquisition_raw`. PostHog: `app_promo_shown`, `app_promo_dismissed {how}`, and
+  `app_store_click` now carries `placement`.
+- **SEO Guru I-008** (landing pages like `/hi/blog/safety-guidelines/term_conditions/…`):
+  real browsers resolve the article pages' links correctly through `<base>`; clients that
+  ignore `<base>` chained the relative footer links. The backend now writes every `<a href>`
+  on article and profile pages in full (`src/absoluteLinks.js`). Those addresses already
+  answered 404 + noindex.
+
 ---
 
 ## 3. Page inventory (2026-11-16)

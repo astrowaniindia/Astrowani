@@ -132,9 +132,11 @@ function clientSlugFn() {
     const page = (await get(port, `/api/web/astrologer-page?slug=${pages.profileSlug(a)}`)).body;
     const base = (page.match(/<base href="([^"]+)"/) || [])[1];
     ok(base === `${BASE}/` && page.indexOf('<base ') < page.search(/<link[^>]+stylesheet/), '<base> is the site root and precedes the stylesheets');
-    const refs = [...page.matchAll(/\s(?:href|src)="([^"#][^"]*)"/g)].map((m) => m[1]).filter((u) => !/^(https?:|mailto:|tel:|data:|\/\/)/.test(u));
+    // Our own full addresses count too (src/absoluteLinks.js writes every <a href> out in full).
+    const refs = [...page.matchAll(/\s(?:href|src)="([^"#][^"]*)"/g)].map((m) => m[1]).filter((u) => u.startsWith(`${BASE}/`) || !/^(https?:|mailto:|tel:|data:|\/\/)/.test(u));
     const missing = refs.filter((u) => {
-      const rel = decodeURIComponent(new URL(u, base).pathname.slice((new URL(BASE).pathname === '/' ? 0 : new URL(BASE).pathname.length) + 1)) || 'index.html';
+      const rel = decodeURIComponent(new URL(u.replace(/&amp;/g, '&'), base).pathname.slice((new URL(BASE).pathname === '/' ? 0 : new URL(BASE).pathname.length) + 1)) || 'index.html';
+      if (/^(hi\/)?blog\/[a-z0-9-]+$|^astrologers\/[a-z0-9-]+$/.test(rel)) return false; // served by the backend, not a file
       return !fs.existsSync(path.join(SITE, fileForPath(rel) || rel));
     });
     ok(refs.length > 10 && missing.length === 0, `every relative asset resolves (${refs.length})`, missing.slice(0, 4).join(','));

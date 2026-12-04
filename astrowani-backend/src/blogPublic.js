@@ -1,4 +1,5 @@
 const { brandTitle } = require('./seoTitle');
+const { absolutizeLinks } = require('./absoluteLinks');
 // Read-only public article routes. Kept separate so tests never start billing workers.
 const fs = require('fs');
 const path = require('path');
@@ -189,7 +190,10 @@ ${tags.join('\n')}</head>`);
   // <article> marks the primary content block for crawlers (SEO audit 2026-10-29 §5).
   // The match also accepts the older <div> shell so a backend deployed ahead of the
   // website still finds the slot.
-  return html.replace(/<(div|article) id="blog-post-root"[^>]*>[\s\S]*?<\/\1>/, () => `<article id="blog-post-root" class="blog-article-wrap" data-server-rendered="true">${body}</article>`);
+  html = html.replace(/<(div|article) id="blog-post-root"[^>]*>[\s\S]*?<\/\1>/, () => `<article id="blog-post-root" class="blog-article-wrap" data-server-rendered="true">${body}</article>`);
+  // Full addresses for every link, so a client that ignores <base> cannot chain
+  // /hi/blog/safety-guidelines/term_conditions/... (see absoluteLinks.js).
+  return absolutizeLinks(html, `${base}/${hi ? 'hi/' : ''}`);
 }
 
 function register(app, db, { siteBase = SITE_BASE, websiteRoot = path.resolve(__dirname, '../../astrowani-website') } = {}) {

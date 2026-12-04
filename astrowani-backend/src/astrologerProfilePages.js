@@ -1,4 +1,5 @@
 const { firstFitting } = require('./seoTitle');
+const { absolutizeLinks } = require('./absoluteLinks');
 /**
  * Public website profile pages, one per astrologer: /astrologers/<slug>.
  *
@@ -242,7 +243,8 @@ ${tags.slice(1).join('\n')}</head>`);
   // English only: bios and reviews are written in whatever the person typed, so a
   // /hi/ copy would be the same text under a Hindi URL — a duplicate, not a page.
   html = html.replace(/<html\b[^>]*>/i, '<html lang="en" data-lang="en">');
-  return html.replace(/<main id="content">[\s\S]*?<\/main>/, () => body);
+  // Full link addresses: see absoluteLinks.js (crawlers that ignore <base>).
+  return absolutizeLinks(html.replace(/<main id="content">[\s\S]*?<\/main>/, () => body), `${base}/`);
 }
 
 function render404(shell, base = SITE_BASE) {
@@ -250,11 +252,11 @@ function render404(shell, base = SITE_BASE) {
   const body = `<main id="content"><div class="page-header"><h1 class="serif">Astrologer not found</h1>
   <p>This profile is not available. The astrologer may no longer be taking consultations.</p>
   <p style="margin-top:16px;"><a href="astrologers.html" style="color:var(--gold); font-weight:700;">See all astrologers</a></p></div></main>`;
-  return shell
+  return absolutizeLinks(shell
     .replace(/<head>/i, `<head>\n<base href="${escape(`${base}/`)}">\n<meta name="robots" content="noindex, follow">`)
     .replace(/<title[^>]*>[\s\S]*?<\/title>/i, '<title>Astrologer not found | Astrowani</title>')
     .replace(/<link\b[^>]*rel="canonical"[^>]*>\s*/gi, '')
-    .replace(/<main id="content">[\s\S]*?<\/main>/, () => body);
+    .replace(/<main id="content">[\s\S]*?<\/main>/, () => body), `${base}/`);
 }
 
 /** Sitemap rows: every visible astrologer's address. Throws on a read failure. */

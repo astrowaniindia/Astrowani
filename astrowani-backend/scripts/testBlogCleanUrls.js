@@ -56,14 +56,16 @@ function relativeRefsResolve(html, label) {
   if (!base) return;
   ok(html.indexOf('<base ') < html.search(/<link[^>]+stylesheet|<script[^>]+src=/), `${label}: <base> comes before the first asset`);
   const refs = [...html.matchAll(/\s(?:href|src)="([^"#][^"]*)"/g)].map((m) => m[1])
-    .filter((u) => !/^(https?:|mailto:|tel:|data:|\/\/)/.test(u) && !u.startsWith('/'));
+    // Our own full addresses are checked too: since 2026-12-04 the server writes
+    // every <a href> out in full (src/absoluteLinks.js), so they must be real files.
+    .filter((u) => u.startsWith(`${BASE}/`) || (!/^(https?:|mailto:|tel:|data:|\/\/)/.test(u) && !u.startsWith('/')));
   let checked = 0, bad = [];
   for (const r of refs) {
     const abs = new URL(r, base);
     if (!abs.href.startsWith(`${BASE}/`)) { bad.push(`${r} -> ${abs.href}`); continue; }
     const rel = decodeURIComponent(abs.pathname.slice((new URL(BASE).pathname === '/' ? 0 : new URL(BASE).pathname.length) + 1)) || 'index.html';
     // The two dynamic page families are served by the backend, not by a file.
-    if (/^(hi\/)?blog\/[a-z0-9-]+$/.test(rel)) { checked++; continue; }
+    if (/^(hi\/)?(blog|stories)\/[a-z0-9-]+$/.test(rel)) { checked++; continue; }
     if (!fs.existsSync(path.join(SITE, fileForPath(rel) || rel))) bad.push(`${r} -> ${rel}`);
     checked++;
   }

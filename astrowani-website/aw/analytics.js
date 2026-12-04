@@ -1,5 +1,5 @@
-import { getUser, onAuthChange } from './session.js?v=73';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=73';
+import { getUser, onAuthChange } from './session.js?v=74';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=74';
 
 /**
  * Product analytics for the website — PostHog, the SAME PROJECT as both apps.
@@ -482,6 +482,7 @@ export function initAnalytics() {
     trackPageview(sourceProps());
 
     wireDelegatedClicks();
+    wireBridgedEvents();
     wireWebsiteTracking();
 
     if (document.readyState === 'complete') whenIdle(load);
@@ -502,6 +503,22 @@ export function initAnalytics() {
  * flushes on pagehide, which covers the normal case; a click in the first few
  * hundred milliseconds of a cold page is not counted.
  */
+// script.js (classic script) reports the get-the-app popup through a DOM event,
+// since it cannot import track(). Only these names are accepted, so nothing else
+// on the page can write arbitrary events through this door.
+const BRIDGED_EVENTS = new Set(['app_promo_shown', 'app_promo_dismissed']);
+function wireBridgedEvents() {
+  window.addEventListener('aw-track', (e) => {
+    try {
+      const d = e.detail || {};
+      if (!BRIDGED_EVENTS.has(d.name)) return;
+      const props = {};
+      if (d.props && typeof d.props.how === 'string') props.how = d.props.how.slice(0, 20);
+      track(d.name, props);
+    } catch (_) {}
+  });
+}
+
 function wireDelegatedClicks() {
   document.addEventListener(
     'click',
@@ -512,7 +529,7 @@ function wireDelegatedClicks() {
           const href = link.getAttribute('href') || '';
           // The astrologer (vendor) app is a different install; keep it out of
           // the customer-app install count.
-          if (href.includes('play.google.com')) track('app_store_click', { store: 'play', app: href.includes('com.astrowaniVendor') ? 'astrologer' : 'customer' });
+          if (href.includes('play.google.com')) track('app_store_click', { store: 'play', app: href.includes('com.astrowaniVendor') ? 'astrologer' : 'customer', placement: (link.dataset && link.dataset.awPlacement) || 'link' });
           else if (href.includes('apps.apple.com')) track('app_store_click', { store: 'apple' });
         }
         const lang = e.target.closest && e.target.closest('.nav-util-btn[data-role="lang"]');
