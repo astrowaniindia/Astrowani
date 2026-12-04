@@ -151,8 +151,8 @@ function renderProfile(shell, row, cats, reviews, { base = SITE_BASE } = {}) {
   const about = aboutParagraphs(row, f);
   const summary = [f.specialties.slice(0, 3).join(', '), f.years ? `${f.years} years of experience` : '', f.languages.join(', ')].filter(Boolean).join(' · ');
   const title = firstFitting([
-    f.specialties[0] ? `${f.name} — Astrologer for ${f.specialties[0]}` : '',
-    `${f.name} — Astrologer`,
+    f.specialties[0] ? `${f.name}, Astrologer for ${f.specialties[0]}` : '',
+    `${f.name}, Astrologer`,
     f.name,
   ]);
   const desc = `${f.name}: ${summary}. ${about[0]}`.replace(/\s+/g, ' ').slice(0, 158);

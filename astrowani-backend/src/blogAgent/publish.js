@@ -6,6 +6,7 @@
 // queueBlogTranslation() on a row whose Hindi is already written by Gemini, i.e.
 // spend MyMemory's tiny daily quota re-translating finished text.
 // ─────────────────────────────────────────────────────────────────────────────
+const { noEmDashFields } = require('../noEmDash');
 const { stripHtml } = require('./seo');
 
 /** IST day key. Quotas and "today" are the owner's day, not UTC's. */
@@ -146,7 +147,8 @@ async function closeRun(db, runId, fields) {
  *    short excerpt survives that path unchanged.
  */
 async function insertBlog(db, article, { slug, categoryId: catId, imageUrl, publish }) {
-  const row = {
+  // Astrowani never publishes an em dash: clean every text column first.
+  const row = noEmDashFields({
     title: article.titleEn,
     title_en: article.titleEn,
     title_hi: article.titleHi || null,
@@ -158,18 +160,18 @@ async function insertBlog(db, article, { slug, categoryId: catId, imageUrl, publ
     category_id: catId || null,
     slug,
     is_published: !!publish,
-  };
+  });
 
   // excerpt_hi / meta_description_hi exist only once sql/blog_agent.sql has been
   // applied. Try with them; on a missing-column error, retry without, so the
   // agent is not bricked by an unapplied migration — the same
   // drop-the-optional-group-and-retry shape insertAccountRow uses, and the reason
   // acquisition writes are a separate statement (CLAUDE.md CV).
-  const withHindiExtras = {
+  const withHindiExtras = noEmDashFields({
     ...row,
     excerpt_hi: article.excerptHi || null,
     meta_description_hi: article.metaDescriptionHi || null,
-  };
+  });
 
   let res = await db.from('blogs').insert([withHindiExtras]).select('id, slug').single();
   if (res.error && /column .* does not exist|42703|PGRST204/i.test(`${res.error.code} ${res.error.message}`)) {

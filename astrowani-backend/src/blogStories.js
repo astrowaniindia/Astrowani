@@ -1,3 +1,4 @@
+const { noEmDashFields } = require('./noEmDash');
 const { brandTitle } = require('./seoTitle');
 /**
  * One Web Story per blog article, for Google Discover (CLAUDE.md EU).
@@ -190,7 +191,7 @@ function register(app, db, { siteBase = SITE_BASE } = {}) {
           ? res.redirect(302, storyUrl(slug, siteBase, false))
           : res.status(404).type('html').send(NOT_FOUND);
       }
-      const html = buildBlogStory(row, { base: siteBase, hi });
+      const html = buildBlogStory(noEmDashFields(row), { base: siteBase, hi });
       return html ? res.status(200).type('html').send(html) : res.status(404).type('html').send(NOT_FOUND);
     } catch (err) {
       console.error('[blog-story]', err.message);

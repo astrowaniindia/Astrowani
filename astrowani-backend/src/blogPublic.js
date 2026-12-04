@@ -1,3 +1,4 @@
+const { noEmDashFields } = require('./noEmDash');
 const { brandTitle } = require('./seoTitle');
 const { absolutizeLinks } = require('./absoluteLinks');
 // Read-only public article routes. Kept separate so tests never start billing workers.
@@ -37,7 +38,9 @@ function faqData(html) {
   return null;
 }
 
-function mapBlog(b) {
+function mapBlog(row) {
+  // Stored articles may carry em dashes; the site never shows one.
+  const b = noEmDashFields(row);
   return {
     _id: b.id, slug: b.slug || null, title: b.title, excerpt: b.excerpt,
     metaDescription: b.meta_description, thumbnail: imageUrl.cardUrl(b.thumbnail),

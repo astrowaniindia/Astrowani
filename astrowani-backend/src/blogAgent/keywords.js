@@ -327,7 +327,7 @@ const ANCHORS = {
 const CTA_EN = [
   {
     heading: 'Talk it through with an astrologer on Astrowani',
-    body: 'Everything above is the general principle. Your own chart is not general — its planets, '
+    body: 'Everything above is the general principle. Your own chart is not general: its planets, '
       + 'dashas and combinations belong to you alone, and two people with the same placement can need '
       + 'opposite advice. On {a} you can reach a verified astrologer by chat, call or video within '
       + 'minutes and get an answer against your actual birth details. {b}, or get the {app} to keep '
@@ -337,7 +337,7 @@ const CTA_EN = [
     heading: 'Get this read against your own kundali',
     body: 'A rule that fits most charts still will not fit yours exactly, and that is the whole '
       + 'difficulty with reading about astrology rather than consulting on it. If any of this sounds '
-      + 'like your situation, {a} and ask directly — a few minutes against your real birth details '
+      + 'like your situation, {a} and ask directly: a few minutes against your real birth details '
       + 'settles more than an hour of reading. {b} whenever you are ready, or use the {app}.',
   },
   {
@@ -350,20 +350,20 @@ const CTA_EN = [
   {
     heading: 'When it is worth asking an astrologer',
     body: 'Read widely by all means, but a decision worth making is worth checking against your own '
-      + 'chart. If you are weighing something specific — a date, a match, a move — {a}, because the '
+      + 'chart. If you are weighing something specific (a date, a match, a move), {a}, because the '
       + 'answer turns on details no general article can know. {b}, or download the {app}.',
   },
   {
     heading: 'Your chart, not the general rule',
     body: 'Astrology rewards specifics. The placement you have read about here can be strengthened or '
       + 'cancelled outright by something else in your chart, which is why two people are told opposite '
-      + 'things about the same yoga. To find out which applies to you, {a} — most consultations start '
+      + 'things about the same yoga. To find out which applies to you, {a}: most consultations start '
       + 'within a few minutes. {b}, or use the {app}.',
   },
   {
     heading: 'Ask someone who can see the whole chart',
     body: 'An article has to generalise; an astrologer does not. On Astrowani you can {a} and get a '
-      + 'reading built on your date, time and place of birth rather than on a rule of thumb — by chat '
+      + 'reading built on your date, time and place of birth rather than on a rule of thumb: by chat '
       + 'if you want it in writing, or by call or video if you would rather talk it through. {b}, or '
       + 'keep everything in one place with the {app}.',
   },
@@ -372,14 +372,14 @@ const CTA_EN = [
 const CTA_HI = [
   {
     heading: 'Astrowani par jyotishi se baat kijiye',
-    body: 'Is lekh mein di gayi baatein aam siddhant hain. Aapki kundali aapki hai — uske grah, dasha '
+    body: 'Is lekh mein di gayi baatein aam siddhant hain. Aapki kundali aapki hai: uske grah, dasha '
       + 'aur yog sirf aapke hain. {a} par verified jyotishi chat, call aur video par turant uplabdh hain, '
       + 'aur aap apni exact kundali dikha kar seedha jawab le sakte hain. {b}, ya {app} download karein.',
   },
   {
     heading: 'Apni kundali par yeh samajhiye',
     body: 'Jo niyam zyadatar kundali par lagta hai, zaroori nahi ki aapki par bhi waisa hi lage. Agar '
-      + 'in baaton mein se kuch aapki sthiti jaisa lagta hai, to {a} aur seedha poochiye — apni asli '
+      + 'in baaton mein se kuch aapki sthiti jaisa lagta hai, to {a} aur seedha poochiye: apni asli '
       + 'janm jaankari par kuch minute ki baat ghanton ke padhne se zyada kaam aati hai. {b}, ya {app} '
       + 'istemaal karein.',
   },
@@ -392,7 +392,7 @@ const CTA_HI = [
   {
     heading: 'Kab jyotishi se poochna chahiye',
     body: 'Padhna achha hai, lekin koi bada faisla apni kundali par jaanch lena behtar hai. Agar aap '
-      + 'koi khaas cheez soch rahe hain — koi tareekh, koi rishta, koi badlav — to {a}, kyunki jawab un '
+      + 'koi khaas cheez soch rahe hain (koi tareekh, koi rishta, koi badlav), to {a}, kyunki jawab un '
       + 'baaton par nirbhar karta hai jo aam lekh nahi jaan sakta. {b}, ya {app} download karein.',
   },
 ];

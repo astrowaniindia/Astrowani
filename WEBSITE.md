@@ -161,6 +161,13 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
 
 ---
 
+
+### 2026-12-04: no em dashes anywhere
+
+- Every em dash was removed from the site: pages, scripts, generators and `aw/hindi-strings.json` (commit `221ecee1`). One spaced dash in a sentence became a colon, a pair became commas, and a dash standing alone as an empty value became an ellipsis.
+- The backend no longer serves one: `astrowani-backend/src/noEmDash.js` cleans every text field of a blog row before the article page, archive and Web Story render it. Stored rows still hold 107 em dashes across the 8 published articles; the site shows 0.
+- The blog agent's prompt says never to use one, and `publish.js` cleans every column before the insert anyway, so nothing new is stored with one.
+- When you write copy for the site, use a comma, a colon or a full stop instead.
 ## 3. Page inventory (2026-11-16)
 
 | Group | English | Hindi | Address |

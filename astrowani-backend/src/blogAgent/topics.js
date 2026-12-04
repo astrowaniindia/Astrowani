@@ -91,7 +91,7 @@ const SEED_TOPICS = [
   { key: 'numerology-house-number', title: 'House Number Numerology', keyword: 'house number numerology', category: CATEGORIES.NUMEROLOGY },
   { key: 'master-numbers', title: 'Master Numbers 11, 22 and 33', keyword: 'master number 11', category: CATEGORIES.NUMEROLOGY },
   { key: 'mobile-number-numerology', title: 'Mobile Number Numerology', keyword: 'mobile number numerology', category: CATEGORIES.NUMEROLOGY },
-  { key: 'numerology-vs-astrology', title: 'Numerology or Astrology — Which Answers What', keyword: 'numerology vs astrology', category: CATEGORIES.NUMEROLOGY },
+  { key: 'numerology-vs-astrology', title: 'Numerology or Astrology: Which Answers What', keyword: 'numerology vs astrology', category: CATEGORIES.NUMEROLOGY },
 
   // Palmistry
   { key: 'heart-line', title: 'Reading the Heart Line', keyword: 'heart line palmistry', category: CATEGORIES.PALMISTRY },
@@ -116,27 +116,27 @@ const SEED_TOPICS = [
 
   // Career & business
   { key: 'tenth-house-career', title: 'The 10th House and Your Career', keyword: '10th house career', category: CATEGORIES.CAREER },
-  { key: 'job-vs-business', title: 'Job or Business — What Your Chart Says', keyword: 'job or business astrology', category: CATEGORIES.CAREER },
+  { key: 'job-vs-business', title: 'Job or Business: What Your Chart Says', keyword: 'job or business astrology', category: CATEGORIES.CAREER },
   { key: 'government-job-astrology', title: 'Government Job in Astrology', keyword: 'government job astrology', category: CATEGORIES.CAREER },
   { key: 'foreign-settlement', title: 'Foreign Settlement in the Birth Chart', keyword: 'foreign settlement astrology', category: CATEGORIES.CAREER },
   { key: 'career-change-timing', title: 'The Right Time to Change Jobs', keyword: 'career change astrology', category: CATEGORIES.CAREER },
   { key: 'business-partnership-astrology', title: 'Choosing a Business Partner by Chart', keyword: 'business partnership astrology', category: CATEGORIES.BUSINESS },
   { key: 'muhurat-new-business', title: 'Muhurat for Starting a Business', keyword: 'business muhurat', category: CATEGORIES.BUSINESS },
-  { key: 'wealth-yogas', title: 'Dhan Yogas — Wealth in the Chart', keyword: 'dhan yoga', category: CATEGORIES.BUSINESS },
+  { key: 'wealth-yogas', title: 'Dhan Yogas: Wealth in the Chart', keyword: 'dhan yoga', category: CATEGORIES.BUSINESS },
   { key: 'shop-name-numerology', title: 'Naming Your Shop or Brand', keyword: 'business name numerology', category: CATEGORIES.BUSINESS },
 
   // Love & relationships
   { key: 'venus-in-love', title: 'What Venus Says About Your Love Life', keyword: 'venus astrology love', category: CATEGORIES.LOVE },
   { key: 'fifth-house-romance', title: 'The 5th House and Romance', keyword: '5th house love', category: CATEGORIES.LOVE },
   { key: 'zodiac-compatibility', title: 'Zodiac Sign Compatibility', keyword: 'zodiac compatibility', category: CATEGORIES.LOVE },
-  { key: 'breakup-astrology', title: 'Why Relationships End — an Astrological View', keyword: 'breakup astrology', category: CATEGORIES.LOVE },
+  { key: 'breakup-astrology', title: 'Why Relationships End: an Astrological View', keyword: 'breakup astrology', category: CATEGORIES.LOVE },
   { key: 'twin-flame-astrology', title: 'Soulmates and Twin Flames in Astrology', keyword: 'soulmate astrology', category: CATEGORIES.LOVE },
   { key: 'long-distance-astrology', title: 'Long-Distance Relationships in the Chart', keyword: 'long distance relationship astrology', category: CATEGORIES.LOVE },
 
   // Tarot
   { key: 'tarot-major-arcana', title: 'The Major Arcana Explained', keyword: 'major arcana', category: CATEGORIES.TAROT },
   { key: 'three-card-spread', title: 'The Three-Card Tarot Spread', keyword: 'three card tarot', category: CATEGORIES.TAROT },
-  { key: 'tarot-vs-astrology', title: 'Tarot or Astrology — Which to Ask', keyword: 'tarot vs astrology', category: CATEGORIES.TAROT },
+  { key: 'tarot-vs-astrology', title: 'Tarot or Astrology: Which to Ask', keyword: 'tarot vs astrology', category: CATEGORIES.TAROT },
   { key: 'reversed-cards', title: 'Reading Reversed Tarot Cards', keyword: 'reversed tarot cards', category: CATEGORIES.TAROT },
   { key: 'tarot-yes-no', title: 'Yes/No Tarot Readings', keyword: 'yes no tarot', category: CATEGORIES.TAROT },
 
@@ -253,7 +253,7 @@ const FAMILIES = [
       const d = DIRECTIONS[Math.floor(i / VASTU_ROOMS.length) % DIRECTIONS.length];
       return {
         key: `vastu:${r}:${d}`,
-        title: `${titleCase(r)} in the ${d.toUpperCase()} — Vastu`,
+        title: `${titleCase(r)} in the ${d.toUpperCase()}: Vastu`,
         keyword: `${r} vastu direction`,
         category: CATEGORIES.VASTU,
         angle: `whether the ${d} is right for a ${r}, what it affects day to day, and what to do when the house is already built that way`,
@@ -290,7 +290,7 @@ const FAMILIES = [
         title: `${p} in ${s}`,
         keyword: `${PLANET_HI[p].toLowerCase()} in ${SIGN_HI[s].toLowerCase()}`,
         category: CATEGORIES.VEDIC,
-        angle: `how ${p} (${PLANET_HI[p]}) behaves when it sits in ${s} (${SIGN_HI[s]}) — strengths, friction, and what it changes in daily life`,
+        angle: `how ${p} (${PLANET_HI[p]}) behaves when it sits in ${s} (${SIGN_HI[s]}): strengths, friction, and what it changes in daily life`,
       };
     },
   },
@@ -309,7 +309,7 @@ const FAMILIES = [
         title: `${p} in the ${ordinal(h)} House in ${s}`,
         keyword: `${PLANET_HI[p].toLowerCase()} in ${ordinal(h)} house ${SIGN_HI[s].toLowerCase()}`,
         category: CATEGORIES.VEDIC,
-        angle: `${p} (${PLANET_HI[p]}) in the ${ordinal(h)} house with ${s} (${SIGN_HI[s]}) on it — what it does to ${theme}, and the remedies that suit this exact placement`,
+        angle: `${p} (${PLANET_HI[p]}) in the ${ordinal(h)} house with ${s} (${SIGN_HI[s]}) on it: what it does to ${theme}, and the remedies that suit this exact placement`,
       };
     },
   },
@@ -374,7 +374,7 @@ const FAMILIES = [
         title: `${a} and ${b} Compatibility`,
         keyword: `${SIGN_HI[a].toLowerCase()} ${SIGN_HI[b].toLowerCase()} compatibility`,
         category: CATEGORIES.LOVE,
-        angle: `how ${a} (${SIGN_HI[a]}) and ${b} (${SIGN_HI[b]}) get along in love and marriage — what works, what grates, and what to watch`,
+        angle: `how ${a} (${SIGN_HI[a]}) and ${b} (${SIGN_HI[b]}) get along in love and marriage: what works, what grates, and what to watch`,
       };
     },
   },

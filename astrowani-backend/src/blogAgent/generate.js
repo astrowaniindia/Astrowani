@@ -71,6 +71,7 @@ WRITE LIKE A PERSON, NOT A TEMPLATE (adapted from claude-blog's editorial review
 - Do not end sections on a rhetorical question, and do not stack hedges ("may often
   typically"). Say the thing.
 - Do not announce importance ("this is crucial to understand"). Make the point instead.
+- Never use the em dash (the long dash, U+2014). Use a comma, a colon or a full stop instead.
 
 NUMBERS
 - NEVER invent a statistic. No "70% of people", no "studies show", no "research proves",
@@ -243,7 +244,7 @@ function buildHindiPrompt({ topic, limits, titleEn, contentEn, faqs, takeaways =
   return `Below is a finished Astrowani blog article in English. Produce the Hindi version.
 
 HOW TO TRANSLATE IT
-- Devanagari script. NOT transliteration — "मंगल दोष", never "mangal dosh" in Latin letters.
+- Devanagari script. NOT transliteration: "मंगल दोष", never "mangal dosh" in Latin letters.
 - Rewrite it the way a Hindi-speaking astrologer would actually say it, rather than
   word-for-word. Natural Hindi, not translated-sounding Hindi.
 - Keep the SAME structure: the same number of <h2> sections, in the same order, saying the

@@ -25,17 +25,17 @@ const url = (page, category) =>
 const COPY = {
   en: {
     all: 'All articles', read: 'Read article →', prev: '← Previous', next: 'Next →',
-    page: (p, n) => `Page ${p} of ${n}`, pageSuffix: (p) => ` — Page ${p}`,
+    page: (p, n) => `Page ${p} of ${n}`, pageSuffix: (p) => `, Page ${p}`,
     heading: (cat) => (cat ? `${cat} articles` : 'Astrology articles'),
     none: 'No articles published yet.', cats: 'Article categories', pages: 'Article pages',
     desc: (cat, p, n) => `Browse ${cat || 'astrology'} articles on Astrowani. Page ${p} of ${n}. Explore practical guides and related reading.`,
   },
   hi: {
     all: 'सभी लेख', read: 'लेख पढ़ें →', prev: '← पिछला', next: 'अगला →',
-    page: (p, n) => `पृष्ठ ${p} / ${n}`, pageSuffix: (p) => ` — पृष्ठ ${p}`,
+    page: (p, n) => `पृष्ठ ${p} / ${n}`, pageSuffix: (p) => `, पृष्ठ ${p}`,
     heading: (cat) => (cat ? `${cat} पर लेख` : 'ज्योतिष लेख'),
     none: 'अभी कोई लेख प्रकाशित नहीं हुआ है।', cats: 'लेख श्रेणियाँ', pages: 'लेख पृष्ठ',
-    desc: (cat, p, n) => `Astrowani पर ${cat ? cat + ' से जुड़े' : 'ज्योतिष के'} लेख पढ़ें — कुंडली, दोष, उपाय और व्यावहारिक मार्गदर्शन। पृष्ठ ${p} / ${n}।`,
+    desc: (cat, p, n) => `Astrowani पर ${cat ? cat + ' से जुड़े' : 'ज्योतिष के'} लेख पढ़ें: कुंडली, दोष, उपाय और व्यावहारिक मार्गदर्शन। पृष्ठ ${p} / ${n}।`,
   },
 };
 
