@@ -18,6 +18,7 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const repoRoot = path.join(__dirname, '..');
 const patchesDir = path.join(repoRoot, 'patches');
@@ -29,15 +30,28 @@ function applyPatches() {
   if (!fs.existsSync(patchesDir)) return;
   for (const file of fs.readdirSync(patchesDir)) {
     if (!file.endsWith('.patch')) continue;
-    const patchPath = path.join('patches', file);
+    // With core.autocrlf=true a fresh checkout (a new clone or a git worktree) gets
+    // these .patch files with CRLF endings, while npm writes node_modules with LF -
+    // so every patch "does not apply" and used to be skipped with no warning. That
+    // is how Play builds 69 (customer) and 37 (astrologer) went out without any of
+    // them. Apply an LF copy instead.
+    const lfPath = path.join(os.tmpdir(), `astrowani-${process.pid}-${file}`);
+    fs.writeFileSync(lfPath, fs.readFileSync(path.join(patchesDir, file), 'utf8').replace(/\r\n/g, '\n'));
+    const ok = (args) => {
+      try { execSync(`git apply ${args} "${lfPath}"`, { cwd: repoRoot, stdio: 'ignore' }); return true; } catch (e) { return false; }
+    };
     try {
-      execSync(`git apply --check "${patchPath}"`, { cwd: repoRoot, stdio: 'ignore' });
-    } catch (e) {
-      console.log(`[apply-native-patches] Skipping ${file} (already applied, target changed, or no git repo)`);
-      continue;
+      if (ok('--check')) {
+        execSync(`git apply "${lfPath}"`, { cwd: repoRoot, stdio: 'inherit' });
+        console.log(`[apply-native-patches] Applied ${file}`);
+      } else if (ok('--check -R')) {
+        console.log(`[apply-native-patches] Already applied: ${file}`);
+      } else {
+        console.warn(`[apply-native-patches] WARNING: ${file} DID NOT APPLY (target changed, or no git repo). A native build made now will be missing it.`);
+      }
+    } finally {
+      try { fs.unlinkSync(lfPath); } catch (e) { /* ignore */ }
     }
-    execSync(`git apply "${patchPath}"`, { cwd: repoRoot, stdio: 'inherit' });
-    console.log(`[apply-native-patches] Applied ${file}`);
   }
 }
 
