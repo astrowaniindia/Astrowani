@@ -9,7 +9,7 @@ import { esc } from './ui.js?v=74';
  * place rather than each page knowing anything about auth.
  *
  * Signing in is the one popup in the product (the owner's rule); everything it
- * leads to — wallet, history, consultations — is a real page.
+ * leads to, wallet, history, consultations, is a real page.
  */
 
 function navTargets() {
@@ -17,7 +17,7 @@ function navTargets() {
   // ordinary sticky nav everywhere else.
   //
   // The sign-up button is found by its Play Store href, which this code then
-  // REWRITES — so it is tagged on first sight and matched by that tag forever
+  // REWRITES: so it is tagged on first sight and matched by that tag forever
   // after. Without the tag the second paint finds nothing and the button stays
   // reading "Sign up" for an already signed-in visitor.
   document.querySelectorAll('.btn-gold.magnetic[href*="play.google.com"]').forEach((el) => {

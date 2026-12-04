@@ -9,14 +9,14 @@ import { getSocket, joinPersonalRoom } from './socket.js?v=74';
  * identical and the lesson behind it is the expensive one:
  *
  * ACCEPTANCE MUST NEVER DEPEND ON A SINGLE MESSAGE ARRIVING. The apps shipped
- * with exactly that and it broke in production — an astrologer accepting from a
+ * with exactly that and it broke in production: an astrologer accepting from a
  * notification emitted no socket event at all, and a customer whose socket was
  * mid-reconnect never learned they had been picked up, so the call rang out
  * while the astrologer sat waiting in the room (CLAUDE.md DF). There are two
  * independent paths here and whichever lands first wins:
  *
- *   1. socket  — `call_accepted` / `chat_accepted` on the personal room
- *   2. polling — GET /api/requests/:kind/:id/status every 2s, and immediately
+ *   1. socket: `call_accepted` / `chat_accepted` on the personal room
+ *   2. polling: GET /api/requests/:kind/:id/status every 2s, and immediately
  *                whenever the tab becomes visible again
  *
  * Resolves { sessionId, requestId } on acceptance, or throws a RequestClosed
@@ -84,7 +84,7 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
 
     function onAccepted(data) {
       // The personal room carries every request this customer has ever made,
-      // including stale ones — ignore anything that is not this request.
+      // including stale ones: ignore anything that is not this request.
       if (data?.requestId && requestId && String(data.requestId) !== String(requestId)) return;
       accept(data?.sessionId || sessionId);
     }
@@ -169,13 +169,13 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
 
       // CLOSING THE TAB WHILE IT IS RINGING MUST CANCEL THE REQUEST.
       // The 45s auto-cancel below lives in this page's timer, so a closed or
-      // navigated-away tab takes it with it — and the request stays `pending`,
+      // navigated-away tab takes it with it: and the request stays `pending`,
       // which `checkAstrologerBusy` reads as "in a consultation". The
       // astrologer then shows busy to EVERY other customer until something else
       // clears it. Seen for real during testing.
       //
       // sendBeacon survives unload where fetch does not. It carries no auth
-      // header, so it goes to the socket instead — already authenticated — and
+      // header, so it goes to the socket instead, already authenticated, and
       // the HTTP cancel is attempted too for the normal navigation case.
       window.addEventListener('pagehide', onPageHide);
 

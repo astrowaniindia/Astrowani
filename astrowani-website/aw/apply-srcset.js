@@ -12,7 +12,7 @@
  * `height`, `loading`, `alt` and `class` are left exactly as they are. That
  * matters because `width`/`height` are what aw/apply-image-dims.js put there to
  * stop layout shift, and because `src` staying on the original is what makes
- * this safe — a browser with no srcset support downloads precisely what it did
+ * this safe: a browser with no srcset support downloads precisely what it did
  * before.
  *
  * WHY DENSITY (1x/2x) AND NOT `sizes` + WIDTH DESCRIPTORS. Every image in the
@@ -22,7 +22,7 @@
  * responsive images end up serving the largest file to everyone.
  *
  * WHERE THE 2x VARIANT WOULD HAVE BEEN AN UPSCALE, the original is used for 2x
- * instead — three of the service icons are smaller than twice their rendered
+ * instead: three of the service icons are smaller than twice their rendered
  * size. Inventing pixels to satisfy a descriptor would be worse than sending the
  * file we already have.
  */
@@ -124,5 +124,5 @@ for (const file of fs.readdirSync(SITE).filter((f) => f.endsWith('.html'))) {
 for (const line of report) console.log(line);
 console.log(
   `${check ? 'would change' : 'changed'}: ${changed} page(s).` +
-    (skipped ? ` ${skipped} image(s) had no variants built — run aw/make-image-variants.js.` : ''),
+    (skipped ? ` ${skipped} image(s) had no variants built: run aw/make-image-variants.js.` : ''),
 );

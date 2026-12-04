@@ -2,12 +2,12 @@ import { api } from './api.js?v=74';
 import { esc } from './ui.js?v=74';
 
 /**
- * "You have a consultation in progress" — a slim bar pinned to the bottom of
+ * "You have a consultation in progress": a slim bar pinned to the bottom of
  * whatever page you are on, linking back to the live screen.
  *
  * A browser tab is not a native screen: it gets refreshed, duplicated, closed
- * and reopened mid-consultation. Without this the session would keep running —
- * and keep billing — with nothing on screen able to end it.
+ * and reopened mid-consultation. Without this the session would keep running:
+ * and keep billing: with nothing on screen able to end it.
  *
  * It also covers the cross-platform case directly: a chat started in the app
  * shows up here, so moving to the website mid-consultation offers the same

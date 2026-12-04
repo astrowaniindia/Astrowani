@@ -8,7 +8,7 @@ import { track } from './analytics.js?v=74';
  * uses, because both are the same `customers` row keyed by phone number.
  *
  * Nothing here syncs anything. There is no web wallet to reconcile with an app
- * wallet — there is one balance, and both clients read it live. A ₹50 recharge
+ * wallet: there is one balance, and both clients read it live. A ₹50 recharge
  * made here is in the app the moment that account signs in there, and a
  * deduction made during an app consultation shows up here on the next read.
  * Any "sync" layer would be a bug factory solving a problem that does not exist.
@@ -68,7 +68,7 @@ export async function fetchBalance({ force = false } = {}) {
 }
 
 /**
- * Wallet history — the same ledger the app shows, already folded server-side so
+ * Wallet history: the same ledger the app shows, already folded server-side so
  * a 10-minute call is one "Call with X" row rather than ten per-minute debits.
  * Returns [] when signed out or unreadable.
  */
@@ -86,7 +86,7 @@ export async function fetchTransactions() {
 /**
  * Take a payment and credit the wallet. Resolves { ok, message }.
  *
- * The Razorpay key is NEVER hardcoded here — /api/wallet/create-order returns
+ * The Razorpay key is NEVER hardcoded here: /api/wallet/create-order returns
  * the `keyId` the backend is configured with, so rotating that key (still
  * outstanding, see CLAUDE.md) needs no website change.
  */
@@ -110,7 +110,7 @@ export function startRecharge(amount) {
         theme: { color: '#592A19' },
         handler: async (response) => {
           // THE CREDIT HAPPENS SERVER-SIDE, AFTER SIGNATURE VERIFICATION. The
-          // browser is never trusted to say a payment succeeded — this only
+          // browser is never trusted to say a payment succeeded: this only
           // hands the signed receipt back for the backend to check.
           try {
             await api.post('/api/wallet/verify-payment', {
@@ -123,12 +123,12 @@ export function startRecharge(amount) {
             // signature and credited the wallet" and "the money is in flight and
             // the webhook will settle it". Both are ok:true to the customer, and
             // folding them into one event would hide a verify endpoint that had
-            // started failing — the balance still arrives, so nobody complains.
+            // started failing: the balance still arrives, so nobody complains.
             track('wallet_recharged', { amount: Number(amount) || 0, settled: true });
             resolve({ ok: true });
           } catch (_) {
             // The money may well have left the customer's account, and the
-            // Razorpay webhook settles it either way — never report an outright
+            // Razorpay webhook settles it either way: never report an outright
             // failure here.
             await fetchBalance({ force: true });
             track('wallet_recharged', { amount: Number(amount) || 0, settled: false });

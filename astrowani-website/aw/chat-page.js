@@ -11,13 +11,13 @@ import { attachChatImages, captionOf, openLightbox } from './chat-image.js?v=74'
 import { track } from './analytics.js?v=74';
 
 /**
- * chat.html — the chat consultation screen.
+ * chat.html: the chat consultation screen.
  *
  * Owns the whole flow: sign in, check funds, ring the astrologer, then run the
  * conversation. Reached as `chat.html?astrologer=<id>` for a new consultation
  * or `chat.html?session=<id>` to rejoin one already running.
  *
- * Messages go out over HTTP and come back over the session socket room — the
+ * Messages go out over HTTP and come back over the session socket room: the
  * same split the app uses. It is deliberate: because sending does not depend on
  * the socket, a chat keeps working while the socket is down, which is exactly
  * how a production outage once hid for a whole evening (CLAUDE.md DO). Hence
@@ -171,7 +171,7 @@ function paintPeer(astro) {
  * MUST match the app's wording character for character: the same session can be
  * continued in the app, and the "already sent?" guard on both sides is a
  * substring test against this marker. The leading emoji is deliberately NOT part
- * of the marker — it has to match rows already in the database, and plain ASCII
+ * of the marker: it has to match rows already in the database, and plain ASCII
  * cannot be broken by an encoding difference.
  */
 const DETAILS_MARKER = 'Namaste! Here are my details for the reading:';
@@ -188,7 +188,7 @@ function formatDob(d) {
 async function buildDetailsMessage(fallbackName) {
   let prof = null;
   try {
-    // Never read the customers table directly — that is the whole point of this
+    // Never read the customers table directly: that is the whole point of this
     // endpoint existing (it resolves "my own profile" from the JWT).
     const res = await api.get('/api/users/profile');
     prof = res?.data || null;
@@ -273,7 +273,7 @@ function runChat({ sessionId, requestId, astro, rate }) {
     const when = row.created_at ? new Date(row.created_at) : new Date();
     const time = `<div class="aw-msg-time">${when.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}</div>`;
 
-    // A photo. An older row — or one written by a build that predates photos —
+    // A photo. An older row: or one written by a build that predates photos:
     // has no message_type and falls through to the text bubble exactly as before.
     if (row.message_type === 'image' && row.image_url) {
       const caption = captionOf(row.message);
@@ -327,7 +327,7 @@ function runChat({ sessionId, requestId, astro, rate }) {
       const res = await api.post('/api/chat/message', { roomId, sessionId, receiverId: astro.id, message });
       if (res?.data) addMessage(res.data);
       // The server masks phone numbers, emails, UPI ids and links before storing.
-      // Only the SENDER is told — the owner's rule is that a warning goes to
+      // Only the SENDER is told: the owner's rule is that a warning goes to
       // whoever tried, never to both sides at once.
       if (res?.masked) addSystem('Contact details are hidden. Please keep the conversation on Astrowani.');
     } catch (err) {
@@ -381,7 +381,7 @@ function runChat({ sessionId, requestId, astro, rate }) {
     });
     if (ok !== true || ended) return;
     ended = true;
-    // ALWAYS the real end endpoint — this is what finalises billing.
+    // ALWAYS the real end endpoint: this is what finalises billing.
     try { await api.post('/api/call/end', { sessionId }); } catch (_) {}
     leave('Chat ended.');
   });
@@ -421,7 +421,7 @@ function runChat({ sessionId, requestId, astro, rate }) {
       joinHandle = joinSessionWithRetry(socket, sessionId, { label: 'Web/Chat' });
 
       // ACTIVATES THE SESSION. Without this the row stays is_active = false and
-      // the backend rejects every message with 409 SESSION_ENDED — the chat looks
+      // the backend rejects every message with 409 SESSION_ENDED: the chat looks
       // connected and is completely mute. Both apps emit this for chat; it is not
       // the astrologer's job alone. Re-emitted on reconnect, like the room join.
       announce = () => socket.emit('signal_connection', { sessionId });
@@ -430,7 +430,7 @@ function runChat({ sessionId, requestId, astro, rate }) {
       socket.on('new_chat_message', onIncoming);
       socket.on('session_ended', onEnded);
     } catch (_) {
-      addSystem('Live updates are unavailable — your messages will still send.');
+      addSystem('Live updates are unavailable: your messages will still send.');
     }
 
     keepScrolledToLatest(log);
@@ -441,7 +441,7 @@ function runChat({ sessionId, requestId, astro, rate }) {
     // also renders on this screen rather than only reaching the astrologer.
     //
     // The condition is "have my details already been sent in this session?", NOT
-    // "is the chat empty?" — the app learned that the hard way (ChatSessionScreen
+    // "is the chat empty?": the app learned that the hard way (ChatSessionScreen
     // carries the full note): the astrologer's own "Hello" lands inside the few
     // seconds this takes, the chat is then not empty, and the details were never
     // sent at all. Matching the marker also means a refresh mid-session, or a
@@ -461,6 +461,6 @@ function runChat({ sessionId, requestId, astro, rate }) {
 
   // A closed tab needs nothing from us: the socket drops, and the backend's own
   // abandon check ends the session after its grace period. Deliberately NOT
-  // ended on beforeunload — a refresh would then kill a live consultation, and
+  // ended on beforeunload: a refresh would then kill a live consultation, and
   // the resume path exists precisely so a refresh does not.
 }

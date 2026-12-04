@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat photo editor — self test</title>
+<title>Chat photo editor: self test</title>
 <link rel="stylesheet" href="../style.css?v=22">
 <link rel="stylesheet" href="aw.css?v=22">
 <style>
@@ -14,22 +14,22 @@
 </head>
 <body>
 <!--
-  LOCAL DEVELOPMENT ONLY — not linked from the site and not part of the deploy's
+  LOCAL DEVELOPMENT ONLY: not linked from the site and not part of the deploy's
   page set.
 
   WHY IT EXISTS. The website's photo editor is the one copy of this feature whose
   maths is NOT covered by a Node test: the apps' geometry is unit-tested directly
   (astrowani_customer-main/scripts/testImageEditorGeometry.js) and the backend's
   compositing is tested with sharp, but the browser build can only be exercised in
-  a browser. This drives the REAL aw/chat-image.js — a real crop drag, a real
-  stroke, a real caption — and asserts on the edit spec it hands to the server,
+  a browser. This drives the REAL aw/chat-image.js: a real crop drag, a real
+  stroke, a real caption: and asserts on the edit spec it hands to the server,
   which is the only thing the server ever sees. A wrong spec is a photo that
   arrives cropped to the wrong part of itself, and nothing anywhere throws.
 
   Open http://localhost:4607/aw/chat-image-selftest.html with the dev server
   running (PORT=4607 node astrowani-website/dev-server.js).
 -->
-<h1>Chat photo editor — self test</h1>
+<h1>Chat photo editor: self test</h1>
 <button id="run" class="aw-btn aw-btn-gold">Run</button>
 <div id="out"></div>
 
@@ -40,7 +40,7 @@ const out = document.getElementById('out');
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => {
   if (cond) { pass++; out.insertAdjacentHTML('beforeend', `<div class="p">✓ ${name}</div>`); }
-  else { fail++; out.insertAdjacentHTML('beforeend', `<div class="f">✗ ${name}${extra ? ' — ' + extra : ''}</div>`); }
+  else { fail++; out.insertAdjacentHTML('beforeend', `<div class="f">✗ ${name}${extra ? ': ' + extra : ''}</div>`); }
 };
 const near = (name, a, b, tol = 0.02) => ok(name, Math.abs(a - b) <= tol, `got ${a}, expected ${b}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -89,7 +89,7 @@ async function openEditorWithFile(file, onSendSpy) {
   });
   // The hidden <input type=file> cannot be driven by a click (the browser will
   // not open a file dialog from script and could not be answered anyway), so the
-  // file is placed on it with a DataTransfer and the change event is fired — the
+  // file is placed on it with a DataTransfer and the change event is fired: the
   // same entry point a real pick reaches.
   const picker = btn.parentNode.querySelector('input[type="file"]');
   const dt = new DataTransfer();
@@ -190,7 +190,7 @@ document.getElementById('run').addEventListener('click', async () => {
     const textNode = document.querySelector('.aw-img-text');
     ok('the caption is drawn on the photo', !!textNode && textNode.textContent === 'Rahu राहु');
 
-    // ── 6. send, and check the SPEC — the only thing the server sees ────────
+    // ── 6. send, and check the SPEC: the only thing the server sees ────────
     document.querySelector('[data-el="caption"]').value = 'please check this';
     document.querySelector('[data-el="sendform"]').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
     for (let i = 0; i < 60 && !calls.length; i++) await sleep(50);

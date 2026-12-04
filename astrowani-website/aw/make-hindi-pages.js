@@ -11,12 +11,12 @@
  *
  * The अ button swaps `textContent` in place through ASTROWANI_I18N_DICT. The URL
  * never changes, so there is one URL per page and what Google fetches at it is
- * English — the Hindi only appears after a click a crawler never makes. There is
+ * English: the Hindi only appears after a click a crawler never makes. There is
  * no hreflang either, so nothing tells Google a Hindi version exists.
  *
  * Measured 2026-10-29: that dictionary holds ~70 phrases and the pages carry
  * 124 tagged elements against 18,631 words of visible English. It reaches the
- * headings and lead paragraphs — roughly 5% of the text. Generating pages from
+ * headings and lead paragraphs: roughly 5% of the text. Generating pages from
  * it would produce a "Hindi" page that is 95% English, which is worse than no
  * Hindi page at all: Google sees a near-duplicate of the English one.
  *
@@ -29,7 +29,7 @@
  * reason this is a generator rather than 30 hand-maintained copies.
  *
  * PATHS. Everything on these pages is relative, so a page one directory deeper
- * needs `../` on assets, stylesheets and scripts — but NOT on links to other
+ * needs `../` on assets, stylesheets and scripts: but NOT on links to other
  * pages: /hi/vastu.html linking to `marriage.html` correctly resolves to
  * /hi/marriage.html, which is exactly what a Hindi visitor should get.
  *
@@ -58,7 +58,7 @@ const PAGES = [
   'privacy-policy.html', 'terms-and-conditions.html', 'refund-cancellation.html',
   'safety-guidelines.html', 'child-safety.html', 'delete-account.html',
   'report-vulnerability.html', '404.html',
-  // The twelve sign horoscope pages (aw/horoscope-pages.js) — the Hindi
+  // The twelve sign horoscope pages (aw/horoscope-pages.js): the Hindi
   // versions are the "rashifal" pages.
   'aries-horoscope.html',
   'taurus-horoscope.html',
@@ -195,7 +195,7 @@ function reroot(html, translated) {
       `href="${translated.has(file) ? '' : '../'}${file}${suffix}"`)
     .replace(/(["'(])(assets\/)/g, '$1../$2')
     // A srcset holds SEVERAL urls, and only the first one is preceded by a
-    // quote — the rest follow a comma. Without this the Hindi pages pointed at
+    // quote: the rest follow a comma. Without this the Hindi pages pointed at
     // /hi/assets/... for every variant after the first, which 404s and silently
     // falls back to the full-size original.
     .replace(/(,\s*)(assets\/)/g, '$1../$2')
@@ -260,7 +260,7 @@ let skipped = 0;
 const missingAll = new Map();
 
 /**
- * PASS 1 — decide which pages qualify, before writing any of them. The link
+ * PASS 1: decide which pages qualify, before writing any of them. The link
  * rewrite in pass 2 needs the whole set up front; see reroot().
  */
 const sources = new Map();
@@ -279,7 +279,7 @@ for (const page of PAGES) {
   if (coverage >= MIN_COVERAGE) translated.add(page);
 }
 
-// PASS 2 — build.
+// PASS 2: build.
 for (const [page, info] of sources) {
   const { html, missing, strings, coverage } = info;
 
@@ -299,14 +299,14 @@ for (const [page, info] of sources) {
   // Links created at runtime (nav dropdowns, cards, chips) cannot be rewritten
   // here, so script.js needs the same set. It is emitted rather than hardcoded:
   // a hardcoded copy goes stale the moment another page is translated, and the
-  // staleness is silent — the link just quietly goes to English.
+  // staleness is silent: the link just quietly goes to English.
   // …and a <script src> for the strings script.js INJECTS after load (nav
   // dropdowns, footer columns, category chips, the calculator notes). Those
   // never pass through this generator, so without them the navigation on a
   // fully translated page is still English.
   //
   // It is one shared file, not inlined, and it holds only the strings that
-  // appear in NO page's static markup — i.e. exactly the ones that can only
+  // appear in NO page's static markup: i.e. exactly the ones that can only
   // arrive at runtime. Measured: inlining the whole dictionary under a 70-char
   // cap put 58 KB of Devanagari into EVERY page (3 bytes per character), half
   // the page weight, re-sent on every navigation. A shared file is fetched once
@@ -315,7 +315,7 @@ for (const [page, info] of sources) {
     `<head>\n<script>window.ASTROWANI_HI_PAGES=${JSON.stringify([...translated])};<\/script>`
     + `\n<script src="_strings.js"><\/script>`);
   // The page is Hindi now, and its own SEO block is written by apply-seo.js on
-  // the next run — strip the English one so it cannot be left behind.
+  // the next run: strip the English one so it cannot be left behind.
   out = out.replace(/<!-- SEO:START[\s\S]*?<!-- SEO:END -->\r?\n?/, '');
   // BOTH attributes. `lang` is what Google and screen readers read;
   // `data-lang` is what script.js reads, and with it missing every Hindi page
@@ -338,14 +338,14 @@ if (!check && !listMissing && built) {
   // looks like the exact definition of runtime-only, and it drops the whole nav:
   // "Services", "Login", "Free Kundli", "Love Calculator" are all nav or chip
   // labels AND headings somewhere, so they are in markup and still needed at
-  // runtime. Measured — filtering on that alone put the navigation back into
+  // runtime. Measured: filtering on that alone put the navigation back into
   // English on every page. So: everything short (labels, buttons, chips),
   // plus anything that appears in no markup at all whatever its length.
   const runtime = Object.fromEntries(Object.entries(dict).filter(
     ([en, hi]) => en !== '_README' && hi && en.length <= RUNTIME_STRING_MAX
       && (en.length <= RUNTIME_LABEL_MAX || !inMarkup.has(en)),
   ));
-  const body = `// GENERATED by aw/make-hindi-pages.js — do not edit.\n`
+  const body = `// GENERATED by aw/make-hindi-pages.js: do not edit.\n`
     + `window.ASTROWANI_HI_STRINGS=${JSON.stringify(runtime)};\n`;
   fs.writeFileSync(path.join(HI_DIR, '_strings.js'), body);
   console.log(`  wrote  hi/_strings.js${' '.repeat(21)} ${Object.keys(runtime).length} runtime strings, ${Math.round(body.length / 1024)} KB`);

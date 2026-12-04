@@ -2,7 +2,7 @@ import { getUser, onAuthChange } from './session.js?v=74';
 import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=74';
 
 /**
- * Product analytics for the website — PostHog, the SAME PROJECT as both apps.
+ * Product analytics for the website: PostHog, the SAME PROJECT as both apps.
  *
  * WHY POSTHOG AND NOT GOOGLE ANALYTICS, since a generic SEO checklist always
  * says GA4. Three reasons, and the first two are the decisive ones:
@@ -21,13 +21,13 @@ import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=74';
  *
  * THE SUPER PROPERTIES ARE NOT DECORATION. Every HogQL query in the admin
  * backend filters `environment = 'production'`, so an event that arrives
- * without it is invisible to every chart on the dashboard — the app lost 873
+ * without it is invisible to every chart on the dashboard: the app lost 873
  * events that way before super properties were introduced there. And the
  * inverse is just as expensive: the app spent two weeks counting emulator
  * sessions as real traffic, which moved the measured call-failure rate from
  * 9.7% to 14.3% with no visible sign that anything was wrong. So `environment`
  * is decided from the HOSTNAME, synchronously, before the first event, and the
- * stored override may only ever DOWNGRADE production to test — never promote a
+ * stored override may only ever DOWNGRADE production to test: never promote a
  * developer's machine to production.
  *
  * `app: 'website'` is what keeps the two surfaces apart inside one project. The
@@ -43,7 +43,7 @@ import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=74';
 
 // Real Project API Key, the same one both apps ship. Safe to hardcode: it is
 // write-only for event ingestion, the same trust level as the Sentry DSN. Read
-// access uses a Personal API Key that exists only in the VPS environment — see
+// access uses a Personal API Key that exists only in the VPS environment: see
 // astrowani-backend/src/postHogRoutes.js.
 const POSTHOG_KEY = 'phc_xheDnkQ5TTg5BsjemUVoJyosxqF9hjJQiuyvo6boxetJ';
 const POSTHOG_HOST = 'https://us.i.posthog.com';
@@ -67,8 +67,8 @@ function resolveEnvironment() {
     // Private browsing or blocked site data. The build default is correct.
   }
   // DOWNGRADE ONLY. Setting this to 'test' in devtools lets someone QA the live
-  // site without contaminating production numbers. The reverse — a stored value
-  // promoting a local build to 'production' — is the exact mistake that cost the
+  // site without contaminating production numbers. The reverse: a stored value
+  // promoting a local build to 'production': is the exact mistake that cost the
   // app two weeks of inflated figures, so it is not possible here.
   return stored === 'test' ? 'test' : BUILD_ENVIRONMENT;
 }
@@ -112,8 +112,8 @@ function load() {
         capture_pageleave: true,
         disable_session_recording: true,
         disable_surveys: true,
-        // No /decide call: no feature flags, no surveys, and — with the
-        // no-external build — nothing fetched from us-assets.i.posthog.com. The
+        // No /decide call: no feature flags, no surveys, and: with the
+        // no-external build: nothing fetched from us-assets.i.posthog.com. The
         // site has no other third-party script host and this keeps it that way.
         // `advanced_disable_flags` is the current name; the SDK warns that
         // `advanced_disable_decide` is deprecated and will be removed in a major
@@ -122,7 +122,7 @@ function load() {
         advanced_disable_feature_flags: true,
         disable_external_dependency_loading: true,
         persistence: 'localStorage+cookie',
-        // Pure, and tested in Node — see aw/analytics-scrub.js and its test.
+        // Pure, and tested in Node: see aw/analytics-scrub.js and its test.
         before_send: (event) =>
           scrubEvent(event, { base: location.origin, warn: (m) => console.warn(m) }),
       });
@@ -149,8 +149,8 @@ function whenIdle(fn) {
 // ── Public API ─────────────────────────────────────────────────────────────────
 
 /**
- * One event. Prefer a name the customer app already uses — `recharge_started`,
- * `chat_initiated`, `call_connected`, `login_completed` — so the existing
+ * One event. Prefer a name the customer app already uses: `recharge_started`,
+ * `chat_initiated`, `call_connected`, `login_completed`: so the existing
  * funnels pick the website up as a surface instead of needing their own charts.
  * Safe to call before the SDK has loaded, and safe to call if it never does.
  */
@@ -211,7 +211,7 @@ function deviceClass() {
 }
 
 // A CSS selector for the clicked element, built from ids, stable classes and
-// positions only — never from text — so the admin's click map can find the
+// positions only, never from text, so the admin's click map can find the
 // same element again on the live page (aw/heatmap-view.js) at ANY screen width.
 // State classes that come and go (open, active, hover effects) are skipped, or
 // the same button would split into several entries.
@@ -264,7 +264,7 @@ function pageType() {
 
 // The page's own address, without the query string. Paths on this site are
 // public content addresses (an article slug, an astrologer slug), never anything
-// personal — the personal pages (wallet, chat) carry their ids in the query.
+// personal: the personal pages (wallet, chat) carry their ids in the query.
 function safePath() {
   try { return (location.pathname || '/').slice(0, 120); } catch (_) { return '/'; }
 }
@@ -444,7 +444,7 @@ function trackNow(name, props) {
 
 /**
  * Tie this browser to the customer's account, using the SAME distinct_id the
- * apps use — the customer UUID from identifyCustomer() in the app's
+ * apps use: the customer UUID from identifyCustomer() in the app's
  * utils/Analytics.js. That identity is the whole point of one project: a visitor
  * who recharges on the website and consults in the app is ONE person, the
  * journey dashboards join across both, and the "Excluded from analytics" list
@@ -496,7 +496,7 @@ export function initAnalytics() {
  * The two clicks worth measuring that live OUTSIDE the aw/ modules.
  *
  * script.js is a classic script, not an ES module, so it cannot import track()
- * — and the store link appears on 181 pages. One delegated listener here is
+ *: and the store link appears on 181 pages. One delegated listener here is
  * cheaper than a global bridge onto window and keeps every call site in this
  * file. Note the honest limitation: both of these are followed by a navigation,
  * so an event queued before the SDK has finished loading is lost. PostHog

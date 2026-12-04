@@ -8,7 +8,7 @@ import { track } from './analytics.js?v=74';
  * uses (CLAUDE.md), backed by the `blogs` Supabase table. Each row already
  * carries BOTH languages (`english.{title,content}` / `hindi.{title,content,
  * excerpt,metaDescription}`), so there is no second endpoint to call for a
- * language switch — both variants are rendered into the DOM as siblings and
+ * language switch: both variants are rendered into the DOM as siblings and
  * style.css's `.lang-en`/`.lang-hi` rule (keyed off the same
  * `document.documentElement[data-lang]` the nav's EN/HI button already
  * flips) decides which one shows. No re-render needed when the user toggles
@@ -52,13 +52,13 @@ function mapPost(row) {
   const contentEn = row.english?.content || '';
   const contentHi = row.hindi?.content || contentEn;
   // Always run the excerpt through plainText, even when the admin field is
-  // already filled in — some rows have the WHOLE article pasted into
+  // already filled in: some rows have the WHOLE article pasted into
   // `excerpt` rather than a short teaser, and a card rendering that in full
   // looked like a layout bug rather than what it actually is (an admin data
   // issue this code must not trust blindly).
   const excerptEn = plainText(row.excerpt || contentEn, 160);
   // excerpt_hi is blank on every live row today (CLAUDE.md: the migration adding
-  // it was never applied) — fall back to the Hindi body's own text rather than
+  // it was never applied): fall back to the Hindi body's own text rather than
   // showing an English excerpt under a Hindi title.
   const excerptHi = plainText(row.hindi?.excerpt || contentHi, 160) || excerptEn;
 
@@ -97,7 +97,7 @@ async function fetchPage(page) {
  * forever, so no existing link anywhere can break.
  */
 function href(post) {
-  // /blog/<slug> since 2026-11-16 — relative, so it resolves under / or /hi/
+  // /blog/<slug> since 2026-11-16: relative, so it resolves under / or /hi/
   // alike (and under the article page's <base>, which points at the same place).
   return post.slug
     ? `blog/${encodeURIComponent(post.slug)}`
@@ -220,7 +220,7 @@ function articleTemplate(post, all) {
  * Pick the better meta description.
  *
  * `meta_description` is the right field and agent-written posts fill it with a
- * real sentence — but the five posts written before 2026-10-13 have a 2005-style
+ * real sentence: but the five posts written before 2026-10-13 have a 2005-style
  * keyword list in it ("numerology, Palmistry, Astrology, Prediction, Solution,
  * Remedies"), which Google has ignored for twenty years and which reads badly as
  * a search snippet. Preferring that column unconditionally made those five posts
@@ -228,7 +228,7 @@ function articleTemplate(post, all) {
  *
  * A keyword list is distinguishable from a sentence by the shape of its
  * comma-separated fragments: a list's are one or two words each, a sentence's are
- * not. ("Fewer than N commas" does not work — a good sentence happily has three.)
+ * not. ("Fewer than N commas" does not work: a good sentence happily has three.)
  */
 function bestDescription(post) {
   const meta = String(post.metaDescription || '').trim();
@@ -243,7 +243,7 @@ function bestDescription(post) {
 /**
  * Set (or create) a <head> tag. The article page is rendered client-side, so
  * every per-article meta tag has to be written here rather than being in the
- * HTML file — there is one blog-post.html serving every article.
+ * HTML file: there is one blog-post.html serving every article.
  */
 function setMeta(selector, attrs) {
   const matches = [...document.head.querySelectorAll(selector)];
@@ -263,7 +263,7 @@ function initBlogPost() {
   if (root.dataset.serverRendered === 'true') {
     const related = document.getElementById('blog-related-root');
     // style.css reserves this block's height so the page does not jump when the
-    // recommendations land — see #blog-related-root there. Releasing the reserve
+    // recommendations land: see #blog-related-root there. Releasing the reserve
     // once the attempt is over is what stops an over-reservation turning into a
     // lasting gap: by then either the real cards are taller than it, or there are
     // none and the space should collapse.
@@ -310,17 +310,17 @@ function initBlogPost() {
       track('blog_opened', { slug: post.slug || '', article_language: hi ? 'hi' : 'en' });
       const posts = [];
       const title = hi ? post.titleHi : post.titleEn;
-      document.title = `${title} — Astrowani Blog`;
+      document.title = `${title}: Astrowani Blog`;
       const description = hi ? (post.metaDescriptionHi || post.excerptHi) : bestDescription(post);
       setMeta('meta[name="description"]', { name: 'description', content: description });
 
       // A CANONICAL URL matters more here than it looks. The same article is
       // reachable at ?slug=… and ?id=…, and a crawler that finds both treats them
-      // as two pages with identical content — which splits whatever ranking the
+      // as two pages with identical content: which splits whatever ranking the
       // article earns between them. The canonical names one winner.
       // Since 2026-11-16 that winner is /blog/<slug> (the server-rendered route
       // 301s every older form there). This client branch only runs where the
-      // nginx route is absent, e.g. local dev — it must still name the same URL.
+      // nginx route is absent, e.g. local dev: it must still name the same URL.
       const canonical = post.slug
         ? new URL(`blog/${encodeURIComponent(post.slug)}`, location.href).href
         : `${location.origin}${location.pathname}?id=${encodeURIComponent(post.id)}`;
@@ -367,7 +367,7 @@ function initBlogPost() {
       }).catch(() => {});
     } catch (err) {
       if (err.status === 404 && err.code === 'BLOG_NOT_FOUND') {
-        document.title = 'Article not found — Astrowani';
+        document.title = 'Article not found: Astrowani';
         setMeta('meta[name="robots"]', { name: 'robots', content: 'noindex, follow' });
         root.innerHTML = `<h1>Article not found</h1><p>This article may have been removed.</p><a href="${hi ? '../blog.html' : 'blog.html'}">Back to all articles</a>`;
         return;

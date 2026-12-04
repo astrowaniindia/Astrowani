@@ -6,7 +6,7 @@ import { loadScript } from './ui.js?v=74';
  * One Socket.io connection per tab, shared by everything that needs it.
  *
  * The backend's Socket.io is 4.x and its CORS is `origin: '*'`, so a browser
- * connects exactly as the apps do. The protocol is identical — this client is
+ * connects exactly as the apps do. The protocol is identical: this client is
  * just another participant, which is why a web customer and an app astrologer
  * can share a session without either side knowing the difference.
  */
@@ -48,7 +48,7 @@ export async function getSocket() {
       await new Promise((resolve) => {
         if (socket.connected) return resolve();
         socket.once('connect', resolve);
-        // Resolve anyway after a moment — callers attach listeners and the
+        // Resolve anyway after a moment: callers attach listeners and the
         // client keeps retrying on its own; blocking forever helps nobody.
         setTimeout(resolve, 4000);
       });
@@ -64,13 +64,13 @@ export async function getSocket() {
 }
 
 /**
- * Join this customer's personal room — how `call_accepted`, `chat_accepted`,
+ * Join this customer's personal room: how `call_accepted`, `chat_accepted`,
  * `call_rejected` and `session_ended` reach us.
  *
  * Re-emitted on every reconnect because Socket.io does NOT restore room
  * membership after a reconnect; the apps learned this the expensive way
  * (CLAUDE.md DO: a client that silently stopped re-joining looked, server-side,
- * exactly like a customer who had left — which paused billing and killed live
+ * exactly like a customer who had left: which paused billing and killed live
  * consultations mid-sentence).
  */
 export function joinPersonalRoom() {
@@ -85,7 +85,7 @@ export function joinPersonalRoom() {
  * THE SESSION ROOM IS THE MEDIA PATH: `webrtc_ready` -> `webrtc_offer` ->
  * `webrtc_answer` all travel through it. A join that quietly failed means the
  * call can never connect and the screen just rings out, so this never gives up
- * while the consultation is open — it only slows down. It also re-arms on
+ * while the consultation is open: it only slows down. It also re-arms on
  * reconnect for the reason above.
  *
  * Returns a handle with `.stop()`.
@@ -99,7 +99,7 @@ export function joinSessionWithRetry(sock, sessionId, { label = 'web' } = {}) {
   function schedule() {
     if (stopped || joined) return;
     clearTimeout(timer);
-    // Fast while it is plausibly a timing problem, then slow — but never zero.
+    // Fast while it is plausibly a timing problem, then slow: but never zero.
     const delay = attempts < 8 ? 1500 : 15000;
     timer = setTimeout(attempt, delay);
   }

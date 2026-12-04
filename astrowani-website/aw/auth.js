@@ -26,7 +26,7 @@ let openPromise = null;
  * Open the sign-in popup. Resolves true once signed in, false if dismissed.
  * Calling it while already signed in resolves immediately.
  *
- * Concurrent callers share one popup — two buttons racing (e.g. a wallet check
+ * Concurrent callers share one popup: two buttons racing (e.g. a wallet check
  * and a chat button) must not stack two dialogs.
  */
 export function requireSignIn({ reason } = {}) {
@@ -149,7 +149,7 @@ export function requireSignIn({ reason } = {}) {
         step = 'otp';
         // Cleared BEFORE the re-render, not via setBusy: render() replaces the
         // card, so setBusy would be re-enabling a button that no longer exists
-        // while the flag stayed true — which silently made the verify submit a
+        // while the flag stayed true: which silently made the verify submit a
         // no-op (`if (busy) return`) and looked like a dead button.
         busy = false;
         resendAt = Date.now() + 30000;
@@ -178,7 +178,7 @@ export function requireSignIn({ reason } = {}) {
       setBusy(true, 'Verifying…');
       try {
         const payload = { phoneNumber: phone, otp: code };
-        // Only sent when the visitor actually typed one — see the name-field
+        // Only sent when the visitor actually typed one: see the name-field
         // reveal below, which appears after the backend says this is a new account.
         if (name) payload.name = name;
         const res = await api.post('/api/users/mobile-otp-verify', payload, { auth: false });
@@ -186,7 +186,7 @@ export function requireSignIn({ reason } = {}) {
 
         // `signup_completed` and `login_completed` are the app's names for these
         // two outcomes, and the backend's isNewAccount is the only thing that can
-        // tell them apart — the same request creates or finds the account.
+        // tell them apart: the same request creates or finds the account.
         track(res.isNewAccount ? 'signup_completed' : 'login_completed', { surface: 'web_popup' });
 
         signIn(res.token, {
@@ -196,7 +196,7 @@ export function requireSignIn({ reason } = {}) {
         });
 
         // A brand-new account has no name yet. Rather than a second dialog, the
-        // name field is revealed in place and the verify is repeated — but the
+        // name field is revealed in place and the verify is repeated: but the
         // OTP is already consumed by then, so instead we capture it here and
         // patch the profile separately.
         if (res.isNewAccount && !name) {
@@ -207,7 +207,7 @@ export function requireSignIn({ reason } = {}) {
             field.hidden = false;
             if (otpField) otpField.hidden = true;
             body.querySelector('.aw-card-title').textContent = 'What should we call you?';
-            body.querySelector('.aw-card-text').textContent = 'Almost done — just your name.';
+            body.querySelector('.aw-card-text').textContent = 'Almost done: just your name.';
             body.querySelector('[data-act="resend"]')?.remove();
             body.querySelector('button[type="submit"]').textContent = 'Finish';
             body.querySelector('button[type="submit"]').dataset.idle = 'Finish';
@@ -241,7 +241,7 @@ export function requireSignIn({ reason } = {}) {
         await api.put('/api/users/profile', { name: clean });
       } catch (_) {
         // A name that would not save must not strand a visitor who is already
-        // signed in — the account exists and works; the name can be set later.
+        // signed in: the account exists and works; the name can be set later.
       }
       const u = getUser() || {};
       signIn(getToken(), { ...u, name: clean });

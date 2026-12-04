@@ -5,7 +5,7 @@
  *   node aw/bump-version.js 5
  *
  * WHY THIS EXISTS. deploy-shop.yml never purges Cloudflare, which caches these
- * assets for hours independently of the HTML — so a deploy that changes a file
+ * assets for hours independently of the HTML: so a deploy that changes a file
  * without changing its URL can leave live pages running new HTML against old
  * JS/CSS. style.css and script.js already carried a hand-maintained ?v=N for
  * exactly this reason (it bit the site on 2026-10-09).

@@ -2,7 +2,7 @@
  * The reading on each sign horoscope page (aw/horoscope-pages.js).
  *
  * The sign comes from data-sign on #sign-reading; the language from <html lang>.
- * The reading itself is astroHoroscopeReading() in astro-engine.js — the same
+ * The reading itself is astroHoroscopeReading() in astro-engine.js: the same
  * function horoscope.html uses, so a sign gets the same reading on both pages.
  * Needs astro-engine.js loaded first.
  */

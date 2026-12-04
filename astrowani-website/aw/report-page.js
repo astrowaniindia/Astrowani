@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate what-india-asks-an-astrologer.html — an anonymised report on real
+ * Generate what-india-asks-an-astrologer.html: an anonymised report on real
  * Astrowani consultations, made to be cited (SEO-Growth-Gap-Analysis 1.13:
  * original data is what still earns links).
  *
@@ -14,7 +14,7 @@
  * ============================================================================
  * APPROVED = false UNTIL THE OWNER SIGNS IT OFF. While false the page is
  * noindex, carries no Dataset markup, is not in the sitemap and is linked from
- * nowhere — it can be read at its address, and that is all. Publishing real
+ * nowhere: it can be read at its address, and that is all. Publishing real
  * customer statistics is the owner's call, not the code's. To publish: set
  * APPROVED = true, re-run this + the usual chain (CLAUDE.md EQ1), and add the
  * page to STATIC_PAGES in astrowani-backend/src/blogSitemap.js.
@@ -184,8 +184,8 @@ ${findings.map((f) => `      <li>${t(f)}</li>`).join('\n')}
       `15 जून से 16 नवंबर 2026 के बीच का हर पूरा हुआ परामर्श जो एक मिनट से बारह घंटे के बीच चला: ${fmt(D.customers)} लोगों के ${fmt(D.consultations)} परामर्श। टेस्ट और रिव्यू खाते शामिल नहीं हैं।`])}</p>
     <p ${P}>${t(['Topics and language come from chat consultations only (calls are not recorded for this). They are keyword counts in English, Hinglish and Hindi, so they are approximate: a chat about a job that never says "job" is not counted.',
       'विषय और भाषा केवल चैट परामर्शों से लिए गए हैं (इसके लिए कॉल रिकॉर्ड नहीं की जातीं)। ये अंग्रेज़ी, हिंग्लिश और हिंदी के शब्दों की गिनती हैं, इसलिए अनुमानित हैं: नौकरी के बारे में ऐसी चैट जिसमें "नौकरी" शब्द न हो, गिनी नहीं जाती।'])}</p>
-    <p ${P}>${t([`Privacy: only totals were taken from our records — no names, phone numbers or messages. No message is quoted here, and any group of fewer than ${D.MIN_GROUP} people or consultations is left out.`,
-      `निजता: हमारे रिकॉर्ड से केवल कुल संख्याएं ली गईं — कोई नाम, फ़ोन नंबर या संदेश नहीं। यहाँ कोई संदेश उद्धृत नहीं है, और ${D.MIN_GROUP} से कम लोगों या परामर्शों वाला कोई भी समूह छोड़ दिया गया है।`])}</p>
+    <p ${P}>${t([`Privacy: only totals were taken from our records: no names, phone numbers or messages. No message is quoted here, and any group of fewer than ${D.MIN_GROUP} people or consultations is left out.`,
+      `निजता: हमारे रिकॉर्ड से केवल कुल संख्याएं ली गईं: कोई नाम, फ़ोन नंबर या संदेश नहीं। यहाँ कोई संदेश उद्धृत नहीं है, और ${D.MIN_GROUP} से कम लोगों या परामर्शों वाला कोई भी समूह छोड़ दिया गया है।`])}</p>
     ${dropped ? `<p ${P}>${t([`Some smaller groups are not shown for that reason.`, 'इसी कारण कुछ छोटे समूह नहीं दिखाए गए हैं।'])}</p>` : ''}
     <p style="font-size:15.5px; line-height:1.85; color:var(--maroon); margin:0;"><strong>${t(['Using this data:', 'इस डेटा का उपयोग:'])}</strong> ${t(['you are welcome to quote these figures, with a link to this page.', 'आप इन आंकड़ों को इस पेज के लिंक के साथ उद्धृत कर सकते हैं।'])}</p>
   </div>
@@ -249,7 +249,7 @@ if (require.main === module) {
     const text = JSON.stringify(dict, null, 2) + '\n';
     fs.writeFileSync(STRINGS, crlf ? text.replace(/\n/g, '\r\n') : text);
   }
-  console.log(`${check ? 'would write' : 'wrote'} ${wrote ? 1 : 0} page(s); ${added} new Hindi string(s)${APPROVED ? '' : ' — NOT APPROVED: noindex, unlisted'}`);
+  console.log(`${check ? 'would write' : 'wrote'} ${wrote ? 1 : 0} page(s); ${added} new Hindi string(s)${APPROVED ? '' : ': NOT APPROVED: noindex, unlisted'}`);
 }
 
 module.exports = { FILE, TITLE, DESC, APPROVED };

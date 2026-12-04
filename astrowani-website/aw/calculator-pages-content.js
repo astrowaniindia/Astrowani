@@ -38,7 +38,7 @@ const SHARED = {
 };
 
 /**
- * `id` is the calculator card's id in calculators.html — the card itself is
+ * `id` is the calculator card's id in calculators.html: the card itself is
  * lifted from that page at build time, so the two can never drift apart.
  * `related` is an existing page whose label is already in hindi-strings.json.
  */
@@ -46,17 +46,17 @@ const PAGES = [
   {
     file: 'love-calculator.html',
     id: 'love',
-    title: 'Love Calculator by Name — Free Love Percentage Test | Astrowani',
-    desc: 'Free love calculator: enter two names for an instant love percentage. A fun name game, explained honestly — and where to get a real compatibility reading.',
+    title: 'Love Calculator by Name: Free Love Percentage Test | Astrowani',
+    desc: 'Free love calculator: enter two names for an instant love percentage. A fun name game, explained honestly: and where to get a real compatibility reading.',
     h1: ['Love calculator', 'प्रेम कैलकुलेटर'],
-    lead: ['Enter two names and get an instant love percentage — the classic name game, free and with no sign-up.',
-      'दो नाम लिखें और तुरंत प्रेम प्रतिशत पाएं — नामों का पुराना खेल, मुफ़्त और बिना साइन-अप के।'],
+    lead: ['Enter two names and get an instant love percentage: the classic name game, free and with no sign-up.',
+      'दो नाम लिखें और तुरंत प्रेम प्रतिशत पाएं: नामों का पुराना खेल, मुफ़्त और बिना साइन-अप के।'],
     sections: [
       [['How the love calculator works', 'प्रेम कैलकुलेटर कैसे काम करता है'],
         ['This is the traditional L-O-V-E counting game that has been played in school notebooks for decades. The calculator counts how many times the letters L, O, V and E appear across both names, then repeatedly adds neighbouring digits together until only a two-digit number is left. That number is your score.',
           'यह वही पारंपरिक L-O-V-E गिनती का खेल है जो दशकों से स्कूल की कॉपियों में खेला जाता रहा है। कैलकुलेटर गिनता है कि दोनों नामों में L, O, V और E अक्षर कितनी बार आते हैं, फिर पास-पास के अंकों को तब तक जोड़ता रहता है जब तक केवल दो अंकों की संख्या न बचे। वही संख्या आपका स्कोर है।'],
-        ['Because it is a fixed formula, the same two names always give the same result. Change the spelling, add a surname or swap the order and the score can change completely — which is part of the fun.',
-          'क्योंकि यह एक तय फ़ॉर्मूला है, इसलिए वही दो नाम हमेशा वही परिणाम देते हैं। स्पेलिंग बदलें, उपनाम जोड़ें या नामों का क्रम बदलें, तो स्कोर पूरी तरह बदल सकता है — और यही इसका मज़ा है।'],
+        ['Because it is a fixed formula, the same two names always give the same result. Change the spelling, add a surname or swap the order and the score can change completely: which is part of the fun.',
+          'क्योंकि यह एक तय फ़ॉर्मूला है, इसलिए वही दो नाम हमेशा वही परिणाम देते हैं। स्पेलिंग बदलें, उपनाम जोड़ें या नामों का क्रम बदलें, तो स्कोर पूरी तरह बदल सकता है: और यही इसका मज़ा है।'],
       ],
       [['What the score does and does not mean', 'स्कोर का क्या अर्थ है और क्या नहीं'],
         ['A love percentage is a game, not a reading. It says nothing about whether two people are suited to each other, and a low score is no reason to worry. Real compatibility in Vedic astrology is assessed by comparing two birth charts, most often through Ashtakoot Guna Milan, which looks at temperament, health, family life and more across 36 points.',
@@ -79,11 +79,11 @@ const PAGES = [
   {
     file: 'flames-calculator.html',
     id: 'flames',
-    title: 'FLAMES Calculator — Play the Classic Name Game Free | Astrowani',
+    title: 'FLAMES Calculator: Play the Classic Name Game Free | Astrowani',
     desc: 'Play FLAMES online: Friends, Love, Affection, Marriage, Enemies or Siblings. Enter two names for an instant result from the classic school game.',
     h1: ['FLAMES calculator', 'फ्लेम्स कैलकुलेटर'],
-    lead: ['Friends, Love, Affection, Marriage, Enemies or Siblings — play the classic FLAMES game with any two names.',
-      'फ्रेंड्स, लव, अफ़ेक्शन, मैरिज, एनिमीज़ या सिबलिंग्स — किन्हीं भी दो नामों से पुराना फ्लेम्स खेल खेलें।'],
+    lead: ['Friends, Love, Affection, Marriage, Enemies or Siblings: play the classic FLAMES game with any two names.',
+      'फ्रेंड्स, लव, अफ़ेक्शन, मैरिज, एनिमीज़ या सिबलिंग्स: किन्हीं भी दो नामों से पुराना फ्लेम्स खेल खेलें।'],
     sections: [
       [['How FLAMES is played', 'फ्लेम्स कैसे खेला जाता है'],
         ['Write both names down and strike out every letter the two names have in common. Count the letters that are left. Then go round the word FLAMES, counting out that number and crossing off the letter you land on, until a single letter remains.',
@@ -112,11 +112,11 @@ const PAGES = [
   {
     file: 'friendship-calculator.html',
     id: 'friendship',
-    title: 'Friendship Calculator — Free Friendship Test by Name | Astrowani',
+    title: 'Friendship Calculator: Free Friendship Test by Name | Astrowani',
     desc: "Free friendship calculator: enter your name and a friend's to get an instant friendship score. A light-hearted name game, explained honestly.",
     h1: ['Friendship calculator', 'मित्रता कैलकुलेटर'],
-    lead: ["Enter your name and your friend's and get an instant friendship score — just for fun.",
-      'अपना और अपने दोस्त का नाम लिखें और तुरंत मित्रता स्कोर पाएं — सिर्फ़ मज़े के लिए।'],
+    lead: ["Enter your name and your friend's and get an instant friendship score: just for fun.",
+      'अपना और अपने दोस्त का नाम लिखें और तुरंत मित्रता स्कोर पाएं: सिर्फ़ मज़े के लिए।'],
     sections: [
       [['How the friendship score is worked out', 'मित्रता स्कोर कैसे निकाला जाता है'],
         ['The friendship calculator uses its own formula, separate from the love calculator, so the two never give the same number for the same pair. It combines the length of each name with its Chaldean name number and turns the result into a score out of 100.',
@@ -125,8 +125,8 @@ const PAGES = [
           'यह जानबूझकर नरम रखा गया है: बहुत कम परिणाम ऊपर कर दिए जाते हैं, क्योंकि जो मित्रता टेस्ट दो पक्के दोस्तों को 3% बताए, वह कोई अच्छा खेल नहीं है।'],
       ],
       [['What it is good for', 'यह किस काम का है'],
-        ['Send it to a friend, compare scores across your group, and enjoy it. It does not measure trust, loyalty or how long a friendship will last — those are things only the two of you know.',
-          'इसे दोस्त को भेजें, अपने ग्रुप में स्कोर की तुलना करें और आनंद लें। यह भरोसा, वफ़ादारी या दोस्ती कितनी चलेगी, यह नहीं मापता — ये बातें केवल आप दोनों जानते हैं।'],
+        ['Send it to a friend, compare scores across your group, and enjoy it. It does not measure trust, loyalty or how long a friendship will last: those are things only the two of you know.',
+          'इसे दोस्त को भेजें, अपने ग्रुप में स्कोर की तुलना करें और आनंद लें। यह भरोसा, वफ़ादारी या दोस्ती कितनी चलेगी, यह नहीं मापता: ये बातें केवल आप दोनों जानते हैं।'],
       ],
     ],
     faqs: [
@@ -145,7 +145,7 @@ const PAGES = [
   {
     file: 'name-compatibility-calculator.html',
     id: 'name-compatibility',
-    title: 'Name Compatibility Calculator — Chaldean Name Numerology | Astrowani',
+    title: 'Name Compatibility Calculator: Chaldean Name Numerology | Astrowani',
     desc: 'Compare two names with Chaldean numerology. Free name compatibility calculator that shows each name number and how well they harmonise.',
     h1: ['Name compatibility calculator', 'नाम अनुकूलता कैलकुलेटर'],
     lead: ['Compare two names using Chaldean numerology and see how their name numbers sit together.',
@@ -153,9 +153,9 @@ const PAGES = [
     sections: [
       [['How name numerology works', 'नाम अंक विद्या कैसे काम करती है'],
         ["In Chaldean numerology every letter carries a value from 1 to 8. The calculator adds up the letters of each name and reduces the total to a single digit, which is that name's number. It then compares the two numbers and shows how closely they harmonise.",
-          'कैल्डियन अंक विद्या में हर अक्षर का मान 1 से 8 के बीच होता है। कैलकुलेटर हर नाम के अक्षरों का योग करके उसे एक अंक तक घटाता है — यही उस नाम का अंक है। फिर यह दोनों अंकों की तुलना करके दिखाता है कि वे कितने मेल खाते हैं।'],
-        ['Chaldean values differ from the more familiar Pythagorean system, so a name number here may not match one you have seen on another site. Neither is wrong — they are two traditions.',
-          'कैल्डियन मान अधिक प्रचलित पाइथागोरियन पद्धति से अलग हैं, इसलिए यहां का नाम-अंक किसी दूसरी साइट पर देखे अंक से अलग हो सकता है। दोनों में से कोई गलत नहीं है — ये दो अलग परंपराएं हैं।'],
+          'कैल्डियन अंक विद्या में हर अक्षर का मान 1 से 8 के बीच होता है। कैलकुलेटर हर नाम के अक्षरों का योग करके उसे एक अंक तक घटाता है: यही उस नाम का अंक है। फिर यह दोनों अंकों की तुलना करके दिखाता है कि वे कितने मेल खाते हैं।'],
+        ['Chaldean values differ from the more familiar Pythagorean system, so a name number here may not match one you have seen on another site. Neither is wrong: they are two traditions.',
+          'कैल्डियन मान अधिक प्रचलित पाइथागोरियन पद्धति से अलग हैं, इसलिए यहां का नाम-अंक किसी दूसरी साइट पर देखे अंक से अलग हो सकता है। दोनों में से कोई गलत नहीं है: ये दो अलग परंपराएं हैं।'],
       ],
       [['What a harmony score can tell you', 'सामंजस्य स्कोर क्या बता सकता है'],
         ['Numerologists use name numbers to talk about how two people express themselves and where they may pull in different directions. It is a starting point for reflection rather than a judgement on a relationship. For a full numerology reading that also uses your date of birth, speak to a numerologist.',
@@ -178,15 +178,15 @@ const PAGES = [
   {
     file: 'numerology-calculator.html',
     id: 'numerology',
-    title: 'Numerology Calculator — Find Your Life Path Number Free | Astrowani',
+    title: 'Numerology Calculator: Find Your Life Path Number Free | Astrowani',
     desc: 'Free numerology calculator: find your Life Path Number from your date of birth, including master numbers 11, 22 and 33, with what each number means.',
     h1: ['Numerology calculator', 'अंक विद्या कैलकुलेटर'],
     lead: ['Find your Life Path Number from your date of birth, and what it is said to reveal about you.',
       'अपनी जन्म तिथि से अपना लाइफ़ पाथ नंबर (मूलांक पथ) जानें, और यह आपके बारे में क्या बताता है।'],
     sections: [
       [['How the Life Path Number is calculated', 'लाइफ़ पाथ नंबर कैसे निकाला जाता है'],
-        ['Your Life Path Number is the central number in numerology. The calculator adds together every digit of your date of birth — day, month and year — and keeps adding the digits of the result until it reaches a single number from 1 to 9.',
-          'लाइफ़ पाथ नंबर अंक विद्या का केंद्रीय अंक है। कैलकुलेटर आपकी जन्म तिथि के हर अंक — दिन, महीना और वर्ष — को जोड़ता है, और परिणाम के अंकों को तब तक जोड़ता रहता है जब तक 1 से 9 के बीच एक अंक न बच जाए।'],
+        ['Your Life Path Number is the central number in numerology. The calculator adds together every digit of your date of birth, day, month and year, and keeps adding the digits of the result until it reaches a single number from 1 to 9.',
+          'लाइफ़ पाथ नंबर अंक विद्या का केंद्रीय अंक है। कैलकुलेटर आपकी जन्म तिथि के हर अंक, दिन, महीना और वर्ष, को जोड़ता है, और परिणाम के अंकों को तब तक जोड़ता रहता है जब तक 1 से 9 के बीच एक अंक न बच जाए।'],
         ['The exceptions are 11, 22 and 33. These are called master numbers, and numerologists leave them unreduced because they are read as carrying a stronger version of their meaning.',
           'अपवाद 11, 22 और 33 हैं। इन्हें मास्टर नंबर कहा जाता है, और अंक शास्त्री इन्हें आगे नहीं घटाते क्योंकि इन्हें अपने अर्थ का अधिक प्रबल रूप माना जाता है।'],
       ],
@@ -211,7 +211,7 @@ const PAGES = [
   {
     file: 'lo-shu-grid-calculator.html',
     id: 'lo-shu-grid',
-    title: 'Lo Shu Grid Calculator — Free Grid by Date of Birth | Astrowani',
+    title: 'Lo Shu Grid Calculator: Free Grid by Date of Birth | Astrowani',
     desc: 'Build your Lo Shu Grid free from your date of birth. See which numbers repeat, which are missing, and what the 3×3 grid is used for in numerology.',
     h1: ['Lo Shu Grid calculator', 'लो शू ग्रिड कैलकुलेटर'],
     lead: ['Place the digits of your date of birth on the 3×3 Lo Shu square and see which numbers are strong and which are missing.',
@@ -244,17 +244,17 @@ const PAGES = [
   {
     file: 'sun-sign-calculator.html',
     id: 'sun-sign',
-    title: 'Sun Sign Calculator — Zodiac Sign by Date of Birth | Astrowani',
-    desc: 'Find your sun sign instantly from your date of birth, with its element and ruling planet — plus how your sun sign differs from your Vedic Rashi.',
+    title: 'Sun Sign Calculator: Zodiac Sign by Date of Birth | Astrowani',
+    desc: 'Find your sun sign instantly from your date of birth, with its element and ruling planet: plus how your sun sign differs from your Vedic Rashi.',
     h1: ['Sun sign calculator', 'सूर्य राशि कैलकुलेटर'],
     lead: ['Your zodiac sign from your date of birth, with its element and ruling planet.',
       'आपकी जन्म तिथि से आपकी राशि, उसके तत्व और स्वामी ग्रह के साथ।'],
     sections: [
       [['How your sun sign is found', 'आपकी सूर्य राशि कैसे निकलती है'],
         ["Your sun sign is the zodiac sign the Sun was passing through on the day you were born. The calculator matches your birth date against the standard date ranges for the twelve signs, from Aries in late March to Pisces in February, and shows the sign's element and ruling planet.",
-          'सूर्य राशि वह राशि है जिसमें आपके जन्म के दिन सूर्य था। कैलकुलेटर आपकी जन्म तिथि को बारह राशियों की मानक तिथि-सीमाओं से मिलाता है — मार्च के अंत में मेष से फ़रवरी में मीन तक — और राशि का तत्व और स्वामी ग्रह दिखाता है।'],
-        ['This is the Western, tropical sun sign — the one used by most horoscope columns. If you were born right at the change from one sign to the next, the exact cusp can shift by a day from year to year.',
-          'यह पश्चिमी, सायन सूर्य राशि है — वही जो ज़्यादातर राशिफल कॉलम में उपयोग होती है। अगर आपका जन्म ठीक एक राशि से अगली राशि के बदलाव पर हुआ है, तो सटीक संधि-तिथि साल-दर-साल एक दिन आगे-पीछे हो सकती है।'],
+          'सूर्य राशि वह राशि है जिसमें आपके जन्म के दिन सूर्य था। कैलकुलेटर आपकी जन्म तिथि को बारह राशियों की मानक तिथि-सीमाओं से मिलाता है, मार्च के अंत में मेष से फ़रवरी में मीन तक, और राशि का तत्व और स्वामी ग्रह दिखाता है।'],
+        ['This is the Western, tropical sun sign: the one used by most horoscope columns. If you were born right at the change from one sign to the next, the exact cusp can shift by a day from year to year.',
+          'यह पश्चिमी, सायन सूर्य राशि है: वही जो ज़्यादातर राशिफल कॉलम में उपयोग होती है। अगर आपका जन्म ठीक एक राशि से अगली राशि के बदलाव पर हुआ है, तो सटीक संधि-तिथि साल-दर-साल एक दिन आगे-पीछे हो सकती है।'],
       ],
       [['Sun sign or Rashi?', 'सूर्य राशि या चंद्र राशि?'],
         ['Vedic astrology uses the sidereal zodiac, which sits roughly 24 degrees behind the tropical one, and it puts more weight on the Moon than the Sun. That is why your Vedic Rashi is very often a different sign from your sun sign. Neither is a mistake; they answer different questions.',
@@ -277,11 +277,11 @@ const PAGES = [
   {
     file: 'moon-phase-calculator.html',
     id: 'moon-phase',
-    title: 'Moon Phase Calculator — Moon Phase on Any Date | Astrowani',
+    title: 'Moon Phase Calculator: Moon Phase on Any Date | Astrowani',
     desc: 'Find the Moon phase and illumination for any date, including your birthday. Free moon phase calculator using an astronomical lunar-cycle formula.',
     h1: ['Moon phase calculator', 'चंद्र कला कैलकुलेटर'],
-    lead: ["See the Moon's phase and how much of it is lit on any date — today, a birthday or a date you are planning around.",
-      'किसी भी तिथि पर चंद्रमा की कला और वह कितना प्रकाशित है, देखें — आज, कोई जन्मदिन या कोई तिथि जिसके हिसाब से आप योजना बना रहे हैं।'],
+    lead: ["See the Moon's phase and how much of it is lit on any date: today, a birthday or a date you are planning around.",
+      'किसी भी तिथि पर चंद्रमा की कला और वह कितना प्रकाशित है, देखें: आज, कोई जन्मदिन या कोई तिथि जिसके हिसाब से आप योजना बना रहे हैं।'],
     sections: [
       [['How the phase is calculated', 'कला कैसे निकाली जाती है'],
         ['The Moon goes through a full cycle of phases every 29.53 days, from new moon to full moon and back. The calculator measures how far a chosen date is from a known new moon and works out where in that cycle it falls, then shows the phase name and the percentage of the Moon that is lit.',
@@ -343,7 +343,7 @@ const PAGES = [
   {
     file: 'rising-sign-calculator.html',
     id: 'rising-sign',
-    title: 'Rising Sign (Lagna) Calculator — Find Your Ascendant Free | Astrowani',
+    title: 'Rising Sign (Lagna) Calculator: Find Your Ascendant Free | Astrowani',
     desc: 'Calculate your rising sign, or Lagna, from your date, time and place of birth. Free ascendant calculator showing both the Vedic and the Western result.',
     h1: ['Rising sign (Lagna) calculator', 'लग्न कैलकुलेटर'],
     lead: ['Your Ascendant, or Lagna, worked out from your exact date, time and place of birth.',
@@ -376,7 +376,7 @@ const PAGES = [
   {
     file: 'rashi-calculator.html',
     id: 'rashi',
-    title: 'Rashi Calculator — Find Your Moon Sign by Date of Birth | Astrowani',
+    title: 'Rashi Calculator: Find Your Moon Sign by Date of Birth | Astrowani',
     desc: 'Find your Vedic Rashi, or moon sign, from your date and time of birth. Free Rashi calculator using the sidereal zodiac, with an honest note on accuracy.',
     h1: ['Rashi (moon sign) calculator', 'राशि (चंद्र राशि) कैलकुलेटर'],
     lead: ['Your Vedic moon sign, from your date and approximate time of birth.',
@@ -409,7 +409,7 @@ const PAGES = [
   {
     file: 'nakshatra-calculator.html',
     id: 'nakshatra',
-    title: 'Nakshatra Calculator — Find Your Birth Star and Pada | Astrowani',
+    title: 'Nakshatra Calculator: Find Your Birth Star and Pada | Astrowani',
     desc: 'Find your birth Nakshatra and pada from your date and time of birth. Free Nakshatra calculator covering all 27 lunar mansions.',
     h1: ['Nakshatra calculator', 'नक्षत्र कैलकुलेटर'],
     lead: ['Your birth star, or Nakshatra, and its pada, from your date and time of birth.',
@@ -447,18 +447,18 @@ const PAGES = [
  * from PAGES only so the English entries above stay readable.
  */
 const TITLE_HI = {
-  'love-calculator.html': 'नाम से प्रेम कैलकुलेटर — मुफ़्त लव परसेंटेज टेस्ट | Astrowani',
-  'flames-calculator.html': 'फ्लेम्स कैलकुलेटर — नामों का पुराना खेल मुफ़्त खेलें | Astrowani',
-  'friendship-calculator.html': 'मित्रता कैलकुलेटर — नाम से मुफ़्त फ्रेंडशिप टेस्ट | Astrowani',
-  'name-compatibility-calculator.html': 'नाम अनुकूलता कैलकुलेटर — कैल्डियन नाम अंक विद्या | Astrowani',
-  'numerology-calculator.html': 'अंक विद्या कैलकुलेटर — अपना लाइफ़ पाथ नंबर मुफ़्त जानें | Astrowani',
-  'lo-shu-grid-calculator.html': 'लो शू ग्रिड कैलकुलेटर — जन्म तिथि से मुफ़्त अंक ग्रिड | Astrowani',
-  'sun-sign-calculator.html': 'सूर्य राशि कैलकुलेटर — जन्म तिथि से अपनी राशि जानें | Astrowani',
-  'moon-phase-calculator.html': 'चंद्र कला कैलकुलेटर — किसी भी तिथि की चंद्र कला | Astrowani',
+  'love-calculator.html': 'नाम से प्रेम कैलकुलेटर: मुफ़्त लव परसेंटेज टेस्ट | Astrowani',
+  'flames-calculator.html': 'फ्लेम्स कैलकुलेटर: नामों का पुराना खेल मुफ़्त खेलें | Astrowani',
+  'friendship-calculator.html': 'मित्रता कैलकुलेटर: नाम से मुफ़्त फ्रेंडशिप टेस्ट | Astrowani',
+  'name-compatibility-calculator.html': 'नाम अनुकूलता कैलकुलेटर: कैल्डियन नाम अंक विद्या | Astrowani',
+  'numerology-calculator.html': 'अंक विद्या कैलकुलेटर: अपना लाइफ़ पाथ नंबर मुफ़्त जानें | Astrowani',
+  'lo-shu-grid-calculator.html': 'लो शू ग्रिड कैलकुलेटर: जन्म तिथि से मुफ़्त अंक ग्रिड | Astrowani',
+  'sun-sign-calculator.html': 'सूर्य राशि कैलकुलेटर: जन्म तिथि से अपनी राशि जानें | Astrowani',
+  'moon-phase-calculator.html': 'चंद्र कला कैलकुलेटर: किसी भी तिथि की चंद्र कला | Astrowani',
   'lucky-vehicle-number-calculator.html': 'जन्म तिथि से शुभ वाहन नंबर कैलकुलेटर | Astrowani',
-  'rising-sign-calculator.html': 'लग्न कैलकुलेटर — अपना लग्न मुफ़्त जानें | Astrowani',
-  'rashi-calculator.html': 'राशि कैलकुलेटर — जन्म तिथि से अपनी चंद्र राशि जानें | Astrowani',
-  'nakshatra-calculator.html': 'नक्षत्र कैलकुलेटर — अपना जन्म नक्षत्र और पद जानें | Astrowani',
+  'rising-sign-calculator.html': 'लग्न कैलकुलेटर: अपना लग्न मुफ़्त जानें | Astrowani',
+  'rashi-calculator.html': 'राशि कैलकुलेटर: जन्म तिथि से अपनी चंद्र राशि जानें | Astrowani',
+  'nakshatra-calculator.html': 'नक्षत्र कैलकुलेटर: अपना जन्म नक्षत्र और पद जानें | Astrowani',
 };
 for (const p of PAGES) p.titleHi = TITLE_HI[p.file];
 

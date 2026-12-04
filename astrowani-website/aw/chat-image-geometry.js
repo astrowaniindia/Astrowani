@@ -1,4 +1,4 @@
-// GENERATED FILE — DO NOT EDIT BY HAND.
+// GENERATED FILE: DO NOT EDIT BY HAND.
 //
 // Produced from astrowani_customer-main/src/components/chatImage/imageEditorGeometry.js
 // by aw/sync-chat-image-geometry.js. Edit the app copy (which is unit-tested by
@@ -14,7 +14,7 @@
 // exercises it directly.
 //
 // THE ONE CONVENTION EVERYTHING ELSE FOLLOWS: every coordinate here is normalised
-// 0..1 against the ORIENTED image — the photo after the user's 90° taps, before the
+// 0..1 against the ORIENTED image: the photo after the user's 90° taps, before the
 // crop. x and widths divide by the oriented WIDTH, y and heights by the oriented
 // HEIGHT, a brush width by the WIDTH and a font size by the HEIGHT. The server
 // reads exactly the same convention, which is what makes the preview and the sent
@@ -57,7 +57,7 @@ function fitInside(aspect, boxW, boxH) {
  * One clockwise quarter turn, applied to a normalised POINT.
  *
  * Because annotations live in oriented space, turning the photo has to carry them
- * with it — otherwise a stroke drawn on someone's forehead ends up on their
+ * with it: otherwise a stroke drawn on someone's forehead ends up on their
  * shoulder the moment they straighten the picture. Top-left (0,0) becomes
  * top-right (1,0), which is the whole of the mapping below.
  */
@@ -109,7 +109,7 @@ function cropStageBox(orientedW, orientedH, areaW, areaH, pad = 28) {
 /**
  * The on-screen box for DRAW / TEXT mode: the CROPPED region, filling the area.
  * Drawing on the cropped result rather than on the whole photo is what makes the
- * preview honest — ink put near the edge stays near the edge of what gets sent.
+ * preview honest: ink put near the edge stays near the edge of what gets sent.
  */
 function annotateStageBox(orientedW, orientedH, crop, areaW, areaH, pad = 10) {
   const aspect = (crop.w * orientedW) / (crop.h * orientedH);
@@ -210,7 +210,7 @@ function applyCropDrag(crop, handle, dx, dy, ratio, orientedW, orientedH) {
   };
 }
 
-/** The largest rect of `ratio` centred in the photo — what tapping a preset gives. */
+/** The largest rect of `ratio` centred in the photo: what tapping a preset gives. */
 function cropForAspect(ratio, orientedW, orientedH) {
   if (!ratio) return { x: 0, y: 0, w: 1, h: 1 };
   const imageRatio = orientedW / orientedH;

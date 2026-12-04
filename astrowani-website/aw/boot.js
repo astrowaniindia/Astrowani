@@ -1,15 +1,15 @@
 /**
  * Boot. Two entry points:
  *
- *   boot()       — the marketing pages. Wires the nav, the live roster and the
+ *   boot(): the marketing pages. Wires the nav, the live roster and the
  *                  astrologer action buttons, then offers to rejoin a
  *                  consultation that is still running. Runs on import.
- *   bootScreen() — the consultation/wallet screens, which import this and then
+ *   bootScreen(): the consultation/wallet screens, which import this and then
  *                  run their own controller. Same wiring, minus the resume
  *                  offer: you are already on a consultation screen.
  *
  * Everything here is additive: if it fails to load, the site is exactly the
- * marketing site it was before — the bundled astrologer snapshot still renders
+ * marketing site it was before: the bundled astrologer snapshot still renders
  * and the nav still works. That is why boot never throws past this file.
  */
 
@@ -61,7 +61,7 @@ function flushFlash() {
 }
 
 // chat.html and call.html import bootScreen() from this module, so importing it
-// must not also run the marketing-page boot — they are already running a
+// must not also run the marketing-page boot: they are already running a
 // consultation and must never be offered one to "resume".
 const OWN_SCREENS = /\/(chat|call)\.html$/;
 const isConsultationScreen = OWN_SCREENS.test(location.pathname);

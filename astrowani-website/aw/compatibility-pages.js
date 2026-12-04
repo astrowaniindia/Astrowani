@@ -10,7 +10,7 @@
  * WHY. "aries and taurus compatibility" / "mesh vrishabh rashi milan" style
  * searches had nowhere to land (SEO-Growth-Gap-Analysis-2026-10-30). What each
  * page says, and why no two say the same thing, is in the header of
- * aw/compatibility-pages-content.js — read that before changing the copy.
+ * aw/compatibility-pages-content.js: read that before changing the copy.
  *
  * Every visible string goes through t([en, hi]), which both returns the
  * English and records the pair for hindi-strings.json, so nothing on a page

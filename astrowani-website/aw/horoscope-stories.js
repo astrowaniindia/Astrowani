@@ -5,18 +5,18 @@
  *   hi/stories/<sign>-horoscope.html    Hindi
  *
  * Written by aw/bake-horoscopes.js, into the DEPLOYED site only, right after it
- * bakes the sign pages — so they exist only on the VPS, never in the repo, and
+ * bakes the sign pages: so they exist only on the VPS, never in the repo, and
  * git does not change every day. The markup comes from
  * astrowani-backend/src/webStory.js, which the blog stories share.
  *
  * WHY ONE FIXED ADDRESS PER SIGN, rewritten daily, and not a new story every
  * day: twelve new pages a day of generated text is ~4,400 near-identical pages
- * a year, which is what Google's scaled-content rules demote — and it would drag
+ * a year, which is what Google's scaled-content rules demote: and it would drag
  * the rest of the site down with it. A fixed address refreshed daily (with its
  * dateModified) is fresh content for Discover without that pile.
  *
- * The reading is astroHoroscopeReading() from astro-engine.js — the same text
- * the sign page shows that day — split into its five parts, one slide each.
+ * The reading is astroHoroscopeReading() from astro-engine.js: the same text
+ * the sign page shows that day: split into its five parts, one slide each.
  * Every slide states plainly that this is a general reading for the sign.
  */
 const fs = require('fs');
@@ -91,7 +91,7 @@ function buildStory(sign, lang, dateStr, date, reading) {
   const c = COPY[lang];
   const parts = reading && reading.parts;
   if (!parts || !['general', 'love', 'career', 'money', 'health'].every((k) => parts[k])) {
-    throw new Error('astroHoroscopeReading() returned no parts — is the deployed astro-engine.js current?');
+    throw new Error('astroHoroscopeReading() returned no parts: is the deployed astro-engine.js current?');
   }
   const label = date.toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const short = date.toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });

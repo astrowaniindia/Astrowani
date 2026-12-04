@@ -5,7 +5,7 @@ import { getSocket } from './socket.js?v=74';
  * The live astrologer roster.
  *
  * The page first paints from the bundled snapshot in astrologers-data.js, then
- * this replaces it with `/api/astrologers` — the exact same payload the apps
+ * this replaces it with `/api/astrologers`: the exact same payload the apps
  * render, including the per-service toggles, real per-minute prices and the
  * derived online/offline/busy state. So an astrologer who switches chat off in
  * the vendor app is chat-off on the website too, within seconds.
@@ -63,7 +63,7 @@ function mapRow(row) {
     videoOn: row.isVideoEnabled === true,
     badge: row.badgeType || null,
     cats: cats.length ? cats : ['Vedic Astrology'],
-    // Live state — not part of the snapshot shape, used for the status pill and
+    // Live state: not part of the snapshot shape, used for the status pill and
     // to stop a consultation being started against someone who cannot take it.
     isOnline: row.isOnline !== false,
     isOffline: row.isOffline === true,
@@ -96,7 +96,7 @@ export async function refresh() {
     });
   } catch (err) {
     // A failed roster read leaves the bundled snapshot on screen, which is a
-    // perfectly good page — never blank the grid over a network blip.
+    // perfectly good page: never blank the grid over a network blip.
     console.warn('[aw/astrologers] roster refresh failed:', err.message);
   }
   return live;
@@ -106,7 +106,7 @@ export async function refresh() {
  * Stamp the live status pill onto every rendered card.
  *
  * Done as a DOM pass rather than inside the card template because the template
- * is shared with the bundled snapshot, which has no status to show — and
+ * is shared with the bundled snapshot, which has no status to show: and
  * because a status change should not have to rebuild (and re-animate) the grid.
  */
 export function paintStatus() {
@@ -131,7 +131,7 @@ export function paintStatus() {
     slot.className = `astro-status ${cls}`;
     slot.textContent = label;
 
-    // An offline or busy astrologer keeps their buttons visible but inert —
+    // An offline or busy astrologer keeps their buttons visible but inert:
     // the same decision the apps made deliberately (CLAUDE.md: disappearing
     // cards looked unprofessional). The click handler explains why.
     card.querySelectorAll('[data-aw-action]').forEach((btn) => {

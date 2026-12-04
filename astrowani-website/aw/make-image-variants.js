@@ -19,7 +19,7 @@
  *
  * THE VARIANTS KEEP THE SOURCE'S FORMAT, deliberately. Offering WebP to a JPEG
  * or a transparent PNG needs <picture> with a type-negotiated <source>, and
- * `srcset` cannot do format negotiation — a browser picks by width or density
+ * `srcset` cannot do format negotiation: a browser picks by width or density
  * only. Resizing alone recovers nearly all of the bytes here, so the pages stay
  * plain <img> and nothing has to care which formats a browser accepts.
  *
@@ -83,7 +83,7 @@ const IMAGES = [
   // THE ONE FLUID IMAGE, so the only one with width descriptors and a `sizes`
   // attribute instead of 1x/2x. Measured 290x290 at a 375px viewport and
   // 500x500 at 1440px, and at 156 KB it is the heaviest image a phone actually
-  // downloads on the homepage — the three phone mock-ups above it are
+  // downloads on the homepage: the three phone mock-ups above it are
   // display:none on mobile and never fetched at all.
   { file: 'zodiac-wheel.webp', widths: [320, 512, 640], sizes: '(max-width: 700px) 290px, 500px' },
 ];

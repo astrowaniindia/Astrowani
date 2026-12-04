@@ -4,7 +4,7 @@ import { requireSignIn } from './auth.js?v=74';
 import { fetchBalance, fetchTransactions, startRecharge, onWalletChange, cachedBalance } from './wallet.js?v=74';
 
 /**
- * wallet.html — balance, add money, and the full transaction history.
+ * wallet.html: balance, add money, and the full transaction history.
  *
  * The history shown here is the SAME ledger the app shows, already folded
  * server-side so a ten-minute call is one row rather than ten per-minute

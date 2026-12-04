@@ -1,4 +1,4 @@
-// On a /hi/ page, a bare page link resolves inside /hi/ — which is right only
+// On a /hi/ page, a bare page link resolves inside /hi/: which is right only
 // where that Hindi page exists. The list is EMITTED INTO THE PAGE by
 // aw/make-hindi-pages.js, never written here: a hardcoded copy goes stale the
 // moment another page is translated, and it fails silently (the link just goes
@@ -14,7 +14,7 @@ function astroPageHref(href) {
 
 // The address of an astrologer's profile page, /astrologers/<slug>. MUST match
 // profileSlug() in astrowani-backend/src/astrologerProfilePages.js, which serves
-// it — scripts/testAstrologerProfiles.js checks the two against every live name.
+// it: scripts/testAstrologerProfiles.js checks the two against every live name.
 // On a /hi/ page the link climbs out of /hi/: profiles are English-only.
 function astroProfileSlug(a) {
   const name = String(a.name || '')
@@ -30,9 +30,9 @@ function astroProfileHref(a) {
 // The Play Store keeps the `referrer` parameter through the install, the app reads
 // it at signup (Play Install Referrer) and the backend stores its utm_source in
 // customers.acquisition_source. So `web_<page>` is how an app signup gets traced
-// back to the website, and to the page that sent it — Admin -> Acquisition.
+// back to the website, and to the page that sent it: Admin -> Acquisition.
 // Rules that matter (astrowani-backend/src/acquisition.js):
-//   - every website source starts with `web_` — that prefix IS the channel;
+//   - every website source starts with `web_`: that prefix IS the channel;
 //   - only [a-z0-9_-] survive the backend's normaliser, so the page key uses
 //     nothing else, and article/profile/story pages collapse to one key each
 //     rather than one per slug.
@@ -133,13 +133,13 @@ const ASTROWANI_NAV_MENUS = [
   //
   // This menu previously offered 44 destinations that resolved to FIVE
   // indexable URLs, because 35 of them were hash fragments (calculators.html
-  // #numerology and so on) and Google strips a fragment entirely — it is not a
+  // #numerology and so on) and Google strips a fragment entirely: it is not a
   // URL and never was. "Numerology consultation" had nowhere to rank.
   //
   // Every entry below is its own page with its own title, H1 and content, and
   // every one is backed by astrologers who actually offer it (counts checked
   // against the live categories table, 2026-10-29). Kundli matching stays on
-  // marriage.html and muhurat on panchang.html rather than being duplicated —
+  // marriage.html and muhurat on panchang.html rather than being duplicated:
   // two pages chasing one phrase compete and both lose.
   {
     label: 'Services', wide: 'wide', cols: 2,
@@ -225,7 +225,7 @@ const ASTROWANI_NAV_MENUS = [
 
 function injectNavDropdowns() {
   // index.html now carries two nav bars (the hero's .ch-nav-links pill, plus the fixed
-  // .nav-links floating nav that slides in once the pill scrolls away) — both need the
+  // .nav-links floating nav that slides in once the pill scrolls away): both need the
   // same mega-menu items and handlers, so this runs once per container found.
   const containers = [
     document.querySelector('.ch-nav-links'),
@@ -249,11 +249,11 @@ function injectNavDropdowns() {
         <div class="nav-dropdown${wideClass}"><div class="nav-dropdown-panel">${itemsWrap}</div></div>
       </div>`;
     }).join('');
-    // prepended, not appended — final order is Consultations, Horoscope, Free Services,
+    // prepended, not appended: final order is Consultations, Horoscope, Free Services,
     // Calculators, Panchang, then whatever's already in the nav (Blog, Wani Shop)
     container.insertAdjacentHTML('afterbegin', html);
 
-    // mouse: open on enter, close on leave only after a short grace period — see the CSS
+    // mouse: open on enter, close on leave only after a short grace period: see the CSS
     // comment above .nav-item-drop for why a bare CSS :hover rule wasn't reliable enough
     const CLOSE_GRACE_MS = 300;
     container.querySelectorAll('.nav-item-drop').forEach((item) => {
@@ -268,7 +268,7 @@ function injectNavDropdowns() {
       });
     });
 
-    // touch/click fallback — tap devices have no hover at all
+    // touch/click fallback: tap devices have no hover at all
     container.querySelectorAll('.nav-item-drop > .nav-drop-trigger').forEach((trigger) => {
       trigger.addEventListener('click', (e) => {
         if (window.matchMedia('(hover: hover)').matches) return;
@@ -293,7 +293,7 @@ function injectNavDropdowns() {
 // ---------- language toggle (English ⇄ Hindi) ----------
 // Dictionary-based, not markup-based: any element carrying class "i18n-t" (or a few fixed
 // IDs for HTML-bearing text like the hero heading) gets its ORIGINAL English cached on first
-// run, then looked up here. Anything not in this dictionary is simply left in English —
+// run, then looked up here. Anything not in this dictionary is simply left in English:
 // this covers the nav, the homepage hero, and the new tool pages' headers; it is a real,
 // working start, not full-site coverage yet.
 const ASTROWANI_I18N_DICT = {
@@ -323,21 +323,21 @@ const ASTROWANI_I18N_DICT = {
   'Tithi': 'तिथि', 'Vaar': 'वार', 'Hora': 'होरा', 'Karana': 'करण',
   'Tomorrow Panchang': 'कल का पंचांग', 'Shubh Muhurat': 'शुभ मुहूर्त', 'Numerology': 'अंक ज्योतिष',
   "India's Trusted Astrology Platform": 'भारत का भरोसेमंद ज्योतिष प्लेटफॉर्म',
-  "Chat, call or video with India's verified astrologers for love, career, marriage and family guidance — in your own language, available around the clock.":
-    'प्यार, करियर, शादी और परिवार से जुड़े मार्गदर्शन के लिए भारत के सत्यापित ज्योतिषियों से चैट, कॉल या वीडियो पर बात करें — अपनी भाषा में, चौबीसों घंटे उपलब्ध।',
+  "Chat, call or video with India's verified astrologers for love, career, marriage and family guidance: in your own language, available around the clock.":
+    'प्यार, करियर, शादी और परिवार से जुड़े मार्गदर्शन के लिए भारत के सत्यापित ज्योतिषियों से चैट, कॉल या वीडियो पर बात करें: अपनी भाषा में, चौबीसों घंटे उपलब्ध।',
   'Talk to an Astrologer': 'ज्योतिषी से बात करें',
   'Kundlis served': 'कुंडली बनाई गईं', 'Verified astrologers': 'सत्यापित ज्योतिषी',
   'Years of experience': 'वर्षों का अनुभव', 'Countries reached': 'देशों तक पहुंच',
   'All our astrologers': 'हमारे सभी ज्योतिषी',
-  'Every astrologer on Astrowani is reviewed before they can take consultations — browse all of them, or filter by what you need help with.':
-    'Astrowani पर हर ज्योतिषी को परामर्श देने से पहले जांचा जाता है — सभी को देखें, या अपनी ज़रूरत के हिसाब से फ़िल्टर करें।',
+  'Every astrologer on Astrowani is reviewed before they can take consultations: browse all of them, or filter by what you need help with.':
+    'Astrowani पर हर ज्योतिषी को परामर्श देने से पहले जांचा जाता है: सभी को देखें, या अपनी ज़रूरत के हिसाब से फ़िल्टर करें।',
   'Free astrology calculators': 'मुफ़्त ज्योतिष कैलकुलेटर',
-  "Instant, real calculations for the ones that don't need a full birth chart — and an honest note on the ones that do.":
-    'जिन गणनाओं के लिए पूरी जन्म कुंडली की ज़रूरत नहीं, उनका तुरंत असली परिणाम — और बाकी के बारे में साफ़ जानकारी।',
+  "Instant, real calculations for the ones that don't need a full birth chart: and an honest note on the ones that do.":
+    'जिन गणनाओं के लिए पूरी जन्म कुंडली की ज़रूरत नहीं, उनका तुरंत असली परिणाम: और बाकी के बारे में साफ़ जानकारी।',
   "Today's Panchang": 'आज का पंचांग',
   'Free astrology services': 'मुफ़्त ज्योतिष सेवाएं',
-  'In the app, these services are offered at just ₹1 — on the website, try the quick versions below for free.':
-    'ऐप में ये सेवाएं सिर्फ़ ₹1 में उपलब्ध हैं — वेबसाइट पर, नीचे दिए गए त्वरित संस्करण मुफ़्त आज़माएं।',
+  'In the app, these services are offered at just ₹1: on the website, try the quick versions below for free.':
+    'ऐप में ये सेवाएं सिर्फ़ ₹1 में उपलब्ध हैं: वेबसाइट पर, नीचे दिए गए त्वरित संस्करण मुफ़्त आज़माएं।',
 };
 function astroApplyLang(lang) {
   document.documentElement.setAttribute('data-lang', lang);
@@ -394,8 +394,8 @@ function injectNavUtilButtons() {
  * Mobile navigation: logo + hamburger only, everything else behind a drawer.
  *
  * The desktop nav is a row of six dropdown menus plus Blog, Wani Shop, the
- * theme/language buttons and the account area. On a phone that cannot shrink —
- * it just ran off the right edge of the screen — and most Astrowani visitors
+ * theme/language buttons and the account area. On a phone that cannot shrink:
+ * it just ran off the right edge of the screen: and most Astrowani visitors
  * are on a phone, so below 900px the bar keeps the brand and a hamburger, and
  * the whole menu opens as a full-height panel.
  *
@@ -488,7 +488,7 @@ function injectMobileNav() {
   panel.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
-  // Accordion — one section open at a time keeps the list short enough to scan.
+  // Accordion: one section open at a time keeps the list short enough to scan.
   panel.querySelectorAll('.m-nav-sec-head').forEach((head) => {
     head.addEventListener('click', () => {
       const sec = head.closest('.m-nav-sec');
@@ -523,8 +523,8 @@ function injectMobileNav() {
 // Fills every `.footer-social` placeholder on the page with the real social
 // icons, one line, bottom-left of the footer.
 //
-// Mirrors SOCIAL_LINKS in the CUSTOMER APP (src/config/api.js) exactly — same
-// keys, URLs and brand colours — so the website and the app always point at
+// Mirrors SOCIAL_LINKS in the CUSTOMER APP (src/config/api.js) exactly: same
+// keys, URLs and brand colours: so the website and the app always point at
 // the same accounts. WhatsApp is deliberately NOT in this list, per the same
 // source: it was removed from the app's social row on the owner's
 // instruction (WhatsApp remains a real support/ordering channel elsewhere,
@@ -558,7 +558,7 @@ function astroBadgeChip(a) {
 
 // Every value below that came from /api/astrologers is ASTROLOGER-EDITABLE (name,
 // languages, photo URL, specialties) and lands in innerHTML. Unescaped, one astrologer
-// typing markup into their own name ran script on every page that lists them — with
+// typing markup into their own name ran script on every page that lists them: with
 // the visiting customer's login token sitting in localStorage (security audit
 // 2026-11-13). Escape at the template, not at the data layer, so text shown elsewhere
 // via textContent is not double-escaped.
@@ -567,7 +567,7 @@ function astroEsc(v) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-// A photo URL may only be http(s) or our own relative asset path — never javascript:
+// A photo URL may only be http(s) or our own relative asset path: never javascript:
 // or data:, which an attribute escape alone does not stop.
 function astroImgSrc(a) {
   const u = String(a.photoUrl || '');
@@ -594,7 +594,7 @@ function astroCardHtml(a, idx) {
     <div class="astro-card tilt-card" data-cats="${astroEsc(a.cats.join('|'))}" data-astro-id="${astroEsc(a.id)}">
       ${astroBadgeChip(a)}
       <div class="astro-status" data-aw-status></div>
-      <a href="${astroEsc(astroProfileHref(a))}" class="astro-avatar" aria-label="${astroEsc(a.name)} — profile" style="display:block; background:${ring};"><img src="${astroImgSrc(a)}" alt="${astroEsc(a.name)}" loading="lazy" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></a>
+      <a href="${astroEsc(astroProfileHref(a))}" class="astro-avatar" aria-label="${astroEsc(a.name)}: profile" style="display:block; background:${ring};"><img src="${astroImgSrc(a)}" alt="${astroEsc(a.name)}" loading="lazy" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></a>
       <a href="${astroEsc(astroProfileHref(a))}" class="astro-name" style="display:block; text-decoration:none;">${astroEsc(a.name)}</a>
       <div class="astro-meta">${catLabel} &middot; ${astroEsc(a.exp)} yrs exp</div>
       <div class="astro-rating-row">${ratingHtml}</div>
@@ -603,7 +603,7 @@ function astroCardHtml(a, idx) {
     </div>`;
 }
 
-// ---------- single-action astrologer card (chat / call / video only) — used on consult.html ----------
+// ---------- single-action astrologer card (chat / call / video only): used on consult.html ----------
 const ASTROWANI_CONSULT_MODES = {
   chat: { label: 'Chat', verb: 'chatOn', price: 'chat', btn: 'btn-ghost' },
   call: { label: 'Call', verb: 'callOn', price: 'call', btn: 'btn-gold' },
@@ -624,7 +624,7 @@ function astroCardHtmlSingle(a, idx, mode) {
     <div class="astro-card tilt-card" data-cats="${astroEsc(a.cats.join('|'))}" data-enabled="${enabled ? '1' : '0'}" data-astro-id="${astroEsc(a.id)}">
       ${astroBadgeChip(a)}
       <div class="astro-status" data-aw-status></div>
-      <a href="${astroEsc(astroProfileHref(a))}" class="astro-avatar" aria-label="${astroEsc(a.name)} — profile" style="display:block; background:${ring};"><img src="${astroImgSrc(a)}" alt="${astroEsc(a.name)}" loading="lazy" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></a>
+      <a href="${astroEsc(astroProfileHref(a))}" class="astro-avatar" aria-label="${astroEsc(a.name)}: profile" style="display:block; background:${ring};"><img src="${astroImgSrc(a)}" alt="${astroEsc(a.name)}" loading="lazy" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></a>
       <a href="${astroEsc(astroProfileHref(a))}" class="astro-name" style="display:block; text-decoration:none;">${astroEsc(a.name)}</a>
       <div class="astro-meta">${catLabel} &middot; ${astroEsc(a.exp)} yrs exp</div>
       <div class="astro-rating-row">${ratingHtml}</div>
@@ -634,7 +634,7 @@ function astroCardHtmlSingle(a, idx, mode) {
 }
 
 // A click on an in-page "#section" link (e.g. the hero's "Talk to an Astrologer" button)
-// leaves that hash sitting in the address bar — and every browser re-runs its native
+// leaves that hash sitting in the address bar: and every browser re-runs its native
 // scroll-to-anchor on the NEXT reload as long as the hash is still there, which is why a
 // refresh can land scrolled halfway down the page instead of at the top. Once the browser
 // has done its one-time jump, quietly clean the hash out of the URL (replaceState doesn't
@@ -657,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
   injectFooterSocial();
   // A generated /hi/ page is ALREADY Hindi in its markup. Running the old
   // in-place swapper over it would capture that Hindi as each node's
-  // `i18nEn` baseline and then write it back as the 'English' text — so the
+  // `i18nEn` baseline and then write it back as the 'English' text: so the
   // language button would have nothing left to restore. Only the shared
   // English pages use it.
   if (!window.ASTROWANI_HI_STRINGS) {
@@ -666,8 +666,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Every astrologer surface renders from window.ASTROWANI_ASTROLOGERS. That array
   // starts as the bundled snapshot (so the page paints instantly, with no layout
   // shift and no blank grid if the API is slow) and is REPLACED by aw/astrologers.js
-  // with the live roster — real prices, real service toggles, real online/busy
-  // state — which then calls this again. Hence a function rather than a one-shot
+  // with the live roster: real prices, real service toggles, real online/busy
+  // state: which then calls this again. Hence a function rather than a one-shot
   // block: the second render is the one that matters.
   function renderAstrologerSurfaces() {
   const allAstrologers = window.ASTROWANI_ASTROLOGERS || [];
@@ -803,7 +803,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const filterBar = document.getElementById('astro-filter-bar');
     // Guarded: this function runs again when the live roster lands, and the pills
-    // are appended rather than replaced — without this they would double.
+    // are appended rather than replaced: without this they would double.
     if (filterBar && window.ASTROWANI_CATEGORIES && !filterBar.dataset.awPillsBuilt) {
       filterBar.dataset.awPillsBuilt = '1';
       const pillHtml = (cat) => `<button type="button" class="astro-filter-pill" data-cat="${cat}">${cat}</button>`;
@@ -875,7 +875,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // The 3D model loads BY ITSELF once its section is about a screen away, so it
   // never competes with the top of the page (the renderer and the 2.4 MB model
   // are the heaviest things on the site) but is ready by the time it is seen.
-  // There is no poster image and no button in the normal case — owner's
+  // There is no poster image and no button in the normal case: owner's
   // decision, 2026-11-16. The button appears only after a failed load, as a retry.
   (() => {
     const button = document.getElementById('app-3d-load');
@@ -941,9 +941,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Each phone already has a one-time scroll-triggered entrance
   // (reveal-grow / reveal-grow-left / reveal-grow-right, from the reveal
   // system above). Once that has actually finished, this hands the three
-  // elements over to style.css's .ch-phone-cycle / slot-center/left/right —
+  // elements over to style.css's .ch-phone-cycle / slot-center/left/right:
   // whose resting values are IDENTICAL to the entrance's own end state, so
-  // the handover is invisible — and rotates which element holds which slot
+  // the handover is invisible: and rotates which element holds which slot
   // every 5s. The old entrance classes are explicitly REMOVED on handover:
   // `.ch-phone-side.reveal-grow-left.is-visible` is three classes deep and
   // would otherwise out-specificity the two-class slot rules and freeze that
@@ -955,12 +955,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const left = stage.querySelector('.ch-phone-side.reveal-grow-left');
     const right = stage.querySelector('.ch-phone-side.reveal-grow-right');
     if (!center || !left || !right) return;
-    // .ch-phone-side { display: none } below 760px — only the centre phone
+    // .ch-phone-side { display: none } below 760px: only the centre phone
     // shows at all on a phone screen, so there is nothing to cycle.
     if (window.matchMedia('(max-width: 760px)').matches) return;
     // Respected by not starting the repeating swap at all, rather than
     // leaving it running with the CSS transitions stripped out (which would
-    // make the phones teleport between slots every 5s — worse than either
+    // make the phones teleport between slots every 5s: worse than either
     // full motion or none).
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1058,7 +1058,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 250);
 
   // ---------- FAQ accordion: one open at a time, toggle on click ----------
-  // max-height is set to the wrap's real scrollHeight, not a CSS keyword — "auto"
+  // max-height is set to the wrap's real scrollHeight, not a CSS keyword: "auto"
   // and "none" can't be transitioned, and the grid-template-rows: 0fr -> 1fr trick
   // does not reserve space for text content inside an auto-height ancestor, so a
   // just-opened answer measured a few pixels tall instead of its real height.
@@ -1078,7 +1078,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!btn) return;
     btn.addEventListener('click', () => {
       const opening = !item.hasAttribute('data-open');
-      // Close every other item first, so only one answer is ever open — a long
+      // Close every other item first, so only one answer is ever open: a long
       // page of simultaneously-open answers is what an accordion exists to avoid.
       document.querySelectorAll('.faq-item[data-open]').forEach((openItem) => {
         if (openItem !== item) closeFaqItem(openItem);
@@ -1137,7 +1137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // The hero stats sit above the fold on every screen size, so they always
-  // roll right on page load — never gated on scrolling into view.
+  // roll right on page load: never gated on scrolling into view.
   const odoEls = Array.from(document.querySelectorAll('.odo-number'));
   odoEls.forEach((el) => buildOdometer(el));
   odoEls.forEach((el, i) => rollOdometer(el, 500 + i * 120));
@@ -1197,7 +1197,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (nav) nav.classList.toggle('nav-scrolled', y > 40);
       if (navFloating) {
         // shows exactly when the hero's own pill nav has scrolled out of view (its sticky
-        // parent, .ch-wrap, has left the viewport) — a seamless handoff, not a magic offset
+        // parent, .ch-wrap, has left the viewport): a seamless handoff, not a magic offset
         const show = chWrap ? chWrap.getBoundingClientRect().bottom <= 0 : y > 80;
         navFloating.classList.toggle('nav-floating-visible', show);
       }
@@ -1213,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Translate text this file INJECTS — nav dropdowns, footer columns, category
+ * Translate text this file INJECTS: nav dropdowns, footer columns, category
  * chips. aw/make-hindi-pages.js only ever sees the static markup, so without
  * this the body of a /hi/ page is Hindi and its navigation is English.
  *
@@ -1221,7 +1221,7 @@ document.addEventListener('DOMContentLoaded', () => {
  * never disagree. Matching is EXACT on the trimmed English, the same rule the
  * generator uses: a partial or case-insensitive match would mangle Hindi text
  * that happens to contain a Latin word (every 'Astrowani' on the page).
- * Running it document-wide is safe for the same reason — already-translated
+ * Running it document-wide is safe for the same reason: already-translated
  * text matches no English key.
  */
 function astroLocaliseInjected(root) {
@@ -1255,8 +1255,8 @@ function astroRepairHindiLinks() {
 /**
  * A /hi/ page sits one directory deeper, so a relative `assets/...` built at
  * runtime resolves to /hi/assets/ and 404s. aw/make-hindi-pages.js rewrites the
- * STATIC markup only, so every astrologer avatar — fetched from the API long
- * after load — was broken on every Hindi page. Measured, not assumed.
+ * STATIC markup only, so every astrologer avatar: fetched from the API long
+ * after load: was broken on every Hindi page. Measured, not assumed.
  *
  * Idempotent by construction: a path that has been rewritten no longer starts
  * with `assets/`, so re-running cannot stack another `../` on it.

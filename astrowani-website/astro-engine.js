@@ -1,10 +1,10 @@
 // ============================================================================
-// Astrowani astro-engine.js — pure calculation functions, no DOM, no network.
+// Astrowani astro-engine.js: pure calculation functions, no DOM, no network.
 //
 // Everything in the "SUN-SIGN LEVEL" + "PANCHANG" sections below uses standard,
 // published astronomical formulas (Meeus low-precision solar/lunar longitude,
 // the NOAA/Meeus sunrise equation, the classic Ascendant formula from spherical
-// trigonometry). These are genuinely computed, not canned text — but low-precision
+// trigonometry). These are genuinely computed, not canned text: but low-precision
 // lunar/solar series are accurate to roughly 0.1-0.3 degrees, which is enough for
 // a same-day tithi/nakshatra/rashi reading but NOT a substitute for a professional
 // ephemeris when the real value sits within minutes of a boundary. Every page that
@@ -12,7 +12,7 @@
 //
 // Numerology / name-based "calculators" (Love, Flames, Friendship, Name
 // Compatibility, Lucky Vehicle Number, Lo Shu Grid) are classic deterministic
-// formulas used for entertainment across the astrology-site genre — same inputs
+// formulas used for entertainment across the astrology-site genre: same inputs
 // always give the same output, nothing random.
 // ============================================================================
 
@@ -61,18 +61,18 @@ function astroLifePathNumber(dobStr) {
   return astroReduceToSingle(sum);
 }
 const ASTRO_LIFE_PATH_MEANINGS = {
-  1: 'A natural leader — independent, driven and happiest carving your own path.',
-  2: 'Diplomatic and intuitive — you thrive on partnership, balance and harmony.',
-  3: 'Expressive and creative — communication and joy are your signature gifts.',
-  4: 'Grounded and disciplined — you build things that last through steady effort.',
-  5: 'Freedom-loving and adaptable — change and new experience keep you alive.',
-  6: 'Nurturing and responsible — home, family and service matter most to you.',
-  7: 'Introspective and analytical — you seek truth beneath the surface of things.',
-  8: 'Ambitious and resourceful — material success and authority come naturally.',
-  9: 'Compassionate and idealistic — you are here to give back more than you take.',
-  11: 'Master Number 11 — an intuitive visionary, here to inspire others.',
-  22: 'Master Number 22 — the master builder, able to turn big dreams into reality.',
-  33: 'Master Number 33 — the master teacher, guided by selfless compassion.',
+  1: 'A natural leader: independent, driven and happiest carving your own path.',
+  2: 'Diplomatic and intuitive: you thrive on partnership, balance and harmony.',
+  3: 'Expressive and creative: communication and joy are your signature gifts.',
+  4: 'Grounded and disciplined: you build things that last through steady effort.',
+  5: 'Freedom-loving and adaptable: change and new experience keep you alive.',
+  6: 'Nurturing and responsible: home, family and service matter most to you.',
+  7: 'Introspective and analytical: you seek truth beneath the surface of things.',
+  8: 'Ambitious and resourceful: material success and authority come naturally.',
+  9: 'Compassionate and idealistic: you are here to give back more than you take.',
+  11: 'Master Number 11: an intuitive visionary, here to inspire others.',
+  22: 'Master Number 22: the master builder, able to turn big dreams into reality.',
+  33: 'Master Number 33: the master teacher, guided by selfless compassion.',
 };
 
 function astroLoShuGrid(dobStr) {
@@ -150,7 +150,7 @@ function astroFriendshipScore(name1, name2) {
   return Math.max(1, Math.min(100, pct));
 }
 function astroNameCompatibility(name1, name2) {
-  // Chaldean name-number harmony — distinct from the love/friendship formulas above
+  // Chaldean name-number harmony: distinct from the love/friendship formulas above
   const n1 = astroNameNumber(name1).reduced, n2 = astroNameNumber(name2).reduced;
   const diff = Math.abs(n1 - n2);
   const harmonyTable = [100, 88, 70, 55, 42, 65, 78, 90, 60]; // indexed by diff 0-8
@@ -358,12 +358,12 @@ function astroShubhMuhurat(sunrise, sunset) {
   return { start: solarNoon - muhuratLen / 2, end: solarNoon + muhuratLen / 2 };
 }
 
-// ---------- Ascendant / Rising sign — real spherical-trig formula (no planetary ephemeris needed) ----------
+// ---------- Ascendant / Rising sign: real spherical-trig formula (no planetary ephemeris needed) ----------
 function astroAscendant(date, timeStr, lat, lon, tzOffsetHours) {
   const [hh, mm] = (timeStr || '12:00').split(':').map(Number);
   // The birth time is a wall-clock time in `tzOffsetHours`, so build it with
   // Date.UTC and THEN apply the offset. This used `new Date(y, m, d, hh, mm)`,
-  // which reads the time in the BROWSER's zone and is already UTC-adjusted —
+  // which reads the time in the BROWSER's zone and is already UTC-adjusted:
   // subtracting the offset again put every Indian visitor's chart 5.5 hours
   // early (fixed 2026-11-16; it was only right for a browser set to UTC).
   const utcMs = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), hh || 0, mm || 0, 0) - tzOffsetHours * 3600000;
@@ -378,7 +378,7 @@ function astroAscendant(date, timeStr, lat, lon, tzOffsetHours) {
   const ramc = lst * D2R;
   const latR = lat * D2R;
   // ASC = atan2(cos RAMC, -(sin RAMC cos ε + tan φ sin ε)). Both signs were
-  // flipped here, which is the same angle plus 180° — the DESCENDANT. Checked
+  // flipped here, which is the same angle plus 180°: the DESCENDANT. Checked
   // after the fix: at sunrise and sunset in Delhi the result sits within ~1° of
   // the Sun and of the point opposite it, as it must.
   const y = Math.cos(ramc);
@@ -392,7 +392,7 @@ function astroAscendant(date, timeStr, lat, lon, tzOffsetHours) {
 }
 
 // ---------- deterministic horoscope reading generator ----------
-// Not pulled from a live content API (the app's own daily-horoscope feed isn't public) —
+// Not pulled from a live content API (the app's own daily-horoscope feed isn't public):
 // instead a seeded template generator: the same sign + the same day always produces the
 // same reading, and it visibly changes sign-to-sign and day-to-day, without pretending to
 // be real-time astrological computation the way the tithi/nakshatra tools above are.
@@ -403,9 +403,9 @@ function astroSeededRandom(seed) {
 }
 const ASTRO_HOROSCOPE_FRAGMENTS = {
   love: ['a conversation brings you closer to someone who matters', 'patience with a loved one pays off quietly', 'single? a new connection could cross your path', 'an old bond deserves a kind word today', 'romance takes a backseat to self-care, and that is fine'],
-  career: ['a pending task finally moves forward', 'a colleague notices your effort — use it', 'this is a good window to pitch a new idea', 'avoid rushing a decision at work today', 'steady, unglamorous effort is what pays off now'],
+  career: ['a pending task finally moves forward', 'a colleague notices your effort: use it', 'this is a good window to pitch a new idea', 'avoid rushing a decision at work today', 'steady, unglamorous effort is what pays off now'],
   money: ['an unexpected expense asks for discipline', 'a good day to review your savings plan', 'avoid lending money on impulse', 'a small gain arrives from an old source', 'budget before you spend on anything big'],
-  health: ['your energy runs higher than usual — use it well', 'rest matters more than pushing through today', 'a short walk clears your head better than screen time', 'stay hydrated and keep meals simple', 'stress shows up physically — notice it early'],
+  health: ['your energy runs higher than usual, use it well', 'rest matters more than pushing through today', 'a short walk clears your head better than screen time', 'stay hydrated and keep meals simple', 'stress shows up physically, notice it early'],
   general: ['the stars favour a slower, more deliberate pace', 'trust your instincts over outside opinions today', 'something you have been avoiding is easier than it looks', 'a small shift in routine brings surprising clarity', 'today rewards patience more than ambition'],
 };
 function astroDayKey(date, period) {
@@ -424,16 +424,16 @@ function astroDayKey(date, period) {
 // given date says the same thing in both languages. Keep the two in step.
 const ASTRO_HOROSCOPE_FRAGMENTS_HI = {
   love: ['कोई बातचीत आपको किसी ख़ास व्यक्ति के करीब लाती है', 'किसी प्रियजन के साथ धैर्य चुपचाप फल देता है', 'अकेले हैं? कोई नया रिश्ता आपकी राह में आ सकता है', 'किसी पुराने रिश्ते को आज एक प्यार भरे शब्द की ज़रूरत है', 'रोमांस से अधिक अपनी देखभाल ज़रूरी है, और यह ठीक है'],
-  career: ['कोई अटका हुआ काम आख़िरकार आगे बढ़ता है', 'कोई सहकर्मी आपकी मेहनत पर ध्यान देता है — इसका लाभ उठाएं', 'नया विचार रखने का यह अच्छा समय है', 'आज काम से जुड़ा कोई निर्णय जल्दबाज़ी में न लें', 'अभी लगातार, बिना दिखावे की मेहनत ही फल देती है'],
+  career: ['कोई अटका हुआ काम आख़िरकार आगे बढ़ता है', 'कोई सहकर्मी आपकी मेहनत पर ध्यान देता है: इसका लाभ उठाएं', 'नया विचार रखने का यह अच्छा समय है', 'आज काम से जुड़ा कोई निर्णय जल्दबाज़ी में न लें', 'अभी लगातार, बिना दिखावे की मेहनत ही फल देती है'],
   money: ['कोई अचानक खर्च अनुशासन की मांग करता है', 'अपनी बचत योजना की समीक्षा के लिए अच्छा दिन है', 'आवेश में आकर पैसे उधार न दें', 'किसी पुराने स्रोत से छोटा लाभ मिलता है', 'कोई बड़ा खर्च करने से पहले बजट बना लें'],
-  health: ['आपकी ऊर्जा सामान्य से अधिक है — इसका अच्छा उपयोग करें', 'आज खुद पर ज़ोर डालने से अधिक आराम ज़रूरी है', 'स्क्रीन से अधिक एक छोटी सैर आपका मन साफ़ करती है', 'पर्याप्त पानी पिएं और भोजन सादा रखें', 'तनाव शरीर पर दिखता है — इसे जल्दी पहचानें'],
+  health: ['आपकी ऊर्जा सामान्य से अधिक है, इसका अच्छा उपयोग करें', 'आज खुद पर ज़ोर डालने से अधिक आराम ज़रूरी है', 'स्क्रीन से अधिक एक छोटी सैर आपका मन साफ़ करती है', 'पर्याप्त पानी पिएं और भोजन सादा रखें', 'तनाव शरीर पर दिखता है, इसे जल्दी पहचानें'],
   general: ['सितारे धीमी और सोची-समझी गति के पक्ष में हैं', 'आज दूसरों की राय से अधिक अपने अंतर्मन पर भरोसा करें', 'जिस काम को आप टाल रहे थे, वह दिखने से आसान है', 'दिनचर्या में छोटा-सा बदलाव अप्रत्याशित स्पष्टता लाता है', 'आज महत्वाकांक्षा से अधिक धैर्य का फल मिलता है'],
 };
 function astroHoroscopeReading(signName, date, period, lang) {
   const key = `${signName}|${astroDayKey(date, period)}|${period}`;
   const rnd = astroSeededRandom(key);
   // The draw order (meters, then general, love, career, money, health) is what
-  // makes a reading stable for a sign and date — do not reorder it.
+  // makes a reading stable for a sign and date: do not reorder it.
   const meters = {
     love: Math.floor(40 + rnd() * 55),
     career: Math.floor(40 + rnd() * 55),

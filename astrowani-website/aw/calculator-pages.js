@@ -9,7 +9,7 @@
  * WHY THESE EXIST.
  *
  * Twelve working calculators lived on ONE url, calculators.html, reached by
- * fragments — calculators.html#love, #numerology, #rashi. Google strips a
+ * fragments: calculators.html#love, #numerology, #rashi. Google strips a
  * fragment entirely, so to a crawler those were all the same page with one
  * title and one H1, and "love calculator", "numerology calculator", "rashi
  * calculator" had nowhere to rank. Calculator pages are the highest-volume
@@ -32,7 +32,7 @@
  * ============================================================================
  *
  * ORDER (see CLAUDE.md EQ1): run this, then bump-version, make-hindi-pages,
- * apply-seo — the Hindi pages are built FROM these, and the SEO block is added
+ * apply-seo: the Hindi pages are built FROM these, and the SEO block is added
  * last.
  */
 
@@ -153,14 +153,14 @@ if (require.main === module) {
   const headEnd = src.indexOf('<main id="content">');
   const footStart = src.indexOf('<footer');
   if (headEnd < 0 || footStart < 0) {
-    console.error('could not find <main> / <footer> in calculators.html — template shape changed.');
+    console.error('could not find <main> / <footer> in calculators.html: template shape changed.');
     process.exit(1);
   }
   // Its own SEO block and title belong to calculators.html; apply-seo writes ours.
   const chromeTop = src.slice(0, headEnd).replace(/<!-- SEO:START[\s\S]*?<!-- SEO:END -->\r?\n?/, '');
   const chromeBottom = src.slice(footStart);
   if (!chromeBottom.includes('aw/calculators-wire.js')) {
-    console.error('calculators.html no longer loads aw/calculators-wire.js — the pages would not work.');
+    console.error('calculators.html no longer loads aw/calculators-wire.js: the pages would not work.');
     process.exit(1);
   }
 

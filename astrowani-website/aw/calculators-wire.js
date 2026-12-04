@@ -28,11 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Dasha Calculator', 'dasha', 'Your Vimshottari Dasha timeline (which planet rules which years of your life) depends on the Moon\'s exact nakshatra position at birth.'],
     ['Mangal Dosha Calculator', 'mangal-dosha', 'Checking for Mangal Dosha needs Mars\'s exact house placement in your precise birth chart.'],
     ['Ishta Devata Calculator', 'ishta-devata', 'Your Ishta Devata (guiding deity) is derived from the Atmakaraka and the full strength of every planet in your chart.'],
-    ['Transit Chart Calculator', 'transit-chart', 'A transit chart compares today\'s real planetary positions against your natal chart — both need a live ephemeris.'],
-    ['Atmakaraka & Darakaraka Calculator', 'atmakaraka', 'These are found by ranking every planet\'s degree within its sign — it needs all nine graha positions at once.'],
+    ['Transit Chart Calculator', 'transit-chart', 'A transit chart compares today\'s real planetary positions against your natal chart: both need a live ephemeris.'],
+    ['Atmakaraka & Darakaraka Calculator', 'atmakaraka', 'These are found by ranking every planet\'s degree within its sign: it needs all nine graha positions at once.'],
     ['Shani Sade Sati Calculator', 'sade-sati', 'Sade Sati timing depends on precisely where Saturn transits relative to your natal Moon sign.'],
-    ['Birth/Natal Chart', 'natal-chart', 'A full birth chart plots all nine planets across all twelve houses — the complete picture, not a single number.'],
-    ['Kaal Sarp Dosh Calculator', 'kaal-sarp', 'This checks whether every planet falls between Rahu and Ketu — it needs all nine positions calculated together.'],
+    ['Birth/Natal Chart', 'natal-chart', 'A full birth chart plots all nine planets across all twelve houses: the complete picture, not a single number.'],
+    ['Kaal Sarp Dosh Calculator', 'kaal-sarp', 'This checks whether every planet falls between Rahu and Ketu: it needs all nine positions calculated together.'],
   ];
   if (document.getElementById('advanced-calc-grid')) document.getElementById('advanced-calc-grid').innerHTML = ADVANCED.map(([title, id, desc]) => `
     <div class="svc-tile" id="${id}" style="min-height:0;">
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!n1 || !n2) return;
     const pct = astroLoveScore(n1, n2);
     $('love-pct').textContent = pct + '% match';
-    $('love-sub').textContent = `${n1} & ${n2} — ${pct >= 75 ? 'a strong connection!' : pct >= 45 ? 'a promising spark.' : 'opposites finding their rhythm.'}`;
+    $('love-sub').textContent = `${n1} & ${n2}: ${pct >= 75 ? 'a strong connection!' : pct >= 45 ? 'a promising spark.' : 'opposites finding their rhythm.'}`;
     $('love-bar').style.width = pct + '%';
     show('love-result');
   });
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dob = $('loshu-dob').value; if (!dob) return;
     const r = astroLoShuGrid(dob); if (!r) return;
     $('loshu-table').innerHTML = r.grid.map((row) => `<tr>${row.map((c) => `<td>${c || '&nbsp;'}</td>`).join('')}</tr>`).join('');
-    $('loshu-missing').textContent = r.missing.length ? `Missing numbers: ${r.missing.join(', ')}` : 'No missing numbers — a complete grid!';
+    $('loshu-missing').textContent = r.missing.length ? `Missing numbers: ${r.missing.join(', ')}` : 'No missing numbers: a complete grid!';
     show('loshu-result');
   });
 
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dob = $('lucky-dob').value; if (!dob) return;
     const r = astroLuckyVehicleNumbers(dob); if (!r) return;
     $('lucky-value').textContent = r.digits.join(', ');
-    $('lucky-sub').textContent = `Based on Life Path Number ${r.lifePath} — these digits are considered most harmonious for you.`;
+    $('lucky-sub').textContent = `Based on Life Path Number ${r.lifePath}: these digits are considered most harmonious for you.`;
     show('lucky-result');
   });
 

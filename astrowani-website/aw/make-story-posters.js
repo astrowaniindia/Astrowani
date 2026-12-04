@@ -11,7 +11,7 @@
  * the extra size is for high-density phones in the Discover feed.
  *
  * NO TEXT ON THE IMAGE, on purpose. Discover lays the story's own title over
- * the poster, so baked-in words would sit under Google's and clash — and an
+ * the poster, so baked-in words would sit under Google's and clash: and an
  * image cannot be translated, so one set serves English and Hindi.
  *
  * What makes the twelve different: the zodiac wheel (assets/zodiac-wheel.png)
@@ -22,7 +22,7 @@
  *
  * Re-run only when the artwork changes. The files keep their names, and nginx
  * caches images for a week (CLAUDE.md EQ6: an image resized in place is not
- * refetched by Cloudflare) — so if you change them, purge those URLs too.
+ * refetched by Cloudflare): so if you change them, purge those URLs too.
  */
 const fs = require('fs');
 const path = require('path');

@@ -1,8 +1,8 @@
 /**
  * Shared overlay/toast primitives.
  *
- * Everything the web client shows — sign-in, recharge, the ringing screen, the
- * chat room, the call screen — is an overlay injected into whatever page the
+ * Everything the web client shows: sign-in, recharge, the ringing screen, the
+ * chat room, the call screen: is an overlay injected into whatever page the
  * visitor is already on, never a navigation. That is what the owner asked for
  * ("make it a popup, do not add separate pages"), and it also means a call or
  * chat is not destroyed by a stray click on a nav link.
@@ -23,7 +23,7 @@ function unlockScroll() {
 /**
  * Create an overlay. Returns a handle with the element and a close function.
  *
- * `dismissible: false` is used by the call and chat screens — a consultation is
+ * `dismissible: false` is used by the call and chat screens: a consultation is
  * costing the customer money per minute, so it must never be closable by a
  * mis-click on the backdrop or a stray Escape. Those screens provide their own
  * explicit "End" control that settles billing properly.

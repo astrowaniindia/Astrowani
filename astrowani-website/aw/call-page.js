@@ -10,7 +10,7 @@ import { trackViewportHeight, keepAwake, ensureAudioPlays } from './mobile.js?v=
 import { track } from './analytics.js?v=74';
 
 /**
- * call.html — the voice / video consultation screen.
+ * call.html: the voice / video consultation screen.
  *
  * Talks to an astrologer running react-native-webrtc on a phone. It works
  * because the backend's signalling is a dumb relay: `webrtc_ready`,
@@ -23,7 +23,7 @@ import { track } from './analytics.js?v=74';
  * THE ROLES ARE NOT SYMMETRIC AND MUST NOT BE SWAPPED. The customer is always
  * the offerer; the astrologer answers and announces readiness by emitting
  * `webrtc_ready` every 2s until connected. So this waits for that event before
- * creating the offer — exactly what the customer app does. Offering early
+ * creating the offer: exactly what the customer app does. Offering early
  * leaves the astrologer's app with an offer it is not yet listening for.
  */
 
@@ -238,7 +238,7 @@ function runCall({ sessionId, astro, rate, video }) {
 
   async function onReady() {
     // The astrologer re-emits this every 2s until connected, so it must be
-    // idempotent — a second offer would renegotiate a working call for nothing.
+    // idempotent: a second offer would renegotiate a working call for nothing.
     if (offerSent || !pc || ended) return;
     offerSent = true;
     try {
@@ -282,7 +282,7 @@ function runCall({ sessionId, astro, rate, video }) {
       connected,
       duration_seconds: connectedAt ? Math.round((Date.now() - connectedAt) / 1000) : 0,
     });
-    // ALWAYS settle through the API, even when the other side hung up first —
+    // ALWAYS settle through the API, even when the other side hung up first:
     // this is what finalises billing.
     try { await api.post('/api/call/end', { sessionId }); } catch (_) {}
     teardown();

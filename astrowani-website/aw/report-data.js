@@ -2,7 +2,7 @@
  * The numbers behind what-india-asks-an-astrologer.html (aw/report-page.js).
  *
  * A SNAPSHOT, pulled once from production on 2026-11-16 with read-only SQL that
- * returned COUNTS ONLY — no names, numbers, messages or ids ever left the
+ * returned COUNTS ONLY: no names, numbers, messages or ids ever left the
  * database. The queries are in WEBSITE.md ("What India asks" report), so the
  * next edition can be pulled the same way and compared like for like.
  *

@@ -1,12 +1,12 @@
 /* ============================================================
-   Astrowani web client — sign-in, wallet, ringing, chat, call.
+   Astrowani web client: sign-in, wallet, ringing, chat, call.
 
    Uses the site's own three brand tokens (--maroon / --cream / --gold) and
    nothing else, so the "revert colors" theme toggle inverts these overlays
    along with the rest of the page for free.
 
    CACHE-BUSTING: like style.css, every <link> to this file carries "?v=N".
-   Bump it in every HTML page whenever this file changes — Cloudflare caches
+   Bump it in every HTML page whenever this file changes: Cloudflare caches
    it for hours independently of the HTML.
    ============================================================ */
 
@@ -51,8 +51,8 @@
 /* ---------- forms ---------- */
 /* The UA's [hidden] rule is display:none at the LOWEST specificity, so any
    `display:` declaration on the same element silently defeats it. This bit
-   twice — the new-account name field rendered visible, and the chat room
-   showed through the connecting screen — so it is enforced once, globally,
+   twice: the new-account name field rendered visible, and the chat room
+   showed through the connecting screen: so it is enforced once, globally,
    for everything this stylesheet owns. */
 .aw-overlay [hidden],
 .aw-screen [hidden],
@@ -139,7 +139,7 @@
 /* ============================================================
    FULL SCREENS (chat.html / call.html)
 
-   These are pages, not overlays. Only signing in is a popup — everything a
+   These are pages, not overlays. Only signing in is a popup: everything a
    visitor would expect a URL and a back button for is a real screen.
    ============================================================ */
 .aw-screen-body {
@@ -198,7 +198,7 @@
 @keyframes awSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .aw-stage-spinner { animation: none; } }
 
-/* The whole chat screen is the app's maroon room, not this site's cream page —
+/* The whole chat screen is the app's maroon room, not this site's cream page:
    otherwise the connecting/error state is cream, the conversation below it is
    maroon, and a refresh flashes between the two. Same treatment the call screen
    already gets further down. */
@@ -274,7 +274,7 @@
 }
 .aw-chat-compose input {
   /* 16px IS LOAD-BEARING: iOS Safari zooms the whole page in when a focused
-     input is smaller than 16px, and never zooms back out — which leaves the
+     input is smaller than 16px, and never zooms back out: which leaves the
      chat half off-screen for the rest of the consultation. */
   flex: 1 1 auto; min-width: 0; padding: 12px 14px; font: inherit; font-size: 16px;
   border: 1.5px solid #e0e0e0; border-radius: 999px; outline: none;
@@ -398,7 +398,7 @@ body.is-video-call .aw-call-peer .aw-ring-avatar { width: 54px; height: 54px; ma
 
 /* ---------- phones ---------- */
 @media (max-width: 560px) {
-  /* The sign-in popup becomes a bottom sheet — thumb-reachable, and it does not
+  /* The sign-in popup becomes a bottom sheet: thumb-reachable, and it does not
      cover the field being typed into when the keyboard opens. */
   .aw-overlay { padding: 0; align-items: flex-end; }
   .aw-overlay-body { max-width: none; }
@@ -423,7 +423,7 @@ body.is-video-call .aw-call-peer .aw-ring-avatar { width: 54px; height: 54px; ma
   .aw-btn-end { padding: 10px 14px; font-size: 13px; }
 
   /* Chat / Call / Video on the astrologer cards are the site's primary CTAs and
-     are tapped with a thumb — the site's own 43px is under the 48px target. */
+     are tapped with a thumb: the site's own 43px is under the 48px target. */
   .astro-card [data-aw-action],
   .astro-actions .btn-ghost,
   .astro-actions .btn-gold {
@@ -504,7 +504,7 @@ body.aw-imgedit-open { overflow: hidden; }
     linear-gradient(to bottom, rgba(255,255,255,.3) 1px, transparent 1px);
   background-size: 33.33% 33.33%;
 }
-/* Generous hit areas — fingers, not cursors. The visible corner mark is smaller
+/* Generous hit areas: fingers, not cursors. The visible corner mark is smaller
    than the square that actually receives the touch. */
 .aw-crop-h {
   position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px;
@@ -526,7 +526,7 @@ body.aw-imgedit-open { overflow: hidden; }
 
 /* WRAPS, it does not scroll sideways. Six colours plus three brush sizes plus
    Undo do not fit across a 360px phone, and with a horizontal scroll the Undo
-   button sat off the edge where nobody would find it — a control you cannot see
+   button sat off the edge where nobody would find it: a control you cannot see
    is a control you do not have. Wrapping to a second row keeps every tool on
    screen at any width. */
 .aw-imgedit-tools {
@@ -592,7 +592,7 @@ body.aw-imgedit-open { overflow: hidden; }
  * #f4d8bc IN BOTH THEMES, at the owner's explicit instruction after being shown
  * the measurement: it is 7.57:1 against the dark background and 1.10:1 against
  * the light theme's #EBCEB2, so in light mode this line is deliberately almost
- * invisible. That is the intent — a near-silent credit that satisfies the licence
+ * invisible. That is the intent: a near-silent credit that satisfies the licence
  * without competing with the article. Do not "fix" the contrast.
  */
 /* `.legal-content p` and `.legal-content a` (style.css:336-339) both carry

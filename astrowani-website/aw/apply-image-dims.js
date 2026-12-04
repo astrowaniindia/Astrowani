@@ -16,7 +16,7 @@
  * `style.css` had `img { max-width: 100%; display: block; }` with NO
  * `height: auto`. Adding a height ATTRIBUTE under that rule squashes every
  * responsive image: max-width shrinks the width while the attribute holds the
- * height. `height: auto` is therefore not optional here — it is what makes the
+ * height. `height: auto` is therefore not optional here: it is what makes the
  * attributes safe. Rules with their own explicit height (.ch-nav-brand img,
  * .blog-card-img, …) are more specific and still win, so nothing else moves.
  *
@@ -25,7 +25,7 @@
  * element delays it rather than helping. Everything after them is deferred.
  *
  * Images whose src is a URL, a data: URI, or a file that is not on disk are
- * left untouched — their dimensions are not knowable here.
+ * left untouched: their dimensions are not knowable here.
  */
 
 const fs = require('fs');
@@ -113,9 +113,9 @@ async function run() {
       }
 
       // Above the fold stays eager: anything in a nav or brand block, and the
-      // first content image. The brand logo appears TWICE on the homepage —
+      // first content image. The brand logo appears TWICE on the homepage:
       // once in the floating nav (.logo-mark) and once in the hero pill
-      // (.ch-nav-brand) — and only the first carries a class this can see, so
+      // (.ch-nav-brand): and only the first carries a class this can see, so
       // match the file itself too. Lazy-loading an above-the-fold image delays
       // it rather than helping; that regression was introduced and caught on
       // 2026-10-29.

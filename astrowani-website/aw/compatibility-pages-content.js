@@ -13,12 +13,12 @@
  * pasted next to sign B's". Each is assembled from four independent,
  * traditional factors, and the combination is specific to the pair:
  *
- *   1. ELEMENTS   — same, complementary (Fire/Air, Earth/Water) or contrasting.
- *   2. MODES      — cardinal / fixed / mutable, and what two of them do together.
- *   3. RULERS     — the natural friendship (naisargika maitri) between the two
+ *   1. ELEMENTS: same, complementary (Fire/Air, Earth/Water) or contrasting.
+ *   2. MODES: cardinal / fixed / mutable, and what two of them do together.
+ *   3. RULERS: the natural friendship (naisargika maitri) between the two
  *                   ruling planets, which is the Graha Maitri koota of Guna
  *                   Milan and gives its real points out of 5.
- *   4. DISTANCE   — how many signs apart they are, which is the Bhakoot koota:
+ *   4. DISTANCE: how many signs apart they are, which is the Bhakoot koota:
  *                   7 points, or a Bhakoot dosha (2/12, 5/9, 6/8), with the
  *                   classical cancellation when the lords are the same or
  *                   friends.
@@ -173,8 +173,8 @@ const SHARED = {
   ctaButton: ['Talk to an astrologer', 'ज्योतिषी से बात करें'],
   // The hub.
   hub: {
-    title: 'Zodiac Compatibility — Rashi Milan for Every Sign Pair | Astrowani',
-    titleHi: 'राशि अनुकूलता — हर राशि जोड़ी का राशि मिलान | Astrowani',
+    title: 'Zodiac Compatibility: Rashi Milan for Every Sign Pair | Astrowani',
+    titleHi: 'राशि अनुकूलता: हर राशि जोड़ी का राशि मिलान | Astrowani',
     desc: 'Zodiac compatibility for all 78 sign pairs: elements, temperament, Graha Maitri and Bhakoot points, and what each sign brings to a relationship.',
     h1: ['Zodiac compatibility', 'राशि अनुकूलता'],
     lead: ['Pick a pair of signs to see how they are traditionally said to get on, and why.',
@@ -192,7 +192,7 @@ const VERDICT = {
   strong: ['Strongly supportive', 'बहुत अनुकूल'],
   supportive: ['Supportive', 'अनुकूल'],
   mixed: ['Mixed', 'मिला-जुला'],
-  cancelled: ['Mixed — Bhakoot dosha traditionally cancelled', 'मिला-जुला — भकूट दोष परंपरागत रूप से निरस्त'],
+  cancelled: ['Mixed (Bhakoot dosha traditionally cancelled)', 'मिला-जुला (भकूट दोष परंपरागत रूप से निरस्त)'],
   care: ['Asks for care', 'सावधानी की ज़रूरत'],
 };
 
@@ -355,7 +355,7 @@ for (let i = 0; i < SIGNS.length; i++) {
       file: fileFor(A, B),
       title: `${pairName[0]} Compatibility | Astrowani`,
       titleHi: `${pairName[1]} राशि की अनुकूलता | Astrowani`,
-      desc: `${pairName[0]} compatibility (${vedic}): elements, temperament, ruling planets and Guna Milan — Graha Maitri ${gm}/5, Bhakoot ${bk}/7.`,
+      desc: `${pairName[0]} compatibility (${vedic}): elements, temperament, ruling planets and Guna Milan: Graha Maitri ${gm}/5, Bhakoot ${bk}/7.`,
       crumb: pairName,
       label: pairName,
       h1: [`${pairName[0]} compatibility`, `${pairName[1]} राशि मिलान`],

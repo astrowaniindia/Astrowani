@@ -2,8 +2,8 @@
  * THE LEGAL PAGES KEEP THEIR WORDPRESS ADDRESSES. One list, used everywhere.
  *
  * Owner's decision, 2026-11-20 (launch day): the policy pages must answer at
- * exactly the addresses astrowani.com has always used — /privacy-policy/,
- * /term_conditions/ and so on — and NOT redirect to a new .html address. Those
+ * exactly the addresses astrowani.com has always used: /privacy-policy/,
+ * /term_conditions/ and so on: and NOT redirect to a new .html address. Those
  * URLs are written into both apps, App Store Connect, Play Console (privacy,
  * account deletion, child safety) and the Meta developer app, and the point is
  * that none of them ever has to change. So the page IS the old address; the
@@ -14,7 +14,7 @@
  * Hindi versions follow the same shape under /hi/ (hi/privacy-policy/ serves
  * hi/privacy-policy.html).
  *
- * Who reads this list — change it here and they all follow:
+ * Who reads this list: change it here and they all follow:
  *   aw/apply-seo.js        canonical, og:url, hreflang, JSON-LD, and the <base>
  *   aw/apply-legal-links.js  every footer / in-page link to these pages
  *   dev-server.js          serves the addresses locally

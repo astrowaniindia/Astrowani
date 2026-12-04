@@ -7,7 +7,7 @@
  *
  * WHY (CLAUDE.md EQ6). nginx serves images with a week's cache and Cloudflare
  * keeps them at the edge by URL. An image resized or redrawn IN PLACE keeps its
- * URL, so the edge goes on serving the old bytes — measured 2026-10-30: four
+ * URL, so the edge goes on serving the old bytes: measured 2026-10-30: four
  * resized assets still served at their old size 14 hours after the deploy. With
  * the hash in the URL, a changed file is a NEW address and is fetched fresh; an
  * unchanged file keeps its address and its cache. No purge needed, ever again.
@@ -15,14 +15,14 @@
  * `?h=`, NOT `?v=`, on purpose: aw/bump-version.js rewrites `?v=<digits>` and an
  * eight-hex hash can be all digits. Different letter, no collision.
  *
- * WHAT IT TOUCHES: every root and hi/ .html page, style.css and aw/aw.css — in
+ * WHAT IT TOUCHES: every root and hi/ .html page, style.css and aw/aw.css: in
  * src, srcset, href, poster and CSS url(). It does NOT touch:
  *   - the SEO:START..END block (aw/apply-seo.js owns it, and must stay
  *     idempotent; og:image there is absolute and is a social-card fetch anyway);
  *   - JavaScript files (their image paths are built at runtime from data);
  *   - a reference to a file that does not exist (left exactly as it is).
  *
- * ORDER (CLAUDE.md EQ1): LAST — after apply-seo. And if it changed style.css or
+ * ORDER (CLAUDE.md EQ1): LAST: after apply-seo. And if it changed style.css or
  * aw.css, those files' own URLs must change too or browsers keep the old CSS
  * (they are cached as immutable by ?v=): run bump-version, then the chain again.
  * The script says so when it happens.

@@ -1,5 +1,5 @@
 /**
- * Click-map overlay — runs ONLY when a page is opened with ?aw_heatmap=1 inside
+ * Click-map overlay: runs ONLY when a page is opened with ?aw_heatmap=1 inside
  * the admin's Website Analytics -> Click map (astrowani-admin/src/pages/
  * WebsiteHeatmap.jsx). Loaded by boot.js on that condition alone, and analytics
  * is switched off for such a page (analytics.js), so looking at the map never
@@ -9,7 +9,7 @@
  * here with postMessage. This page never asks the backend for anything and never
  * sees a token. Each click group carries the CSS selector analytics.js recorded
  * (ids, classes and positions only), so the marker is pinned to the SAME element
- * at whatever width this frame is — which is why one data set works for the
+ * at whatever width this frame is: which is why one data set works for the
  * desktop and the phone column alike.
  *
  * Only messages from the admin's own origins are accepted, and every piece of

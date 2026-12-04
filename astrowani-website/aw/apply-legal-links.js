@@ -7,7 +7,7 @@
  *
  * The footer on every page links privacy-policy.html, terms-and-conditions.html
  * and so on. Those pages now answer at /privacy-policy/, /term_conditions/ …
- * (aw/legal-paths.js says why), and the .html form 301s there — so a link left
+ * (aw/legal-paths.js says why), and the .html form 301s there: so a link left
  * at the .html name costs every click a redirect, and Google reads an internal
  * link to a redirect as a weaker signal for the page it lands on.
  *
@@ -20,7 +20,7 @@
  * rewrites that block wholesale anyway.
  *
  * RUN ORDER: before make-hindi-pages.js (the Hindi pages are copied from these)
- * and before apply-seo.js. Idempotent — a second run changes nothing.
+ * and before apply-seo.js. Idempotent: a second run changes nothing.
  */
 const fs = require('fs');
 const path = require('path');

@@ -1,4 +1,4 @@
-/* posthog-js 1.438.12 — dist/module.slim.no-external.js, vendored verbatim.
+/* posthog-js 1.438.12: dist/module.slim.no-external.js, vendored verbatim.
    Vendored, not loaded from a CDN: this site has no other third-party script
    host and no CSP, and the version is in the FILENAME so the file is immutable
    and needs no ?v= bump (aw/bump-version.js deliberately does not match it).

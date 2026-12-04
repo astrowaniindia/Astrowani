@@ -5,7 +5,7 @@ import { track } from './analytics.js?v=74';
 /**
  * Turning a "Chat / Call / Video" button into a consultation.
  *
- * This no longer runs the consultation — it routes to a real screen
+ * This no longer runs the consultation: it routes to a real screen
  * (chat.html / call.html), which owns the whole flow from request to hangup.
  * Overlays are reserved for signing in.
  *
@@ -33,7 +33,7 @@ export function startConsultation(mode, astrologerId) {
 
   const astro = findAstrologer(astrologerId);
 
-  // No roster yet (a very early click, or a failed roster fetch) — route anyway.
+  // No roster yet (a very early click, or a failed roster fetch): route anyway.
   // The destination screen re-reads the astrologer and the backend re-checks
   // everything that matters, so the worst case is a clear message one screen later.
   if (!astro) {

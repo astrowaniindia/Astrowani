@@ -1,5 +1,5 @@
 /**
- * DEV TOOL, run in a browser — not part of the site (excluded from deploy).
+ * DEV TOOL, run in a browser: not part of the site (excluded from deploy).
  * Collects the CSS rules the homepage's FIRST SCREEN uses, for
  * aw/critical-index.css, which aw/apply-critical-css.js inlines.
  *
@@ -13,7 +13,7 @@
  *
  * WHAT COUNTS: every rule in style.css / aw/aw.css whose selector (with pseudo
  * classes and elements stripped) matches html, body, or any element whose box
- * starts within the first screen — including elements that are display:none,
+ * starts within the first screen: including elements that are display:none,
  * because the rules that HIDE things are the ones that stop a flash of the menu.
  * @media / @supports wrappers are kept around their kept rules, so a rule only
  * for wide screens still applies only there; @keyframes are kept if a kept rule

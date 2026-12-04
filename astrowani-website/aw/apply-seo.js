@@ -15,18 +15,18 @@
  *
  * That is the whole reason this is a script and not 24 hand-edited <head>
  * blocks. A canonical tag pointing at the wrong host is worse than no canonical
- * at all — it tells Google the real page lives somewhere else.
+ * at all: it tells Google the real page lives somewhere else.
  * ============================================================================
  *
  * WHAT IT WRITES, and why each one is here (audited 2026-10-29, see
  * `MD files/SEO-Audit-new-website-2026-10-29.md`):
  *
- *   canonical    — there was none on any page, and / and /index.html both
+ *   canonical: there was none on any page, and / and /index.html both
  *                  return 200, so Google had to guess which to index.
- *   description  — 22 of 24 pages had none.
- *   og:* / twitter:* — none anywhere, so every WhatsApp share was a bare link.
- *   robots       — only on the four pages that must NOT be indexed.
- *   theme-color, icons, manifest — none existed.
+ *   description: 22 of 24 pages had none.
+ *   og:* / twitter:*: none anywhere, so every WhatsApp share was a bare link.
+ *   robots: only on the four pages that must NOT be indexed.
+ *   theme-color, icons, manifest: none existed.
  *
  * IDEMPOTENT. Everything goes between SEO:START / SEO:END markers and is
  * replaced wholesale on each run, so running it twice changes nothing and
@@ -34,7 +34,7 @@
  *
  * DESCRIPTIONS ARE INTERIM. They were written from each page's own H1 and lead
  * paragraph so they are accurate, but they are not keyword-researched. When the
- * keyword list arrives, edit them HERE and re-run — never in the HTML, or the
+ * keyword list arrives, edit them HERE and re-run: never in the HTML, or the
  * next run overwrites them.
  */
 
@@ -58,7 +58,7 @@ const ROOT = path.join(__dirname, '..');
 /**
  * The public URL of a page file. index.html is the bare directory; the legal
  * pages answer at their old WordPress addresses (aw/legal-paths.js), which is
- * what their canonical, og:url, hreflang and JSON-LD must name — a canonical
+ * what their canonical, og:url, hreflang and JSON-LD must name: a canonical
  * pointing at /privacy-policy.html would tell Google the address the apps and
  * the store consoles use is a duplicate.
  */
@@ -75,7 +75,7 @@ function pageUrl(rel) {
  * NOINDEX, and why each one:
  *   wallet.html        per-user, behind a login, different for every visitor.
  *   chat.html/call.html  these are the LIVE CONSULTATION SCREENS, not landing
- *                      pages — their entire content is "Connecting… / Mute /
+ *                      pages: their entire content is "Connecting… / Mute /
  *                      End". robots.txt used to claim the opposite and the
  *                      sitemap submitted them, so Google could serve a page
  *                      reading "Connecting…" for "chat with an astrologer".
@@ -85,28 +85,28 @@ function pageUrl(rel) {
 const PAGES = {
   'index.html': {
     title: 'Talk to Verified Astrologers Online | Astrowani',
-    desc: "Chat, call or video with India's verified astrologers for love, career, marriage and family guidance — in your own language, available around the clock.",
+    desc: "Chat, call or video with India's verified astrologers for love, career, marriage and family guidance: in your own language, available around the clock.",
   },
   'astrologer-registration.html': {
-    title: 'Astrologer Registration — Join Astrowani',
+    title: 'Astrologer Registration: Join Astrowani',
     desc: 'Are you an astrologer? Register on Astrowani through the Astrowani Astrologer app on Google Play, complete your profile and start taking consultations.',
   },
   'about.html': {
-    title: 'About Astrowani — Verified Astrologers Online',
+    title: 'About Astrowani: Verified Astrologers Online',
     desc: 'Learn about Astrowani consultations, astrologer profiles, learning resources and support. Review how to choose a service and where to find our policies.',
   },
   'astrologers.html': {
-    title: 'Ask an Astrologer — Verified Astrologers | Astrowani',
-    desc: 'Browse every verified astrologer on Astrowani. Each one is reviewed before they can take consultations — filter by what you need help with.',
+    title: 'Ask an Astrologer: Verified Astrologers | Astrowani',
+    desc: 'Browse every verified astrologer on Astrowani. Each one is reviewed before they can take consultations: filter by what you need help with.',
   },
   'blog.html': {
-    title: 'Astrology Blog — Kundli, Doshas & Remedies | Astrowani',
-    desc: 'Astrology articles from the Astrowani team — doshas, remedies, muhurats and everyday guidance, explained plainly and without scare tactics.',
+    title: 'Astrology Blog: Kundli, Doshas & Remedies | Astrowani',
+    desc: 'Astrology articles from the Astrowani team: doshas, remedies, muhurats and everyday guidance, explained plainly and without scare tactics.',
   },
   'blog-post.html': {
     // aw/blog.js overwrites title, description, canonical and og:* per article
     // once the slug loads. This is only the fallback a crawler sees first.
-    desc: 'Astrology articles from the Astrowani team — doshas, remedies, muhurats and everyday guidance, explained plainly.',
+    desc: 'Astrology articles from the Astrowani team: doshas, remedies, muhurats and everyday guidance, explained plainly.',
     type: 'article',
   },
   'book-call.html': {
@@ -115,31 +115,31 @@ const PAGES = {
   },
   'calculators.html': {
     title: 'Free Astrology Calculators & Kundli Tools | Astrowani',
-    desc: "Free astrology calculators — instant, real calculations for the ones that don't need a full birth chart, and an honest note on the ones that do.",
+    desc: "Free astrology calculators: instant, real calculations for the ones that don't need a full birth chart, and an honest note on the ones that do.",
   },
   'consult.html': {
-    title: 'Astrology Consultation Online — Chat, Call or Video',
+    title: 'Astrology Consultation Online: Chat, Call or Video',
     desc: 'Chat, call or video with a verified astrologer on Astrowani. Pick someone available right now and start a one-to-one consultation.',
   },
   'courses.html': {
-    title: 'Astrology Course Enquiries — Learning Options | Astrowani',
+    title: 'Astrology Course Enquiries: Learning Options | Astrowani',
     desc: "Enquire about astrology, numerology and tarot learning options. Ask Astrowani about availability, instructors, syllabus, fees and schedules before enrolling.",
   },
   'free-services.html': {
     title: 'Free Kundli, Horoscope & Matching Tools | Astrowani',
-    desc: 'Free astrology services on Astrowani — kundli, kundali matching and more. Try the quick versions free here, or get the full reading in the app.',
+    desc: 'Free astrology services on Astrowani: kundli, kundali matching and more. Try the quick versions free here, or get the full reading in the app.',
   },
   'horoscope.html': {
     title: 'Free Daily Horoscope by Zodiac Sign | Astrowani',
-    desc: 'Daily, weekly, monthly and yearly horoscope for every zodiac sign — written for real life, not vague predictions.',
+    desc: 'Daily, weekly, monthly and yearly horoscope for every zodiac sign: written for real life, not vague predictions.',
   },
   'marriage.html': {
     title: 'Online Kundli Matching for Marriage | Astrowani',
-    desc: 'Kundali matching for marriage — traditional Ashtakoot Guna Milan, read and explained by a real astrologer rather than reduced to a compatibility score.',
+    desc: 'Kundali matching for marriage: traditional Ashtakoot Guna Milan, read and explained by a real astrologer rather than reduced to a compatibility score.',
   },
   'panchang.html': {
     title: "Today's Panchang & Online Muhurat | Astrowani",
-    desc: "Today's Panchang — tithi, nakshatra, yoga, karana and the day's auspicious and inauspicious timings, updated every day.",
+    desc: "Today's Panchang: tithi, nakshatra, yoga, karana and the day's auspicious and inauspicious timings, updated every day.",
   },
   'delete-account.html': {
     desc: 'How to delete your Astrowani account and what happens to your data afterwards, for both the customer app and the astrologer app.',
@@ -154,14 +154,14 @@ const PAGES = {
     desc: "Astrowani's refund and cancellation policy for consultations, wallet recharges and Wani Shop orders, and how to raise a request.",
   },
   'safety-guidelines.html': {
-    desc: 'Safety guidelines for everyone on Astrowani — what is expected, what is not allowed, and how to report a problem with a consultation.',
+    desc: 'Safety guidelines for everyone on Astrowani: what is expected, what is not allowed, and how to report a problem with a consultation.',
   },
   'child-safety.html': {
     title: 'Child Safety Standards and Reporting | Astrowani',
     desc: "Astrowani's child safety standards and zero-tolerance policy on child sexual abuse and exploitation, with reporting contacts.",
   },
   'report-vulnerability.html': {
-    desc: 'Report a security vulnerability in Astrowani responsibly — what to send, where to send it, and what to expect back from us.',
+    desc: 'Report a security vulnerability in Astrowani responsibly: what to send, where to send it, and what to expect back from us.',
   },
   // A 404 page must never be indexed, and must still let a crawler follow its
   // links out. The HTML alone is not the fix: nginx has to SERVE it with a 404
@@ -212,7 +212,7 @@ for (const hp of require('./horoscope-pages-content.js').SIGNS) {
 // Every file under hi/ gets an entry mirroring its English one, so it is never
 // the "page with no entry" this script exits over. Its TITLE AND DESCRIPTION
 // COME FROM THE PAGE ITSELF, which aw/make-hindi-pages.js has already written
-// in Hindi — copying the English ones here would give a Hindi page an English
+// in Hindi: copying the English ones here would give a Hindi page an English
 // title, which is the single most visible thing in a search result.
 const HI_DIR = path.join(ROOT, 'hi');
 const HI_PAGES = fs.existsSync(HI_DIR)
@@ -224,7 +224,7 @@ for (const f of HI_PAGES) {
   PAGES[`hi/${f}`] = { hindi: true, desc: null, noindex: !!(PAGES[f] && PAGES[f].noindex) };
 }
 
-const START = '<!-- SEO:START — generated by aw/apply-seo.js. Do not edit here; edit that file and re-run. -->';
+const START = '<!-- SEO:START: generated by aw/apply-seo.js. Do not edit here; edit that file and re-run. -->';
 const END = '<!-- SEO:END -->';
 
 /**
@@ -233,7 +233,7 @@ const END = '<!-- SEO:END -->';
  * `ASTROWANI_SOCIAL_LINKS` in script.js is what the footer actually renders,
  * and it mirrors SOCIAL_LINKS in the customer app (src/config/api.js). A third
  * hand-maintained copy in this file would drift, and a sameAs pointing at an
- * account the site does not link to is worse than none — it tells Google two
+ * account the site does not link to is worse than none: it tells Google two
  * entities are the same when nobody has checked that they are. So this parses
  * the real list and FAILS LOUDLY if it cannot find it, rather than silently
  * emitting an Organization with no profiles.
@@ -251,7 +251,7 @@ function socialProfiles() {
   const fs2 = require('fs');
   const src = fs2.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
   const start = src.indexOf('const ASTROWANI_SOCIAL_LINKS');
-  if (start < 0) throw new Error('ASTROWANI_SOCIAL_LINKS not found in script.js — sameAs would be wrong');
+  if (start < 0) throw new Error('ASTROWANI_SOCIAL_LINKS not found in script.js: sameAs would be wrong');
   const end = src.indexOf('];', start);
   const urls = [...src.slice(start, end).matchAll(/url:\s*'([^']+)'/g)].map((m) => m[1]);
   if (!urls.length) throw new Error('no urls parsed from ASTROWANI_SOCIAL_LINKS');
@@ -290,14 +290,14 @@ function orgGraph() {
  * question and answer in the markup to be the ones a visitor actually sees;
  * schema carrying FAQs that are not on the page is a manual-action risk, not a
  * clever shortcut. Parsing what is rendered makes the two impossible to
- * diverge — edit the HTML and the schema follows, with no second list to
+ * diverge: edit the HTML and the schema follows, with no second list to
  * forget.
  *
  * Two shapes exist on this site and both are handled:
  *   homepage       <button class="faq-q">Q</button> … <div class="faq-a">A</div>
  *   service pages  <h3>Q</h3> followed by <p>A</p>, inside the FAQ band
  *
- * Returns null when a page has no FAQ block, which is correct — most do not.
+ * Returns null when a page has no FAQ block, which is correct: most do not.
  */
 function faqGraph(file, html) {
   const strip = (s) => s
@@ -347,7 +347,7 @@ function siteGraph() {
     '@id': `${SITE_BASE}/#website`,
     url: `${SITE_BASE}/`,
     name: SITE_NAME,
-    // One WebSite entity, shared by both languages through its fixed @id — so it
+    // One WebSite entity, shared by both languages through its fixed @id: so it
     // lists both. Saying 'en-IN' here while serving /hi/ describes the site
     // wrongly on every Hindi page.
     inLanguage: ['en-IN', 'hi-IN'],
@@ -359,7 +359,7 @@ function siteGraph() {
  * Build BreadcrumbList from the trail the page ALREADY SHOWS, rather than from a
  * hand-kept list here. Every inner page renders
  *   <div class="crumb"><a href="index.html">Home</a> · Marriage</div>
- * and Google requires the structured trail to match the visible one — inventing
+ * and Google requires the structured trail to match the visible one: inventing
  * a different trail is a structured-data violation, not a clever shortcut. If a
  * page has no visible crumb it gets no BreadcrumbList, which is correct.
  */
@@ -368,7 +368,7 @@ function crumbGraph(file, html) {
   const m = html.match(/<div class="crumb"[^>]*>([\s\S]*?)<\/div>/i);
   if (!m) return null;
   // Keep each crumb's own href where it has one. "Legal" on the policy pages is
-  // a LABEL, not a page — it has no link because no such page exists. Giving it
+  // a LABEL, not a page: it has no link because no such page exists. Giving it
   // the current page's URL would put two list items on the same URL, which
   // Google can reject the whole rich result over. An entry with no href simply
   // gets no `item`, which is also what the spec says to do for the final crumb.
@@ -412,7 +412,7 @@ const esc = (s) => String(s)
  * one already in its HTML.
  *
  * TITLES ARE KEYWORD-LED, not section-led. Eleven of them used to read
- * "<Section> — Astrowani" and were under 30 characters against a usable ~60,
+ * "<Section>: Astrowani" and were under 30 characters against a usable ~60,
  * which spends the strongest on-page signal on the brand name. They now lead
  * with the phrase a person actually types, from the keyword list supplied
  * 2026-10-29, and keep the brand as a suffix.
@@ -437,10 +437,15 @@ function titleOf(html, cfg) {
 
 /** The lead paragraph of a Hindi page, trimmed to a usable meta description. */
 function hindiDesc(html) {
-  const m = html.match(/<div class="page-header"[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i)
-         || html.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-  if (!m) return 'Astrowani';
-  let t = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  // The first REAL paragraph: a page can open with a placeholder that script
+  // fills in later (Panchang's date line is "…" in the HTML), and a description
+  // of "…" is worse than none. So anything under 40 characters is skipped.
+  const text = (p) => p.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const header = (html.match(/<div class="page-header"[\s\S]*?<\/div>/i) || [''])[0];
+  const paras = [...header.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi), ...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((m) => text(m[1]));
+  let t = paras.find((p) => p.length >= 40) || '';
+  if (!t) return 'Astrowani';
   if (t.length > 160) t = `${t.slice(0, 157).replace(/\s+\S*$/, '')}…`;
   return t || 'Astrowani';
 }
@@ -450,7 +455,7 @@ function block(file, cfg, html) {
   // on one address rather than competing.
   const url = pageUrl(file);
   const isHindi = !!cfg.hindi;
-  // The English counterpart of a Hindi page, and vice versa — but only when the
+  // The English counterpart of a Hindi page, and vice versa: but only when the
   // other one actually EXISTS. An hreflang pointing at a 404 is worse than no
   // hreflang: Google drops the whole annotation for the pair.
   const base = isHindi ? file.slice(3) : file;
@@ -503,7 +508,7 @@ function block(file, cfg, html) {
   }
 
   // Structured data. One @graph rather than several separate blocks, so the
-  // nodes can reference each other by @id — WebSite -> Organization, and the
+  // nodes can reference each other by @id: WebSite -> Organization, and the
   // breadcrumb alongside. There was none of this anywhere before.
   //
   // NOT emitted on the noindex pages: structured data for a page that must not
@@ -539,7 +544,7 @@ for (const [file, cfg] of Object.entries(PAGES)) {
   let html = original;
 
   // Rewrite the <title> itself where PAGES sets one. Done BEFORE the block is
-  // built so og:title and twitter:title pick up the same string — three places
+  // built so og:title and twitter:title pick up the same string: three places
   // claiming different titles for one page is its own problem.
   // fitTitle can shorten a Hindi title too, which has no cfg.title of its own.
   const fitted = titleOf(html, cfg);
@@ -569,7 +574,7 @@ for (const [file, cfg] of Object.entries(PAGES)) {
   }
 
   // Match the file's own line endings. git checks these files out with CRLF on
-  // Windows, and a block written with LF makes every page differ on every run —
+  // Windows, and a block written with LF makes every page differ on every run:
   // a 24-line diff per page, forever, for no actual change. Caught 2026-10-29
   // when a title-only edit reported 21 pages changed instead of 12.
   const eol = original.includes('\r\n') ? '\r\n' : '\n';
@@ -606,7 +611,7 @@ const unlisted = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !PAGE
 console.log(`\n${check ? 'would change' : 'changed'}: ${changed} page(s)`);
 if (missing.length) console.log('listed here but not on disk:', missing.join(', '));
 // A page on disk with no entry here silently gets no canonical and no
-// description — exactly the state this script exists to end. Fail loudly.
+// description: exactly the state this script exists to end. Fail loudly.
 if (unlisted.length) {
   console.error('\nERROR: these pages exist but are not in PAGES, so they got nothing:');
   unlisted.forEach((f) => console.error('   ' + f));

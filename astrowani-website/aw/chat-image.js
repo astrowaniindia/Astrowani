@@ -19,7 +19,7 @@ import {
 } from './chat-image-geometry.js?v=74';
 
 /**
- * Attaching a photo to a website chat — pick, crop, draw, write, send.
+ * Attaching a photo to a website chat: pick, crop, draw, write, send.
  *
  * THE SAME FEATURE AS THE APPS, AND DELIBERATELY THE SAME MECHANISM. The editor
  * produces a normalised edit spec and POSTs it with the original photo to
@@ -29,14 +29,14 @@ import {
  * the apps' own unit-tested copy (aw/sync-chat-image-geometry.js), so a photo
  * cropped here comes out exactly as it would from a phone.
  *
- * Compositing on the canvas here instead would have been easy — the browser has
- * one — and it is still the wrong call: it would be a SECOND implementation of
+ * Compositing on the canvas here instead would have been easy: the browser has
+ * one: and it is still the wrong call: it would be a SECOND implementation of
  * the same edits, free to disagree with the phones about the thing the customer
  * and the astrologer are both looking at, and it would hand the server a photo it
  * had no part in building. The canvas is used for the PREVIEW only.
  *
  * COORDINATES: 0..1 against the ORIENTED photo (after the user's rotations,
- * before the crop) — the same convention as the apps and the backend.
+ * before the crop): the same convention as the apps and the backend.
  */
 
 const MAX_EDGE = 2000; // what the apps ask their picker for; keeps the body ~1 MB
@@ -55,7 +55,7 @@ async function loadPickedFile(file) {
     img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
     img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
     // The browser applies the EXIF orientation when decoding, so naturalWidth /
-    // naturalHeight are already the dimensions the person sees — the same frame
+    // naturalHeight are already the dimensions the person sees: the same frame
     // the backend's auto-orient produces, which is what keeps the two in step.
     img.src = url;
   });
@@ -91,7 +91,7 @@ const ERRORS = {
   BAD_IMAGE: 'That photo could not be read. Please pick another one.',
   NOT_CONNECTED: 'Your photo was not sent. Try again once the connection is back.',
   SESSION_ENDED: 'This chat has ended.',
-  type: 'Please choose a photo — other kinds of file cannot be sent.',
+  type: 'Please choose a photo: other kinds of file cannot be sent.',
   size: 'That file is too large. Please pick a smaller photo.',
   decode: 'That photo could not be opened. Please pick another one.',
 };
@@ -102,7 +102,7 @@ const errorText = (code) => ERRORS[code] || 'The photo could not be sent. Please
  *
  * Resolves with the saved chat_messages row once it has been sent, or `null` if
  * the person closed the editor. Rejects nothing: every failure is reported in the
- * editor, which STAYS OPEN with the crop and annotations intact — a dropped
+ * editor, which STAYS OPEN with the crop and annotations intact: a dropped
  * request must not cost someone the circle they just drew round a chart.
  */
 function openEditor(picked, { onSend }) {
@@ -230,7 +230,7 @@ function openEditor(picked, { onSend }) {
         box = cropStageBox(o.w, o.h, stageRect.width, stageRect.height);
         drawOriented(box.left, box.top, box.w, box.h);
         // Strokes are normalised to the whole photo, so in crop mode they are drawn
-        // over the whole photo — which is what makes it obvious that re-cropping
+        // over the whole photo: which is what makes it obvious that re-cropping
         // will cut one off.
         drawStrokes({ w: box.w, map: (p) => ({ x: box.left + p.x * box.w, y: box.top + p.y * box.h }) });
         paintCropOverlay();
@@ -414,7 +414,7 @@ function openEditor(picked, { onSend }) {
         state.strokes = [...state.strokes, { ...state.live, id: `s${Date.now()}${state.strokes.length}` }];
         state.live = null;
       }
-      // A click rather than a drag re-opens the caption — the obvious way to fix a
+      // A click rather than a drag re-opens the caption: the obvious way to fix a
       // typo, and it must not fire at the end of every move.
       if (drag.kind === 'text' && !drag.moved) {
         const item = state.texts.find((t) => t.id === drag.id);
@@ -501,7 +501,7 @@ function openEditor(picked, { onSend }) {
     //
     // This used to be a single `requestAnimationFrame(layout)`, on the reasoning
     // that the stage needs a layout pass before it has a real height. That is a
-    // bad bet: rAF is not guaranteed to run promptly — it is throttled or deferred
+    // bad bet: rAF is not guaranteed to run promptly: it is throttled or deferred
     // whenever the document is not actively being painted (a background tab, a
     // hidden pane, a low-power mode, some embedded webviews), and when it does not
     // arrive the editor is simply BLANK with no error anywhere. Caught by
@@ -510,7 +510,7 @@ function openEditor(picked, { onSend }) {
     //
     // layout() re-measures on every call and is idempotent, so calling it eagerly
     // costs nothing and the observer corrects it the moment the real size is known
-    // — which also covers a late font load or a keyboard opening on a phone.
+    //: which also covers a late font load or a keyboard opening on a phone.
     layout();
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => layout()) : null;
     if (ro) ro.observe(stage);
@@ -531,7 +531,7 @@ export function attachChatImages({ button, roomId, sessionId, receiverId, onMess
 
   const picker = document.createElement('input');
   picker.type = 'file';
-  // Images only — the chat accepts nothing else, and saying so in the file dialog
+  // Images only: the chat accepts nothing else, and saying so in the file dialog
   // is better than letting someone choose a PDF and be refused afterwards.
   picker.accept = 'image/*';
   picker.hidden = true;
@@ -592,7 +592,7 @@ export function captionOf(message) {
   const s = String(message || '');
   if (!s.startsWith('📷')) return '';
   const rest = s.slice(2).trim();
-  // "Photo" is the server's placeholder when there is no caption — the bubble's
+  // "Photo" is the server's placeholder when there is no caption: the bubble's
   // own label, not something the sender typed.
   return rest === 'Photo' ? '' : rest;
 }

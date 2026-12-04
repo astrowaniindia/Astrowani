@@ -1,5 +1,5 @@
 /**
- * What may leave this browser — the only security-relevant part of analytics.js,
+ * What may leave this browser: the only security-relevant part of analytics.js,
  * kept in its own module with no browser globals so it can be run and asserted
  * on in Node. (`aw/test-analytics-scrub.js`, the same pattern the backend uses
  * for contactLeakDetector and chatImageComposer.)
@@ -22,11 +22,11 @@ export const URL_PARAMS_KEPT = new Set(['slug', 'id', 'cat', 'type', 'mode', 'as
  * `name` is on the list on purpose. A call site that wants to say WHICH
  * astrologer sends `astrologer_id`; the same key on a customer-facing event is a
  * person's name, and no reviewer of a new call site should have to work out
- * which kind it is. A search term is allowed through as `term`, truncated —
+ * which kind it is. A search term is allowed through as `term`, truncated:
  * what visitors look for is most of the point of analytics on a marketing site.
  *
  * `name` MATCHES AS A SUBSTRING, NOT A WORD. It was \bname\b first, and `_` is a
- * word character — so `customer_name` sailed straight through the guard that
+ * word character: so `customer_name` sailed straight through the guard that
  * exists to stop exactly that. No key this site sends contains the string.
  */
 export const SENSITIVE_KEY = /phone|mobile|otp|email|name|dob|birth|address|pin|token|password|secret|message|text|transcript|caption/i;
@@ -74,7 +74,7 @@ const URLISH_KEY = /url|referrer/i;
 /**
  * PostHog's before_send hook: scrub the URL-bearing properties the SDK adds by
  * itself, including the ones inside $set / $set_once, which outlive the event as
- * person properties. Returns null to drop the event if scrubbing itself fails —
+ * person properties. Returns null to drop the event if scrubbing itself fails:
  * letting an unscrubbed event through would defeat the point, and dropping it
  * silently would hide a bug, so it also warns.
  */

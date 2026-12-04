@@ -4,7 +4,7 @@ import { STORAGE } from './config.js?v=74';
  * Who is signed in, and a way to be told when that changes.
  *
  * The site is multi-page, so this is rebuilt from localStorage on every
- * navigation — the token is the only thing that persists. A 30-day JWT is what
+ * navigation: the token is the only thing that persists. A 30-day JWT is what
  * the backend mints, so a returning visitor stays signed in.
  */
 
@@ -19,7 +19,7 @@ try {
   user = raw ? JSON.parse(raw) : null;
 } catch (_) {
   // Private browsing, blocked site data, corrupt JSON. Signed out is the correct
-  // fallback — never let a storage failure throw during boot.
+  // fallback: never let a storage failure throw during boot.
   token = null;
   user = null;
 }

@@ -5,8 +5,8 @@
  *   node aw/sync-chat-image-geometry.js
  *
  * WHY THIS EXISTS. The crop, rotate and canvas<->photo arithmetic has to be
- * identical in three places — the customer app, the astrologer app and this
- * website — because all three post the same normalised edit spec to the same
+ * identical in three places: the customer app, the astrologer app and this
+ * website: because all three post the same normalised edit spec to the same
  * endpoint (POST /api/chat/image), and the backend replays it with sharp. If the
  * website's maths drifted, a photo cropped on the website would come back cropped
  * somewhere else, and nothing would error.
@@ -27,7 +27,7 @@ const path = require('path');
 
 const SRC = path.join(__dirname, '..', '..', 'astrowani_customer-main', 'src', 'components', 'chatImage', 'imageEditorGeometry.js');
 const OUT = path.join(__dirname, 'chat-image-geometry.js');
-const BANNER = `// GENERATED FILE — DO NOT EDIT BY HAND.
+const BANNER = `// GENERATED FILE: DO NOT EDIT BY HAND.
 //
 // Produced from astrowani_customer-main/src/components/chatImage/imageEditorGeometry.js
 // by aw/sync-chat-image-geometry.js. Edit the app copy (which is unit-tested by
@@ -38,7 +38,7 @@ const BANNER = `// GENERATED FILE — DO NOT EDIT BY HAND.
 /** The app file's CommonJS tail, and the ESM exports that replace it. */
 function translate(src) {
   const i = src.indexOf('// CommonJS on purpose');
-  if (i < 0) throw new Error('the app file no longer ends with its module.exports block — update this script');
+  if (i < 0) throw new Error('the app file no longer ends with its module.exports block: update this script');
   const body = src.slice(0, i).replace(/\s+$/, '');
   const names = [...body.matchAll(/^(?:function|const) (\w+)/gm)].map((m) => m[1]);
   if (!names.length) throw new Error('found no top-level declarations to export');

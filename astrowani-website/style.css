@@ -1,11 +1,11 @@
 /* ============================================================
-   Astrowani — strictly 3 brand colors: maroon, cream, gold.
+   Astrowani: strictly 3 brand colors: maroon, cream, gold.
    Every other tone on this page is a mix of those three via
    color-mix(), never a new hue.
 
    CACHE-BUSTING: every <link> to this file across the site's HTML pages carries
    "?v=N" (deploy-shop.yml never purges Cloudflare's edge cache, which caches this
-   file for 4h independently of index.html — so a deploy that changes CSS but not
+   file for 4h independently of index.html: so a deploy that changes CSS but not
    the <link> tag can leave live pages running NEW html against OLD css for up to
    4h, which is exactly what happened on 2026-10-09 and looked like a broken site).
    Bump the "?v=N" number in every html file's <link href="style.css?v=N"> AND
@@ -28,7 +28,7 @@
   --cream: #F4D8BC;
   --gold: #FFD700;
 
-  /* derived tones — all mixes of the three colors above */
+  /* derived tones: all mixes of the three colors above */
   --maroon-dark: var(--maroon);
   --ink: var(--maroon);
   --ink-soft: color-mix(in srgb, var(--maroon) 62%, var(--cream) 38%);
@@ -44,7 +44,7 @@
   --shadow-color: color-mix(in srgb, var(--maroon) 28%, transparent);
 }
 
-/* "revert colors" toggle — every tone on the site derives from --maroon/--cream above,
+/* "revert colors" toggle: every tone on the site derives from --maroon/--cream above,
    so swapping just these two inverts the whole palette everywhere at once. */
 :root[data-theme="inverted"] {
   --maroon: #F4D8BC;
@@ -53,8 +53,8 @@
 
 /* ---------- nav utility buttons (theme + language) ---------- */
 .nav-util-group { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-/* on the floating pill nav (homepage), they're a flex sibling AFTER the pill — flexbox
-   itself prevents any overlap — with extra margin so they read as clearly outside/past
+/* on the floating pill nav (homepage), they're a flex sibling AFTER the pill: flexbox
+   itself prevents any overlap: with extra margin so they read as clearly outside/past
    the pill's rounded corner rather than crowding the Sign Up button inside it */
 .ch-nav-wrap .nav-util-group { margin-left: 22px; }
 @media (max-width: 900px) { .ch-nav-wrap .nav-util-group { margin-left: 12px; } }
@@ -71,7 +71,7 @@
 .nav-util-btn svg { width: 17px; height: 17px; }
 
 /* ============================================================
-   New landing hero (dark-reversed concept) — scoped under .ch-*
+   New landing hero (dark-reversed concept): scoped under .ch-*
    so its tokens never leak into the rest of the site's light theme.
    ============================================================ */
 .ch-wrap {
@@ -154,7 +154,7 @@ a.ch-cta {
 
 .ch-mascot-bubble {
   position: absolute; left: calc(100% + 18px); top: 50%; transform: translateY(-62%);
-  /* 280px, not 250px — the eyebrow tag needs at least ~240px of content width
+  /* 280px, not 250px: the eyebrow tag needs at least ~240px of content width
      to fit on one line at a legible size; narrower wrapped it to two lines
      that read as the same weight as the headline below it (see the tag rule). */
   width: 280px; background: var(--cream); border-radius: 18px; padding: 17px 19px;
@@ -166,20 +166,20 @@ a.ch-cta {
   border-top: 9px solid transparent; border-bottom: 9px solid transparent;
   border-right: 10px solid var(--cream);
 }
-/* Was var(--gold-deep) — a muted gold-maroon mix that read as near-invisible on
+/* Was var(--gold-deep): a muted gold-maroon mix that read as near-invisible on
    the cream bubble. var(--maroon) fixed that contrast failure, but left both
    lines the SAME colour and nearly the same weight (800 vs 700, 11.5px vs
-   14.5px) — close enough that a screenshot showed them "looking the same".
+   14.5px): close enough that a screenshot showed them "looking the same".
    This is a label above a headline, not two headlines, so the tag now uses
    --ink-soft, the muted-maroon token this file already uses for secondary
-   text (hero-stats labels, page subtitles) — same hue, visibly quieter — while
+   text (hero-stats labels, page subtitles), same hue, visibly quieter, while
    the line below it goes bolder (700 -> 800) to read as the one that matters.
    Both tokens derive from --maroon/--cream, so this still swaps correctly
    under the dark/inverted theme. */
 .ch-mascot-bubble-tag {
   font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
   color: var(--ink-soft); margin-bottom: 6px; line-height: 1.3;
-  white-space: nowrap; /* fits on one line now the bubble is 280px — see above */
+  white-space: nowrap; /* fits on one line now the bubble is 280px: see above */
 }
 .ch-mascot-bubble-text { font-size: 14.5px; font-weight: 800; color: var(--maroon); line-height: 1.45; }
 
@@ -192,7 +192,7 @@ a.ch-cta {
   .ch-mascot-bubble { width: 190px; padding: 12px 14px; left: calc(100% + 12px); }
   /* The 280px desktop bubble made the nowrap fix possible; at 190px the tag
      cannot fit on one line without going unreadably small, so it wraps here
-     same as before — only the desktop width changed. */
+     same as before: only the desktop width changed. */
   .ch-mascot-bubble-tag { font-size: 9.5px; white-space: normal; }
   .ch-mascot-bubble-text { font-size: 12.5px; }
   .ch-phone { width: 240px; height: 480px; }
@@ -200,7 +200,7 @@ a.ch-cta {
 }
 
 /* ============================================================
-   MOBILE NAV — brand + hamburger, everything else in a drawer.
+   MOBILE NAV: brand + hamburger, everything else in a drawer.
 
    The desktop bar is six dropdowns plus Blog, Wani Shop, the theme/language
    buttons and the account area. That cannot shrink gracefully: on a phone it
@@ -211,13 +211,13 @@ a.ch-cta {
    spacing, so between 900 and ~1160 the Login/Sign-up end was cut off. The two
    steps below tighten it to fit down to 961px; under that, with a desktop
    scrollbar taking ~15px, no honest amount of squeezing fits, so the drawer
-   takes over. script.js closes the drawer above this same width — keep the two
+   takes over. script.js closes the drawer above this same width: keep the two
    numbers equal.
    ============================================================ */
 .m-nav-toggle { display: none; }
 
 @media (max-width: 960px) {
-  /* Hide the desktop menu rows and the account area on BOTH nav variants —
+  /* Hide the desktop menu rows and the account area on BOTH nav variants:
      the floating homepage pill and the ordinary sticky nav. */
   /* .ch-nav-auth is the homepage pill's Login/Sign-up group. It carried an inline
      style and NO class, so none of the selectors here reached it and the hero bar
@@ -352,7 +352,7 @@ img { max-width: 100%; height: auto; display: block; }
 .band-tint { background: var(--band-tint); }
 section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
-/* Long-form legal pages (privacy, terms, refund, delete-account, etc.) — the
+/* Long-form legal pages (privacy, terms, refund, delete-account, etc.): the
    text itself is the real astrowani.com copy verbatim, copied exactly rather
    than rewritten, so this only has to make it readable, not re-author it. */
 .legal-content { max-width: 760px; margin: 0 auto; padding: 0 24px; }
@@ -371,7 +371,7 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
   border-top: 1px solid var(--border-soft);
 }
 
-/* scroll progress bar — z-index must beat #site-nav-floating (also 70, below), or the
+/* scroll progress bar: z-index must beat #site-nav-floating (also 70, below), or the
    floating nav paints over this 3px strip the moment it slides down and the line
    appears to "vanish" exactly when the second nav bar shows up. */
 #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--gold); z-index: 80; }
@@ -405,7 +405,7 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 #site-nav-floating .nav-inner > a:first-child { flex: 0 0 auto; }
 #site-nav-floating .logo-mark { width: 36px; height: 36px; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { #site-nav-floating { transition: none; } }
-/* Desktop bar between 961 and 1199px — see the MOBILE NAV block for why. These
+/* Desktop bar between 961 and 1199px: see the MOBILE NAV block for why. These
    must stay AFTER the base #site-nav / .nav-links rules above: same specificity,
    so whichever comes later in the file wins. */
 @media (min-width: 960.02px) and (max-width: 1199px) {
@@ -435,11 +435,11 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
 /* ---------- nav dropdown menus (JS-driven open/close, used by both nav skins) ----------
    Deliberately NOT pure CSS :hover. Even with the padding-bridge fix below (no literal gap
-   left unhoverable), real mouse movement still isn't perfectly vertical — a fast or slightly
+   left unhoverable), real mouse movement still isn't perfectly vertical: a fast or slightly
    diagonal move from the trigger to an item can clip the trigger's own edge for a frame and
    drop :hover right as the menu would otherwise be reached. injectNavDropdowns() below opens
    on mouseenter and closes on mouseleave only after a short grace timer, so a momentary dip
-   out of either element's box doesn't close the menu — only genuinely leaving the whole
+   out of either element's box doesn't close the menu: only genuinely leaving the whole
    trigger+panel area for that long does. */
 .nav-item-drop { position: relative; display: inline-flex; align-items: center; }
 .nav-item-drop > .nav-drop-trigger { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
@@ -572,15 +572,15 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 }
 .ch-phone-side.reveal-grow-right.is-visible { transform: rotate(10deg) scale(1); }
 
-/* Hero phone CAROUSEL — takes over from the one-time reveal-grow* entrance
+/* Hero phone CAROUSEL: takes over from the one-time reveal-grow* entrance
    above once it finishes (script.js), and cycles which phone sits in which
    slot every 5s. Each slot's left/top/width/height/border/transform here is
    IDENTICAL to that slot's reveal-grow*.is-visible end state, so the handover
-   has nothing to animate and causes no jump — only the later slot SWAPS do.
+   has nothing to animate and causes no jump: only the later slot SWAPS do.
    Growing into slot-center vs shrinking into slot-left/right, across phones
    that are genuinely different box sizes (320x640 vs 190x380, different
    border width/radius), is what makes a swap read as "zoom in / zoom out",
-   not just a slide — no separate zoom keyframe needed. */
+   not just a slide: no separate zoom keyframe needed. */
 .ch-phone-cycle {
   transition:
     left 1.3s cubic-bezier(.65,0,.35,1), top 1.3s cubic-bezier(.65,0,.35,1),
@@ -626,7 +626,7 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 .hero-in-5 { animation: heroRise .7s cubic-bezier(.16,.84,.44,1) .4s both; }
 .hero-in-mascot { animation: heroPop .9s cubic-bezier(.16,.84,.44,1) .25s both; }
 
-/* live/online status pulse — gold, not green (stays in palette) */
+/* live/online status pulse: gold, not green (stays in palette) */
 @keyframes pulseDot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent); } 70% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--gold) 0%, transparent); } 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent); } }
 .pulse-dot { animation: pulseDot 2.2s ease-out infinite; }
 
@@ -750,7 +750,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
   opacity: 1 !important; font-weight: 700 !important;
 }
 
-/* continuous right-to-left astrologer marquee — full-bleed, true screen edges */
+/* continuous right-to-left astrologer marquee: full-bleed, true screen edges */
 .astro-marquee-wrap {
   width: 100vw; margin-left: calc(50% - 50vw); margin-top: 8px; padding: 0 24px;
   overflow: hidden; box-sizing: border-box;
@@ -817,7 +817,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
 .svc-tile:hover .svc-arrow { transform: translateX(4px); background: var(--gold-deep); color: var(--maroon); }
 
 /* hover: a bright segment sweeps around the card's border, loading-spinner style, instead
-   of the old arrow button. Standard "gradient border" trick — a conic-gradient ring, clipped
+   of the old arrow button. Standard "gradient border" trick: a conic-gradient ring, clipped
    to just the border band with a mask, then spun with transform (not the gradient's own
    angle, which isn't smoothly animatable without @property). */
 .svc-tile::after {
@@ -860,7 +860,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
 .phone-mock { width: 220px; height: 440px; background: var(--maroon); border: 3px solid var(--gold-deep); border-radius: 36px; padding: 10px; }
 .phone-mock-inner { width: 100%; height: 100%; border-radius: 24px; background: var(--maroon); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1px solid color-mix(in srgb, var(--cream) 16%, transparent); }
 
-/* display:flex column — the hint sits BELOW the model in normal flow now,
+/* display:flex column: the hint sits BELOW the model in normal flow now,
    not absolutely positioned over it, which is what let it overlap the
    model's feet before. Stacking in flow makes overlap structurally
    impossible rather than something to keep nudging percentages to avoid. */
@@ -871,10 +871,10 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
    off-centre. Only drag-to-rotate is wanted. */
 @media (max-width: 760px) { .app-3d-stage { width: 100%; max-width: 100%; } .app-3d-model { height: 340px; } }
 
-/* "drag to rotate" hint below the 3D model — see the comment in index.html
+/* "drag to rotate" hint below the 3D model: see the comment in index.html
    for why it exists as a custom overlay rather than model-viewer's own
    prompt. Sits in NORMAL FLOW under .app-3d-stage's flex column now, not
-   absolutely positioned over the model — that was overlapping its feet, and
+   absolutely positioned over the model: that was overlapping its feet, and
    nudging a bottom percentage is fragile (the model's own footprint within
    the canvas is camera-orbit framing, not something this CSS controls). */
 .app-3d-hint {
@@ -884,7 +884,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
 }
 .app-3d-hint.is-shown { opacity: 1; }
 .app-3d-hint-arc { display: block; margin-bottom: -10px; overflow: visible; }
-/* Dark maroon, not gold — .app-panel's own background IS var(--gold), so a
+/* Dark maroon, not gold: .app-panel's own background IS var(--gold), so a
    gold hint was invisible against it (confirmed: the finger never showed up
    in a screenshot, only the cream "Drag to rotate" pill did). */
 .app-3d-hint-arc path {
@@ -901,7 +901,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
   padding: 3px 10px; border-radius: 999px; white-space: nowrap;
 }
 /* Travels the same arc the dashed guide draws: left and low, up through the
-   middle, right and low again — a swipe, not a side-to-side slide. */
+   middle, right and low again: a swipe, not a side-to-side slide. */
 @keyframes app3dHintSwipe {
   0%   { transform: translate(-34px, 6px) rotate(-14deg); opacity: 0; }
   12%  { opacity: 1; }
@@ -913,7 +913,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
   .app-3d-hint-finger { animation: none; }
 }
 
-/* FAQ — accordion. .faq-q is a <button> (padding replaces the old wrapper's), so
+/* FAQ: accordion. .faq-q is a <button> (padding replaces the old wrapper's), so
    it carries its own focus ring and is reachable by keyboard without extra markup. */
 .faq-item { background: var(--paper); border-radius: 18px; padding: 4px 26px; box-shadow: 0 8px 20px -16px var(--shadow-color); transition: transform .3s cubic-bezier(.16,.84,.44,1), box-shadow .3s cubic-bezier(.16,.84,.44,1), opacity .8s cubic-bezier(.16,.84,.44,1); }
 .faq-q {
@@ -926,7 +926,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
 .faq-arrow { flex: 0 0 auto; color: var(--maroon); transition: transform .3s cubic-bezier(.16,.84,.44,1); }
 .faq-q[aria-expanded="true"] .faq-arrow { transform: rotate(180deg); }
 /* max-height is set to the answer's real scrollHeight in px by script.js just
-   before data-open is added (see the FAQ accordion handler) — a plain CSS
+   before data-open is added (see the FAQ accordion handler): a plain CSS
    percentage/auto trick (grid-template-rows: 0fr -> 1fr, or max-height: 0 -> none)
    cannot transition to a text block's true height, so JS measures it once. */
 .faq-a-wrap { max-height: 0; overflow: hidden; transition: max-height .35s cubic-bezier(.16,.84,.44,1); }
@@ -937,7 +937,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
 footer.site-footer { background: var(--maroon); padding: 64px 24px 28px; color: var(--cream-muted); }
 .footer-top { max-width: 1280px; margin: 0 auto; display: flex; gap: 56px; flex-wrap: wrap; justify-content: space-between; padding-bottom: 40px; border-bottom: 1px solid color-mix(in srgb, var(--cream) 12%, transparent); }
 /* The brand block (logo, "Astrowani", the summary line) is always footer-top's
-   first child in every page's markup — targeted structurally so the same
+   first child in every page's markup: targeted structurally so the same
    40px shift as .footer-social below it applies without touching the HTML
    of all 19 pages that carry this footer. Keeps the logo/text column and the
    icon row underneath it aligned with each other, both shifted off the edge
@@ -952,11 +952,11 @@ footer.site-footer { background: var(--maroon); padding: 64px 24px 28px; color: 
 .footer-links { display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
 .footer-bottom { max-width: 1280px; margin: 0 auto; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--cream-muted); }
 /* "Made with care in India" is footer-bottom's last child, pinned to the row's
-   right edge the same way the Legal column was — shifted in by the same
+   right edge the same way the Legal column was: shifted in by the same
    amount so it lines up under Legal instead of sitting further right. */
 .footer-bottom > div:last-child { margin-right: 64px; }
 /* Social icons, bottom-left of the footer, one line. The .footer-social div
-   is an empty placeholder in every page's markup — injectFooterSocial() in
+   is an empty placeholder in every page's markup: injectFooterSocial() in
    script.js fills it on every page that has one, so the icon list and each
    brand's URL/colour live in exactly one place (same source the apps use,
    src/config/api.js SOCIAL_LINKS) rather than being copy-pasted per page. */
@@ -970,7 +970,7 @@ footer.site-footer { background: var(--maroon); padding: 64px 24px 28px; color: 
 }
 .footer-social a:hover { background: var(--social-color, var(--gold)); transform: translateY(-2px); }
 .footer-social svg { width: 15px; height: 15px; fill: currentColor; }
-/* Under the brand summary paragraph, not next to the social icons — moved
+/* Under the brand summary paragraph, not next to the social icons: moved
    there and sized up after the first placement (next to the icons, 36px)
    read as too small and in the wrong spot. */
 .footer-playstore { display: inline-flex; margin-top: 20px; transition: transform .2s ease, opacity .2s ease; }
@@ -985,7 +985,7 @@ footer.site-footer { background: var(--maroon); padding: 64px 24px 28px; color: 
 }
 
 /* ============================================================
-   Calculators / Panchang / Horoscope / Free Services — shared
+   Calculators / Panchang / Horoscope / Free Services: shared
    ============================================================ */
 .tool-index-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 56px; }
 .tool-index-chip {
@@ -1064,7 +1064,7 @@ footer.site-footer { background: var(--maroon); padding: 64px 24px 28px; color: 
 /* ============================================================
    Site-wide EN/HI toggle for dynamic content (blog). The nav's
    language button only flips document.documentElement[data-lang] and
-   re-walks the static .i18n-t dictionary (script.js astroApplyLang) — it
+   re-walks the static .i18n-t dictionary (script.js astroApplyLang): it
    has no idea blog.js rendered two language variants into the DOM. This
    single attribute selector is what makes aw/blog.js's markup react to
    that same toggle with no extra JS: both lang-en/lang-hi are plain
@@ -1074,7 +1074,7 @@ html:not([data-lang="hi"]) .lang-hi { display: none; }
 html[data-lang="hi"] .lang-en { display: none; }
 
 /* ============================================================
-   Blog — listing + article
+   Blog: listing + article
    ============================================================ */
 .blog-filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
 .blog-pill {
@@ -1119,7 +1119,7 @@ html[data-lang="hi"] .lang-en { display: none; }
 .blog-card-title { font-size: 18.5px; font-weight: 800; color: var(--maroon); line-height: 1.35; margin: 0 0 10px; }
 .blog-card .blog-excerpt {
   font-size: 13.5px; line-height: 1.65; color: var(--ink-soft); margin: 0 0 18px; flex: 1;
-  /* Backstop, not the fix — aw/blog.js already caps excerpt text at 160 chars.
+  /* Backstop, not the fix: aw/blog.js already caps excerpt text at 160 chars.
      This just keeps a card's height sane if that ever changes. */
   display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
 }
@@ -1147,7 +1147,7 @@ html[data-lang="hi"] .lang-en { display: none; }
 .blog-back-link:hover { color: var(--gold-deep); }
 .blog-article-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 /* HEIGHT, NOT max-height. An <img> with no intrinsic dimensions is zero pixels tall
-   until it loads, so the whole article used to jump down when the hero arrived —
+   until it loads, so the whole article used to jump down when the hero arrived:
    the remaining CLS 0.188 on an article page after the related-articles block was
    fixed. A fixed height reserves the box before the bytes arrive, and object-fit
    below already crops to it, so what renders afterwards is unchanged for the 16:9

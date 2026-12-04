@@ -1,7 +1,7 @@
 /**
  * Mobile behaviours the CSS cannot express.
  *
- * Most Astrowani customers are on a phone, so these are not polish — a
+ * Most Astrowani customers are on a phone, so these are not polish: a
  * consultation that is being billed per minute has to stay usable while the
  * keyboard is open and while the phone wants to sleep.
  */
@@ -77,7 +77,7 @@ export function keepAwake() {
       lock = await navigator.wakeLock.request('screen');
       lock.addEventListener('release', () => { lock = null; });
     } catch (_) {
-      // Denied or unavailable — not worth telling the user about.
+      // Denied or unavailable: not worth telling the user about.
     }
   };
 
@@ -97,7 +97,7 @@ export function keepAwake() {
 /**
  * Mobile browsers refuse to start audio that was not triggered by a gesture.
  * A call always begins with a tap, but the remote track arrives seconds later,
- * by which time the gesture has expired on some browsers — so a blocked
+ * by which time the gesture has expired on some browsers: so a blocked
  * `play()` is retried on the next touch rather than leaving a silent call.
  */
 export function ensureAudioPlays(audioEl) {
