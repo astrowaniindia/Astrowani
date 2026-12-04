@@ -1276,4 +1276,18 @@ html[data-lang="hi"] .lang-en { display: none; }
 .aw-app-bar-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #F4D8BC; font-size: 20px; cursor: pointer; }
 body.aw-has-app-bar { padding-bottom: 72px; }
 @media (min-width: 960px) { .aw-app-bar { display: none; } body.aw-has-app-bar { padding-bottom: 0; } }
+/* Desktop: the popup a size larger. Kept after the base rules above, which share its specificity. */
+@media (min-width: 960px) {
+  .aw-app-promo-card { max-width: 540px; padding: 34px 34px 24px; }
+  .aw-app-promo-x { top: 14px; right: 16px; width: 38px; height: 38px; }
+  .aw-app-promo-top { gap: 18px; padding-right: 40px; }
+  .aw-app-promo-mascot { width: 76px; }
+  .aw-app-promo-eyebrow { font-size: 13px; margin-bottom: 8px; }
+  .aw-app-promo-title { font-size: 31px; }
+  .aw-app-promo-body { font-size: 17px; margin: 20px 0 18px; }
+  .aw-app-promo-perks { gap: 10px; margin-bottom: 22px; }
+  .aw-app-promo-perks li { min-height: 48px; font-size: 14px; border-radius: 14px; }
+  .aw-app-promo-cta { font-size: 18px; padding: 18px 20px; }
+  .aw-app-promo-note { font-size: 13.5px; margin-top: 12px; }
+}
 @media (prefers-reduced-motion: reduce) { .aw-app-promo-cta { animation: none; } .aw-app-promo-card { transition: none; } }
