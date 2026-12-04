@@ -141,9 +141,10 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
   booking and wallet. `AW_FREE_MIN` must match `free_call_offer.durationMinutes` (7).
 - Owner's call the same day: the popup has no "Maybe later" (the × closes it), no gift
   emoji anywhere ("looks cheap"), and the homepage hero has ONE button.
-- Then "looks cluttered": the popup is now only the mascot, the headline ("Your first
-  7-minute call is FREE", kept unbroken at the hyphen), one line ("Ask a verified astrologer
-  anything, in Hindi or English.") and the button. No badge, no tick list.
+- Final popup layout (owner wanted it tidy, not bare): eyebrow "First call on us", headline
+  "Talk to an astrologer FREE for 7 minutes" (offer in gold, never broken), one line of copy,
+  three perk chips in one row (Verified experts, Hindi & English, ₹0 first call), the "Get my
+  free call" button, and "Free on Google Play" under it. Same layout in Hindi.
 - The homepage hero's only button is now "Get a FREE 7-min call in the app" ("Talk to an
   Astrologer" was removed). It must
   NOT carry the `magnetic` class: `aw/account.js` turns every `.btn-gold.magnetic` Play

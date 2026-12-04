@@ -1247,10 +1247,15 @@ html[data-lang="hi"] .lang-en { display: none; }
   .aw-app-promo.is-open .aw-app-promo-card { opacity: 1; }
 }
 .aw-app-promo-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(244, 216, 188, 0.12); color: #F4D8BC; font-size: 22px; line-height: 1; cursor: pointer; }
-.aw-app-promo-top { display: flex; align-items: center; gap: 14px; padding-right: 30px; }
-.aw-app-promo-mascot { width: 54px; height: auto; flex: none; }
-.aw-app-promo-title { margin: 0; font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 26px; line-height: 1.2; text-wrap: balance; color: #FFD700; font-weight: 400; }
-.aw-app-promo-body { margin: 16px 0 20px; font-size: 16px; line-height: 1.5; opacity: .9; }
+.aw-app-promo-top { display: flex; align-items: center; gap: 14px; padding-right: 34px; }
+.aw-app-promo-mascot { width: 58px; height: auto; flex: none; }
+.aw-app-promo-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFD700; }
+.aw-app-promo-title { margin: 0; font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 25px; line-height: 1.25; text-wrap: balance; color: #F4D8BC; font-weight: 400; }
+.aw-app-promo-hl { color: #FFD700; white-space: nowrap; }
+.aw-app-promo-body { margin: 16px 0 14px; font-size: 15px; line-height: 1.5; opacity: .9; text-wrap: pretty; }
+.aw-app-promo-perks { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.aw-app-promo-perks li { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 6px 6px; border-radius: 12px; background: rgba(244, 216, 188, 0.08); border: 1px solid rgba(255, 215, 0, 0.22); font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+.aw-app-promo-note { margin: 10px 0 0; text-align: center; font-size: 12.5px; opacity: .7; }
 .aw-app-promo-cta {
   display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box;
   background: #FFD700; color: #592A19; text-decoration: none; font-weight: 800; font-size: 16px;
