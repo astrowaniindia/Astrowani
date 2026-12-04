@@ -1249,11 +1249,8 @@ html[data-lang="hi"] .lang-en { display: none; }
 .aw-app-promo-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(244, 216, 188, 0.12); color: #F4D8BC; font-size: 22px; line-height: 1; cursor: pointer; }
 .aw-app-promo-top { display: flex; align-items: center; gap: 14px; padding-right: 30px; }
 .aw-app-promo-mascot { width: 54px; height: auto; flex: none; }
-.aw-app-promo-badge { display: inline-block; background: #FFD700; color: #592A19; font-weight: 800; font-size: 12px; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
-.aw-app-promo-title { margin: 0; font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 24px; line-height: 1.2; color: #FFD700; font-weight: 400; }
-.aw-app-promo-body { margin: 14px 0 10px; font-size: 15px; line-height: 1.5; }
-.aw-app-promo-points { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; opacity: .92; }
-.aw-app-promo-points li::before { content: '✓ '; color: #FFD700; font-weight: 800; }
+.aw-app-promo-title { margin: 0; font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 26px; line-height: 1.2; text-wrap: balance; color: #FFD700; font-weight: 400; }
+.aw-app-promo-body { margin: 16px 0 20px; font-size: 16px; line-height: 1.5; opacity: .9; }
 .aw-app-promo-cta {
   display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box;
   background: #FFD700; color: #592A19; text-decoration: none; font-weight: 800; font-size: 16px;

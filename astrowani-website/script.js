@@ -1335,19 +1335,15 @@ function awPromoHi() {
 }
 function awPromoText() {
   return awPromoHi() ? {
-    badge: 'फ्री',
-    title: `आपकी पहली ${AW_FREE_MIN} मिनट की कॉल बिल्कुल फ्री`,
-    body: `Astrowani ऐप डाउनलोड करें और किसी सत्यापित ज्योतिषी से ${AW_FREE_MIN} मिनट फ्री में बात करें। कुछ भी पूछें: प्यार, करियर, शादी, पैसा, परिवार।`,
-    points: ['सत्यापित ज्योतिषी', 'हिंदी या अंग्रेज़ी में बात', 'पहली कॉल का कोई चार्ज नहीं'],
+    title: ['आपकी पहली ', `${AW_FREE_MIN} मिनट`, ' की कॉल बिल्कुल फ्री'],
+    body: 'किसी सत्यापित ज्योतिषी से कुछ भी पूछें, हिंदी या अंग्रेज़ी में।',
     cta: 'ऐप डाउनलोड करें, फ्री कॉल पाएं',
     bar: `${AW_FREE_MIN} मिनट की फ्री कॉल`,
     barCta: 'ऐप पाएं',
     close: 'बंद करें',
   } : {
-    badge: 'FREE',
-    title: `Your first ${AW_FREE_MIN}-minute call is FREE`,
-    body: `Download the Astrowani app and talk to a verified astrologer free for ${AW_FREE_MIN} minutes. Ask anything: love, career, marriage, money, family.`,
-    points: ['Verified astrologers', 'Talk in Hindi or English', 'No charge for your first call'],
+    title: ['Your first ', `${AW_FREE_MIN}-minute`, ' call is FREE'],
+    body: 'Ask a verified astrologer anything, in Hindi or English.',
     cta: 'Download app & get free call',
     bar: `${AW_FREE_MIN}-min FREE call`,
     barCta: 'Get the app',
@@ -1408,19 +1404,20 @@ function awShowPromo() {
       <div class="aw-app-promo-top">
         <img src="/assets/mascot.png" alt="" width="72" height="140" class="aw-app-promo-mascot" loading="lazy">
         <div>
-          <span class="aw-app-promo-badge">${t.badge}</span>
           <h2 id="aw-app-promo-title" class="aw-app-promo-title"></h2>
         </div>
       </div>
       <p class="aw-app-promo-body"></p>
-      <ul class="aw-app-promo-points"></ul>
       <div class="aw-app-promo-actions"></div>
     </div>`;
   // Text set via textContent, never innerHTML, so nothing here is ever parsed as markup.
-  wrap.querySelector('.aw-app-promo-title').textContent = t.title;
+  // The title is [before, kept-together, after] so "7-minute" never breaks at its hyphen.
+  const titleEl = wrap.querySelector('.aw-app-promo-title');
+  const keep = document.createElement('span');
+  keep.style.whiteSpace = 'nowrap';
+  keep.textContent = t.title[1];
+  titleEl.append(t.title[0], keep, t.title[2]);
   wrap.querySelector('.aw-app-promo-body').textContent = t.body;
-  const ul = wrap.querySelector('.aw-app-promo-points');
-  t.points.forEach((p) => { const li = document.createElement('li'); li.textContent = p; ul.appendChild(li); });
   const cta = awPromoStoreLink('promo_popup', 'aw-app-promo-cta',
     '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3 13.8 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1zm11.3 10.8 2.6 2.5-11.2 6.4 8.6-8.9zm3.7-3.6 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-2.8 2.9-2.9zM6.3 2l11.2 6.4-2.6 2.5L6.3 2z"/></svg><span></span>');
   cta.querySelector('span').textContent = t.cta;
