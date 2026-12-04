@@ -1292,7 +1292,7 @@ function astroFinishHindiPage() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', astroFinishHindiPage);
 else astroFinishHindiPage();
 
-// ---------- "Your first 7-minute call is FREE" — get-the-app popup ----------
+// ---------- "Your first 7-minute call is FREE": get-the-app popup ----------
 // Added 2026-12-04. The website's job is app installs, so every visitor on an
 // Android phone or a computer is offered the app once, with the free call as the
 // reason. Rules that matter:
@@ -1337,7 +1337,7 @@ function awPromoText() {
   return awPromoHi() ? {
     badge: 'फ्री',
     title: `आपकी पहली ${AW_FREE_MIN} मिनट की कॉल बिल्कुल फ्री`,
-    body: `Astrowani ऐप डाउनलोड करें और किसी सत्यापित ज्योतिषी से ${AW_FREE_MIN} मिनट फ्री में बात करें। कुछ भी पूछें — प्यार, करियर, शादी, पैसा, परिवार।`,
+    body: `Astrowani ऐप डाउनलोड करें और किसी सत्यापित ज्योतिषी से ${AW_FREE_MIN} मिनट फ्री में बात करें। कुछ भी पूछें: प्यार, करियर, शादी, पैसा, परिवार।`,
     points: ['सत्यापित ज्योतिषी', 'हिंदी या अंग्रेज़ी में बात', 'पहली कॉल का कोई चार्ज नहीं'],
     cta: 'ऐप डाउनलोड करें, फ्री कॉल पाएं',
     later: 'बाद में',
@@ -1347,7 +1347,7 @@ function awPromoText() {
   } : {
     badge: 'FREE',
     title: `Your first ${AW_FREE_MIN}-minute call is FREE`,
-    body: `Download the Astrowani app and talk to a verified astrologer free for ${AW_FREE_MIN} minutes. Ask anything — love, career, marriage, money, family.`,
+    body: `Download the Astrowani app and talk to a verified astrologer free for ${AW_FREE_MIN} minutes. Ask anything: love, career, marriage, money, family.`,
     points: ['Verified astrologers', 'Talk in Hindi or English', 'No charge for your first call'],
     cta: 'Download app & get free call',
     later: 'Maybe later',

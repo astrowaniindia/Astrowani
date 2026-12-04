@@ -130,7 +130,7 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
   - The Lighthouse workflow gained an **A/B mode** (`ab_baseline`) that compares the
     homepage against any earlier commit on the same machine.
 
-### 2026-12-04 — app-install push, and the /hi/blog/... chain URLs
+### 2026-12-04: app-install push, and the /hi/blog/... chain URLs
 
 - **"Your first 7-minute call is FREE" popup** (`script.js`, `awInitAppPromo`; CSS at the
   end of `style.css`). Android phones and computers, EN + HI, after a scroll or 6 s.

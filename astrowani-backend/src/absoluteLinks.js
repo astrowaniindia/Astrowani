@@ -9,7 +9,7 @@
  * root, and a <base href> points them back. Browsers and Googlebot honour <base>.
  * Many crawlers and scrapers do NOT: they resolve "safety-guidelines/" against
  * the page's own folder, land on /hi/blog/safety-guidelines/ (a 404 that carries
- * the same relative footer), and keep going — which is how analytics showed
+ * the same relative footer), and keep going, which is how analytics showed
  * landing pages like /hi/blog/safety-guidelines/term_conditions/astrologer-registration.html.
  * Writing the links out in full ends the chain for every client, whatever it
  * does with <base>. The <base> tag stays for the page's own CSS, scripts and the
