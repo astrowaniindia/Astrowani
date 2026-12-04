@@ -1275,7 +1275,11 @@ html[data-lang="hi"] .lang-en { display: none; }
 .aw-app-bar-cta { flex: none; background: #FFD700; color: #592A19; text-decoration: none; font-weight: 800; padding: 9px 16px; border-radius: 999px; }
 .aw-app-bar-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #F4D8BC; font-size: 20px; cursor: pointer; }
 body.aw-has-app-bar { padding-bottom: 72px; }
-@media (min-width: 960px) { .aw-app-bar { display: none; } body.aw-has-app-bar { padding-bottom: 0; } }
+@media (min-width: 960px) {
+  .aw-app-bar { left: 50%; right: auto; transform: translateX(-50%); bottom: 20px; width: max-content; max-width: 640px; gap: 14px; padding: 9px 10px 9px 22px; font-size: 16px; }
+  .aw-app-bar-cta { padding: 11px 22px; }
+  body.aw-has-app-bar { padding-bottom: 84px; }
+}
 /* Desktop: the popup a size larger. Kept after the base rules above, which share its specificity. */
 @media (min-width: 960px) {
   .aw-app-promo-card { max-width: 540px; padding: 34px 34px 24px; }

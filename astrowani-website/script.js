@@ -1342,6 +1342,7 @@ function awPromoText() {
     cta: 'ऐप डाउनलोड करें, फ्री कॉल पाएं',
     note: 'Google Play पर मुफ़्त',
     bar: `${AW_FREE_MIN} मिनट की फ्री कॉल`,
+    barWide: `ज्योतिषी से ${AW_FREE_MIN} मिनट फ्री में बात करें`,
     barCta: 'ऐप पाएं',
     close: 'बंद करें',
   } : {
@@ -1352,6 +1353,7 @@ function awPromoText() {
     cta: 'Download app & get free call',
     note: 'Free on Google Play',
     bar: `${AW_FREE_MIN}-min FREE call`,
+    barWide: `Talk to an astrologer FREE for ${AW_FREE_MIN} minutes`,
     barCta: 'Get the app',
     close: 'Close',
   };
@@ -1378,7 +1380,7 @@ function awShowPromoBar() {
   bar.className = 'aw-app-bar';
   const label = document.createElement('span');
   label.className = 'aw-app-bar-label';
-  label.textContent = t.bar;
+  label.textContent = window.innerWidth >= 960 ? t.barWide : t.bar;
   bar.appendChild(label);
   bar.appendChild(awPromoStoreLink('promo_bar', 'aw-app-bar-cta', t.barCta));
   const x = document.createElement('button');
@@ -1444,7 +1446,7 @@ function awShowPromo() {
     document.removeEventListener('keydown', onKey);
     if (how !== 'cta') {
       awPromoTrack('app_promo_dismissed', { how });
-      if (window.innerWidth < 960) awShowPromoBar();
+      awShowPromoBar();
     }
   };
   const onKey = (e) => { if (e.key === 'Escape') close('escape'); };
@@ -1467,8 +1469,8 @@ function awInitAppPromo() {
       snoozed = at && Date.now() - at < AW_PROMO_SNOOZE_DAYS * 864e5;
     } catch (_) {}
     if (snoozed) {
-      // Already closed it recently: the slim bar only, and only on phones.
-      if (window.innerWidth < 960) setTimeout(awShowPromoBar, 2500);
+      // Already closed it recently: the slim bar only.
+      setTimeout(awShowPromoBar, 2500);
       return;
     }
     let fired = false;
