@@ -29,6 +29,7 @@ const { sendVoipPush, isVoipReady } = require('./src/voipPush');
 const { computeAstrologerMetrics } = require('./src/astrologerMetrics');
 const { logError, installStreamErrorGuards } = require('./src/errorLogger');
 const { checkAstrologerBusy, buildBusyMap, checkCustomerBusy } = require('./src/busyStatus');
+const livePause = require('./src/livePause');
 const { notifyWaitlistIfFree } = require('./src/waitlist');
 const { initSentry } = require('./src/sentry');
 const razorpay = require('./src/razorpay');
@@ -273,11 +274,13 @@ function formatAstrologer(astro, index, categoryMap = {}, busyMap = {}, deviceSe
     // else. Independent of the toggles above (a fully-enabled astrologer can still be busy).
     isBusy: busyMap[astro.id]?.isBusy === true,
     busySince: busyMap[astro.id]?.busySince || null,
-    // 'live' = currently broadcasting (see Live Streaming), 'session' = an ordinary
-    // active/pending chat or call — apps show a distinct "Live now" state for the former.
+    // 'session' = an active/pending chat or call, 'hold' = reserved after a free call,
+    // 'live' = broadcasting, only while app_settings.live_consultations_enabled is off.
     busyReason: busyMap[astro.id]?.reason || null,
-    // Lets the "Live now" pill navigate straight into LiveViewerScreen instead of just
-    // announcing the state — only present when busyReason is 'live'.
+    // Broadcasting right now. With live consultations on, a live astrologer is not busy:
+    // they can be chatted with or called, and accepting pauses the stream (busyStatus.js).
+    // liveSessionId opens LiveViewerScreen.
+    isLive: busyMap[astro.id]?.isLive === true,
     liveSessionId: busyMap[astro.id]?.liveSessionId || null,
     // Category/specialty — resolved names for display + ids for filtering
     specialties: catNames.length ? catNames.map((n) => ({ name: n })) : [{ name: 'Vedic Astrology' }],
@@ -907,6 +910,10 @@ io.on('connection', (socket) => {
     }
     socket.emit('live_join_ack', { viewerId });
     io.to(data.astrologerId).emit('live_viewer_joined', { ...data, viewerId });
+    // Joining while the astrologer is away on a consultation: show the overlay at once
+    // rather than an endless "connecting" until the stream resumes.
+    const paused = await livePause.isPaused(supabaseService, data.sessionId);
+    if (paused) socket.emit('live_paused', { sessionId: data.sessionId, kind: paused.kind });
   });
   // Broadcaster → specific viewer (offer); viewer → broadcaster (answer); both ways (ICE).
   // Host of THIS stream? `liveHostOf` is set at live_join only when the verified token
@@ -968,6 +975,15 @@ io.on('connection', (socket) => {
   socket.on('end_live', async (data) => {
     if (!data?.sessionId || !(await isLiveHost(data.sessionId))) return;
     io.to('live_' + data.sessionId).emit('live_ended', data);
+  });
+  // The host is back on camera after a consultation. terminateSession normally resumes
+  // the stream, but skips it while anything else keeps them busy (a fresh request), and
+  // nothing would resume it after that. The host's own screen is the truth here.
+  socket.on('live_resume', async (data) => {
+    if (!data?.sessionId || !(await isLiveHost(data.sessionId))) return;
+    const { data: row } = await supabaseService
+      .from('live_sessions').select('astrologer_id').eq('id', data.sessionId).maybeSingle();
+    if (row?.astrologer_id) await livePause.resumeIfPaused(supabaseService, io, row.astrologer_id);
   });
 
   // WebRTC signaling relay — both peers join the session room; relay to the other peer
@@ -5994,6 +6010,12 @@ app.post('/api/session/accept', async (req, res) => {
       freeCallRoutes.linkInstantBookingToSession(realCallerId, sessionId);
     }
 
+    // Accepting while live pauses the broadcast; terminateSession resumes it. Not awaited:
+    // the consultation must start even if this bookkeeping fails (it never throws).
+    if (sessionId) {
+      livePause.pauseForConsultation(supabaseService, io, astroId, resolvedCallType);
+    }
+
     // TELL THE CUSTOMER HERE, from the server — do not rely on the astrologer's app to do it.
     //
     // Until 2026-09-30 the ONLY socket notification of an acceptance was the vendor app's own
@@ -8343,6 +8365,7 @@ app.get('/api/live/active', async (req, res) => {
         title: s.title || 'Live now',
         viewerCount: s.viewer_count || 0,
         isLive: true,
+        isPaused: s.is_paused === true,
       }));
     return res.status(200).json({ data });
   } catch (err) {

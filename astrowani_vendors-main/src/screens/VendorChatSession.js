@@ -31,6 +31,7 @@ import { captureEvent } from '../utils/Analytics';
 import { showStatusPopup } from '../components/StatusPopup';
 import { LanguageContext } from '../context/LanguageContext';
 import { joinSessionWithRetry } from '../utils/sessionRoom';
+import { pauseLive, returnToLive } from '../utils/liveControl';
 import ReportCustomerSheet from '../components/ReportCustomerSheet';
 import SessionConnectionNotice, { useSessionConnection, billableSeconds } from '../components/SessionConnectionNotice';
 import SessionIntroBanner from '../components/SessionIntroBanner';
@@ -425,12 +426,18 @@ const VendorChatSession = ({ route, navigation }) => {
        showStatusPopup({ variant: 'info', title: t('call.sessionEnded'), message: reason });
     }
 
+    // Back to a live they paused for this chat, if there is one (utils/liveControl.js).
+    if (returnToLive(navigation)) return;
     if (navigation.canGoBack()) {
       navigation.goBack();
     } else {
       navigation.replace('DrawerNavigator');
     }
   };
+
+  // A chat uses no camera, but the owner wants the live visibly paused while the
+  // astrologer is away chatting, so viewers are not watching someone type.
+  useEffect(() => { pauseLive('chat'); }, []);
 
   // ─── Message list helpers ─────────────────────────────────────────────────
   // Adds messages without duplicates, in time order. The send response, the live

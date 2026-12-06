@@ -5676,3 +5676,36 @@ Owner wants R2 to stay free. Measured: up to ~5,200 call minutes/week, 32 kbps, 
 ~0.36 GB/day, so 14 days is ~5 GB; OTA bundles already use 1.45 GB of the account-wide 10 GB.
 The default lives on `call_recordings.expires_at`; the privacy policy states 14 days. If call
 minutes grow by about half, shorten it or accept R2 charges, and keep pruning OTA bundles.
+
+---
+
+## Subsystem added 2026-12-07: a live astrologer can take chat / call / video (EX)
+
+Owner's decision: a customer can chat or call an astrologer who is live. Accepting PAUSES
+the live (viewers stay in the room behind a "back soon" overlay) and ending the consultation
+RESUMES it. Until now `busyStatus.js` made a live astrologer busy, so cards showed only
+"watch live".
+
+- **Behind `app_settings.live_consultations_enabled` (`{"enabled": true}`), OFF by default and
+  when unreadable.** Off = the old behaviour exactly. Turn it on only after the astrologer app
+  OTA carrying `utils/liveControl.js` is widely installed: an older build pops its dashboard
+  back to Home when a request arrives (`HomeScreen` `popToTop`), which unmounts GoLiveScreen
+  and kills the stream.
+- **Free intro calls never interrupt a live** (`isFreeCall` / `buildBusyMap(db, {liveIsBusy:true})`
+  in freeCallRoutes), same as `busyWithSomeoneElse`.
+- With the flag on, the list API sends `isLive` + `liveSessionId` with `isBusy:false`; installed
+  customer apps only show "watch live" for `busyReason === 'live'`, so they show normal buttons.
+- Server: `src/livePause.js`. `/api/session/accept` pauses (`live_sessions.is_paused`, socket
+  `live_paused` to `live_<id>`). The prompt resume comes from the HOST's screen (socket
+  `live_resume`) once its camera is back; `terminateSession` only schedules a 30s backstop,
+  because resuming at once lifted the overlay onto a black picture. A viewer joining while
+  paused gets `live_paused` from `live_join`. Works without `sql/live_pause.sql` (events still
+  go out), but apply it so late joiners and the backstop know the state.
+- Astrologer app: GoLiveScreen stays mounted under the consultation screen. Consultation screens
+  `await pauseLive()` before getUserMedia (the live releases camera/mic, senders `replaceTrack(null)`),
+  and on hang-up `returnToLive(navigation)` instead of resetting to the dashboard; GoLive resumes
+  on focus (re-acquire camera, `replaceTrack` into every viewer's existing connection, no
+  renegotiation). HomeScreen publishes its front request to the live screen, which shows the
+  IncomingRequestCard itself.
+- Verified: `node scripts/testLivePause.js` 24/24 offline (fails 3 when the flag is ignored).
+  **Not exercised on a device**, and the camera hand-over between live and call is the risky part.

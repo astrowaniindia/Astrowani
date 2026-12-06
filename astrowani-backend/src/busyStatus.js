@@ -32,12 +32,46 @@ function isFresh(createdAt) {
   return Date.now() - t < PENDING_REQUEST_TTL_MS;
 }
 
-// Single-astrologer check — used right before creating a new call/chat request.
+// LIVE STREAMING. From 2026-08-08 a live astrologer was busy (blocked from all chat/call/
+// video), because accepting one mid-broadcast left the stream running with nobody behind
+// it. Owner's decision 2026-12-07: a live astrologer takes consultations, and accepting
+// PAUSES the stream instead (src/livePause.js), ending the consultation resumes it.
 //
-// LIVE STREAMING (2026-08-08): an astrologer broadcasting live used to remain fully
-// reachable for chat/call/video — they could accept an incoming call mid-broadcast without
-// the live session ever ending, which is exactly the "busy" scenario this module exists to
-// prevent for ordinary sessions. Checked first since it's the most user-visible state.
+// That is behind app_settings.live_consultations_enabled ({"enabled": true}), OFF by
+// default and when unreadable, because astrologer app builds without the pause code
+// handle it badly: their dashboard pops back to Home when a request arrives, which
+// unmounts the live screen and kills the stream. Turn it on only once the astrologer app
+// update carrying utils/liveControl.js is installed widely.
+//
+// Free introductory calls never interrupt a live (opts.liveIsBusy / isFreeCall), the same
+// as freeCallRoutes.busyWithSomeoneElse.
+const LIVE_FLAG_KEY = 'live_consultations_enabled';
+const LIVE_FLAG_TTL_MS = 60 * 1000;
+let liveFlagCache = { value: false, at: 0 };
+
+async function liveTakesConsultations(supabase) {
+  if (Date.now() - liveFlagCache.at < LIVE_FLAG_TTL_MS) return liveFlagCache.value;
+  let value = false;
+  try {
+    const { data } = await supabase.from('app_settings').select('value').eq('key', LIVE_FLAG_KEY).maybeSingle();
+    if (data && data.value != null) {
+      const v = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
+      value = v === true || (v && v.enabled === true);
+    }
+  } catch (_) {
+    value = false;
+  }
+  liveFlagCache = { value, at: Date.now() };
+  return value;
+}
+
+async function liveCountsAsBusy(supabase, opts) {
+  if (opts.liveIsBusy === true || opts.isFreeCall === true) return true;
+  if (opts.liveIsBusy === false) return false;
+  return !(await liveTakesConsultations(supabase));
+}
+
+// Single-astrologer check — used right before creating a new call/chat request.
 //
 // HOLDS (2026-09-27): after a free introductory call ends, the astrologer is reserved for
 // a moment so that customer can buy more minutes with the same person — see
@@ -56,14 +90,15 @@ function isFresh(createdAt) {
 async function checkAstrologerBusy(supabase, astrologerId, opts = {}) {
   const { customerId = null, isFreeCall = false } = opts;
   try {
-    const [{ data: liveSession }, { data: activeSession }, { data: pendingCall }, { data: pendingChat }, hold] = await Promise.all([
+    const [{ data: liveSession }, { data: activeSession }, { data: pendingCall }, { data: pendingChat }, hold, liveIsBusy] = await Promise.all([
       supabase.from('live_sessions').select('id, started_at').eq('astrologer_id', astrologerId).eq('is_active', true).limit(1),
       supabase.from('chat_sessions').select('started_at').eq('vendor_id', astrologerId).eq('is_active', true).limit(1),
       supabase.from('call_requests').select('created_at').eq('astrologer_id', astrologerId).eq('status', 'pending').limit(1),
       supabase.from('chat_requests').select('created_at').eq('receiver_id', astrologerId).eq('status', 'pending').limit(1),
       holds.getHold(supabase, astrologerId),
+      liveCountsAsBusy(supabase, opts),
     ]);
-    if (liveSession && liveSession.length) {
+    if (liveIsBusy && liveSession && liveSession.length) {
       return { busy: true, busySince: liveSession[0].started_at, reason: 'live', liveSessionId: liveSession[0].id };
     }
     if (activeSession && activeSession.length) return { busy: true, busySince: activeSession[0].started_at, reason: 'session' };
@@ -92,32 +127,47 @@ async function checkAstrologerBusy(supabase, astrologerId, opts = {}) {
 
 // Batched version for list endpoints (GET /api/astrologers etc) — 4 queries total
 // instead of 4 per astrologer.
-async function buildBusyMap(supabase) {
+async function buildBusyMap(supabase, opts = {}) {
   const busyMap = {};
   try {
-    const [{ data: liveSessions }, { data: activeSessions }, { data: pendingCalls }, { data: pendingChats }, holdMap] = await Promise.all([
+    const [{ data: liveSessions }, { data: activeSessions }, { data: pendingCalls }, { data: pendingChats }, holdMap, liveIsBusy] = await Promise.all([
       supabase.from('live_sessions').select('id, astrologer_id, started_at').eq('is_active', true),
       supabase.from('chat_sessions').select('vendor_id, started_at').eq('is_active', true),
       supabase.from('call_requests').select('astrologer_id, created_at').eq('status', 'pending'),
       supabase.from('chat_requests').select('receiver_id, created_at').eq('status', 'pending'),
       holds.buildHoldMap(supabase),
+      liveCountsAsBusy(supabase, opts),
     ]);
+    // With the flag on, live is carried as INFORMATION, not as busy: `isLive` +
+    // `liveSessionId` let a card offer "watch live" beside its chat/call buttons. Installed
+    // customer apps only switch a card to "watch live" when busyReason === 'live', which is
+    // then never sent, so they show ordinary buttons and the astrologer is reachable.
+    const isBusyAlready = (id) => busyMap[id]?.isBusy === true;
+    const markBusy = (id, entry) => {
+      const live = busyMap[id];
+      busyMap[id] = live && live.isLive
+        ? { ...entry, isLive: true, liveSessionId: live.liveSessionId }
+        : entry;
+    };
     (liveSessions || []).forEach((s) => {
-      if (s.astrologer_id) busyMap[s.astrologer_id] = { isBusy: true, busySince: s.started_at, reason: 'live', liveSessionId: s.id };
+      if (!s.astrologer_id) return;
+      busyMap[s.astrologer_id] = liveIsBusy
+        ? { isBusy: true, busySince: s.started_at, reason: 'live', isLive: true, liveSessionId: s.id }
+        : { isBusy: false, busySince: null, reason: null, isLive: true, liveSessionId: s.id };
     });
     (activeSessions || []).forEach((s) => {
-      if (s.vendor_id && !busyMap[s.vendor_id]) busyMap[s.vendor_id] = { isBusy: true, busySince: s.started_at, reason: 'session' };
+      if (s.vendor_id && !isBusyAlready(s.vendor_id)) markBusy(s.vendor_id, { isBusy: true, busySince: s.started_at, reason: 'session' });
     });
     // Same staleness rule as checkAstrologerBusy — an abandoned request must not
     // show an astrologer as busy in every list on the platform, indefinitely.
     (pendingCalls || []).forEach((r) => {
-      if (r.astrologer_id && !busyMap[r.astrologer_id] && isFresh(r.created_at)) {
-        busyMap[r.astrologer_id] = { isBusy: true, busySince: r.created_at, reason: 'session' };
+      if (r.astrologer_id && !isBusyAlready(r.astrologer_id) && isFresh(r.created_at)) {
+        markBusy(r.astrologer_id, { isBusy: true, busySince: r.created_at, reason: 'session' });
       }
     });
     (pendingChats || []).forEach((r) => {
-      if (r.receiver_id && !busyMap[r.receiver_id] && isFresh(r.created_at)) {
-        busyMap[r.receiver_id] = { isBusy: true, busySince: r.created_at, reason: 'session' };
+      if (r.receiver_id && !isBusyAlready(r.receiver_id) && isFresh(r.created_at)) {
+        markBusy(r.receiver_id, { isBusy: true, busySince: r.created_at, reason: 'session' });
       }
     });
     // A reserved astrologer is unavailable to everyone browsing a list, whatever the
@@ -125,14 +175,14 @@ async function buildBusyMap(supabase) {
     // by finding them here. `holdCustomerId` is carried so a caller that cares (the
     // instant free-call list) can still tell whose reservation it is.
     Object.values(holdMap || {}).forEach((h) => {
-      if (h.astrologer_id && !busyMap[h.astrologer_id]) {
-        busyMap[h.astrologer_id] = {
+      if (h.astrologer_id && !isBusyAlready(h.astrologer_id)) {
+        markBusy(h.astrologer_id, {
           isBusy: true,
           busySince: h.created_at,
           reason: 'hold',
           holdPhase: h.phase,
           holdCustomerId: h.customer_id,
-        };
+        });
       }
     });
   } catch (e) {
@@ -170,4 +220,4 @@ async function checkCustomerBusy(supabase, customerId) {
   }
 }
 
-module.exports = { checkAstrologerBusy, buildBusyMap, checkCustomerBusy };
+module.exports = { checkAstrologerBusy, buildBusyMap, checkCustomerBusy, liveTakesConsultations };

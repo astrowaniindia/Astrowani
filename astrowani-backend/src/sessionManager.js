@@ -9,6 +9,7 @@ const { logError } = require('./errorLogger');
 const wallet = require('./wallet');
 const vendorDevices = require('./vendorDevices');
 const holds = require('./astrologerHolds');
+const livePause = require('./livePause');
 const localTest = require('./freeCallLocalTest');
 const { freeCallPayout, normaliseMilestones } = require('./freeCallPayout');
 const freeCallAttempts = require('./freeCallAttempts');
@@ -1097,6 +1098,9 @@ class SessionManager {
 
     // If this was the astrologer's only busy-source, let anyone waiting for them know.
     if (sessionRow.vendor_id) {
+      // A live they paused for this consultation: normally the host's screen resumes it
+      // as soon as its camera is back; this is the backstop (see livePause.js).
+      livePause.scheduleResumeFallback(supabase, this.io, sessionRow.vendor_id);
       const stillBusy = await checkAstrologerBusy(supabase, sessionRow.vendor_id);
       if (!stillBusy.busy) {
         await notifyWaitlistIfFree(supabase, sendPush, sessionRow.vendor_id);

@@ -53,6 +53,8 @@ const LiveViewerScreen = ({route, navigation}: any) => {
   const [comment, setComment] = useState('');
   const [giftVisible, setGiftVisible] = useState(false);
   const [connecting, setConnecting] = useState(true);
+  // The astrologer stepped away to a chat/call; the stream resumes in this same room.
+  const [paused, setPaused] = useState(false);
   // Report / block (App Store 1.2, Play UGC policy). reportTarget opens the sheet.
   const [reportTarget, setReportTarget] = useState<any>(null);
   const [blocked, setBlocked] = useState<Set<string>>(new Set());
@@ -150,6 +152,12 @@ const LiveViewerScreen = ({route, navigation}: any) => {
         if (d?.senderId) setFeed(prev => prev.filter(i => i.senderId !== d.senderId));
       });
       socket.on('live_gift', (d: any) => pushFeed({type: 'gift', name: d.name, giftName: d.giftName, amount: d.amount}));
+      socket.on('live_paused', (d: any) => {
+        if (!d?.sessionId || d.sessionId === sessionId) setPaused(true);
+      });
+      socket.on('live_resumed', (d: any) => {
+        if (!d?.sessionId || d.sessionId === sessionId) setPaused(false);
+      });
       socket.on('live_ended', () => {
         if (leftRef.current) return;
         Alert.alert(t('live.ended'), t('live.endedMsg', {name: astrologer?.name || t('live.theAstrologer')}));
@@ -206,6 +214,17 @@ const LiveViewerScreen = ({route, navigation}: any) => {
         </View>
       )}
       <View style={styles.scrim} pointerEvents="none" />
+      {paused && (
+        <View style={[StyleSheet.absoluteFillObject, styles.placeholder]} pointerEvents="none">
+          {astrologer?.profileImage ? (
+            <Image source={{uri: astrologer.profileImage}} style={styles.placeholderAvatar} />
+          ) : null}
+          <Text style={styles.pausedTitle}>{t('live.pausedTitle')}</Text>
+          <Text style={styles.pausedBody}>
+            {t('live.pausedBody', {name: astrologer?.name || t('live.theAstrologer')})}
+          </Text>
+        </View>
+      )}
 
       {/* Top bar */}
       <View style={styles.topBar}>
@@ -310,6 +329,8 @@ const styles = StyleSheet.create({
   placeholder: {backgroundColor: COLORS.AstroMaroon, justifyContent: 'center', alignItems: 'center'},
   placeholderAvatar: {width: 90, height: 90, borderRadius: 45, marginBottom: 16, borderWidth: 2, borderColor: COLORS.AstroGold},
   placeholderText: {color: '#fff', fontSize: 16},
+  pausedTitle: {color: '#fff', fontSize: 18, fontWeight: 'bold'},
+  pausedBody: {color: '#eee', fontSize: 14, textAlign: 'center', marginTop: 8, paddingHorizontal: 32},
   topBar: {position: 'absolute', top: 40, left: 12, right: 12, flexDirection: 'row', alignItems: 'center'},
   avatar: {width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, borderColor: COLORS.AstroGold},
   name: {color: '#fff', fontWeight: 'bold', fontSize: 15},

@@ -1442,7 +1442,7 @@ module.exports = function registerFreeCallRoutes(app) {
       // `hidden_from_customers` is honoured here exactly as it is for the pool.
       const usable = row && row.hidden_from_customers !== true && row.is_online !== false;
       if (usable) {
-        const busyMap = await buildBusyMap(db);
+        const busyMap = await buildBusyMap(db, { liveIsBusy: true });
         const holdMap = await holds.buildHoldMap(db);
         let busy = busyMap[row.id];
         const hold = holdMap[row.id];
@@ -1498,7 +1498,7 @@ module.exports = function registerFreeCallRoutes(app) {
       });
     }
 
-    const busyMap = await buildBusyMap(db);
+    const busyMap = await buildBusyMap(db, { liveIsBusy: true });
     const holdMap = await holds.buildHoldMap(db);
 
     const cards = (rows || [])
@@ -1593,7 +1593,7 @@ module.exports = function registerFreeCallRoutes(app) {
       return res.status(200).json(booking(offer));
     }
 
-    const busyMap = await buildBusyMap(db);
+    const busyMap = await buildBusyMap(db, { liveIsBusy: true });
     const cards = (rows || [])
       .filter((a) => a.is_online !== false)
       .map((a) => instantCard(a, busyMap[a.id]))
@@ -3020,7 +3020,8 @@ module.exports = function registerFreeCallRoutes(app) {
       });
     }
     // And don't let the astrologer start a free call on top of a paid one of their own.
-    const selfBusy = await checkAstrologerBusy(db, astrologerId);
+    // liveIsBusy: a free call never interrupts a live, even with live consultations on.
+    const selfBusy = await checkAstrologerBusy(db, astrologerId, { liveIsBusy: true });
     if (selfBusy.busy) {
       return res.status(409).json({
         success: false, code: 'SELF_BUSY',

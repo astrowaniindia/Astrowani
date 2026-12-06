@@ -133,8 +133,9 @@ async function buildStatus() {
 
   const statusOf = (a) => {
     const b = busyMap[a.id];
-    if (b?.reason === 'live') return 'live';
+    // Talking first: a live astrologer who accepted a consultation has paused the stream.
     if (talking.some((t) => t.astrologerId === a.id)) return 'talking';
+    if (b?.isLive) return 'live';
     if (b?.reason === 'hold') return 'held';
     if (b?.isBusy) return 'ringing';
     return a.is_online === true ? 'free' : 'offline';

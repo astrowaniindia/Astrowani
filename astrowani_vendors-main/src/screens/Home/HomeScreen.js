@@ -48,6 +48,7 @@ import { captureEvent } from '../../utils/Analytics';
 import { getDeviceId } from '../../utils/deviceId';
 import { forceSignOutLocally, isStillSignedIn } from '../../utils/deviceSession';
 import { showStatusPopup } from '../../components/StatusPopup';
+import { isLiveMounted, publishIncoming } from '../../utils/liveControl';
 
 // Same key scheme as incomingRequestNotifications.js's idKeyFor — must match so accept/reject/
 // dismiss here also cancels the OS notification (and its ringtone tracking) for the same request.
@@ -238,7 +239,9 @@ const HomeScreen = () => {
     const hasRequest = popupQueue.length > 0;
     if (hasRequest && !hadRequestRef.current) {
       try {
-        if (navigation.canGoBack()) navigation.popToTop();
+        // Not while live: popping would unmount GoLiveScreen and end the broadcast. The
+        // live screen shows this request itself (publishIncoming below).
+        if (navigation.canGoBack() && !isLiveMounted()) navigation.popToTop();
       } catch (_) { /* best effort — never let navigation break the ring */ }
       // After the pop, so the ScrollView we scroll is the one now on screen.
       setTimeout(() => scrollRef.current?.scrollTo({ y: 0, animated: true }), 120);
@@ -611,6 +614,23 @@ const HomeScreen = () => {
     cancelIncomingRequestNotification(notifIdFor(req));
     await rejectRequest(req);
   };
+
+  // The live screen sits on top of this one while broadcasting, so the inline card above
+  // cannot be seen. Hand the front request to it. Refs, so the published callbacks always
+  // run the current handlers against the current popupData.
+  const handleAcceptRef = useRef(handleAccept);
+  const handleCancelRef = useRef(handleCancel);
+  handleAcceptRef.current = handleAccept;
+  handleCancelRef.current = handleCancel;
+  useEffect(() => {
+    publishIncoming(popupData ? {
+      data: popupData,
+      queueCount: Math.max(0, popupQueue.length - 1),
+      onAccept: () => handleAcceptRef.current(),
+      onCancel: () => handleCancelRef.current(),
+    } : null);
+  }, [popupData, popupQueue.length]);
+  useEffect(() => () => publishIncoming(null), []);
 
   // ─── Data fetchers ────────────────────────────────────────────────────────
   const getUserDetails = async () => {

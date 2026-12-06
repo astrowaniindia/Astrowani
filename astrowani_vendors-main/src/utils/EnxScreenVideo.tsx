@@ -42,6 +42,7 @@ import SessionIntroBanner from '../components/SessionIntroBanner';
 import {createPreConnectWatchdog} from './preConnectWatchdog';
 import useSessionAppState, {reportSessionAppState} from './sessionAppState';
 import {getIceServers} from './iceServers';
+import {pauseLive, returnToLive} from './liveControl';
 
 interface Props {
   route: any;
@@ -211,7 +212,8 @@ const EnxScreenVideo: React.FC<Props> = ({route, navigation}) => {
         console.log('[Vendor/Video] doEndCall error:', e);
       }
     })();
-    navigation.reset({index: 0, routes: [{name: 'DrawerNavigator'}]});
+    // Back to a live they paused for this call, if there is one (utils/liveControl.js).
+    if (!returnToLive(navigation)) navigation.reset({index: 0, routes: [{name: 'DrawerNavigator'}]});
   }, [sessionId, stopCallTimer, stopRipple, cleanupWebRTC, navigation]);
 
   const onPressDisconnect = useCallback(() => {
@@ -304,6 +306,11 @@ const EnxScreenVideo: React.FC<Props> = ({route, navigation}) => {
           }
         } catch (e) { console.warn('[Vendor/Video] Permission error:', e); }
       }
+      if (cancelled) return;
+
+      // A live this astrologer is broadcasting must let go of the camera/mic first, and
+      // BEFORE this screen sets up its own audio: pausing stops the live's audio session.
+      await pauseLive('video');
       if (cancelled) return;
 
       // Video calls default to loudspeaker. Use the force- variant on iOS so the

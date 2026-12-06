@@ -31,6 +31,15 @@ import ReportCustomerSheet from '../../components/ReportCustomerSheet';
 import { showStatusPopup } from '../../components/StatusPopup';
 import {showOngoingSession, hideOngoingSession} from '../../utils/ongoingSession';
 import {getIceServers} from '../../utils/iceServers';
+import {useFocusEffect} from '@react-navigation/native';
+import IncomingRequestCard from '../../components/IncomingRequestCard';
+import {registerLive, currentIncoming, subscribeIncoming} from '../../utils/liveControl';
+
+const CAMERA_CONSTRAINTS = {audio: true, video: {facingMode: 'user', width: 720, height: 1280}};
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+// Kind of a transceiver's media. sender.track is null while paused, the receiver's never is.
+const transceiverKind = (tr: any) => tr?.sender?.track?.kind || tr?.receiver?.track?.kind || null;
 
 // The relay list comes from the backend (utils/iceServers.js) so a TURN server
 // can be repaired, rotated or added without a store release; it falls back to a
@@ -51,6 +60,9 @@ const GoLiveScreen = ({route, navigation}: any) => {
   // Tapped comment -> report / block sheet (App Store 1.2, Play UGC policy).
   const [reportComment, setReportComment] = useState<any>(null);
   const [hiddenSenders, setHiddenSenders] = useState<Set<string>>(new Set());
+  // Paused while the astrologer takes a chat / call / video (see utils/liveControl.js).
+  const [paused, setPaused] = useState(false);
+  const [incoming, setIncoming] = useState<any>(currentIncoming());
 
   const astroIdRef = useRef<string>(route?.params?.astrologerId || '');
   const sessionIdRef = useRef<string>('');
@@ -58,18 +70,30 @@ const GoLiveScreen = ({route, navigation}: any) => {
   const localStreamRef = useRef<any>(null);
   const peersRef = useRef<Map<string, RTCPeerConnection>>(new Map());
   const endingRef = useRef(false);
+  const pausedRef = useRef(false);
+  const resumingRef = useRef(false);
+  const mutedRef = useRef(false);
 
   const pushFeed = (item: any) =>
     setFeed(prev => [...prev.slice(-40), {...item, key: `${Date.now()}_${Math.random()}`}]);
 
+  useEffect(() => subscribeIncoming(setIncoming), []);
+
   // Create a peer connection for one viewer and send them an offer.
   const addViewer = useCallback(async (viewerId: string) => {
-    if (!localStreamRef.current || peersRef.current.has(viewerId)) return;
+    if (peersRef.current.has(viewerId)) return;
+    if (!localStreamRef.current && !pausedRef.current) return;
     const pc = new RTCPeerConnection(await getIceServers());
     peersRef.current.set(viewerId, pc);
     setViewerCount(peersRef.current.size);
 
-    localStreamRef.current.getTracks().forEach((t: any) => (pc as any).addTrack(t, localStreamRef.current));
+    if (localStreamRef.current) {
+      localStreamRef.current.getTracks().forEach((t: any) => (pc as any).addTrack(t, localStreamRef.current));
+    } else {
+      // Joined while paused: empty senders now, filled by replaceTrack on resume.
+      (pc as any).addTransceiver('audio', {direction: 'sendonly'});
+      (pc as any).addTransceiver('video', {direction: 'sendonly'});
+    }
 
     (pc as any).onicecandidate = (e: any) => {
       if (e.candidate) {
@@ -104,7 +128,10 @@ const GoLiveScreen = ({route, navigation}: any) => {
     }
   }, []);
 
+  const unregisterLiveRef = useRef<null | (() => void)>(null);
+
   const cleanup = useCallback(() => {
+    if (unregisterLiveRef.current) { unregisterLiveRef.current(); unregisterLiveRef.current = null; }
     peersRef.current.forEach(pc => { try { pc.close(); } catch (_) {} });
     peersRef.current.clear();
     if (localStreamRef.current) {
@@ -118,6 +145,85 @@ const GoLiveScreen = ({route, navigation}: any) => {
       socketRef.current = null;
     }
   }, []);
+
+  // A consultation is starting: hand the camera and mic over. Viewers stay connected; their
+  // senders go empty and the server shows them a "back soon" overlay.
+  const pauseLive = useCallback(async () => {
+    if (pausedRef.current || endingRef.current) return;
+    pausedRef.current = true;
+    setPaused(true);
+    const senders: any[] = [];
+    peersRef.current.forEach(pc => (pc as any).getSenders().forEach((s: any) => senders.push(s)));
+    await Promise.all(senders.map(s => s.replaceTrack(null).catch(() => {})));
+    if (localStreamRef.current) {
+      localStreamRef.current.getTracks().forEach((t: any) => t.stop());
+      localStreamRef.current = null;
+    }
+    setLocalStreamURL(null);
+    // Android only. On iPhone a call answered through CallKit owns the audio session, and
+    // touching it underneath WebRTC is what produced calls with no audio (EnxScreenVoice).
+    if (Platform.OS === 'android') { try { InCallManager.stop(); } catch (_) {} }
+    // Let the camera driver actually release before the call screen opens it.
+    await sleep(300);
+  }, []);
+  const pauseLiveRef = useRef(pauseLive);
+  pauseLiveRef.current = pauseLive;
+
+  // Back from the consultation: take the camera again and put it into every viewer's
+  // existing connection (replaceTrack, no renegotiation). The consultation screen may
+  // still be releasing the camera, hence the retries.
+  const resumeLive = useCallback(async () => {
+    if (!pausedRef.current || resumingRef.current || endingRef.current) return;
+    resumingRef.current = true;
+    try {
+      let stream: any = null;
+      for (let i = 0; i < 4 && !stream; i++) {
+        await sleep(i === 0 ? 400 : 1000);
+        try { stream = await (mediaDevices as any).getUserMedia(CAMERA_CONSTRAINTS); } catch (_) {}
+      }
+      if (!stream) {
+        Alert.alert(t('call.setupFailed'), t('call.setupFailedMsg'));
+        return;
+      }
+      if (endingRef.current) { stream.getTracks().forEach((tr: any) => tr.stop()); return; }
+      stream.getAudioTracks().forEach((tr: any) => { tr.enabled = !mutedRef.current; });
+      localStreamRef.current = stream;
+      setLocalStreamURL(stream.toURL());
+      try {
+        InCallManager.start({media: 'video'});
+        if (Platform.OS === 'ios') InCallManager.setForceSpeakerphoneOn(true);
+        else InCallManager.setSpeakerphoneOn(true);
+      } catch (_) {}
+      const audio = stream.getAudioTracks()[0] || null;
+      const video = stream.getVideoTracks()[0] || null;
+      const swaps: Promise<any>[] = [];
+      peersRef.current.forEach(pc => {
+        (pc as any).getTransceivers().forEach((tr: any) => {
+          const kind = transceiverKind(tr);
+          const track = kind === 'audio' ? audio : kind === 'video' ? video : null;
+          if (track) swaps.push(tr.sender.replaceTrack(track).catch(() => {}));
+        });
+      });
+      await Promise.all(swaps);
+      pausedRef.current = false;
+      setPaused(false);
+      // The consultation's own ongoing notification / foreground service replaced the
+      // live's (one slot, utils/ongoingSession.js) and was cleared when it ended. Without
+      // this the live stops capturing the moment the astrologer switches apps.
+      showOngoingSession({
+        kind: 'live',
+        sessionId: sessionIdRef.current,
+        title: t('ongoing.liveTitle'),
+        body: t('ongoing.liveBody'),
+      });
+      socketRef.current?.emit('live_resume', {sessionId: sessionIdRef.current});
+    } finally {
+      resumingRef.current = false;
+    }
+  }, [t]);
+
+  // Returning to this screen is "back from the consultation".
+  useFocusEffect(useCallback(() => { if (pausedRef.current) resumeLive(); }, [resumeLive]));
 
   const authHeaders = useCallback(async () => {
     const token = await AsyncStorage.getItem('token');
@@ -224,6 +330,8 @@ const GoLiveScreen = ({route, navigation}: any) => {
       if (!sessionId) { navigation.goBack(); return; }
       sessionIdRef.current = sessionId;
       setIsLive(true);
+      // Consultation screens pause this broadcast through utils/liveControl.js.
+      unregisterLiveRef.current = registerLive({pause: () => pauseLiveRef.current()});
 
       // "You are live" in the notification bar + (on a current build) a camera+mic
       // foreground service, so the broadcast keeps capturing when the astrologer switches
@@ -298,6 +406,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
   const toggleMute = () => {
     const next = !muted;
     setMuted(next);
+    mutedRef.current = next;
     localStreamRef.current?.getAudioTracks().forEach((t: any) => { t.enabled = !next; });
   };
   const flipCamera = () => {
@@ -338,6 +447,27 @@ const GoLiveScreen = ({route, navigation}: any) => {
           <Text style={styles.endBtnText}>{t('goLive.end')}</Text>
         </TouchableOpacity>
       </View>
+
+      {/* Requests reach a live astrologer here: the dashboard card is underneath this screen. */}
+      <View style={styles.incomingWrap} pointerEvents="box-none">
+        <IncomingRequestCard
+          data={incoming?.data || null}
+          onAccept={() => incoming?.onAccept?.()}
+          onCancel={() => incoming?.onCancel?.()}
+          queueCount={incoming?.queueCount || 0}
+        />
+      </View>
+
+      {paused && (
+        <View style={styles.pausedBox}>
+          <MaterialIcons name="pause-circle-filled" size={40} color="#fff" />
+          <Text style={styles.pausedTitle}>{t('goLive.pausedTitle')}</Text>
+          <Text style={styles.pausedBody}>{t('goLive.pausedBody')}</Text>
+          <TouchableOpacity style={styles.resumeBtn} onPress={() => resumeLive()}>
+            <Text style={styles.resumeBtnText}>{t('goLive.resumeNow')}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       {/* Comment / gift feed */}
       <FlatList
@@ -423,6 +553,15 @@ const styles = StyleSheet.create({
   giftRow: {flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(107,31,42,0.85)', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 6, marginTop: 6, alignSelf: 'flex-start'},
   giftText: {color: '#fff', fontSize: 13, marginLeft: 6, fontWeight: '600'},
   controls: {position: 'absolute', bottom: 36, right: 16, alignItems: 'center'},
+  incomingWrap: {position: 'absolute', top: 130, left: 12, right: 12},
+  pausedBox: {
+    position: 'absolute', top: '35%', left: 32, right: 32, alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 16, padding: 20,
+  },
+  pausedTitle: {color: '#fff', fontWeight: 'bold', fontSize: 18, marginTop: 8},
+  pausedBody: {color: '#eee', fontSize: 13, textAlign: 'center', marginTop: 6},
+  resumeBtn: {marginTop: 14, backgroundColor: '#C0392B', paddingHorizontal: 20, paddingVertical: 9, borderRadius: 20},
+  resumeBtnText: {color: '#fff', fontWeight: 'bold'},
   ctrlBtn: {
     width: 50, height: 50, borderRadius: 25, backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center', alignItems: 'center', marginVertical: 8,
