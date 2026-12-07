@@ -5,6 +5,7 @@ import { Platform, PermissionsAndroid, AppState } from 'react-native';
 import PushNotification from 'react-native-push-notification';
 import Instance from '../api/ApiCall';
 import { navigate, navigationRef } from './NavigationService';
+import { openLive } from './openLive';
 import { showAppUpdatePrompt } from '../components/AppUpdatePrompt';
 import { showRateAstrowani } from '../components/RateAstrowaniPrompt';
 import { openFreeCallFromInvite } from './freeCallInvite';
@@ -395,6 +396,14 @@ export function handleNotificationTap(remoteMessage) {
   // `deepLink` set on the campaign overrides that, and `resolveDeepLink` is an
   // ALLOWLIST — a name no navigator knows falls through to the table rather than
   // navigating nowhere, which is what a typo would otherwise do.
+  // "X is live now": straight into that live, not just the Live tab. Needs a
+  // navigator; a cold start falls through to the Live tab via the deep link below.
+  const liveSessionId = remoteMessage?.data?.liveSessionId;
+  if (liveSessionId && navigationRef.isReady()) {
+    openLive({ sessionId: liveSessionId, astrologerId: remoteMessage?.data?.astrologerId }).catch(() => {});
+    return;
+  }
+
   const deepLink = resolveDeepLink(remoteMessage?.data?.deepLink);
   if (deepLink) {
     // The player with no video asked for means today's katha. `id: undefined` is

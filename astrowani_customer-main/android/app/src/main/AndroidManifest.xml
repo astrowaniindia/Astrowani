@@ -122,6 +122,16 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
+        <!-- Shared live links (https://astrowani.com/astrologers/<slug>?live=1) open the app.
+             Android 12+ only hands them to the app once astrowani.com serves
+             /.well-known/assetlinks.json naming this app's Play signing key; until then
+             they open the website profile, which is a working page too. -->
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" android:host="astrowani.com" android:pathPrefix="/astrologers/" />
+        </intent-filter>
       </activity>
   <!-- react-native-push-notification's own native FCM listener (RNPushNotificationListenerService)
        is deliberately NOT registered here. It would compete with @react-native-firebase/messaging

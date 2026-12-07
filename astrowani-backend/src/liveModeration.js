@@ -24,6 +24,7 @@ const jwt = require('jsonwebtoken');
 const { createClient } = require('@supabase/supabase-js');
 const { findCustomerByPhone, findCustomerById } = require('./customerLookup');
 const customerModeration = require('./customerModeration');
+const liveRoomState = require('./liveRoomState');
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://fxpoustnddrgumhwdcma.supabase.co';
@@ -159,7 +160,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  *
  * `socketKey` identifies the sending socket for the rate limit.
  */
-async function prepareLiveComment({ token, socketKey, data }) {
+async function prepareLiveComment({ token, socketKey, data, onRefused }) {
   try {
     const sessionId = data && data.sessionId ? String(data.sessionId) : '';
     if (!UUID_RE.test(sessionId)) return null;
@@ -183,6 +184,17 @@ async function prepareLiveComment({ token, socketKey, data }) {
     if (sender.kind === 'customer') {
       if (await isBanned(sender.id)) return null;
       if (await customerModeration.isBlocked(hostId, sender.id)) return null;
+      // Host controls for THIS live (src/liveRoomState.js). Deliberately NOT told:
+      // a muted comment is dropped exactly like any other, so the only signal the
+      // sender gets is their own message never showing up in the feed.
+      if (liveRoomState.isMuted(sessionId, sender.id)) {
+        return null;
+      }
+      const wait = liveRoomState.slowModeWait(sessionId, sender.id, now);
+      if (wait > 0) {
+        if (onRefused) onRefused({ reason: 'slow', sessionId, waitSeconds: wait });
+        return null;
+      }
     } else if (sender.id !== hostId) {
       // Astrologers only comment on their own stream.
       return null;
@@ -344,4 +356,7 @@ module.exports = {
   prepareLiveComment,
   isSessionHost,
   filterComment,
+  identityFromToken,
+  sessionHostId,
+  isBanned,
 };

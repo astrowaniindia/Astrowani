@@ -437,6 +437,20 @@ const Home = ({navigation}) => {
   const homeTipVisibleRef = useRef(false);
 
   const homeScrollY = useRef(new Animated.Value(0)).current;
+  // Pulsing red dot on the "an astrologer is live" strip below, same loop pattern
+  // as AstrologerItem's live-card dot, just owned here since this strip lives in
+  // the main Home render rather than a sub-component.
+  const pulseAnim = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {toValue: 1.5, duration: 700, useNativeDriver: true}),
+        Animated.timing(pulseAnim, {toValue: 1, duration: 700, useNativeDriver: true}),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [pulseAnim]);
   // Drives the gift bubble's own slide-up, same inputRange as ConsultBar's slideStyle
   // below, so the two move together instead of one appearing already-overlapped for a
   // frame before the other catches up.
@@ -1508,17 +1522,42 @@ const Home = ({navigation}) => {
         // extends the card's own touch area to cover it, without moving anything.
         hitSlop={{top: verticalScale(40), bottom: 0, left: 0, right: 0}}
         style={styles.AstrologerCard}>
-        <View style={styles.AstroImageWrap} pointerEvents="none">
-          <FastImage
-            resizeMode={FastImage.resizeMode.contain}
-            source={{
-              uri:
-                item.profileImage ||
-                'https://cdn-icons-png.flaticon.com/128/3135/3135715.png',
-            }}
-            style={styles.AstroImage}
-          />
-          <AstrologerBadge type={item.badgeType} size={scale(80)} />
+        <View style={styles.AstroImageWrap} pointerEvents={item.isLive ? 'auto' : 'none'}>
+          {item.isLive ? (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => {
+                captureEvent('home_screen_click', {section: 'live_avatar', label: item.name});
+                navigation.navigate('Live');
+                navigation.navigate('LiveViewerScreen', {sessionId: item.liveSessionId, astrologer: item});
+              }}>
+              <View style={styles.liveRing} />
+              <FastImage
+                resizeMode={FastImage.resizeMode.contain}
+                source={{
+                  uri:
+                    item.profileImage ||
+                    'https://cdn-icons-png.flaticon.com/128/3135/3135715.png',
+                }}
+                style={styles.AstroImage}
+              />
+              <AstrologerBadge type={item.badgeType} size={scale(80)} />
+              <View style={styles.liveTag}>
+                <Text style={styles.liveTagText}>{t('common.live') || 'LIVE'}</Text>
+              </View>
+            </TouchableOpacity>
+          ) : (
+            <FastImage
+              resizeMode={FastImage.resizeMode.contain}
+              source={{
+                uri:
+                  item.profileImage ||
+                  'https://cdn-icons-png.flaticon.com/128/3135/3135715.png',
+              }}
+              style={styles.AstroImage}
+            />
+          )}
+          {!item.isLive && <AstrologerBadge type={item.badgeType} size={scale(80)} />}
         </View>
         <View style={styles.infoWrapper}>
           <Text style={styles.name}>{item.name || 'Name'}</Text>
@@ -1744,6 +1783,55 @@ const Home = ({navigation}) => {
           </Text>
           <Image source={OM_SYMBOL} style={styles.thoughtOm} resizeMode="contain" />
         </View>
+
+        {liveAstro && liveAstro.length > 0 && (
+          <TouchableOpacity
+            activeOpacity={0.85}
+            style={styles.liveNowStrip}
+            onPress={() => {
+              captureEvent('home_screen_click', {section: 'live_now_strip', count: liveAstro.length});
+              // Switch to the Live tab first, THEN push the viewer on top of it ,
+              // so backing out of the live lands on the Live list, not back on Home.
+              navigation.navigate('Live');
+              if (liveAstro.length === 1) {
+                navigation.navigate('LiveViewerScreen', {
+                  sessionId: liveAstro[0].sessionId,
+                  astrologer: liveAstro[0],
+                });
+              }
+            }}>
+            <View style={[
+              styles.liveNowAvatarWrap,
+              {width: scale(30) + (Math.min(liveAstro.length, 3) - 1) * scale(16)},
+            ]}>
+              {liveAstro.slice(0, 3).map((a, i) => (
+                <FastImage
+                  key={a.sessionId || a.userId || i}
+                  source={{uri: a.profileImage || a.image}}
+                  style={[
+                    styles.liveNowAvatar,
+                    i > 0 && {position: 'absolute', left: i * scale(16), zIndex: 10 - i},
+                  ]}
+                />
+              ))}
+              <Animated.View
+                style={[
+                  styles.liveNowDot,
+                  {
+                    left: Math.min(liveAstro.length, 3) > 1 ? (Math.min(liveAstro.length, 3) - 1) * scale(16) + scale(22) : undefined,
+                    transform: [{scale: pulseAnim}],
+                  },
+                ]}
+              />
+            </View>
+            <Text style={styles.liveNowText} numberOfLines={1} ellipsizeMode="tail">
+              {liveAstro.length > 1
+                ? t('home.liveNowMulti', {count: liveAstro.length})
+                : t('home.liveNowSingle')}
+            </Text>
+            <MaterialIcons name="chevron-right" size={moderateScale(18)} color={COLORS.AstroMaroon} />
+          </TouchableOpacity>
+        )}
 
         <VoiceNotesBanner navigation={navigation} />
 
@@ -2488,6 +2576,43 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.AstroMaroon,
     backgroundColor: '#fff',
+  },
+  liveNowStrip: {
+    flexDirection: 'row', alignItems: 'center',
+    marginHorizontal: scale(16), marginTop: verticalScale(10), marginBottom: verticalScale(2),
+    backgroundColor: COLORS.AstroGold,
+    borderRadius: moderateScale(24),
+    paddingVertical: verticalScale(7), paddingHorizontal: scale(10),
+    elevation: 2, shadowColor: '#000', shadowOffset: {width: 0, height: 1}, shadowOpacity: 0.15, shadowRadius: 3,
+  },
+  liveNowAvatarWrap: {position: 'relative', marginRight: scale(8)},
+  liveNowAvatar: {
+    width: scale(30), height: scale(30), borderRadius: scale(15),
+    borderWidth: 1.5, borderColor: COLORS.AstroMaroon,
+  },
+  liveNowDot: {
+    position: 'absolute', bottom: -1, right: -1,
+    width: scale(10), height: scale(10), borderRadius: scale(5),
+    backgroundColor: '#E53935', borderWidth: 1.5, borderColor: COLORS.AstroGold,
+  },
+  liveNowText: {
+    flex: 1, color: COLORS.AstroMaroon, fontSize: moderateScale(12.5), fontFamily: 'Lato-Bold', fontWeight: '700',
+  },
+  liveRing: {
+    position: 'absolute', top: -5, left: -5, zIndex: 11,
+    width: scale(80) + 10, height: scale(80) + 10, borderRadius: (scale(80) + 10) / 2,
+    borderWidth: 3, borderColor: '#E53935',
+  },
+  liveTag: {
+    position: 'absolute', bottom: -10, alignSelf: 'center', zIndex: 12,
+    backgroundColor: '#E53935', borderRadius: moderateScale(8),
+    paddingHorizontal: scale(9), paddingVertical: verticalScale(3),
+    borderWidth: 1.5, borderColor: '#fff',
+    elevation: 3, shadowColor: '#000', shadowOffset: {width: 0, height: 1}, shadowOpacity: 0.3, shadowRadius: 2,
+  },
+  liveTagText: {
+    color: '#fff', fontSize: moderateScale(11), fontFamily: 'Lato-Bold', fontWeight: 'bold', letterSpacing: 0.5,
+    textTransform: 'uppercase',
   },
   AstrologerCard: {
     alignItems: 'center',

@@ -243,15 +243,40 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
         )}
         <View style={styles.row}>
           <View style={styles.reviewImageView}>
-            <View style={styles.avatarWrap}>
-              <FastImage
-                source={{
-                  uri: item.profileImage || 'https://th.bing.com/th/id/OIP.xHU435DrZMf0aN-ri48zEAHaJQ?w=126&h=180&c=7&r=0&o=5&pid=1.7',
-                  priority: FastImage.priority.normal,
-                }}
-                style={styles.avatar}
-              />
-              <AstrologerBadge type={item.badgeType} size={scale(70)} />
+            <View style={styles.avatarWrap} pointerEvents={item.isLive ? 'auto' : 'none'}>
+              {item.isLive ? (
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  onPress={() => {
+                    captureEvent('home_screen_click', {section: 'live_avatar', label: item.name});
+                    navigation.navigate('Live');
+                    navigation.navigate('LiveViewerScreen', {sessionId: item.liveSessionId, astrologer: item});
+                  }}>
+                  <View style={styles.liveRing} />
+                  <FastImage
+                    source={{
+                      uri: item.profileImage || 'https://th.bing.com/th/id/OIP.xHU435DrZMf0aN-ri48zEAHaJQ?w=126&h=180&c=7&r=0&o=5&pid=1.7',
+                      priority: FastImage.priority.normal,
+                    }}
+                    style={styles.avatar}
+                  />
+                  <AstrologerBadge type={item.badgeType} size={scale(70)} />
+                  <View style={styles.liveTag}>
+                    <Text style={styles.liveTagText}>{t('common.live') || 'LIVE'}</Text>
+                  </View>
+                </TouchableOpacity>
+              ) : (
+                <>
+                  <FastImage
+                    source={{
+                      uri: item.profileImage || 'https://th.bing.com/th/id/OIP.xHU435DrZMf0aN-ri48zEAHaJQ?w=126&h=180&c=7&r=0&o=5&pid=1.7',
+                      priority: FastImage.priority.normal,
+                    }}
+                    style={styles.avatar}
+                  />
+                  <AstrologerBadge type={item.badgeType} size={scale(70)} />
+                </>
+              )}
             </View>
 
             <StarRating
@@ -425,6 +450,22 @@ const styles = StyleSheet.create({
     borderRadius: scale(35),
     borderWidth: 1,
     borderColor: COLORS.AstroMaroon,
+  },
+  liveRing: {
+    position: 'absolute', top: -5, left: -5,
+    width: scale(70) + 10, height: scale(70) + 10, borderRadius: (scale(70) + 10) / 2,
+    borderWidth: 3, borderColor: '#E53935',
+  },
+  liveTag: {
+    position: 'absolute', bottom: -10, alignSelf: 'center',
+    backgroundColor: '#E53935', borderRadius: moderateScale(8),
+    paddingHorizontal: scale(9), paddingVertical: verticalScale(3),
+    borderWidth: 1.5, borderColor: '#fff',
+    elevation: 3, shadowColor: '#000', shadowOffset: {width: 0, height: 1}, shadowOpacity: 0.3, shadowRadius: 2,
+  },
+  liveTagText: {
+    color: '#fff', fontSize: moderateScale(11), fontFamily: 'Lato-Bold', fontWeight: 'bold', letterSpacing: 0.5,
+    textTransform: 'uppercase',
   },
   details: {
     flex: 1,

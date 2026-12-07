@@ -15,6 +15,14 @@ export default function Live() {
   const [liveAartiUrl, setLiveAartiUrl] = useState('');
   const [liveAartiBusy, setLiveAartiBusy] = useState(false);
 
+  // Live features (backend: src/liveExtras.js). Stored as JSON in app_settings; the
+  // backend reads them through a 60-second cache.
+  //   live_question_price  paid public question on a live, 50/50 with the astrologer
+  //   live_alerts          "X is live now" pushes to followers / all customers
+  const [question, setQuestion] = useState({ enabled: true, price: 21 });
+  const [alerts, setAlerts] = useState({ followers: true, allCustomers: true, allCooldownHours: 3, allPerDay: 4 });
+  const [liveCfgBusy, setLiveCfgBusy] = useState(false);
+
   const load = useCallback(async () => {
     try {
       const { data } = await client.get('/api/admin/live');
@@ -29,6 +37,22 @@ export default function Live() {
     try {
       const settingsRes = await client.get('/api/admin/settings');
       setLiveAartiUrl(settingsRes.data.settings?.live_aarti_youtube_url || '');
+      const parse = (raw) => { try { return raw ? JSON.parse(raw) : null; } catch (_) { return null; } };
+      const q = parse(settingsRes.data.settings?.live_question_price);
+      if (q !== null) {
+        setQuestion(typeof q === 'number'
+          ? { enabled: q > 0, price: q > 0 ? q : 21 }
+          : { enabled: q.enabled !== false, price: Number(q.price) > 0 ? Number(q.price) : 21 });
+      }
+      const a = parse(settingsRes.data.settings?.live_alerts);
+      if (a && typeof a === 'object') {
+        setAlerts((prev) => ({
+          followers: a.followers !== false,
+          allCustomers: a.allCustomers !== false,
+          allCooldownHours: Number.isFinite(Number(a.allCooldownHours)) ? Number(a.allCooldownHours) : prev.allCooldownHours,
+          allPerDay: Number.isFinite(Number(a.allPerDay)) ? Number(a.allPerDay) : prev.allPerDay,
+        }));
+      }
     } catch (e) {
       console.error('load settings failed (run app_settings_schema.sql):', e.message);
     }
@@ -53,6 +77,26 @@ export default function Live() {
       alert(liveAartiUrl.trim() ? 'Live Aarti stream saved — it will appear on Home shortly.' : 'Live Aarti stream cleared — the section is now hidden on Home.');
     } catch (e) { alert(e.response?.data?.message || e.message); }
     finally { setLiveAartiBusy(false); }
+  };
+
+  const saveLiveCfg = async () => {
+    const price = Number(question.price);
+    if (!(price >= 1 && price <= 5000)) { alert('Question price must be between 1 and 5000.'); return; }
+    setLiveCfgBusy(true);
+    try {
+      await client.patch('/api/admin/settings', { key: 'live_question_price', value: JSON.stringify({ enabled: question.enabled, price }) });
+      await client.patch('/api/admin/settings', {
+        key: 'live_alerts',
+        value: JSON.stringify({
+          followers: alerts.followers,
+          allCustomers: alerts.allCustomers,
+          allCooldownHours: Number(alerts.allCooldownHours) || 0,
+          allPerDay: Number(alerts.allPerDay) || 0,
+        }),
+      });
+      alert('Saved. Takes effect within a minute.');
+    } catch (e) { alert(e.response?.data?.message || e.message); }
+    finally { setLiveCfgBusy(false); }
   };
 
   return (
@@ -88,6 +132,48 @@ export default function Live() {
           (and hit Save) to hide the section — nothing shows when there's no video/pooja live.
           Clicking "Clear" only clears the field here; click Save to actually apply it.
         </span>
+      </div>
+
+      <div className="card" style={{ marginBottom: 18 }}>
+        <h3 style={{ marginTop: 0 }}>Live features</h3>
+        <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-end' }}>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <input type="checkbox" checked={question.enabled} onChange={(e) => setQuestion({ ...question, enabled: e.target.checked })} />
+            Paid questions on a live
+          </label>
+          <div className="field" style={{ margin: 0, width: 160 }}>
+            <label>Question price (₹)</label>
+            <input type="number" min={1} max={5000} value={question.price} onChange={(e) => setQuestion({ ...question, price: e.target.value })} />
+          </div>
+        </div>
+        <p className="muted" style={{ marginTop: 6 }}>
+          A customer pays this to pin a question on the live. Half goes to the astrologer, half to
+          the platform wallet, like gifts. Hidden on iPhone.
+        </p>
+        <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-end', marginTop: 12 }}>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <input type="checkbox" checked={alerts.followers} onChange={(e) => setAlerts({ ...alerts, followers: e.target.checked })} />
+            Tell followers when an astrologer goes live
+          </label>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <input type="checkbox" checked={alerts.allCustomers} onChange={(e) => setAlerts({ ...alerts, allCustomers: e.target.checked })} />
+            Tell all customers
+          </label>
+          <div className="field" style={{ margin: 0, width: 200 }}>
+            <label>Same astrologer at most every (hours)</label>
+            <input type="number" min={0} max={72} value={alerts.allCooldownHours} onChange={(e) => setAlerts({ ...alerts, allCooldownHours: e.target.value })} />
+          </div>
+          <div className="field" style={{ margin: 0, width: 200 }}>
+            <label>All-customer alerts per day (max)</label>
+            <input type="number" min={0} max={50} value={alerts.allPerDay} onChange={(e) => setAlerts({ ...alerts, allPerDay: e.target.value })} />
+          </div>
+          <button className="btn" onClick={saveLiveCfg} disabled={liveCfgBusy}>{liveCfgBusy ? 'Saving…' : 'Save'}</button>
+        </div>
+        <p className="muted" style={{ marginTop: 6 }}>
+          Sent through the Notification Center, so quiet hours, opt-outs and the daily cap apply.
+          When an all-customer alert is not allowed (too soon, or the daily limit is reached),
+          followers are told instead.
+        </p>
       </div>
 
       <h3 style={{ marginBottom: 4 }}>In-app astrologer broadcasts</h3>

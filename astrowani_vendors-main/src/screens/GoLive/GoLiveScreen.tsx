@@ -10,6 +10,9 @@ import {
   FlatList,
   StatusBar,
   BackHandler,
+  Modal,
+  TextInput,
+  KeyboardAvoidingView,
 } from 'react-native';
 import {
   RTCPeerConnection,
@@ -34,6 +37,12 @@ import {getIceServers} from '../../utils/iceServers';
 import {useFocusEffect} from '@react-navigation/native';
 import IncomingRequestCard from '../../components/IncomingRequestCard';
 import {registerLive, currentIncoming, subscribeIncoming} from '../../utils/liveControl';
+import FloatingReactionsJs from '../../components/live/FloatingReactions';
+
+// Plain JS component; its props are not inferred through forwardRef.
+const FloatingReactions: any = FloatingReactionsJs;
+
+const SLOW_MODE_STEPS = [0, 5, 15, 30];
 
 const CAMERA_CONSTRAINTS = {audio: true, video: {facingMode: 'user', width: 720, height: 1280}};
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
@@ -63,8 +72,29 @@ const GoLiveScreen = ({route, navigation}: any) => {
   // Paused while the astrologer takes a chat / call / video (see utils/liveControl.js).
   const [paused, setPaused] = useState(false);
   const [incoming, setIncoming] = useState<any>(currentIncoming());
+  // Host controls (backend: src/liveExtras.js). Nothing is strict unless turned on.
+  // Two independent pins: the host's own announcement (top banner) and a viewer's
+  // comment the host chose to feature (its own spot above the comment box).
+  const [pinnedAnnouncement, setPinnedAnnouncement] = useState<any>(null);
+  const [pinnedComment, setPinnedComment] = useState<any>(null);
+  const [slowSeconds, setSlowSeconds] = useState(0);
+  const [mutedIds, setMutedIds] = useState<Set<string>>(new Set());
+  // Name for each muted id, so the "Muted viewers" list reads as a name, not a uuid.
+  // Once someone is muted their comments stop arriving at all (see liveModeration.js),
+  // so this is the only record of who they were, it has to be kept here, not re-derived
+  // from the feed, or a reopened muted-viewers list would just show blank entries.
+  const [mutedNames, setMutedNames] = useState<Record<string, string>>({});
+  const [mutedListOpen, setMutedListOpen] = useState(false);
+  const [commentMenu, setCommentMenu] = useState<any>(null);
+  const [announceOpen, setAnnounceOpen] = useState(false);
+  const [announceText, setAnnounceText] = useState('');
+  // Paid questions pinned by customers, oldest first.
+  const [questions, setQuestions] = useState<any[]>([]);
+  const reactionsRef = useRef<any>(null);
 
   const astroIdRef = useRef<string>(route?.params?.astrologerId || '');
+  // Read once: the setup effect must never re-run (it would restart the broadcast).
+  const titleRef = useRef<string>(route?.params?.title || '');
   const sessionIdRef = useRef<string>('');
   const socketRef = useRef<any>(null);
   const localStreamRef = useRef<any>(null);
@@ -78,6 +108,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
     setFeed(prev => [...prev.slice(-40), {...item, key: `${Date.now()}_${Math.random()}`}]);
 
   useEffect(() => subscribeIncoming(setIncoming), []);
+  useEffect(() => { if (mutedIds.size === 0) setMutedListOpen(false); }, [mutedIds]);
 
   // Create a peer connection for one viewer and send them an offer.
   const addViewer = useCallback(async (viewerId: string) => {
@@ -319,7 +350,11 @@ const GoLiveScreen = ({route, navigation}: any) => {
       let sessionId = '';
       try {
         const headers = await authHeaders();
-        const resp = await axios.post(`${SOCKET_URL}/api/live/start`, {astrologerId: astroIdRef.current}, {headers});
+        const resp = await axios.post(
+          `${SOCKET_URL}/api/live/start`,
+          {astrologerId: astroIdRef.current, title: titleRef.current},
+          {headers},
+        );
         sessionId = resp.data?.sessionId;
       } catch (e: any) {
         const serverMsg = e?.response?.data?.message;
@@ -371,6 +406,39 @@ const GoLiveScreen = ({route, navigation}: any) => {
         type: 'comment', name: d.name, message: d.message, senderId: d.senderId, isHost: !!d.isHost,
       }));
       socket.on('live_gift', (d: any) => pushFeed({type: 'gift', name: d.name, giftName: d.giftName, amount: d.amount}));
+      const mine = (d: any) => !d?.sessionId || String(d.sessionId) === String(sessionIdRef.current);
+      socket.on('live_state', (d: any) => {
+        if (!mine(d)) return;
+        setPinnedAnnouncement(d.pinnedAnnouncement || null);
+        setPinnedComment(d.pinnedComment || null);
+        setSlowSeconds(Number(d.slowSeconds) || 0);
+        setQuestions(Array.isArray(d.questions) ? d.questions : []);
+      });
+      socket.on('live_pinned', (d: any) => {
+        if (!mine(d)) return;
+        if (d.kind === 'comment') setPinnedComment(d.pinned || null);
+        else setPinnedAnnouncement(d.pinned || null);
+      });
+      socket.on('live_slow_mode', (d: any) => { if (mine(d)) setSlowSeconds(Number(d.seconds) || 0); });
+      socket.on('live_mute_ack', (d: any) => {
+        if (!mine(d) || !d.customerId) return;
+        setMutedIds(prev => {
+          const next = new Set(prev);
+          if (d.muted) next.add(String(d.customerId)); else next.delete(String(d.customerId));
+          return next;
+        });
+      });
+      socket.on('live_reactions', (d: any) => {
+        if (!mine(d) || !d.counts) return;
+        Object.keys(d.counts).forEach(emoji => reactionsRef.current?.add(emoji, Number(d.counts[emoji]) || 1));
+      });
+      socket.on('live_question', (d: any) => {
+        if (!mine(d) || !d.question) return;
+        setQuestions(prev => (prev.some(q => q.id === d.question.id) ? prev : [...prev, d.question].slice(-30)));
+      });
+      socket.on('live_question_done', (d: any) => {
+        if (mine(d)) setQuestions(prev => prev.filter(q => q.id !== d.id));
+      });
     };
 
     // setup() had no rejection handler: it awaits getUserMedia (the astrologer
@@ -403,12 +471,40 @@ const GoLiveScreen = ({route, navigation}: any) => {
     };
   }, [addViewer, removeViewer, cleanup, navigation, authHeaders, t]);
 
-  const toggleMute = () => {
+  const toggleMic = () => {
     const next = !muted;
     setMuted(next);
     mutedRef.current = next;
     localStreamRef.current?.getAudioTracks().forEach((t: any) => { t.enabled = !next; });
   };
+  const emitHost = (event: string, payload: any) =>
+    socketRef.current?.emit(event, {sessionId: sessionIdRef.current, ...payload});
+
+  const pinText = (text: string, kind: 'announcement' | 'comment', name?: string) =>
+    emitHost('live_pin', {text, kind, name: name || null});
+  const unpinAnnouncement = () => emitHost('live_pin', {text: null, kind: 'announcement'});
+  const unpinComment = () => emitHost('live_pin', {text: null, kind: 'comment'});
+
+  const cycleSlowMode = () => {
+    const idx = SLOW_MODE_STEPS.indexOf(slowSeconds);
+    const next = SLOW_MODE_STEPS[(idx + 1) % SLOW_MODE_STEPS.length];
+    emitHost('live_slow_mode', {seconds: next});
+  };
+
+  const toggleMute = (customerId: string, name?: string) => {
+    const id = String(customerId);
+    if (name) setMutedNames(prev => (prev[id] === name ? prev : {...prev, [id]: name}));
+    emitHost('live_mute', {customerId, muted: !mutedIds.has(id)});
+  };
+
+  const markAnswered = async (id: string) => {
+    setQuestions(prev => prev.filter(q => q.id !== id));
+    try {
+      const headers = await authHeaders();
+      await axios.post(`${SOCKET_URL}/api/live/questions/${id}/answered`, {}, {headers});
+    } catch (_) {}
+  };
+
   const flipCamera = () => {
     const vt = localStreamRef.current?.getVideoTracks?.();
     if (vt && vt.length) { try { (vt[0] as any)._switchCamera(); } catch (_) {} }
@@ -469,6 +565,49 @@ const GoLiveScreen = ({route, navigation}: any) => {
         </View>
       )}
 
+      {/* Pinned announcement (the host's own) + paid questions, at the top. */}
+      {/* Hidden while a request card is up: they share the same spot. */}
+      {!incoming?.data && (!!pinnedAnnouncement || questions.length > 0) && (
+        <View style={styles.pinnedWrap}>
+          {!!pinnedAnnouncement && (
+            <TouchableOpacity style={styles.pinnedCard} onPress={unpinAnnouncement}>
+              <MaterialIcons name="push-pin" size={14} color={COLORS.AstroMaroon} />
+              <Text style={styles.pinnedText} numberOfLines={2}>{pinnedAnnouncement.text}</Text>
+              <MaterialIcons name="close" size={16} color={COLORS.AstroMaroon} />
+            </TouchableOpacity>
+          )}
+          {questions.slice(0, 3).map(q => (
+            <View key={q.id} style={styles.questionCard}>
+              <View style={{flex: 1}}>
+                <Text style={styles.questionMeta}>❓ {q.name || t('goLive.someone')} · ₹{q.amount}</Text>
+                <Text style={styles.questionText} numberOfLines={3}>{q.question}</Text>
+              </View>
+              <TouchableOpacity style={styles.answeredBtn} onPress={() => markAnswered(q.id)}>
+                <MaterialIcons name="check" size={16} color="#fff" />
+                <Text style={styles.answeredText}>{t('goLive.answered')}</Text>
+              </TouchableOpacity>
+            </View>
+          ))}
+          {questions.length > 3 && (
+            <Text style={styles.moreQuestions}>{(t as any)('goLive.moreQuestions', {count: questions.length - 3})}</Text>
+          )}
+        </View>
+      )}
+
+      {/* A viewer's comment the host chose to feature, its own spot at the bottom
+          left, separate from the host's own announcement above. */}
+      {!!pinnedComment && (
+        <TouchableOpacity style={styles.pinnedCommentWrap} onPress={unpinComment}>
+          <MaterialIcons name="push-pin" size={13} color={COLORS.AstroMaroon} />
+          <Text style={styles.pinnedText} numberOfLines={2}>
+            {pinnedComment.name ? `${pinnedComment.name}: ` : ''}{pinnedComment.text}
+          </Text>
+          <MaterialIcons name="close" size={15} color={COLORS.AstroMaroon} />
+        </TouchableOpacity>
+      )}
+
+      <FloatingReactions ref={reactionsRef} style={{bottom: 300}} />
+
       {/* Comment / gift feed */}
       <FlatList
         style={styles.feed}
@@ -485,7 +624,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
               style={styles.commentRow}
               activeOpacity={0.7}
               disabled={!item.senderId || item.isHost}
-              onPress={() => setReportComment(item)}>
+              onPress={() => setCommentMenu(item)}>
               <Text style={styles.commentName}>{item.name || t('goLive.guest')}: </Text>
               <Text style={styles.commentText}>{item.message}</Text>
               {!!item.senderId && !item.isHost && (
@@ -498,13 +637,111 @@ const GoLiveScreen = ({route, navigation}: any) => {
 
       {/* Controls */}
       <View style={styles.controls}>
-        <TouchableOpacity style={styles.ctrlBtn} onPress={toggleMute}>
+        <TouchableOpacity style={styles.ctrlBtn} onPress={toggleMic}>
           <MaterialIcons name={muted ? 'mic-off' : 'mic'} size={26} color="#fff" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.ctrlBtn} onPress={flipCamera}>
           <MaterialIcons name="flip-camera-android" size={26} color="#fff" />
         </TouchableOpacity>
+        <TouchableOpacity style={styles.ctrlBtn} onPress={() => setAnnounceOpen(true)}>
+          <MaterialIcons name="push-pin" size={24} color="#fff" />
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.ctrlBtn, slowSeconds > 0 && styles.ctrlBtnOn]} onPress={cycleSlowMode}>
+          <MaterialIcons name="slow-motion-video" size={24} color="#fff" />
+          {slowSeconds > 0 && <Text style={styles.ctrlBadge}>{slowSeconds}s</Text>}
+        </TouchableOpacity>
+        {mutedIds.size > 0 && (
+          <TouchableOpacity style={[styles.ctrlBtn, styles.ctrlBtnOn]} onPress={() => setMutedListOpen(true)}>
+            <MaterialIcons name="volume-off" size={24} color="#fff" />
+            <Text style={styles.ctrlBadge}>{mutedIds.size}</Text>
+          </TouchableOpacity>
+        )}
       </View>
+
+      {/* Tapped comment: pin, mute for this live, or report / block */}
+      <Modal visible={!!commentMenu} transparent animationType="fade" onRequestClose={() => setCommentMenu(null)}>
+        <TouchableOpacity style={styles.menuBackdrop} activeOpacity={1} onPress={() => setCommentMenu(null)}>
+          <View style={styles.menu}>
+            <Text style={styles.menuTitle} numberOfLines={2}>{commentMenu?.name || t('goLive.guest')}: {commentMenu?.message}</Text>
+            <TouchableOpacity style={styles.menuRow} onPress={() => {
+              pinText(commentMenu.message, 'comment', commentMenu.name);
+              setCommentMenu(null);
+            }}>
+              <MaterialIcons name="push-pin" size={20} color={COLORS.AstroMaroon} />
+              <Text style={styles.menuText}>{t('goLive.pinComment')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.menuRow} onPress={() => {
+              toggleMute(commentMenu.senderId, commentMenu.name || t('goLive.guest'));
+              setCommentMenu(null);
+            }}>
+              <MaterialIcons name={mutedIds.has(String(commentMenu?.senderId)) ? 'volume-up' : 'volume-off'} size={20} color={COLORS.AstroMaroon} />
+              <Text style={styles.menuText}>
+                {mutedIds.has(String(commentMenu?.senderId)) ? t('goLive.unmuteViewer') : t('goLive.muteViewer')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.menuRow} onPress={() => {
+              setReportComment(commentMenu);
+              setCommentMenu(null);
+            }}>
+              <MaterialIcons name="outlined-flag" size={20} color="#C0392B" />
+              <Text style={[styles.menuText, {color: '#C0392B'}]}>{t('goLive.reportOrBlock')}</Text>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* Everyone muted for this live, with an Unmute button each, the only way back
+          once a muted viewer's comments have stopped arriving to tap on. */}
+      <Modal visible={mutedListOpen} transparent animationType="fade" onRequestClose={() => setMutedListOpen(false)}>
+        <TouchableOpacity style={styles.menuBackdrop} activeOpacity={1} onPress={() => setMutedListOpen(false)}>
+          <View style={styles.menu}>
+            <Text style={styles.menuTitle}>{t('goLive.mutedViewersTitle')}</Text>
+            {[...mutedIds].map(id => (
+              <View key={id} style={[styles.menuRow, {justifyContent: 'space-between'}]}>
+                <Text style={styles.menuText} numberOfLines={1}>{mutedNames[id] || t('goLive.guest')}</Text>
+                <TouchableOpacity onPress={() => toggleMute(id, mutedNames[id])}>
+                  <Text style={[styles.menuText, {color: COLORS.AstroMaroon, fontWeight: 'bold'}]}>
+                    {t('goLive.unmuteViewer')}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* Pin an announcement */}
+      <Modal visible={announceOpen} transparent animationType="fade" onRequestClose={() => setAnnounceOpen(false)}>
+        <KeyboardAvoidingView style={{flex: 1}} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          <TouchableOpacity style={styles.menuBackdrop} activeOpacity={1} onPress={() => setAnnounceOpen(false)}>
+            <TouchableOpacity activeOpacity={1} style={styles.menu}>
+              <Text style={styles.menuTitle}>{t('goLive.announceTitle')}</Text>
+              <TextInput
+                style={styles.announceInput}
+                placeholder={t('goLive.announcePlaceholder')}
+                placeholderTextColor="#999"
+                value={announceText}
+                onChangeText={setAnnounceText}
+                multiline
+                maxLength={200}
+              />
+              <View style={{flexDirection: 'row', justifyContent: 'flex-end', marginTop: 10}}>
+                {!!pinnedAnnouncement && (
+                  <TouchableOpacity style={styles.menuBtnGhost} onPress={() => { unpinAnnouncement(); setAnnounceOpen(false); }}>
+                    <Text style={styles.menuBtnGhostText}>{t('goLive.unpin')}</Text>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity
+                  style={[styles.menuBtn, !announceText.trim() && {opacity: 0.5}]}
+                  disabled={!announceText.trim()}
+                  onPress={() => { pinText(announceText.trim(), 'announcement'); setAnnounceText(''); setAnnounceOpen(false); }}>
+                  <Text style={styles.menuBtnText}>{t('goLive.pin')}</Text>
+                </TouchableOpacity>
+              </View>
+            </TouchableOpacity>
+          </TouchableOpacity>
+        </KeyboardAvoidingView>
+      </Modal>
 
       <ReportCustomerSheet
         visible={!!reportComment}
@@ -562,6 +799,33 @@ const styles = StyleSheet.create({
   pausedBody: {color: '#eee', fontSize: 13, textAlign: 'center', marginTop: 6},
   resumeBtn: {marginTop: 14, backgroundColor: '#C0392B', paddingHorizontal: 20, paddingVertical: 9, borderRadius: 20},
   resumeBtnText: {color: '#fff', fontWeight: 'bold'},
+  pinnedWrap: {position: 'absolute', top: 130, left: 12, right: 80},
+  pinnedCard: {flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,236,179,0.95)', borderRadius: 12, padding: 8, marginBottom: 6},
+  pinnedText: {color: COLORS.AstroMaroon, fontSize: 13, fontWeight: '600', marginHorizontal: 6, flex: 1},
+  pinnedCommentWrap: {
+    // Below the comment feed (which starts at bottom 110), so the two never overlap.
+    position: 'absolute', bottom: 40, left: 12, right: 90,
+    flexDirection: 'row', alignItems: 'center',
+    backgroundColor: 'rgba(255,236,179,0.95)', borderRadius: 12, padding: 8,
+  },
+  questionCard: {flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)', borderLeftWidth: 3, borderLeftColor: COLORS.AstroGold, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, marginBottom: 6},
+  questionMeta: {color: COLORS.AstroGold, fontSize: 11, fontWeight: 'bold'},
+  questionText: {color: '#fff', fontSize: 13, marginTop: 2},
+  answeredBtn: {flexDirection: 'row', alignItems: 'center', backgroundColor: '#28A745', borderRadius: 14, paddingHorizontal: 8, paddingVertical: 5, marginLeft: 8},
+  answeredText: {color: '#fff', fontSize: 11, fontWeight: 'bold', marginLeft: 2},
+  moreQuestions: {color: COLORS.AstroGold, fontSize: 12, fontWeight: 'bold'},
+  ctrlBtnOn: {backgroundColor: COLORS.AstroMaroon},
+  ctrlBadge: {position: 'absolute', bottom: 2, color: '#fff', fontSize: 9, fontWeight: 'bold'},
+  menuBackdrop: {flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: 24},
+  menu: {backgroundColor: '#fff', borderRadius: 16, padding: 16},
+  menuTitle: {fontSize: 14, color: '#333', marginBottom: 8},
+  menuRow: {flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#ddd'},
+  menuText: {fontSize: 15, color: COLORS.AstroMaroon, fontWeight: '600', marginLeft: 12},
+  announceInput: {borderWidth: 1, borderColor: '#ddd', borderRadius: 12, minHeight: 80, padding: 10, color: '#222', textAlignVertical: 'top'},
+  menuBtn: {backgroundColor: COLORS.AstroMaroon, borderRadius: 20, paddingHorizontal: 18, paddingVertical: 9},
+  menuBtnText: {color: '#fff', fontWeight: 'bold'},
+  menuBtnGhost: {paddingHorizontal: 14, paddingVertical: 9, marginRight: 8},
+  menuBtnGhostText: {color: COLORS.AstroMaroon, fontWeight: 'bold'},
   ctrlBtn: {
     width: 50, height: 50, borderRadius: 25, backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center', alignItems: 'center', marginVertical: 8,

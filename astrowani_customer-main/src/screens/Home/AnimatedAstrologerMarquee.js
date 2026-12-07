@@ -18,6 +18,7 @@ import AstrologerBadge from '../../components/AstrologerBadge';
 import { orderForSection } from '../../utils/astrologerAvailability';
 import { LanguageContext } from '../../context/LanguageContext';
 import { experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
+import { useNavigation } from '@react-navigation/native';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 // Center card + its two peeking neighbors span nearly the full screen width —
@@ -99,6 +100,12 @@ function shuffledCopy(arr) {
 // react-native-reanimated installs a global UIManager wrapper when present. This
 // is RN's own Animated API - nothing on Home imports reanimated.
 const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCallPress, onCardPress, t, language }) {
+  const navigation = useNavigation();
+  const goLive = () => {
+    captureEvent('home_screen_click', {section: 'live_avatar', label: item.name});
+    navigation.navigate('Live');
+    navigation.navigate('LiveViewerScreen', {sessionId: item.liveSessionId, astrologer: item});
+  };
   const { cardScale, opacity } = React.useMemo(() => {
     const inputRange = [
       (index - 1) * ITEM_WIDTH,
@@ -138,13 +145,30 @@ const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCa
             onCardPress?.(item);
           }}>
           <View style={styles.infoBlock}>
-            <View style={styles.avatarWrap}>
-              <FastImage
-                resizeMode={FastImage.resizeMode.cover}
-                source={{ uri: item.profileImage || 'https://cdn-icons-png.flaticon.com/128/3135/3135715.png' }}
-                style={styles.avatar}
-              />
-              <AstrologerBadge type={item.badgeType} size={scale(84)} />
+            <View style={styles.avatarWrap} pointerEvents={item.isLive ? 'auto' : 'none'}>
+              {item.isLive ? (
+                <TouchableOpacity activeOpacity={0.8} onPress={goLive}>
+                  <View style={styles.liveRing} />
+                  <FastImage
+                    resizeMode={FastImage.resizeMode.cover}
+                    source={{ uri: item.profileImage || 'https://cdn-icons-png.flaticon.com/128/3135/3135715.png' }}
+                    style={styles.avatar}
+                  />
+                  <AstrologerBadge type={item.badgeType} size={scale(84)} />
+                  <View style={styles.liveTag}>
+                    <Text style={styles.liveTagText}>{t('common.live') || 'LIVE'}</Text>
+                  </View>
+                </TouchableOpacity>
+              ) : (
+                <>
+                  <FastImage
+                    resizeMode={FastImage.resizeMode.cover}
+                    source={{ uri: item.profileImage || 'https://cdn-icons-png.flaticon.com/128/3135/3135715.png' }}
+                    style={styles.avatar}
+                  />
+                  <AstrologerBadge type={item.badgeType} size={scale(84)} />
+                </>
+              )}
             </View>
             <Text style={styles.name} numberOfLines={1}>{item.name || 'Astrologer'}</Text>
             <Text style={styles.specialty} numberOfLines={1}>
@@ -309,6 +333,22 @@ const styles = StyleSheet.create({
     borderRadius: scale(42),
     borderWidth: 2.5,
     borderColor: COLORS.AstroGold,
+  },
+  liveRing: {
+    position: 'absolute', top: -5, left: -5,
+    width: scale(84) + 10, height: scale(84) + 10, borderRadius: (scale(84) + 10) / 2,
+    borderWidth: 3, borderColor: '#E53935',
+  },
+  liveTag: {
+    position: 'absolute', bottom: -10, alignSelf: 'center',
+    backgroundColor: '#E53935', borderRadius: moderateScale(8),
+    paddingHorizontal: scale(9), paddingVertical: verticalScale(3),
+    borderWidth: 1.5, borderColor: '#fff',
+    elevation: 3, shadowColor: '#000', shadowOffset: {width: 0, height: 1}, shadowOpacity: 0.3, shadowRadius: 2,
+  },
+  liveTagText: {
+    color: '#fff', fontSize: moderateScale(11), fontFamily: 'Lato-Bold', fontWeight: 'bold', letterSpacing: 0.5,
+    textTransform: 'uppercase',
   },
   name: {
     fontSize: moderateScale(15.5),

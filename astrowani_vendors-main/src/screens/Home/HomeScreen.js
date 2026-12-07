@@ -977,6 +977,7 @@ const HomeScreen = () => {
             showToast(t('common.sessionMissing'));
             return;
           }
+          // One tap, straight to live: no title prompt, no schedule sheet.
           navigation.navigate('GoLiveScreen', { astrologerId: astroId });
         }}>
         <Ionicons name="radio-button-on" size={24} color={COLORS.AstroMaroon} />

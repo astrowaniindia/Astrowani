@@ -816,6 +816,8 @@ const AstrologerInfo = ({route, navigation}) => {
   // Blocks all three service buttons at once (chat/call/video are mutually exclusive).
   const isBusy = !isOffline && person.isBusy === true;
   const isLive = isBusy && person.busyReason === 'live';
+  // With live consultations on, a live astrologer is not busy, so the avatar reads isLive too.
+  const showLiveAvatar = isLive || person.isLive === true;
   const busySinceMs = person.busySince ? new Date(person.busySince).getTime() : null;
   const busyElapsed = useElapsedSeconds(busySinceMs, isBusy);
   const [notifyMeSent, setNotifyMeSent] = useState(false);
@@ -888,11 +890,28 @@ const AstrologerInfo = ({route, navigation}) => {
         {/* Profile Card */}
         <View style={styles.profileCard}>
           <View style={styles.profileTopRow}>
-            <TouchableOpacity onPress={() => setImageModalVisible(true)} activeOpacity={0.85}>
+            <TouchableOpacity
+              onPress={() => {
+                if (showLiveAvatar && person.liveSessionId) {
+                  captureEvent('home_screen_click', {section: 'live_avatar', label: person.name});
+                  navigation.navigate('Live');
+                  navigation.navigate('LiveViewerScreen', {sessionId: person.liveSessionId, astrologer: person});
+                } else {
+                  setImageModalVisible(true);
+                }
+              }}
+              activeOpacity={0.85}
+              style={styles.avatarWrap}>
+              {showLiveAvatar && <View style={styles.liveRing} />}
               <FastImage
                 source={{ uri: person.profileImage || 'https://cdn-icons-png.flaticon.com/128/3135/3135715.png', priority: FastImage.priority.high }}
                 style={styles.avatar}
               />
+              {showLiveAvatar && (
+                <View style={styles.liveTag}>
+                  <Text style={styles.liveTagText}>{t('common.live') || 'LIVE'}</Text>
+                </View>
+              )}
             </TouchableOpacity>
             <View style={styles.profileDetails}>
               <View style={styles.nameRow}>
@@ -1306,10 +1325,27 @@ const styles = StyleSheet.create({
     shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 6,
   },
   profileTopRow: { flexDirection: 'row', alignItems: 'center' },
+  avatarWrap: { position: 'relative' },
   avatar: {
     width: scale(80), height: scale(80),
     borderRadius: moderateScale(40),
     borderWidth: 1, borderColor: COLORS.AstroMaroon,
+  },
+  liveRing: {
+    position: 'absolute', top: -5, left: -5,
+    width: scale(80) + 10, height: scale(80) + 10, borderRadius: (scale(80) + 10) / 2,
+    borderWidth: 3, borderColor: '#E53935',
+  },
+  liveTag: {
+    position: 'absolute', bottom: -10, alignSelf: 'center',
+    backgroundColor: '#E53935', borderRadius: moderateScale(8),
+    paddingHorizontal: scale(9), paddingVertical: verticalScale(3),
+    borderWidth: 1.5, borderColor: '#fff',
+    elevation: 3, shadowColor: '#000', shadowOffset: {width: 0, height: 1}, shadowOpacity: 0.3, shadowRadius: 2,
+  },
+  liveTagText: {
+    color: '#fff', fontSize: moderateScale(11), fontFamily: 'Lato-Bold', fontWeight: 'bold', letterSpacing: 0.5,
+    textTransform: 'uppercase',
   },
   profileDetails: { flex: 1, marginLeft: scale(15) },
   nameRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

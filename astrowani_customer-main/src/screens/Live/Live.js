@@ -11,10 +11,25 @@ import { LanguageContext } from '../../context/LanguageContext';
 import { specialtyLabel } from '../../utils/catalogLabels';
 import useLiveListSync from '../../hooks/useLiveListSync';
 import { captureEvent } from '../../utils/Analytics';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// "Sun, 7 Dec, 7:30 pm" in India time, whatever the phone's zone.
+const whenText = (iso, lang) => {
+  try {
+    return new Date(iso).toLocaleString((lang === 'hi' || lang === 'Hindi') ? 'hi-IN' : 'en-IN', {
+      timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit',
+    });
+  } catch (_) {
+    return new Date(iso).toLocaleString();
+  }
+};
 
 const Live = ({ navigation }) => {
   const { t, language } = React.useContext(LanguageContext);
   const [liveAstro, setLiveAstro] = useState([]);
+  // Scheduled lives in the next week; following an astrologer is how you get reminded.
+  const [upcoming, setUpcoming] = useState([]);
+  const [followed, setFollowed] = useState(new Set());
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -41,10 +56,47 @@ const Live = ({ navigation }) => {
     }
   }, []);
 
+  const getUpcoming = useCallback(async () => {
+    try {
+      const res = await Instance.get('/api/live/upcoming');
+      setUpcoming(res?.data?.data || []);
+      const token = await AsyncStorage.getItem('token');
+      if (token) {
+        const fav = await Instance.get('/api/favoriteAstrologer', { headers: { Authorization: `Bearer ${token}` } });
+        setFollowed(new Set((fav?.data?.favoriteAstrologer || []).map(a => String(a._id))));
+      }
+    } catch (_) {}
+  }, []);
+
+  const toggleFollow = async (astrologerId) => {
+    const was = followed.has(String(astrologerId));
+    setFollowed(prev => {
+      const next = new Set(prev);
+      if (was) next.delete(String(astrologerId)); else next.add(String(astrologerId));
+      return next;
+    });
+    captureEvent('live_follow_toggled', { astrologer_id: astrologerId, following: !was, source: 'upcoming' });
+    try {
+      const token = await AsyncStorage.getItem('token');
+      await Instance.post(
+        was ? '/api/favoriteAstrologer/remove' : '/api/favoriteAstrologer/add',
+        { astrologerId },
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+    } catch (_) {
+      setFollowed(prev => {
+        const next = new Set(prev);
+        if (was) next.add(String(astrologerId)); else next.delete(String(astrologerId));
+        return next;
+      });
+    }
+  };
+
   useFocusEffect(useCallback(() => {
     captureEvent('live_screen_viewed');
     getLiveAstro();
-  }, [getLiveAstro]));
+    getUpcoming();
+  }, [getLiveAstro, getUpcoming]));
 
   // Was an unfiltered per-mount Supabase Realtime subscription on the whole
   // `live_sessions` table — replaced with the shared backend fanout (see
@@ -53,7 +105,7 @@ const Live = ({ navigation }) => {
 
   const onRefresh = async () => {
     setRefreshing(true);
-    await getLiveAstro();
+    await Promise.all([getLiveAstro(), getUpcoming()]);
     setRefreshing(false);
   };
 
@@ -101,6 +153,36 @@ const Live = ({ navigation }) => {
     </TouchableOpacity>
   );
 
+  const upcomingHeader = upcoming.length ? (
+    <View style={styles.upcomingWrap}>
+      <Text style={styles.upcomingTitle}>{t('live.upcoming')}</Text>
+      {upcoming.map(u => {
+        const isFollowing = followed.has(String(u.astrologerId));
+        return (
+          <View key={u.id} style={styles.upcomingCard}>
+            <FastImage source={{ uri: u.profileImage || 'https://cdn-icons-png.flaticon.com/128/3135/3135715.png' }} style={styles.upcomingAvatar} />
+            <View style={{ flex: 1, marginLeft: scale(10) }}>
+              <Text style={styles.upcomingName} numberOfLines={1}>{u.name}</Text>
+              <Text style={styles.upcomingWhen}>{whenText(u.startsAt, language)}</Text>
+              {!!u.title && <Text style={styles.upcomingTopic} numberOfLines={1}>{u.title}</Text>}
+            </View>
+            <TouchableOpacity
+              style={[styles.followPill, isFollowing && styles.followPillOn]}
+              onPress={() => toggleFollow(u.astrologerId)}>
+              <MaterialIcons name={isFollowing ? 'notifications-active' : 'notifications-none'} size={moderateScale(14)} color={isFollowing ? COLORS.AstroMaroon : '#fff'} />
+              <Text style={[styles.followPillText, isFollowing && { color: COLORS.AstroMaroon }]}>
+                {isFollowing ? t('live.following') : t('live.follow')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        );
+      })}
+      {!upcoming.every(u => followed.has(String(u.astrologerId))) && (
+        <Text style={styles.upcomingHint}>{t('live.followToBeReminded')}</Text>
+      )}
+    </View>
+  ) : null;
+
   return (
     <View style={styles.container}>
       <View style={styles.searchContainer}>
@@ -118,6 +200,7 @@ const Live = ({ navigation }) => {
         renderItem={renderItem}
         keyExtractor={item => String(item.sessionId || item._id)}
         showsVerticalScrollIndicator={false}
+        ListHeaderComponent={upcomingHeader}
         contentContainerStyle={{paddingBottom: verticalScale(85), paddingTop: verticalScale(5)}}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[COLORS.AstroMaroon]} />
@@ -277,6 +360,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: verticalScale(80),
   },
+  upcomingWrap: { marginBottom: verticalScale(12) },
+  upcomingTitle: { fontSize: moderateScale(16), fontFamily: 'Lato-Bold', fontWeight: 'bold', color: COLORS.AstroMaroon, marginBottom: verticalScale(8) },
+  upcomingCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: moderateScale(14), padding: scale(10), marginBottom: verticalScale(8), borderWidth: 1, borderColor: 'rgba(89, 42, 25, 0.1)' },
+  upcomingAvatar: { width: scale(46), height: scale(46), borderRadius: scale(23), borderWidth: 1, borderColor: COLORS.AstroGold },
+  upcomingName: { fontSize: moderateScale(15), fontFamily: 'Lato-Bold', fontWeight: 'bold', color: COLORS.AstroMaroon },
+  upcomingWhen: { fontSize: moderateScale(12), color: '#C0392B', fontFamily: 'Lato-Bold', marginTop: 2 },
+  upcomingTopic: { fontSize: moderateScale(12), color: '#555', marginTop: 2 },
+  followPill: { flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.AstroMaroon, borderRadius: moderateScale(16), paddingHorizontal: scale(10), paddingVertical: verticalScale(5) },
+  followPillOn: { backgroundColor: COLORS.AstroGold },
+  followPillText: { color: '#fff', fontSize: moderateScale(12), fontWeight: 'bold', marginLeft: 4 },
+  upcomingHint: { fontSize: moderateScale(12), color: '#555', textAlign: 'center' },
   emptyText: {
     color: COLORS.AstroMaroon,
     fontSize: moderateScale(15),

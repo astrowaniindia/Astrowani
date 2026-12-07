@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
-import { View, Text, TouchableOpacity, AppState } from 'react-native';
+import { View, Text, TouchableOpacity, AppState, Linking } from 'react-native';
+import { openLive, idPrefixFromUrl } from '../utils/openLive';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -174,6 +175,19 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
     }
   };
 
+  // A shared live link (https://astrowani.com/astrologers/<slug>?live=1) opens that
+  // astrologer's live in the app. The link only reaches the app on a build whose
+  // manifest claims astrowani.com/astrologers; on older ones it opens the website.
+  const handleIncomingUrl = (url) => {
+    const idPrefix = idPrefixFromUrl(url);
+    if (idPrefix) openLive({ idPrefix }).catch(() => {});
+  };
+  useEffect(() => {
+    const sub = Linking.addEventListener('url', ({ url }) => handleIncomingUrl(url));
+    return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextState) => {
       if (nextState === 'active') {
@@ -197,6 +211,7 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
       ref={navigationRef}
       onReady={() => {
         consumePendingSessionNavigationWithRetry();
+        Linking.getInitialURL().then((url) => url && handleIncomingUrl(url)).catch(() => {});
         if (onReady) onReady();
       }}>
       {/* Must be inside NavigationContainer — PostHog's screen-autocapture hook reads

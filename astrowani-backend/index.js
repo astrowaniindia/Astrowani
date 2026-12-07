@@ -30,6 +30,7 @@ const { computeAstrologerMetrics } = require('./src/astrologerMetrics');
 const { logError, installStreamErrorGuards } = require('./src/errorLogger');
 const { checkAstrologerBusy, buildBusyMap, checkCustomerBusy } = require('./src/busyStatus');
 const livePause = require('./src/livePause');
+const liveExtras = require('./src/liveExtras');
 const { notifyWaitlistIfFree } = require('./src/waitlist');
 const { initSentry } = require('./src/sentry');
 const razorpay = require('./src/razorpay');
@@ -354,6 +355,8 @@ const io = new Server(server, {
 // personal room without needing io threaded through as a constructor argument —
 // same app.locals convention already used for endLiveSession below.
 app.locals.io = io;
+liveExtras.init(io);
+liveExtras.startScheduleWorker();
 
 const sessionManager = require('./src/sessionManager'); // Import the SessionManager
 // The free-call routes end a session when a customer declines an incoming free
@@ -537,6 +540,8 @@ function scheduleSessionAbandonCheck(sessionId, participantId, isVendor) {
 
 io.on('connection', (socket) => {
   console.log('A user connected via Socket.io:', socket.id);
+  // Live reactions, pins, mutes, slow mode (src/liveExtras.js).
+  liveExtras.registerLiveSocket(io, socket);
 
   // deviceId is OPTIONAL and second so every existing caller — and every installed
   // build that emits join_room with one argument — keeps working unchanged.
@@ -914,6 +919,8 @@ io.on('connection', (socket) => {
     // rather than an endless "connecting" until the stream resumes.
     const paused = await livePause.isPaused(supabaseService, data.sessionId);
     if (paused) socket.emit('live_paused', { sessionId: data.sessionId, kind: paused.kind });
+    // Pinned message, slow mode, open paid questions, question price.
+    liveExtras.sendLiveState(socket, data.sessionId, realId || null);
   });
   // Broadcaster → specific viewer (offer); viewer → broadcaster (answer); both ways (ICE).
   // Host of THIS stream? `liveHostOf` is set at live_join only when the verified token
@@ -955,6 +962,8 @@ io.on('connection', (socket) => {
       token: socket.handshake.auth && socket.handshake.auth.token,
       socketKey: socket.id,
       data,
+      // Muted for this live, or slow mode: tell the sender rather than drop silently.
+      onRefused: (r) => socket.emit('live_comment_refused', r),
     });
     if (comment) io.to('live_' + comment.sessionId).emit('live_comment', comment);
   });
@@ -1197,6 +1206,7 @@ require('./src/accountRoutes')(app);
 require('./src/accountRoutes').registerVendorAccountRoutes(app);
 require('./src/moderationRoutes')(app);
 liveModeration.registerLiveModerationRoutes(app);
+liveExtras.registerLiveExtrasRoutes(app);
 
 // Paid astrology reports (JyotishamAstroAPI) — /api/astro/* + public /api/astro-services
 require('./src/astroRoutes')(app);
@@ -8395,7 +8405,8 @@ app.post('/api/live/start', async (req, res) => {
       return res.status(403).json({ success: false, message: 'Your account is not eligible to go live.' });
     }
 
-    const { title } = req.body || {};
+    // Optional: an astrologer who writes nothing goes live exactly as before.
+    const title = liveExtras.liveTitle((req.body || {}).title);
     // Close any stale active session for this astrologer first.
     await supabaseService.from('live_sessions')
       .update({ is_active: false, ended_at: new Date().toISOString() })
@@ -8406,6 +8417,8 @@ app.post('/api/live/start', async (req, res) => {
       .select().single();
     if (error) throw error;
     await supabaseService.from('astrologers').update({ is_live: true }).eq('id', astrologerId);
+    // Followers (and, within limits, all customers) hear about it. Not awaited.
+    liveExtras.onLiveStarted({ astrologerId, sessionId: data.id, title: data.title });
     return res.status(200).json({ success: true, sessionId: data.id });
   } catch (err) {
     console.error('POST /api/live/start error:', err.message);
@@ -8427,6 +8440,7 @@ async function endLiveSession(sessionId, reason) {
       console.error('[live] notifyWaitlistIfFree error:', e.message));
   }
   io.to('live_' + sessionId).emit('live_ended', { sessionId, reason: reason || 'ended' });
+  liveExtras.onLiveEnded(sessionId);
   // The astrologer's app shows an ongoing "you are live" notification; if it was in the
   // background when the stream ended (admin force-stop, host-lost sweep) nothing else
   // would clear it. Best-effort — must never affect ending the stream.

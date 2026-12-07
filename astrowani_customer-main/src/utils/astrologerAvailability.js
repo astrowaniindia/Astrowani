@@ -129,6 +129,11 @@ function sectionScore(item, services) {
     services.some(s => SERVICE_FIELD[s] && item[SERVICE_FIELD[s]] === true);
   if (offersService) score += 2;
   if (!unreachableState(item)) score += 1;
+  // Live is the one exception to "busy is not an axis" above: these rows are
+  // capped to the first MARQUEE_CARDS_PER_COPY cards, so an astrologer who is
+  // live has to outrank everyone else or their card never renders at all, and
+  // the "someone is live" strip above would point at a card nobody can find.
+  if (item.isLive) score += 4;
   return score;
 }
 
