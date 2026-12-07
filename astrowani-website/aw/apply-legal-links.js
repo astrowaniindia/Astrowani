@@ -38,7 +38,8 @@ const check = process.argv.includes('--check');
 
 const files = [
   ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
-  ...fs.readdirSync(path.join(ROOT, 'hi')).filter((f) => f.endsWith('.html')).map((f) => `hi/${f}`),
+  ...require('./languages').CODES.filter((c) => fs.existsSync(path.join(ROOT, c)))
+    .flatMap((c) => fs.readdirSync(path.join(ROOT, c)).filter((f) => f.endsWith('.html')).map((f) => `${c}/${f}`)),
 ];
 
 const names = Object.keys(LEGAL_PATHS).map((f) => f.replace(/[.]/g, '\\.')).join('|');

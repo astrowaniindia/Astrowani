@@ -10,8 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.getElementById('sign-reading');
   if (!root || typeof astroHoroscopeReading !== 'function') return;
   const sign = root.getAttribute('data-sign');
-  const lang = document.documentElement.lang === 'hi' ? 'hi' : 'en';
-  const locale = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  // The page's own language (en, hi, ta, te, kn, ml): astro-engine.js has the
+  // reading in each, and `${lang}-IN` is a valid date locale for all of them.
+  const pageLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  const lang = ['en', 'hi', 'ta', 'te', 'kn', 'ml'].includes(pageLang) ? pageLang : 'en';
+  const locale = `${lang}-IN`;
   const $ = (id) => document.getElementById(id);
 
   function referenceDate(period) {

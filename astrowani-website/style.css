@@ -69,6 +69,22 @@
 }
 .nav-util-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
 .nav-util-btn svg { width: 17px; height: 17px; }
+.nav-util-btn .i18n-glyph { font-size: 13px; line-height: 1; letter-spacing: .02em; }
+/* Language menu (script.js injectNavUtilButtons): six languages, opened from the button. */
+.aw-lang { position: relative; }
+.aw-lang-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 1200; min-width: 150px;
+  margin: 0; padding: 6px; list-style: none; border-radius: 14px;
+  background: var(--maroon); border: 1px solid color-mix(in srgb, var(--cream) 18%, transparent);
+  box-shadow: 0 18px 40px -18px var(--shadow-color);
+}
+.aw-lang-menu[hidden] { display: none; }
+.aw-lang-opt {
+  display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--cream); font: inherit; font-size: 15px; cursor: pointer;
+}
+.aw-lang-opt:hover, .aw-lang-opt:focus-visible { background: color-mix(in srgb, var(--cream) 10%, transparent); outline: none; }
+.aw-lang-opt.is-current { color: var(--gold); font-weight: 700; cursor: default; }
 
 /* ============================================================
    New landing hero (dark-reversed concept): scoped under .ch-*
@@ -334,6 +350,9 @@ a.ch-cta {
   background: transparent; color: var(--cream); font: inherit; font-size: 13px; font-weight: 700;
 }
 .m-nav-util:hover { background: color-mix(in srgb, var(--cream) 10%, transparent); }
+.m-nav-langs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.m-nav-langs .m-nav-lang { flex: 1 1 calc(33% - 8px); width: auto; min-width: 0; }
+.m-nav-lang.is-current { border-color: var(--gold); color: var(--gold); }
 
 /* ---------- subpage header banner ---------- */
 .page-header { background: var(--maroon); padding: 56px 24px; text-align: center; }

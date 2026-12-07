@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Bake TODAY's reading into the 24 sign horoscope pages (12 English + 12 Hindi).
+ * Bake TODAY's reading into the sign horoscope pages: 12 English, plus 12 for
+ * every translated language (aw/languages.js) whose directory exists.
  *
  *   node aw/bake-horoscopes.js --root <site dir>            # today, India time
  *   node aw/bake-horoscopes.js --root <site dir> --date 2026-11-16
@@ -19,9 +20,9 @@
  *
  * HOW. Only the text between <!-- BAKED:START --> and <!-- BAKED:END --> inside
  * #sign-date and #sign-sentence, and the width of the four #sign-meter-* bars,
- * are touched. aw/make-hindi-pages.js empties BAKED blocks before building, so
- * baked English can never leak into a Hindi page; this script writes the Hindi
- * reading into hi/ itself. The reading is astroHoroscopeReading() from
+ * are touched. aw/make-lang-pages.js empties BAKED blocks before building, so
+ * baked English can never leak into a translated page; this script writes each
+ * language's reading into its own directory. The reading is astroHoroscopeReading() from
  * astro-engine.js, loaded as-is, so it is identical to what the browser shows.
  *
  * It also writes the 24 daily Web Stories (aw/horoscope-stories.js) from the
@@ -60,7 +61,10 @@ try {
 
 const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const label = (lang) => date.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const { CODES } = require('./languages');
+const label = (lang) => date.toLocaleDateString(`${lang}-IN`, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+// English, plus every language whose directory has been built.
+const BAKE_LANGS = ['en', ...CODES.filter((c) => fs.existsSync(path.join(ROOT, c)))];
 
 function bakeSlot(html, id, text) {
   const re = new RegExp(`(id="${id}"[^>]*><!-- BAKED:START -->)[\\s\\S]*?(<!-- BAKED:END -->)`);
@@ -70,8 +74,8 @@ function bakeSlot(html, id, text) {
 
 let changed = 0, missing = [];
 for (const sign of SIGNS) {
-  for (const lang of ['en', 'hi']) {
-    const rel = `${lang === 'hi' ? 'hi/' : ''}${sign.toLowerCase()}-horoscope.html`;
+  for (const lang of BAKE_LANGS) {
+    const rel = `${lang === 'en' ? '' : `${lang}/`}${sign.toLowerCase()}-horoscope.html`;
     const file = path.join(ROOT, rel);
     if (!fs.existsSync(file)) { missing.push(rel); continue; }
     const before = fs.readFileSync(file, 'utf8');

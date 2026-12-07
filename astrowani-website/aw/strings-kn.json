@@ -1,0 +1,20 @@
+{
+  "_README": "English -> Kannada for the /kn/ pages. aw/make-lang-pages.js looks each visible string up here by its EXACT English text. Work through it with aw/lang-todo.js. Keys mirror aw/hindi-strings.json.",
+  "Astrowani": "Astrowani",
+  "&rarr;": "&rarr;",
+  "&#9800;&#xFE0E;": "&#9800;&#xFE0E;",
+  "&#9801;&#xFE0E;": "&#9801;&#xFE0E;",
+  "&#9802;&#xFE0E;": "&#9802;&#xFE0E;",
+  "&#9803;&#xFE0E;": "&#9803;&#xFE0E;",
+  "&#9804;&#xFE0E;": "&#9804;&#xFE0E;",
+  "&#9805;&#xFE0E;": "&#9805;&#xFE0E;",
+  "&#9806;&#xFE0E;": "&#9806;&#xFE0E;",
+  "&#9807;&#xFE0E;": "&#9807;&#xFE0E;",
+  "&#9808;&#xFE0E;": "&#9808;&#xFE0E;",
+  "&#9809;&#xFE0E;": "&#9809;&#xFE0E;",
+  "&#9810;&#xFE0E;": "&#9810;&#xFE0E;",
+  "&#9811;&#xFE0E;": "&#9811;&#xFE0E;",
+  "18–27": "18–27",
+  "28–37": "28–37",
+  "38–47": "38–47"
+}

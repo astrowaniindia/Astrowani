@@ -40,6 +40,7 @@ const LIST_FILE = path.join(REPO, 'vps-deployment/nginx/wordpress-old-urls.txt')
 const SITE_DIR = path.join(REPO, 'astrowani-website');
 const SITE_CONF = path.join(REPO, 'vps-deployment/nginx/astrowani-site.conf');
 const { LEGAL_PATHS, fileForPath } = require(path.join(SITE_DIR, 'aw/legal-paths.js'));
+const { CODES: LANG_CODES } = require(path.join(SITE_DIR, 'aw/languages.js'));
 
 const live = process.argv.includes('--live');
 const baseArg = process.argv.indexOf('--base');
@@ -130,13 +131,16 @@ async function main() {
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
   const wanted = new Set();
   for (const [file, pub] of Object.entries(LEGAL_PATHS)) {
-    for (const hi of ['', 'hi/']) {
+    // English, and every translated language (astrowani-website/aw/languages.js).
+    for (const hi of ['', ...LANG_CODES.map((c) => `${c}/`)]) {
       const addr = `/${hi}${pub}`;
       wanted.add(addr);
       if (!EXACT.has(addr)) { fail++; console.log(`FAIL  map has no exact "" entry for ${addr}`); }
       const loc = new RegExp(`location = ${esc(addr)}\\s*\\{\\s*try_files ${esc(`/${hi}${file}`)} =404;`);
       if (!loc.test(siteConf)) { fail++; console.log(`FAIL  astrowani-site.conf does not serve ${addr} from /${hi}${file}`); }
-      if (!fs.existsSync(path.join(SITE_DIR, hi, file))) { fail++; console.log(`FAIL  no page file /${hi}${file}`); }
+      // A language's legal pages are built once they are translated; until its
+      // directory exists, nginx serving a 404 there is correct, not a failure.
+      if ((!hi || fs.existsSync(path.join(SITE_DIR, hi))) && !fs.existsSync(path.join(SITE_DIR, hi, file))) { fail++; console.log(`FAIL  no page file /${hi}${file}`); }
       if (resolve(rules, addr) !== '') { fail++; console.log(`FAIL  ${addr} is redirected; it must be served`); }
       else plan.push({ url: `https://astrowani.com${addr}`, uri: addr, target: null });
       // Every other spelling 301s to the one real address. Resolved WITHOUT the
@@ -155,7 +159,7 @@ async function main() {
     if (!r.hits) { fail++; console.log(`FAIL  unused rule  ${r.src}`); }
   }
   // Positive control: the matcher must NOT catch a page that belongs to the new site.
-  for (const own of ['/about.html', '/blog.html', '/hi/vastu.html', '/love-calculator.html', '/blog/some-article', '/astrologers/astro-x-123abc', '/hi/about.html']) {
+  for (const own of ['/about.html', '/blog.html', '/hi/vastu.html', '/love-calculator.html', '/blog/some-article', '/astrologers/astro-x-123abc', '/hi/about.html', '/ta/vastu.html', '/ml/about.html']) {
     if (resolve(rules, own)) { fail++; console.log(`FAIL  catches a NEW page: ${own}`); }
   }
   console.log(`offline: ${urls.length} addresses, ${rules.length} rules, ${fail} failure(s)`);

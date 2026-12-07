@@ -27,7 +27,7 @@ const { SITE_BASE, postUrl } = require('./blogAgent/seo');
 /**
  * Which pages exist in Hindi, READ FROM DISK rather than listed here.
  *
- * aw/make-hindi-pages.js writes a page only once its text is translated past a
+ * aw/make-lang-pages.js writes a page only once its text is translated past a
  * threshold, so the set grows as translations land. A copy of that list kept in
  * this file would go stale silently, and the sitemap would then invite Google to
  * crawl a /hi/ URL that 404s — worse than omitting it, because a sitemap is a
@@ -45,12 +45,26 @@ const WEBSITE_ROOT = path.resolve(__dirname, '../../astrowani-website');
 // cannot be read, every page keeps its file name, as before.
 let publicPath = (rel) => rel;
 try { ({ publicPath } = require(path.join(WEBSITE_ROOT, 'aw/legal-paths.js'))); } catch (_) { /* fails open */ }
-function hindiPages() {
+function langDirPages(code) {
   try {
-    return new Set(fs.readdirSync(path.join(WEBSITE_ROOT, 'hi')).filter((f) => f.endsWith('.html')));
+    return new Set(fs.readdirSync(path.join(WEBSITE_ROOT, code)).filter((f) => f.endsWith('.html')));
   } catch (_) {
     return new Set();
   }
+}
+function hindiPages() {
+  return langDirPages('hi');
+}
+
+/**
+ * The website's other translated languages (astrowani-website/aw/languages.js).
+ * STATIC pages only: blog articles and Web Stories exist in English and Hindi
+ * alone, so these never get blog/story entries. Same read-from-disk rule and
+ * same fail-closed behaviour as hindiPages().
+ */
+const OTHER_LANGS = [['ta', 'ta-IN'], ['te', 'te-IN'], ['kn', 'kn-IN'], ['ml', 'ml-IN']];
+function otherLangPages() {
+  return new Map(OTHER_LANGS.map(([code]) => [code, langDirPages(code)]));
 }
 
 /**
@@ -165,8 +179,11 @@ function urlEntry({ loc, lastmod, priority, changefreq, alternates }) {
  * English one is ignored wholesale rather than half-honoured. Both entries are
  * therefore built from one list.
  */
-function altLinks(enLoc, hiLoc) {
-  return [['en-IN', enLoc], ['hi-IN', hiLoc], ['x-default', enLoc]]
+function altLinks(enLoc, others) {
+  // `others` is either the Hindi URL (blog articles, stories) or a list of
+  // [hreflang, url] pairs for every translated version of a static page.
+  const list = typeof others === 'string' ? [['hi-IN', others]] : others;
+  return [['en-IN', enLoc], ...list, ['x-default', enLoc]]
     .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(href)}"/>`)
     .join('\n');
 }
@@ -177,22 +194,27 @@ function altLinks(enLoc, hiLoc) {
 // the compatibility pages are; the twelve signs are simply listed.
 const STORY_SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
 
-function buildSitemap(posts, hindi = hindiPages(), profiles = [], blogStories = []) {
+function buildSitemap(posts, hindi = hindiPages(), profiles = [], blogStories = [], others = otherLangPages()) {
   const entries = [];
   for (const [page, priority, changefreq] of STATIC_PAGES) {
     const enLoc = `${SITE_BASE}/${page ? publicPath(page) : ''}`;
-    // The home page is listed as '' but its Hindi counterpart is a real file.
+    // The home page is listed as '' but its translated counterparts are real files.
     const file = page || 'index.html';
-    if (!hindi.has(file)) {
+    const langUrl = (code) => (file === 'index.html' ? `${SITE_BASE}/${code}/` : `${SITE_BASE}/${publicPath(`${code}/${file}`)}`);
+    const versions = [];
+    if (hindi.has(file)) versions.push(['hi-IN', langUrl('hi')]);
+    for (const [code, hreflang] of OTHER_LANGS) {
+      if (others && others.get(code) && others.get(code).has(file)) versions.push([hreflang, langUrl(code)]);
+    }
+    if (!versions.length) {
       entries.push(urlEntry({ loc: enLoc, priority, changefreq }));
       continue;
     }
-    const hiLoc = `${SITE_BASE}/${publicPath(`hi/${file}`)}`;
-    const alts = altLinks(enLoc, hiLoc);
+    const alts = altLinks(enLoc, versions);
     entries.push(urlEntry({ loc: enLoc, priority, changefreq, alternates: alts }));
-    // Same priority: it is the same page. A lower one would be a claim that the
-    // Hindi version matters less, which is not what we mean.
-    entries.push(urlEntry({ loc: hiLoc, priority, changefreq, alternates: alts }));
+    // Same priority: it is the same page. A lower one would be a claim that a
+    // translated version matters less, which is not what we mean.
+    for (const [, loc] of versions) entries.push(urlEntry({ loc, priority, changefreq, alternates: alts }));
   }
 
   for (const p of posts) {
@@ -325,3 +347,4 @@ module.exports.buildSitemap = buildSitemap;
 module.exports.STATIC_PAGES = STATIC_PAGES;
 module.exports.STORY_SIGNS = STORY_SIGNS;
 module.exports.hindiPages = hindiPages;
+module.exports.otherLangPages = otherLangPages;

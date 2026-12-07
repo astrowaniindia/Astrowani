@@ -532,11 +532,8 @@ function wireDelegatedClicks() {
           if (href.includes('play.google.com')) track('app_store_click', { store: 'play', app: href.includes('com.astrowaniVendor') ? 'astrologer' : 'customer', placement: (link.dataset && link.dataset.awPlacement) || 'link' });
           else if (href.includes('apps.apple.com')) track('app_store_click', { store: 'apple' });
         }
-        const lang = e.target.closest && e.target.closest('.nav-util-btn[data-role="lang"]');
-        if (lang) {
-          const current = document.documentElement.getAttribute('data-lang') === 'hi' ? 'hi' : 'en';
-          track('language_toggled', { from: current, to: current === 'hi' ? 'en' : 'hi' });
-        }
+        // language_toggled is sent by script.js awSwitchLang() (via aw-track)
+        // once a language is actually chosen from the menu, not on opening it.
       } catch (_) {}
     },
     true,
