@@ -40,6 +40,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const { LEGAL_PATHS } = require('./legal-paths');
+const LEGAL_ABS_RE = new RegExp(
+  `href="/(${Object.values(LEGAL_PATHS).map((p) => p.replace(/[.]/g, '\\.')).join('|')})([?#][^"]*)?"`, 'g');
 
 const ROOT = path.join(__dirname, '..');
 const HI_DIR = path.join(ROOT, 'hi');
@@ -191,6 +194,9 @@ function collect(html) {
  */
 function reroot(html, translated) {
   return html
+    // Legal links are root-absolute (aw/apply-legal-links.js says why), so the
+    // folder rewrites below cannot reach them: send them to the Hindi version.
+    .replace(LEGAL_ABS_RE, (_, pub, rest = '') => `href="/hi/${pub}${rest}"`)
     .replace(/href="([\w-]+\.html)([?#][^"]*)?"/g, (tag, file, suffix = '') =>
       `href="${translated.has(file) ? '' : '../'}${file}${suffix}"`)
     .replace(/(["'(])(assets\/)/g, '$1../$2')

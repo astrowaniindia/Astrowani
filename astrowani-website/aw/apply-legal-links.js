@@ -11,13 +11,20 @@
  * at the .html name costs every click a redirect, and Google reads an internal
  * link to a redirect as a weaker signal for the page it lands on.
  *
- * Relative links stay relative ("privacy-policy/"), so a /hi/ page reaches
- * /hi/privacy-policy/ exactly as it used to reach /hi/privacy-policy.html.
- * A #fragment or ?query on the link is kept.
+ * Links are ROOT-ABSOLUTE: "/privacy-policy/" on an English page,
+ * "/hi/privacy-policy/" on a Hindi one. They were relative ("privacy-policy/")
+ * until 2026-12-08 and leaned on the page's <base href>; a crawler that ignores
+ * <base> resolved them against the page's own folder, so from a legal page
+ * (served one folder deep) or an /astrologers/<slug> profile it asked for
+ * /astrologers/refund_cancellation/term_conditions/... and kept going, one
+ * folder per click (seen in PostHog as endless 0-second bounces). A
+ * root-absolute link means the same thing whatever the base, so the spiral
+ * cannot start. A #fragment or ?query on the link is kept.
  *
- * Only href="<file>…" with the bare file name is rewritten. Absolute URLs are
- * left alone: the ones inside the SEO block belong to apply-seo.js, which
- * rewrites that block wholesale anyway.
+ * Rewritten: href="<file>.html…" (the bare file name) and the old relative
+ * href="<legal>/…". Absolute URLs are left alone: the ones inside the SEO block
+ * belong to apply-seo.js, which rewrites that block wholesale anyway.
+ * make-hindi-pages.js maps "/<legal>/" to "/hi/<legal>/" when it copies a page.
  *
  * RUN ORDER: before make-hindi-pages.js (the Hindi pages are copied from these)
  * and before apply-seo.js. Idempotent: a second run changes nothing.
@@ -36,16 +43,26 @@ const files = [
 
 const names = Object.keys(LEGAL_PATHS).map((f) => f.replace(/[.]/g, '\\.')).join('|');
 const re = new RegExp(`href="(${names})([?#][^"]*)?"`, 'g');
+// The relative public form ("privacy-policy/") this script used to write.
+const byPublic = Object.fromEntries(Object.entries(LEGAL_PATHS).map(([f, pub]) => [pub, f]));
+const pubNames = Object.keys(byPublic).map((x) => x.replace(/[.]/g, '\\.')).join('|');
+const reRel = new RegExp(`href="(${pubNames})([?#][^"]*)?"`, 'g');
 
 let changed = 0;
 let links = 0;
 for (const rel of files) {
   const p = path.join(ROOT, rel);
   const before = fs.readFileSync(p, 'utf8');
-  const after = before.replace(re, (_, file, rest = '') => {
-    links++;
-    return `href="${LEGAL_PATHS[file]}${rest}"`;
-  });
+  const prefix = rel.startsWith('hi/') ? '/hi/' : '/';
+  const after = before
+    .replace(re, (_, file, rest = '') => {
+      links++;
+      return `href="${prefix}${LEGAL_PATHS[file]}${rest}"`;
+    })
+    .replace(reRel, (_, pub, rest = '') => {
+      links++;
+      return `href="${prefix}${pub}${rest}"`;
+    });
   if (after !== before) {
     changed++;
     if (!check) fs.writeFileSync(p, after);
