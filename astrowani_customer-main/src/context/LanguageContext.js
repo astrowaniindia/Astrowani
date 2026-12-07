@@ -135,6 +135,7 @@ const translations = {
     // key (not "₹" + number concatenated at the call site) so the currency
     // symbol and the "/min" suffix are translatable together.
     'common.perMinute': '₹{{price}}/min',
+    'offer.limitedTime': 'Limited time offer · {{percent}}% OFF',
     'common.noCall': 'No Call',
     'common.noVideo': 'No Video',
     'common.offline': 'Offline',
@@ -2068,6 +2069,7 @@ const translations = {
     'common.video': 'वीडियो',
     'common.noChat': 'चैट उपलब्ध नहीं',
     'common.perMinute': '₹{{price}}/मिनट',
+    'offer.limitedTime': 'सीमित समय का ऑफ़र · {{percent}}% छूट',
     'common.noCall': 'कॉल उपलब्ध नहीं',
     'common.noVideo': 'वीडियो उपलब्ध नहीं',
     'common.offline': 'ऑफ़लाइन',

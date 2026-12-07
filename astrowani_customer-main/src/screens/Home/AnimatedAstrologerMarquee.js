@@ -15,7 +15,8 @@ import { COLORS } from '../../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../../utils/Scaling';
 import { captureEvent } from '../../utils/Analytics';
 import AstrologerBadge from '../../components/AstrologerBadge';
-import { orderForSection } from '../../utils/astrologerAvailability';
+import { orderForSection, unreachableState } from '../../utils/astrologerAvailability';
+import StrikePrice, { OfferBadge } from '../../components/StrikePrice';
 import { LanguageContext } from '../../context/LanguageContext';
 import { experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
 import { useNavigation } from '@react-navigation/native';
@@ -60,6 +61,13 @@ const ADVANCE_INTERVAL_MS = 2800;
 // Home's FIRST RENDER took 6.07 SECONDS — which is what wedged the JS thread and
 // made the app take ~20s to open. It got worse with every astrologer signed up.
 const CARDS_PER_COPY = 12;
+// ...but never fewer than the astrologers who can take THIS row's service right
+// now, up to this ceiling. With a flat 12, the 19 astrologers ready for video on
+// 2026-12-07 were cut to a random 12 on every cold start, so someone online and
+// ready (Dilip Sharma) simply did not appear. 24 keeps the row at most 48 cards,
+// still well under the 108 that made Home take 6 seconds to draw.
+const MAX_CARDS_PER_COPY = 24;
+const SERVICE_FIELD = { chat: 'isChatEnabled', call: 'isCallEnabled', video: 'isVideoEnabled' };
 
 function shuffledCopy(arr) {
   const a = [...arr];
@@ -176,6 +184,23 @@ const MarqueeCard = React.memo(function MarqueeCard({ item, index, scrollX, onCa
             </Text>
             <Text style={styles.meta} numberOfLines={1}>{spokenLanguages(item.language, language, t)}</Text>
             <Text style={styles.meta} numberOfLines={1}>{experienceLabel(item.experience, language, t)}</Text>
+            {/* Only for an astrologer with an admin "was" price on video. */}
+            <OfferBadge
+              item={item}
+              services={['video']}
+              small
+              style={styles.offerBadge}
+              label={(percent) => t('offer.limitedTime', {percent})}
+            />
+            {item.originalVideoPrice ? (
+              <StrikePrice
+                item={item}
+                service="video"
+                style={styles.videoPrice}
+                numberOfLines={1}
+                label={t('common.perMinute', {price: Number(item.videoPrice || 0)})}
+              />
+            ) : null}
           </View>
         </TouchableWithoutFeedback>
         {/* Video, not audio — this carousel was converted to video calling on
@@ -239,7 +264,13 @@ export default function AnimatedAstrologerMarquee({ astrologers, onCallPress, on
   // One copy of the loop, bounded — NOT the whole astrologer list. The shuffle
   // above is re-rolled whenever the set of ids changes (so on each cold start),
   // which is what keeps this from always being the same twelve astrologers.
-  const loopSet = useMemo(() => shuffled.slice(0, CARDS_PER_COPY), [shuffled]);
+  const loopSet = useMemo(() => {
+    const ready = shuffled.filter((a) =>
+      !unreachableState(a) && services.some((s) => SERVICE_FIELD[s] && a[SERVICE_FIELD[s]] === true)).length;
+    const perCopy = Math.min(MAX_CARDS_PER_COPY, Math.max(CARDS_PER_COPY, ready));
+    return shuffled.slice(0, perCopy);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shuffled]);
   const marqueeItems = useMemo(() => [...loopSet, ...loopSet], [loopSet]);
   // Must be the width of ONE copy, so it has to follow loopSet and not the full
   // list — the wrap distance is this value, so using the unbounded length here
@@ -322,6 +353,15 @@ const styles = StyleSheet.create({
   infoBlock: {
     width: '100%',
     alignItems: 'center',
+  },
+  offerBadge: {
+    marginTop: verticalScale(4),
+  },
+  videoPrice: {
+    marginTop: verticalScale(3),
+    color: COLORS.AstroMaroon,
+    fontFamily: 'Lato-Bold',
+    fontSize: moderateScale(12),
   },
   avatarWrap: {
     position: 'relative',

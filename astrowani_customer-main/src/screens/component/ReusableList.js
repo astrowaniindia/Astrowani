@@ -16,7 +16,7 @@ import {COLORS} from '../../Theme/Colors';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation } from '@react-navigation/native';
 import StarRating from '../../components/StarRating';
-import StrikePrice, {livePriceFor} from '../../components/StrikePrice';
+import StrikePrice, {livePriceFor, OfferBadge} from '../../components/StrikePrice';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { LanguageContext } from '../../context/LanguageContext';
 import { experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
@@ -318,6 +318,13 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
                 );
               })()}
             </View>
+            <OfferBadge
+              item={item}
+              services={[buttonType === 'video' ? 'video' : buttonType === 'chat' ? 'chat' : 'call']}
+              small
+              style={styles.offerBadge}
+              label={(percent) => t('offer.limitedTime', {percent})}
+            />
           </View>
 
           {renderButton(item)}
@@ -513,6 +520,11 @@ const styles = StyleSheet.create({
   priceRow: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  offerBadge: {
+    alignSelf: 'flex-start',
+    maxWidth: '100%',
+    marginTop: verticalScale(4),
   },
   offer: {
     fontSize: moderateScale(14),

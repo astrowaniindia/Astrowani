@@ -32,7 +32,7 @@ import { markRequestStatus } from '../../api/RequestsApi';
 import {SOCKET_URL} from '../../config/api';
 import {showStatusPopup} from '../../components/StatusPopup';
 import StarRating from '../../components/StarRating';
-import StrikePrice from '../../components/StrikePrice';
+import StrikePrice, {OfferBadge} from '../../components/StrikePrice';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import {ensureProfileComplete} from '../../utils/profileGate';
 import {getWalletBalance} from '../../utils/wallet';
@@ -1178,7 +1178,14 @@ const AstrologerInfo = ({route, navigation}) => {
             </TouchableOpacity>
           </>
         ) : (
-          <>
+          <View style={styles.dockColumn}>
+            {/* Shown only while at least one service has an admin strike price. */}
+            <OfferBadge
+              item={person}
+              style={styles.offerBadge}
+              label={(percent) => t('offer.limitedTime', {percent})}
+            />
+            <View style={styles.dockRow}>
             <TouchableOpacity
               style={chatEnabled ? styles.actionBtn : styles.actionBtnUnavailable}
               activeOpacity={0.8}
@@ -1229,7 +1236,8 @@ const AstrologerInfo = ({route, navigation}) => {
                 />
               </View>
             </TouchableOpacity>
-          </>
+            </View>
+          </View>
         )}
       </View>
 
@@ -1468,6 +1476,11 @@ const styles = StyleSheet.create({
     position: 'absolute', bottom: verticalScale(20), left: scale(15), right: scale(15),
     flexDirection: 'row', backgroundColor: '#fff', borderRadius: moderateScale(30),
     padding: scale(8), elevation: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.15, shadowRadius: 15,
+  },
+  dockColumn: { flex: 1 },
+  dockRow: { flexDirection: 'row' },
+  offerBadge: {
+    marginBottom: verticalScale(6),
   },
   actionBtn: {
     flex: 1, flexDirection: 'row', backgroundColor: COLORS.AstroGold, borderRadius: moderateScale(25),

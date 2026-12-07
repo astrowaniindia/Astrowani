@@ -62,7 +62,7 @@ import { showReferralPrompt } from '../../components/ReferralPromptHost';
 import { showAppUpdatePrompt } from '../../components/AppUpdatePrompt';
 import { showRateAstrowani } from '../../components/RateAstrowaniPrompt';
 import StarRating from '../../components/StarRating';
-import StrikePrice, {livePriceFor} from '../../components/StrikePrice';
+import StrikePrice, {livePriceFor, OfferBadge} from '../../components/StrikePrice';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { isProfileComplete as checkProfileComplete, ensureProfileComplete } from '../../utils/profileGate';
 import { isEligibleForFreeConsultation } from '../../utils/freeConsultation';
@@ -1621,6 +1621,14 @@ const Home = ({navigation}) => {
                chat_charge_per_minute, chargePerMinute is
                call_charge_per_minute — which is exactly why each price sits on
                its own button rather than one shared "from ₹X" line. */
+            <View style={styles.offerAndActions}>
+            <OfferBadge
+              item={item}
+              services={['chat', 'call']}
+              small
+              style={styles.homeOfferBadge}
+              label={(percent) => t('offer.limitedTime', {percent})}
+            />
             <View style={styles.actionRow}>
               <TouchableOpacity
                 activeOpacity={0.8}
@@ -1693,6 +1701,7 @@ const Home = ({navigation}) => {
                   />
                 )}
               </TouchableOpacity>
+            </View>
             </View>
           )}
         </View>
@@ -2702,6 +2711,13 @@ const styles = StyleSheet.create({
     // them inward. Raising only one of the two would either crowd the edge again
     // or squeeze the labels.
     paddingHorizontal: scale(12),
+  },
+  offerAndActions: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  homeOfferBadge: {
+    marginBottom: verticalScale(5),
   },
   actionRow: {
     flexDirection: 'row',
