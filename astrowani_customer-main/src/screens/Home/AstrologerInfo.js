@@ -32,6 +32,7 @@ import { markRequestStatus } from '../../api/RequestsApi';
 import {SOCKET_URL} from '../../config/api';
 import {showStatusPopup} from '../../components/StatusPopup';
 import StarRating from '../../components/StarRating';
+import StrikePrice from '../../components/StrikePrice';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import {ensureProfileComplete} from '../../utils/profileGate';
 import {getWalletBalance} from '../../utils/wallet';
@@ -1185,7 +1186,13 @@ const AstrologerInfo = ({route, navigation}) => {
               <MaterialIcons name={chatEnabled ? 'chat' : 'speaker-notes-off'} size={moderateScale(20)} color={chatEnabled ? COLORS.AstroMaroon : '#fff'} />
               <View style={styles.actionBtnTextCol}>
                 <Text style={chatEnabled ? styles.actionBtnText : styles.actionBtnTextUnavailable}>{chatEnabled ? t('common.chat') : t('profile.off')}</Text>
-                <Text style={chatEnabled ? styles.actionBtnPrice : styles.actionBtnPriceUnavailable}>{person.pricing ? `₹${person.pricing}/min` : t('common.free')}</Text>
+                <StrikePrice
+                  item={person}
+                  service="chat"
+                  price={Number(person.chatPrice) || 0}
+                  style={chatEnabled ? styles.actionBtnPrice : styles.actionBtnPriceUnavailable}
+                  label={person.chatPrice ? `₹${person.chatPrice}/min` : t('common.free')}
+                />
               </View>
             </TouchableOpacity>
 
@@ -1196,7 +1203,13 @@ const AstrologerInfo = ({route, navigation}) => {
               <MaterialIcons name={callEnabled ? 'call' : 'phone-disabled'} size={moderateScale(20)} color={callEnabled ? COLORS.AstroMaroon : '#fff'} />
               <View style={styles.actionBtnTextCol}>
                 <Text style={callEnabled ? styles.actionBtnText : styles.actionBtnTextUnavailable}>{callEnabled ? t('common.call') : t('profile.off')}</Text>
-                <Text style={callEnabled ? styles.actionBtnPrice : styles.actionBtnPriceUnavailable}>{person.chargePerMinute ? `₹${person.chargePerMinute}/min` : t('common.free')}</Text>
+                <StrikePrice
+                  item={person}
+                  service="call"
+                  price={Number(person.chargePerMinute) || 0}
+                  style={callEnabled ? styles.actionBtnPrice : styles.actionBtnPriceUnavailable}
+                  label={person.chargePerMinute ? `₹${person.chargePerMinute}/min` : t('common.free')}
+                />
               </View>
             </TouchableOpacity>
 
@@ -1207,7 +1220,13 @@ const AstrologerInfo = ({route, navigation}) => {
               <MaterialIcons name={videoEnabled ? 'videocam' : 'videocam-off'} size={moderateScale(20)} color={videoEnabled ? COLORS.AstroMaroon : '#fff'} />
               <View style={styles.actionBtnTextCol}>
                 <Text style={videoEnabled ? styles.actionBtnText : styles.actionBtnTextUnavailable}>{videoEnabled ? t('common.video') : t('profile.off')}</Text>
-                <Text style={videoEnabled ? styles.actionBtnPrice : styles.actionBtnPriceUnavailable}>{person.videoPrice ? `₹${person.videoPrice}/min` : t('common.free')}</Text>
+                <StrikePrice
+                  item={person}
+                  service="video"
+                  price={Number(person.videoPrice) || 0}
+                  style={videoEnabled ? styles.actionBtnPrice : styles.actionBtnPriceUnavailable}
+                  label={person.videoPrice ? `₹${person.videoPrice}/min` : t('common.free')}
+                />
               </View>
             </TouchableOpacity>
           </>

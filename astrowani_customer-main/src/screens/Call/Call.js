@@ -509,6 +509,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FastImage from 'react-native-fast-image';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import StarRating from '../../components/StarRating';
+import StrikePrice from '../../components/StrikePrice';
 import { ensureProfileComplete } from '../../utils/profileGate';
 import { getWalletBalance } from '../../utils/wallet';
 import { showInsufficientBalanceAlert } from '../../utils/insufficientBalanceAlert';
@@ -889,9 +890,13 @@ const CallsList = ({navigation}) => {
           </Text>
 
           <View style={styles.priceRow}>
-            <Text style={styles.offer}>
-              ₹{item.pricing || '0'}/Min
-            </Text>
+            <StrikePrice
+              item={item}
+              service="call"
+              price={Number(item.pricing) || 0}
+              style={styles.offer}
+              label={`₹${item.pricing || '0'}/Min`}
+            />
           </View>
         </View>
         

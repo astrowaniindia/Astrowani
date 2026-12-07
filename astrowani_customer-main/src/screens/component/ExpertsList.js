@@ -33,6 +33,7 @@ import {
 import { getWalletBalance } from '../../utils/wallet';
 import { showInsufficientBalanceAlert } from '../../utils/insufficientBalanceAlert';
 import StarRating from '../../components/StarRating';
+import StrikePrice from '../../components/StrikePrice';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { ensureProfileComplete } from '../../utils/profileGate';
 import { formatBusyLabel } from '../../utils/busyLabel';
@@ -395,7 +396,13 @@ const ExpertsList = ({ data, refreshing, onRefresh, showSearch = true }) => {
             <Text style={styles.meta}>
               <MaterialIcons name="work-outline" size={moderateScale(11)} color={COLORS.AstroMaroon} /> {experienceLabel(item.experience, language, t)}
             </Text>
-            <Text style={styles.offer}>{item.pricing ? `₹${item.pricing}/min` : t('common.free')}</Text>
+            <StrikePrice
+              item={item}
+              service="call"
+              price={Number(item.pricing) || 0}
+              style={styles.offer}
+              label={item.pricing ? `₹${item.pricing}/min` : t('common.free')}
+            />
           </View>
 
           <View style={styles.actionsCol}>

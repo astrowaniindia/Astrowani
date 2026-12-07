@@ -60,6 +60,7 @@ const db = createClient(
 // admin token only if its id is a row in `admins` — see src/adminAuth.js.
 const requireAdmin = require('./adminAuth').requireAdmin;
 const adminTotp = require('./adminTotp');
+const originalPrice = require('./originalPrice');
 
 // Small async wrapper so each handler can throw and we return 500 once.
 const h = (fn) => (req, res) => fn(req, res).catch((err) => {
@@ -1026,17 +1027,27 @@ module.exports = function registerAdminRoutes(app) {
   }));
 
   app.get('/api/admin/astrologers', requireAdmin, h(async (req, res) => {
-    const { data, error } = await db
-      .from('astrologers')
-      .select('id, first_name, last_name, email, phone_number, gender, experience, specialties, ' +
+    const baseCols = 'id, first_name, last_name, email, phone_number, gender, experience, specialties, ' +
         'languages, profile_pic_url, bio, created_at, hidden_from_customers, ' +
         'approval_status, is_suspended, is_available, is_chat_enabled, is_call_enabled, ' +
         'is_video_call_enabled, chat_charge_per_minute, call_charge_per_minute, ' +
-        'video_charge_per_minute, charges_locked_at, wallet_balance, today_earnings, total_earnings, admin_notes, badge, allow_reviews_without_session')
+        'video_charge_per_minute, charges_locked_at, wallet_balance, today_earnings, total_earnings, admin_notes, badge, allow_reviews_without_session';
+    // The display-only original prices (sql/astrologer_original_prices.sql). A column
+    // PostgREST does not know 400s the whole query, so before that migration is
+    // applied this falls back to the old list instead of emptying the page.
+    let { data, error } = await db
+      .from('astrologers')
+      .select(`${baseCols}, ${originalPrice.COLUMNS.join(', ')}`)
       .order('created_at', { ascending: false });
+    if (error && originalPrice.isMissingColumnError(error)) {
+      ({ data, error } = await db.from('astrologers').select(baseCols).order('created_at', { ascending: false }));
+    }
     if (error) throw error;
     return res.json({ success: true, data: data || [] });
   }));
+
+  // Display-only "was" prices, struck through in the customer app. Never billed.
+  originalPrice.registerOriginalPriceRoutes(app, { db, requireAdmin });
 
   app.patch('/api/admin/astrologers/:id', requireAdmin, h(async (req, res) => {
     // wallet_balance is intentionally NOT in this list — it must go through the ledgered

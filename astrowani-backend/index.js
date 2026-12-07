@@ -23,6 +23,7 @@ const { withSupabaseRetry } = require('./src/supabaseRetry');
 const { findCustomerByPhone, findAstrologerByPhone, isDeletedCustomer } = require('./src/customerLookup');
 const { isUuid } = require('./src/pgrstFilter');
 const imageUrl = require('./src/imageUrl');
+const originalPrice = require('./src/originalPrice');
 // iOS PushKit/CallKit ring for the vendor app. Degrades to a logged no-op when APNs
 // credentials are absent, so this require is safe on an unconfigured deployment.
 const { sendVoipPush, isVoipReady } = require('./src/voipPush');
@@ -170,8 +171,21 @@ const ASTROLOGER_LIST_COLUMNS = [
 // the column up. Until then astrologers simply never read as signed out, which is
 // the pre-existing behaviour.
 let loggedOutColumnAvailable = null;
+// Same probe-and-latch for the display-only original prices
+// (sql/astrologer_original_prices.sql), so deploying before that migration leaves
+// the lists working with no strike rather than 400ing every one of them.
+let originalPriceColumnsAvailable = null;
 
 async function astrologerListColumns() {
+  if (originalPriceColumnsAvailable === null) {
+    const { error } = await supabase.from('astrologers').select(originalPrice.COLUMNS.join(', ')).limit(1);
+    originalPriceColumnsAvailable = !error;
+    if (error) {
+      console.warn('[astrologers] original price columns missing, no strike prices until '
+        + `sql/astrologer_original_prices.sql is applied and the backend restarts. (${error.message})`);
+    }
+  }
+  const extra = originalPriceColumnsAvailable ? `, ${originalPrice.COLUMNS.join(', ')}` : '';
   if (loggedOutColumnAvailable === null) {
     const { error } = await supabase.from('astrologers').select('logged_out_at').limit(1);
     loggedOutColumnAvailable = !error;
@@ -183,9 +197,9 @@ async function astrologerListColumns() {
       );
     }
   }
-  return loggedOutColumnAvailable
+  return (loggedOutColumnAvailable
     ? `${ASTROLOGER_LIST_COLUMNS}, logged_out_at`
-    : ASTROLOGER_LIST_COLUMNS;
+    : ASTROLOGER_LIST_COLUMNS) + extra;
 }
 
 // 10s is a deliberate trade: availability can lag by up to that, but a stale
@@ -243,6 +257,10 @@ function formatAstrologer(astro, index, categoryMap = {}, busyMap = {}, deviceSe
     pricing: astro.call_charge_per_minute || 15,
     chatPrice: astro.chat_charge_per_minute || 0,
     videoPrice: astro.video_charge_per_minute || 0,
+    // DISPLAY ONLY: admin-set "was" prices, struck through beside the three prices
+    // above. null unless HIGHER than the live rate, decided here at read time
+    // (src/originalPrice.js). Nothing that charges money reads these.
+    ...originalPrice.originalPriceFields(astro),
     isFree: false,
     // Service-toggle flags — drive per-card button visibility
     isChatEnabled: astro.is_chat_enabled === true,

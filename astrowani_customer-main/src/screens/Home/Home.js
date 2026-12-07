@@ -62,6 +62,7 @@ import { showReferralPrompt } from '../../components/ReferralPromptHost';
 import { showAppUpdatePrompt } from '../../components/AppUpdatePrompt';
 import { showRateAstrowani } from '../../components/RateAstrowaniPrompt';
 import StarRating from '../../components/StarRating';
+import StrikePrice, {livePriceFor} from '../../components/StrikePrice';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { isProfileComplete as checkProfileComplete, ensureProfileComplete } from '../../utils/profileGate';
 import { isEligibleForFreeConsultation } from '../../utils/freeConsultation';
@@ -1651,11 +1652,14 @@ const Home = ({navigation}) => {
                   </Text>
                 </View>
                 {item.isChatEnabled && (
-                  <Text
+                  <StrikePrice
+                    item={item}
+                    service="chat"
+                    price={Number(item.chatPrice || 0)}
                     style={[styles.dualBtnPrice, styles.dualBtnPriceOutline]}
-                    numberOfLines={1}>
-                    {t('common.perMinute', {price: Number(item.chatPrice || 0)})}
-                  </Text>
+                    numberOfLines={1}
+                    label={t('common.perMinute', {price: Number(item.chatPrice || 0)})}
+                  />
                 )}
               </TouchableOpacity>
 
@@ -1679,9 +1683,14 @@ const Home = ({navigation}) => {
                   </Text>
                 </View>
                 {item.isCallEnabled && (
-                  <Text style={styles.dualBtnPrice} numberOfLines={1}>
-                    {t('common.perMinute', {price: Number(item.chargePerMinute || item.pricing || 0)})}
-                  </Text>
+                  <StrikePrice
+                    item={item}
+                    service="call"
+                    price={Number(item.chargePerMinute || item.pricing || 0)}
+                    style={styles.dualBtnPrice}
+                    numberOfLines={1}
+                    label={t('common.perMinute', {price: Number(item.chargePerMinute || item.pricing || 0)})}
+                  />
                 )}
               </TouchableOpacity>
             </View>

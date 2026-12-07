@@ -16,6 +16,7 @@ import {COLORS} from '../../Theme/Colors';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation } from '@react-navigation/native';
 import StarRating from '../../components/StarRating';
+import StrikePrice, {livePriceFor} from '../../components/StrikePrice';
 import AstrologerBadge from '../../components/AstrologerBadge';
 import { LanguageContext } from '../../context/LanguageContext';
 import { experienceLabel, specialtyLabel, spokenLanguages } from '../../utils/catalogLabels';
@@ -301,9 +302,21 @@ const ReusableList = ({data, actionButton, handleAstrologer, buttonType, refresh
             </Text>
 
             <View style={styles.priceRow}>
-              <Text style={styles.offer}>
-                {item.pricing ? `₹${item.pricing}/min` : t('common.free')}
-              </Text>
+              {/* The price of the service THIS list is for. It used to show the call
+                  rate (item.pricing) on the chat and video lists too. */}
+              {(() => {
+                const service = buttonType === 'video' ? 'video' : buttonType === 'chat' ? 'chat' : 'call';
+                const price = livePriceFor(item, service);
+                return (
+                  <StrikePrice
+                    item={item}
+                    service={service}
+                    price={price}
+                    style={styles.offer}
+                    label={price ? `₹${price}/min` : t('common.free')}
+                  />
+                );
+              })()}
             </View>
           </View>
 

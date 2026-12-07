@@ -13,6 +13,34 @@ function StatusBadge({ s, isSuspended }) {
   return <span className="badge amber"><span className="badge-dot" /> Pending Review</span>;
 }
 
+// Display-only "was" price, struck through in the customer app next to the real
+// rate (sql/astrologer_original_prices.sql). It never changes what anyone pays.
+// Mirrors src/originalPrice.js strikePrice(): shown only when HIGHER than a rate
+// above zero. The server applies the same rule again when customers load the list.
+function strikeShown(original, live) {
+  const o = Number(original);
+  const l = Number(live);
+  if (original === '' || original === null || original === undefined) return false;
+  return Number.isFinite(o) && Number.isFinite(l) && o > 0 && l > 0 && o > l;
+}
+
+function OriginalPricePreview({ original, live }) {
+  const l = Number(live) || 0;
+  if (original === '' || original === null || original === undefined) {
+    return <small className="muted">No strike. Customers see ₹{l}/min.</small>;
+  }
+  const o = Number(original);
+  if (!Number.isFinite(o) || o <= 0) return <small style={{ color: '#c62828' }}>Must be a number above 0.</small>;
+  if (!strikeShown(o, l)) {
+    return <small style={{ color: '#b26a00' }}>Not shown: it must be higher than the real rate (₹{l}/min).</small>;
+  }
+  return (
+    <small>
+      Customers will see <s style={{ color: '#888' }}>₹{o}</s> <b>₹{l}/min</b>
+    </small>
+  );
+}
+
 function HiddenBadge({ hidden }) {
   if (hidden !== true) return null;
   return <span className="badge" title="Hidden from customers (apps, free calls, website)">🙈 Hidden</span>;
@@ -205,6 +233,15 @@ export default function Astrologers() {
         badge: editing.badge || null,
         allow_reviews_without_session: !!editing.allow_reviews_without_session,
       });
+      // The struck-through "was" prices have their own route: it writes only the
+      // three original_* columns and never the real rates above.
+      const asInput = (v) => (v === '' || v === null || v === undefined ? null : Number(v));
+      await client.put(`/api/admin/astrologers/${editing.id}/original-prices`, {
+        chat: asInput(editing.original_chat_price),
+        call: asInput(editing.original_call_price),
+        video: asInput(editing.original_video_price),
+      });
+      await load();
       setEditing(null);
     } catch (e) { alert(e.response?.data?.message || e.message); }
     finally { setBusy(false); }
@@ -280,6 +317,9 @@ export default function Astrologers() {
   const openEdit = (r) => setEditing({
     ...r,
     languages: Array.isArray(r.languages) ? r.languages.join(', ') : (r.languages || ''),
+    original_chat_price: r.original_chat_price ?? '',
+    original_call_price: r.original_call_price ?? '',
+    original_video_price: r.original_video_price ?? '',
   });
 
   return (
@@ -737,6 +777,32 @@ export default function Astrologers() {
               <label>Video Rate (₹/m)</label>
               <input type="number" value={editing.video_charge_per_minute || 0} onChange={(e) => set('video_charge_per_minute', e.target.value)} />
             </div>
+          </div>
+          <div className="field" style={{ marginBottom: 4 }}>
+            <label>Original price, shown struck through (display only)</label>
+            <small className="muted">
+              A marketing "was" price. Customers are still charged the real rate above. Leave empty for no strike.
+            </small>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+            {[
+              ['original_chat_price', 'chat_charge_per_minute', 'Chat was (₹/m)'],
+              ['original_call_price', 'call_charge_per_minute', 'Call was (₹/m)'],
+              ['original_video_price', 'video_charge_per_minute', 'Video was (₹/m)'],
+            ].map(([key, liveKey, label]) => (
+              <div className="field" key={key}>
+                <label>{label}</label>
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="None"
+                  value={editing[key] ?? ''}
+                  onChange={(e) => set(key, e.target.value)}
+                />
+                <OriginalPricePreview original={editing[key]} live={editing[liveKey]} />
+              </div>
+            ))}
           </div>
           <div className="modal-actions actions">
             <button className="btn secondary" onClick={() => setEditing(null)}>Cancel</button>
