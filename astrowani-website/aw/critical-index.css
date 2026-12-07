@@ -73,9 +73,9 @@ a.ch-cta { position: relative; z-index: 1; display: inline-block; background: va
 .m-nav-brand { font-size: 21px; color: var(--cream); }
 .m-nav-close { width: 44px; height: 44px; border: 0px; background: transparent; cursor: pointer; color: var(--cream); font-size: 30px; line-height: 1; border-radius: 50%; }
 .m-nav-account { display: flex; gap: 10px; padding: 14px 18px; flex: 0 0 auto; }
-.m-nav-login, .m-nav-cta { flex: 1 1 0px; min-width: 0px; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0px 12px; border-radius: 999px; font-size: 14.5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m-nav-login { border: 1.5px solid color-mix(in srgb, var(--cream) 32%, transparent); color: var(--cream); font-weight: 700; }
-.m-nav-cta { font-weight: 800; }
+.m-nav-account .m-nav-login, .m-nav-account .m-nav-cta { flex: 1 1 0px; min-width: 0px; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0px 12px; border-radius: 999px; font-size: 14.5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-nav-account .m-nav-login { border: 1.5px solid color-mix(in srgb, var(--cream) 32%, transparent); color: var(--cream); font-weight: 700; }
+.m-nav-account .m-nav-cta { font-weight: 800; }
 .m-nav-body { flex: 1 1 auto; overflow-y: auto; padding: 4px 0px 18px; overscroll-behavior: contain; }
 .m-nav-sec-head { width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0px 18px; border: 0px; background: transparent; cursor: pointer; color: var(--cream); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; font-weight: 700; text-align: left; }
 .m-nav-sec-head svg { width: 18px; height: 18px; transition: transform 0.2s; flex: 0 0 auto; }

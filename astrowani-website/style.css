@@ -286,17 +286,20 @@ a.ch-cta {
 /* `min-width: 0` is the important part. These are flex children whose basis is
    their content, so without it the signed-in labels ("₹1,250", "My account")
    cannot shrink and the gold button is pushed off the edge of the drawer. */
-.m-nav-login, .m-nav-cta {
+/* Prefixed with .m-nav-account so these win over the generic .btn-gold and
+   .nav-login rules further down, which otherwise reset display to
+   inline-block (Sign up text stuck to the top), the padding and the pill shape. */
+.m-nav-account .m-nav-login, .m-nav-account .m-nav-cta {
   flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 12px; border-radius: 999px;
   font-size: 14.5px; text-align: center;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.m-nav-login {
+.m-nav-account .m-nav-login {
   border: 1.5px solid color-mix(in srgb, var(--cream) 32%, transparent);
   color: var(--cream); font-weight: 700;
 }
-.m-nav-cta { font-weight: 800; }
+.m-nav-account .m-nav-cta { font-weight: 800; }
 
 .m-nav-body { flex: 1 1 auto; overflow-y: auto; padding: 4px 0 18px; overscroll-behavior: contain; }
 .m-nav-sec-head {
