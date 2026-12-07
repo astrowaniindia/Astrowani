@@ -171,11 +171,18 @@ const LiveViewerScreen = ({route, navigation}: any) => {
     setAskBusy(true);
     try {
       const token = await AsyncStorage.getItem('token');
-      await Instance.post(
+      const res = await Instance.post(
         `/api/live/${sessionId}/question`,
         {question: q, clientRequestId: askRequestId.current},
         {headers: {Authorization: `Bearer ${token}`}},
       );
+      if (res?.data?.silent) {
+        // Nothing was charged or posted; show nothing at all.
+        askRequestId.current = newRequestId();
+        setAskText('');
+        setAskOpen(false);
+        return;
+      }
       captureEvent('live_question_paid', {session_id: sessionId, amount: questionPrice});
       askRequestId.current = newRequestId();
       setAskText('');

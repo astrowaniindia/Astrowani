@@ -410,11 +410,14 @@ function registerLiveExtrasRoutes(app) {
 
       const question = cleanText(req.body?.question, QUESTION_MAX);
       if (Array.from(question).length < 3) return res.status(400).json({ success: false, message: 'Please write your question.' });
+      // A muted viewer is never told anything: no charge, no pin, no message.
+      // The app sees `silent` and just closes the sheet.
+      if (roomState.isMuted(sessionId, me.id)) {
+        return res.json({ success: true, silent: true });
+      }
       if (await liveModeration.isBanned(me.id)
-        || await customerModeration.isBlocked(hostId, me.id)
-        || roomState.isMuted(sessionId, me.id)) {
-        // Same words as questions being switched off: a muted viewer is never told they are muted.
-        return res.status(403).json({ success: false, message: 'Questions are not available right now.' });
+        || await customerModeration.isBlocked(hostId, me.id)) {
+        return res.status(403).json({ success: false, message: 'You cannot ask a question on this live.' });
       }
 
       const reqId = String(req.body?.clientRequestId || '').slice(0, 64);
