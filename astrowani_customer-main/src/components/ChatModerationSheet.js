@@ -17,6 +17,7 @@
 // INDEPENDENT: someone may want to flag an astrologer without cutting off a
 // consultation they have paid for, or cut contact without filing a complaint.
 import React, { useContext, useState } from 'react';
+import { PostHogMaskView } from 'posthog-react-native';
 import {
   Modal, View, Text, TextInput, TouchableOpacity, StyleSheet,
   ActivityIndicator, ScrollView, Pressable,
@@ -155,6 +156,7 @@ export default function ChatModerationSheet({ visible, astrologer, onClose, onBl
 
   return (
     <Modal visible={!!visible} transparent animationType="slide" onRequestClose={close}>
+      <PostHogMaskView style={{ flex: 1 }}>
       <Pressable style={styles.backdrop} onPress={close} />
       <View style={styles.sheet}>
         <View style={styles.grabber} />
@@ -229,6 +231,7 @@ export default function ChatModerationSheet({ visible, astrologer, onClose, onBl
           <Text style={styles.justBlockText}>{t('chatModeration.justBlock')}</Text>
         </TouchableOpacity>
       </View>
+      </PostHogMaskView>
     </Modal>
   );
 }

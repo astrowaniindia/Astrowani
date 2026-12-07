@@ -26,7 +26,14 @@ export const posthog = new PostHog(POSTHOG_API_KEY, {
   // as long as @posthog/react-native-plugin is installed (without the plugin it silently
   // does nothing, which is why no recording existed before 2026-12-07).
   sessionReplayConfig: {
-    maskAllTextInputs: true,
+    // On Android this flag masks ALL text, not just input boxes, which made every
+    // recording unreadable. Text is shown; private screens are masked as a whole by
+    // ReplayPrivacyGate (around the navigator) and private pop-ups by PostHogMaskView.
+    // With this off, typed text in input boxes is visible unless one of those covers it.
+    maskAllTextInputs: false,
+    // LOAD-BEARING, do not turn off: the native SDK masks a WebView only while
+    // maskAllTextInputs or maskAllImages is on. Razorpay's card entry and the shop
+    // checkout are WebViews, so turning this off would record card numbers and addresses.
     maskAllImages: true,
     // Our own console output can carry ids and phone numbers; keep it out of recordings.
     captureLog: false,

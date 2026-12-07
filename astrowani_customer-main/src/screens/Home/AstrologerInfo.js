@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
+import { PostHogMaskView } from 'posthog-react-native';
 import {
   Alert,
   View,
@@ -1284,6 +1285,7 @@ const AstrologerInfo = ({route, navigation}) => {
         transparent
         animationType="fade"
         onRequestClose={() => setReportModalVisible(false)}>
+        <PostHogMaskView style={{ flex: 1 }}>
         <View style={styles.reportModalOverlay}>
           <View style={styles.reportModalCard}>
             <Text style={styles.reportModalTitle}>Report {person.name || 'Astrologer'}</Text>
@@ -1326,6 +1328,7 @@ const AstrologerInfo = ({route, navigation}) => {
             </View>
           </View>
         </View>
+        </PostHogMaskView>
       </Modal>
     </View>
   );

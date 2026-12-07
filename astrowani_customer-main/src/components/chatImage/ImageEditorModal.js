@@ -22,6 +22,7 @@
 // than discarding them.
 // ─────────────────────────────────────────────────────────────────────────────
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { PostHogMaskView } from 'posthog-react-native';
 import {
   View,
   Text,
@@ -392,6 +393,7 @@ const ImageEditorModal = ({ visible, source, sending, onCancel, onSend }) => {
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onCancel} statusBarTranslucent transparent={false}>
+      <PostHogMaskView style={{ flex: 1 }}>
       <StatusBar barStyle="light-content" backgroundColor="#000" />
       <View style={[styles.root, { paddingTop: insets.top }]}>
         {/* ── Top bar ── */}
@@ -550,6 +552,7 @@ const ImageEditorModal = ({ visible, source, sending, onCancel, onSend }) => {
           </View>
         )}
       </View>
+      </PostHogMaskView>
     </Modal>
   );
 };

@@ -3,6 +3,7 @@ import { Alert, View, StyleSheet, Keyboard } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Navigation from './src/routes/Navigation';
+import ReplayPrivacyGate from './src/components/ReplayPrivacyGate';
 import 'react-native-get-random-values';
 import 'react-native-reanimated';
 import IntroSplash from './src/screens/Splash/IntroSplash';
@@ -286,13 +287,18 @@ const App = () => {
             <ErrorBoundary name="AppRoot" isRoot>
               {/* Signed out: the Login screen, which also signs up a new number
                   (Login.js handleGetOtp), so one screen serves everyone (2026-09-20). */}
-              <Navigation
-                initialRoute={userToken
-                  ? 'DrawerNavigator'
-                  : (showCampaignPrompt ? CAMPAIGN_PROMPT_ROUTE : 'Login')}
-                initialParams={showCampaignPrompt ? { variant: campaignVariant } : undefined}
-                onReady={() => setNavReady(true)}
-              />
+              {/* Session replay: blacks out the whole view on private screens
+                  (login, chats, kundli, orders...). Pop-ups open in their own
+                  window, so the private ones mask themselves with PostHogMaskView. */}
+              <ReplayPrivacyGate>
+                <Navigation
+                  initialRoute={userToken
+                    ? 'DrawerNavigator'
+                    : (showCampaignPrompt ? CAMPAIGN_PROMPT_ROUTE : 'Login')}
+                  initialParams={showCampaignPrompt ? { variant: campaignVariant } : undefined}
+                  onReady={() => setNavReady(true)}
+                />
+              </ReplayPrivacyGate>
             </ErrorBoundary>
           )}
           {/* Above the navigator on purpose: the gift the campaign reveal collapses
