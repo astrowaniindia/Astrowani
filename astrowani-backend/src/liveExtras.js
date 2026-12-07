@@ -305,6 +305,27 @@ function whenText(iso, lang) {
   });
 }
 
+/**
+ * The title of a live this astrologer scheduled for around now, or null. GO LIVE is one
+ * tap with no title, so a scheduled live keeps the title followers were already told.
+ * Same window as markScheduleStarted. Never throws.
+ */
+async function scheduledTitle(astrologerId) {
+  try {
+    const now = Date.now();
+    const { data } = await db.from('live_schedules').select('title, starts_at')
+      .eq('astrologer_id', astrologerId).eq('status', 'scheduled')
+      .gte('starts_at', new Date(now - 3 * 3600 * 1000).toISOString())
+      .lte('starts_at', new Date(now + 2 * 3600 * 1000).toISOString());
+    const rows = (data || []).filter((r) => r.title && r.title.trim());
+    if (!rows.length) return null;
+    rows.sort((a, b) => Math.abs(new Date(a.starts_at) - now) - Math.abs(new Date(b.starts_at) - now));
+    return liveTitle(rows[0].title);
+  } catch (_) {
+    return null;
+  }
+}
+
 async function markScheduleStarted(astrologerId, sessionId) {
   try {
     const now = Date.now();
@@ -595,6 +616,7 @@ module.exports = {
   startScheduleWorker,
   runScheduleTick,
   liveTitle,
+  scheduledTitle,
   // for tests
   parseQuestionConfig,
   parseAlertConfig,

@@ -19,6 +19,7 @@ import {
   DeviceEventEmitter,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import ScheduleLiveSheet from '../../components/live/ScheduleLiveSheet';
 import { scale, verticalScale, moderateScale } from '../../utils/Scaling';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { COLORS } from '../../Theme/Colors';
@@ -144,6 +145,7 @@ const HomeScreen = () => {
   const [data, setData] = useState(null);
   const [charges, setCharges] = useState(null);
   const [isLive, setIsLive] = useState(false);
+  const [scheduleOpen, setScheduleOpen] = useState(false);
   // Master online/offline switch — independent of GO LIVE (isLive) and the service toggles below.
   const [isOnline, setIsOnline] = useState(true);
   const [user, setUser] = useState(null);
@@ -984,6 +986,19 @@ const HomeScreen = () => {
         <Text style={styles.liveButtonText}>{t('home.goLive')}</Text>
       </TouchableOpacity>
 
+      {/* Separate from GO LIVE, which stays one tap: announce a live for later. */}
+      <TouchableOpacity
+        style={styles.scheduleButton}
+        activeOpacity={0.8}
+        onPress={() => {
+          if (!profileComplete) { ensureVendorProfileComplete(navigation); return; }
+          setScheduleOpen(true);
+        }}>
+        <Ionicons name="calendar-outline" size={20} color={COLORS.AstroMaroon} />
+        <Text style={styles.scheduleButtonText}>{t('goLiveSheet.scheduleIt')}</Text>
+      </TouchableOpacity>
+      <ScheduleLiveSheet visible={scheduleOpen} onClose={() => setScheduleOpen(false)} />
+
       {/* Missed sessions with time filters (Today default / Yesterday / This Month / All) */}
       <MissedSessionsHome />
 
@@ -1171,6 +1186,11 @@ const styles = StyleSheet.create({
     borderColor: COLORS.green,
     elevation: 4,
   },
+  scheduleButton: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    paddingVertical: verticalScale(10), marginTop: verticalScale(-6), marginBottom: verticalScale(12),
+  },
+  scheduleButtonText: { marginLeft: 8, fontWeight: 'bold', fontSize: moderateScale(14), color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold' },
   liveButtonText: { marginLeft: 10, fontWeight: 'bold', fontSize: moderateScale(15), color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold' },
   fixedBottomBar: {
     backgroundColor: COLORS.white,

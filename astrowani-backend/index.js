@@ -8406,7 +8406,10 @@ app.post('/api/live/start', async (req, res) => {
     }
 
     // Optional: an astrologer who writes nothing goes live exactly as before.
-    const title = liveExtras.liveTitle((req.body || {}).title);
+    let title = liveExtras.liveTitle((req.body || {}).title);
+    // GO LIVE sends no title; a live scheduled for around now keeps the title its
+    // followers were told.
+    if (title === 'Live now') title = (await liveExtras.scheduledTitle(astrologerId)) || title;
     // Close any stale active session for this astrologer first.
     await supabaseService.from('live_sessions')
       .update({ is_active: false, ended_at: new Date().toISOString() })
