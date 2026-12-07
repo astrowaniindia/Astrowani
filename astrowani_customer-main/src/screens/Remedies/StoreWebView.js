@@ -19,7 +19,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '../../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../../utils/Scaling';
 import { LanguageContext } from '../../context/LanguageContext';
-import { captureEvent } from '../../utils/Analytics';
+import { captureEvent, openPaymentSheet } from '../../utils/Analytics';
 
 // Guarded require, NOT a static import. react-native-webview is a native module, and OTA
 // (Hot Updater) ships only JS — it cannot add native code to a binary built before the
@@ -156,7 +156,7 @@ export default function StoreWebView({route}) {
       return;
     }
     try {
-      const payment = await RazorpayCheckout.open(msg.options || {});
+      const payment = await openPaymentSheet(RazorpayCheckout, msg.options || {});
       reply({ status: 'success', payment });
     } catch (err) {
       // RazorpayCheckout rejects when the customer closes the sheet. That is not an error

@@ -13,7 +13,7 @@ import useWalletBalance, { refreshWalletBalance } from '../../hooks/useWalletBal
 import BillSummary from '../../components/shop/BillSummary';
 import { describeRazorpayError } from '../../utils/razorpayError';
 import { showStatusPopup } from '../../components/StatusPopup';
-import { captureEvent } from '../../utils/Analytics';
+import { captureEvent, openPaymentSheet } from '../../utils/Analytics';
 import { razorpayPrefill } from '../../utils/customerIdentity';
 import SHOP, { shopStyles, cardShadow } from '../../components/shop/shopTheme';
 
@@ -128,7 +128,7 @@ const PaymentScreen = ({ navigation, route }) => {
     // stays editable in the sheet if they want to use a different number.
     const prefill = await razorpayPrefill();
 
-    const payment = await RazorpayCheckout.open({
+    const payment = await openPaymentSheet(RazorpayCheckout, {
       description: t('checkout.remedyOrder'),
       currency: created.currency || 'INR',
       key: created.keyId,

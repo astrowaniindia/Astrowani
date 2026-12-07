@@ -29,7 +29,7 @@ import {moderateScale, scale, verticalScale} from '../../../utils/Scaling';
 import { COLORS } from '../../../Theme/Colors';
 import { LanguageContext } from '../../../context/LanguageContext';
 import { SOCKET_URL } from '../../../config/api';
-import { captureEvent } from '../../../utils/Analytics';
+import { captureEvent, openPaymentSheet } from '../../../utils/Analytics';
 import { razorpayPrefill } from '../../../utils/customerIdentity';
 
 // Real card/wallet network marks only -- FontAwesome5's bundled Brands font has
@@ -411,7 +411,7 @@ const Wallet = ({navigation, route}) => {
         theme: {color: COLORS.AstroMaroon},
       };
 
-      const data = await RazorpayCheckout.open(options);
+      const data = await openPaymentSheet(RazorpayCheckout, options);
 
       const verifyRes = await axios.post(
         `${SOCKET_URL}/api/wallet/verify-payment`,

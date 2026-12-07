@@ -42,7 +42,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { COLORS } from '../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../utils/Scaling';
 import { LanguageContext } from '../context/LanguageContext';
-import { captureEvent } from '../utils/Analytics';
+import { captureEvent, openPaymentSheet } from '../utils/Analytics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { describeRazorpayError } from '../utils/razorpayError';
 import { razorpayPrefill } from '../utils/customerIdentity';
@@ -413,7 +413,7 @@ export function FreeCallContinueHost() {
       captureEvent('free_call_continue_started', { minutes: option.minutes, amount: start.amount, mode: req?.mode || null });
 
       const prefill = await razorpayPrefill();
-      const rzp = await RazorpayCheckout.open({
+      const rzp = await openPaymentSheet(RazorpayCheckout, {
         description: t('freeCallContinue.rzpDescription'),
         currency: start.currency || 'INR',
         key: start.keyId,

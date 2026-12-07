@@ -29,7 +29,6 @@
 // Nothing new is asked of the backend. If the sign-up rules change, they change in
 // those endpoints and this card follows for free.
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { PostHogMaskView } from 'posthog-react-native';
 import {
   ActivityIndicator,
   Animated,
@@ -444,7 +443,6 @@ export default function SignupGatePopup({ visible, onDone }) {
       // header — the panel behind is the prize being shown, not a thing to browse.
       onRequestClose={() => {}}
     >
-      <PostHogMaskView style={{ flex: 1 }}>
       <KeyboardAvoidingView
         style={styles.fill}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -667,7 +665,6 @@ export default function SignupGatePopup({ visible, onDone }) {
           </Animated.View>
         </View>
       </KeyboardAvoidingView>
-      </PostHogMaskView>
     </Modal>
   );
 }

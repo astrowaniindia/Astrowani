@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, Image, TouchableOpacity, Share, StatusBar, Plat
   Animated, Easing, Linking,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { PostHogMaskView } from 'posthog-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DrawerContentScrollView, useDrawerStatus } from '@react-navigation/drawer';
 import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
@@ -221,8 +220,6 @@ function CustomDrawerContent(props, navigation) {
           <PulsingCloseButton onPress={() => props.navigation.closeDrawer()} />
         </View>
 
-        {/* Name, phone, email and photo: hidden from session replay. */}
-        <PostHogMaskView>
         <TouchableOpacity
           style={styles.profileSection}
           activeOpacity={0.8}
@@ -250,7 +247,6 @@ function CustomDrawerContent(props, navigation) {
             <Icon name="chevron-right" size={moderateScale(18)} color={COLORS.white} />
           </View>
         </TouchableOpacity>
-        </PostHogMaskView>
       </View>
 
       <DrawerContentScrollView {...props} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>

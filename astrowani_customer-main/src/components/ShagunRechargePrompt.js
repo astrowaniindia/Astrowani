@@ -55,7 +55,7 @@ import RazorpayCheckout from 'react-native-razorpay';
 import { COLORS } from '../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../utils/Scaling';
 import { LanguageContext } from '../context/LanguageContext';
-import { captureEvent } from '../utils/Analytics';
+import { captureEvent, openPaymentSheet } from '../utils/Analytics';
 import { useDeferredPresent, useModalPresence } from '../utils/modalPresentation';
 import { getDakshinaOptions, createDakshinaOrder, verifyDakshinaPayment } from '../api/DakshinaApi';
 import { describeRazorpayError } from '../utils/razorpayError';
@@ -364,7 +364,7 @@ export function ShagunRechargePromptHost() {
         sessionId: req.sessionId,
       });
       const prefill = await razorpayPrefill();
-      const rzp = await RazorpayCheckout.open({
+      const rzp = await openPaymentSheet(RazorpayCheckout, {
         description: t('shagun.rzpDescription'),
         currency: order.currency || 'INR',
         key: order.keyId,

@@ -9,7 +9,6 @@
 //   { kind: 'comment', sessionId, senderId, name, message }
 //   { kind: 'stream',  astrologerId, name }
 import React, { useContext, useState } from 'react';
-import { PostHogMaskView } from 'posthog-react-native';
 import {
   Modal, View, Text, TextInput, TouchableOpacity, StyleSheet,
   ActivityIndicator, ScrollView, Pressable,
@@ -105,7 +104,6 @@ export default function LiveReportSheet({ visible, target, onClose, onBlock }) {
 
   return (
     <Modal visible={!!visible} transparent animationType="slide" onRequestClose={close}>
-      <PostHogMaskView style={{ flex: 1 }}>
       <Pressable style={styles.backdrop} onPress={close} />
       <View style={styles.sheet}>
         <View style={styles.grabber} />
@@ -188,7 +186,6 @@ export default function LiveReportSheet({ visible, target, onClose, onBlock }) {
           </TouchableOpacity>
         )}
       </View>
-      </PostHogMaskView>
     </Modal>
   );
 }

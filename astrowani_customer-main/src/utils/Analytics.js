@@ -26,15 +26,14 @@ export const posthog = new PostHog(POSTHOG_API_KEY, {
   // as long as @posthog/react-native-plugin is installed (without the plugin it silently
   // does nothing, which is why no recording existed before 2026-12-07).
   sessionReplayConfig: {
-    // On Android this flag masks ALL text, not just input boxes, which made every
-    // recording unreadable. Text is shown; private screens are masked as a whole by
-    // ReplayPrivacyGate (around the navigator) and private pop-ups by PostHogMaskView.
-    // With this off, typed text in input boxes is visible unless one of those covers it.
+    // Nothing is masked except the Razorpay payment sheet (owner's call, 2026-12-08:
+    // text and photos are needed to investigate issues). On Android this flag masks ALL
+    // text, not just input boxes. Password fields (secureTextEntry) stay masked natively.
     maskAllTextInputs: false,
-    // LOAD-BEARING, do not turn off: the native SDK masks a WebView only while
-    // maskAllTextInputs or maskAllImages is on. Razorpay's card entry and the shop
-    // checkout are WebViews, so turning this off would record card numbers and addresses.
-    maskAllImages: true,
+    // Shows photos. It also means WebViews are not masked (the SDK masks them only
+    // while this or maskAllTextInputs is on). The Razorpay sheet is the one private
+    // screen, and it is handled by pausing recording: see openPaymentSheet below.
+    maskAllImages: false,
     // Our own console output can carry ids and phone numbers; keep it out of recordings.
     captureLog: false,
     captureNetworkTelemetry: false,
@@ -188,5 +187,24 @@ export async function applySessionReplaySetting() {
     }
   } catch (_) {
     // Analytics must never crash the app.
+  }
+}
+
+// Razorpay's checkout is its own native screen with a WebView inside (card number,
+// UPI id, bank login). It is outside our view tree, so nothing can mask it there:
+// recording is paused while it is open and resumed (same recording) afterwards.
+// Every RazorpayCheckout.open() must go through this.
+let replayActive = false;
+export async function openPaymentSheet(razorpay, options) {
+  const wasRecording = replayActive;
+  if (wasRecording) {
+    try { await posthog.stopSessionRecording(); } catch (_) {}
+  }
+  try {
+    return await razorpay.open(options);
+  } finally {
+    if (wasRecording) {
+      try { await posthog.startSessionRecording(true); } catch (_) {}
+    }
   }
 }
