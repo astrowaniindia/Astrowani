@@ -4848,7 +4848,9 @@ app.post('/api/reviews/astrologer/:id/review', async (req, res) => {
           customer_id: customer.id,
           rating: numRating,
           comment: (comment || '').trim(),
-          is_hidden: false,
+          // is_hidden deliberately NOT set: a new row gets the column default
+          // (false), and a resubmission must not undo an admin's hide — hiding
+          // is the admin's only moderation tool, reviews are never deleted.
           updated_at: new Date().toISOString(),
         },
         { onConflict: 'astrologer_id,customer_id' }
@@ -4912,7 +4914,12 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
     // going empty. Within each group, original recency order is preserved.
     const withPhoto = formatted.filter((r) => r.user.profilePic);
     const withoutPhoto = formatted.filter((r) => !r.user.profilePic);
-    return res.status(200).json([...withPhoto, ...withoutPhoto].slice(0, 20));
+    // Admin-curated reviews about the app itself (admin -> Platform Reviews) lead
+    // the carousel, in the admin's sort order. This is the only place installed
+    // apps show reviews in general, so no app update is needed to surface them.
+    // They carry no astrologerName, so the card simply omits that line.
+    const platform = await loadPlatformReviews(20);
+    return res.status(200).json([...platform, ...withPhoto, ...withoutPhoto].slice(0, 20 + platform.length));
   } catch (e) {
     noteReadFailure('reviews-all', e);
     return res.status(200).json([]);
@@ -4923,26 +4930,35 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
 // Fully admin-authored (name, photo, rating, comment), managed from the admin
 // Platform Reviews page. Public, no auth required — same posture as the
 // astrologer reviews list above.
-app.get('/api/platform-reviews', async (req, res) => {
+async function loadPlatformReviews(limit) {
   try {
     const { data, error } = await supabaseService
       .from('platform_reviews')
-      .select('customer_name, customer_photo, rating, comment, created_at')
+      .select('id, customer_name, customer_photo, rating, comment, created_at')
       .eq('is_hidden', false)
       .order('sort_order', { ascending: true })
       .order('created_at', { ascending: false })
-      .limit(40);
+      .limit(limit);
     if (error) throw error;
-    return res.status(200).json((data || []).map((r) => ({
-      user: { firstName: (r.customer_name || 'Customer').trim().split(' ')[0] || 'Customer', profilePic: r.customer_photo || null },
+    return (data || []).map((r) => ({
+      platformReviewId: r.id,
+      user: {
+        firstName: (r.customer_name || '').trim().split(/\s+/)[0] || 'Customer',
+        profilePic: imageUrl.smallAvatarUrl(r.customer_photo || null),
+      },
       rating: r.rating,
       comment: r.comment || '',
       createdAt: r.created_at,
-    })));
+    }));
   } catch (e) {
+    // A platform-review problem must never empty the astrologer-review carousel.
     noteReadFailure('platform-reviews', e);
-    return res.status(200).json([]);
+    return [];
   }
+}
+
+app.get('/api/platform-reviews', async (req, res) => {
+  return res.status(200).json(await loadPlatformReviews(40));
 });
 
 // In-flight mutex sets for customer call/chat requests to block simultaneous rapid multi-taps

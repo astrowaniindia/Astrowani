@@ -2107,20 +2107,30 @@ module.exports = function registerAdminRoutes(app) {
     await db.from('astrologers').update({ average_rating: avg, total_reviews: total }).eq('id', astrologerId);
   }
 
+  // Validation shared by the review routes. The DB enforces rating BETWEEN 1
+  // AND 5 on an int column, so a 4.5 or "abc" would otherwise surface as a 500.
+  const validRating = (v) => Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 5;
+  const isUuidLike = (v) => typeof v === 'string'
+    && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+  const cleanName = (v, max = 60) => String(v == null ? '' : v).trim().slice(0, max) || 'Customer';
+  const cleanComment = (v) => String(v == null ? '' : v).trim().slice(0, 2000);
+
   app.get('/api/admin/reviews', requireAdmin, h(async (req, res) => {
-    const { data, error } = await db
-      .from('reviews').select('*').order('created_at', { ascending: false }).limit(500);
-    if (error) throw error;
-    const rows = data || [];
+    // Paged, not .limit(500): the admin can now add any number of reviews, and a
+    // fixed cap would make the oldest ones silently impossible to find or hide.
+    const { rows } = await pagedSelect(
+      () => db.from('reviews').select('*').order('created_at', { ascending: false }).order('id'),
+      { hardLimit: 20000 },
+    );
     const astroIds = [...new Set(rows.map((r) => r.astrologer_id).filter(Boolean))];
     const custIds = [...new Set(rows.map((r) => r.customer_id).filter(Boolean))];
-    let astroNames = {}, custInfo = {};
-    if (astroIds.length) {
-      const { data: a } = await db.from('astrologers').select('id, first_name, last_name').in('id', astroIds);
+    const astroNames = {}, custInfo = {};
+    for (const chunk of chunkIds(astroIds)) {
+      const { data: a } = await db.from('astrologers').select('id, first_name, last_name').in('id', chunk);
       (a || []).forEach((x) => { astroNames[x.id] = `${x.first_name || ''} ${x.last_name || ''}`.trim() || 'Astrologer'; });
     }
-    if (custIds.length) {
-      const { data: c } = await db.from('customers').select('id, name, mobile').in('id', custIds);
+    for (const chunk of chunkIds(custIds)) {
+      const { data: c } = await db.from('customers').select('id, name, mobile').in('id', chunk);
       (c || []).forEach((x) => { custInfo[x.id] = { name: x.name || 'Customer', mobile: x.mobile || '' }; });
     }
     return res.json({
@@ -2140,21 +2150,22 @@ module.exports = function registerAdminRoutes(app) {
   // completed session required. Any number of these can exist per astrologer.
   app.post('/api/admin/reviews', requireAdmin, h(async (req, res) => {
     const { astrologerId, rating, comment, authorName, isHidden } = req.body || {};
-    const numRating = Number(rating);
-    if (!astrologerId) return res.status(400).json({ success: false, message: 'astrologerId is required' });
-    if (!numRating || numRating < 1 || numRating > 5) {
-      return res.status(400).json({ success: false, message: 'rating must be between 1 and 5' });
+    if (!isUuidLike(astrologerId)) return res.status(400).json({ success: false, message: 'Please choose an astrologer' });
+    if (!validRating(rating)) {
+      return res.status(400).json({ success: false, message: 'rating must be a whole number from 1 to 5' });
     }
+    const { data: astro } = await db.from('astrologers').select('id').eq('id', astrologerId).maybeSingle();
+    if (!astro) return res.status(404).json({ success: false, message: 'Astrologer not found' });
     const { data, error } = await db
       .from('reviews')
       .insert([{
         astrologer_id: astrologerId,
         customer_id: null,
-        rating: numRating,
-        comment: (comment || '').trim(),
-        author_name: (authorName || '').trim() || 'Customer',
+        rating: Number(rating),
+        comment: cleanComment(comment),
+        author_name: cleanName(authorName),
         is_admin_added: true,
-        is_hidden: !!isHidden,
+        is_hidden: isHidden === true,
       }])
       .select().single();
     if (error) throw error;
@@ -2166,9 +2177,22 @@ module.exports = function registerAdminRoutes(app) {
   // admin's public reply, visibility, and — for an admin-added review only — its
   // display name. Deliberately no DELETE route: a review is hidden, never removed.
   app.patch('/api/admin/reviews/:id', requireAdmin, h(async (req, res) => {
-    const allowed = ['is_hidden', 'rating', 'comment', 'admin_note', 'admin_reply', 'author_name'];
+    if (!isUuidLike(req.params.id)) return res.status(400).json({ success: false, message: 'Invalid review id' });
+    const b = req.body || {};
+    const { data: existing } = await db.from('reviews').select('id, customer_id').eq('id', req.params.id).maybeSingle();
+    if (!existing) return res.status(404).json({ success: false, message: 'Review not found' });
     const body = { updated_at: new Date().toISOString() };
-    for (const k of allowed) if (k in (req.body || {})) body[k] = req.body[k];
+    if ('rating' in b) {
+      if (!validRating(b.rating)) return res.status(400).json({ success: false, message: 'rating must be a whole number from 1 to 5' });
+      body.rating = Number(b.rating);
+    }
+    if ('is_hidden' in b) body.is_hidden = b.is_hidden === true;
+    if ('comment' in b) body.comment = cleanComment(b.comment);
+    if ('admin_note' in b) body.admin_note = String(b.admin_note ?? '');
+    if ('admin_reply' in b) body.admin_reply = String(b.admin_reply ?? '');
+    // A real customer's review keeps their account name; only an admin-added
+    // review has a display name to change.
+    if ('author_name' in b && !existing.customer_id) body.author_name = cleanName(b.author_name);
     const { data, error } = await db.from('reviews').update(body).eq('id', req.params.id).select().single();
     if (error) throw error;
     await recompute(data.astrologer_id);
@@ -2188,21 +2212,25 @@ module.exports = function registerAdminRoutes(app) {
     return res.json({ success: true, data: data || [] });
   }));
 
+  const cleanPhoto = (v) => {
+    const u = String(v == null ? '' : v).trim();
+    return /^https?:\/\//i.test(u) ? u : null; // only web images; no data:/javascript: URLs
+  };
+
   app.post('/api/admin/platform-reviews', requireAdmin, h(async (req, res) => {
     const { customerName, customerPhoto, rating, comment, isHidden, sortOrder } = req.body || {};
-    const numRating = Number(rating);
-    if (!numRating || numRating < 1 || numRating > 5) {
-      return res.status(400).json({ success: false, message: 'rating must be between 1 and 5' });
+    if (!validRating(rating)) {
+      return res.status(400).json({ success: false, message: 'rating must be a whole number from 1 to 5' });
     }
     const { data, error } = await db
       .from('platform_reviews')
       .insert([{
-        customer_name: (customerName || '').trim() || 'Customer',
-        customer_photo: customerPhoto || null,
-        rating: numRating,
-        comment: (comment || '').trim(),
-        is_hidden: !!isHidden,
-        sort_order: Number(sortOrder) || 0,
+        customer_name: cleanName(customerName),
+        customer_photo: cleanPhoto(customerPhoto),
+        rating: Number(rating),
+        comment: cleanComment(comment),
+        is_hidden: isHidden === true,
+        sort_order: Math.trunc(Number(sortOrder)) || 0,
       }])
       .select().single();
     if (error) throw error;
@@ -2210,15 +2238,26 @@ module.exports = function registerAdminRoutes(app) {
   }));
 
   app.patch('/api/admin/platform-reviews/:id', requireAdmin, h(async (req, res) => {
-    const allowed = ['customer_name', 'customer_photo', 'rating', 'comment', 'is_hidden', 'sort_order'];
+    if (!isUuidLike(req.params.id)) return res.status(400).json({ success: false, message: 'Invalid review id' });
+    const b = req.body || {};
     const body = { updated_at: new Date().toISOString() };
-    for (const k of allowed) if (k in (req.body || {})) body[k] = req.body[k];
-    const { data, error } = await db.from('platform_reviews').update(body).eq('id', req.params.id).select().single();
+    if ('rating' in b) {
+      if (!validRating(b.rating)) return res.status(400).json({ success: false, message: 'rating must be a whole number from 1 to 5' });
+      body.rating = Number(b.rating);
+    }
+    if ('customer_name' in b) body.customer_name = cleanName(b.customer_name);
+    if ('customer_photo' in b) body.customer_photo = cleanPhoto(b.customer_photo);
+    if ('comment' in b) body.comment = cleanComment(b.comment);
+    if ('is_hidden' in b) body.is_hidden = b.is_hidden === true;
+    if ('sort_order' in b) body.sort_order = Math.trunc(Number(b.sort_order)) || 0;
+    const { data, error } = await db.from('platform_reviews').update(body).eq('id', req.params.id).select().maybeSingle();
     if (error) throw error;
+    if (!data) return res.status(404).json({ success: false, message: 'Review not found' });
     return res.json({ success: true, data });
   }));
 
   app.delete('/api/admin/platform-reviews/:id', requireAdmin, h(async (req, res) => {
+    if (!isUuidLike(req.params.id)) return res.status(400).json({ success: false, message: 'Invalid review id' });
     const { error } = await db.from('platform_reviews').delete().eq('id', req.params.id);
     if (error) throw error;
     return res.json({ success: true });

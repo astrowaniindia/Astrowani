@@ -30,13 +30,20 @@ export default function Reviews() {
 
   const load = async () => {
     setLoading(true);
-    const { data } = await client.get('/api/admin/reviews');
-    setRows(data.data || []);
-    setLoading(false);
+    try {
+      const { data } = await client.get('/api/admin/reviews');
+      setRows(data.data || []);
+    } catch (e) {
+      alert(e.response?.data?.message || e.message);
+    } finally {
+      setLoading(false);
+    }
   };
   useEffect(() => {
     load();
-    client.get('/api/admin/astrologers').then(({ data }) => setAstrologers(data.data || []));
+    client.get('/api/admin/astrologers')
+      .then(({ data }) => setAstrologers(data.data || []))
+      .catch(() => setAstrologers([]));
   }, []);
 
   const filtered = useMemo(() => {
@@ -46,7 +53,9 @@ export default function Reviews() {
   }, [rows, tab]);
 
   const toggleHide = async (r) => {
-    await client.patch(`/api/admin/reviews/${r.id}`, { is_hidden: !r.is_hidden });
+    try {
+      await client.patch(`/api/admin/reviews/${r.id}`, { is_hidden: !r.is_hidden });
+    } catch (e) { alert(e.response?.data?.message || e.message); }
     await load();
   };
 
@@ -90,6 +99,10 @@ export default function Reviews() {
   const setNew = (k, v) => setAdding((p) => ({ ...p, [k]: v }));
   const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-GB') : '—');
   const astroLabel = (a) => `${a.first_name || ''} ${a.last_name || ''}`.trim() || 'Astrologer';
+  const sortedAstrologers = useMemo(
+    () => [...astrologers].sort((a, b) => astroLabel(a).localeCompare(astroLabel(b))),
+    [astrologers],
+  );
 
   return (
     <div>
@@ -107,7 +120,7 @@ export default function Reviews() {
         </div>
         <button
           className="btn sm"
-          onClick={() => setAdding({ astrologerId: astrologers[0]?.id || '', rating: 5, comment: '', authorName: 'Customer', isHidden: false })}
+          onClick={() => setAdding({ astrologerId: '', rating: 5, comment: '', authorName: 'Customer', isHidden: false })}
         >+ Add Review</button>
       </div>
 
@@ -171,7 +184,8 @@ export default function Reviews() {
         <Modal title="Add a review" onClose={() => setAdding(null)}>
           <div className="field"><label>Astrologer</label>
             <select value={adding.astrologerId} onChange={(e) => setNew('astrologerId', e.target.value)}>
-              {astrologers.map((a) => <option key={a.id} value={a.id}>{astroLabel(a)}</option>)}
+              <option value="">{astrologers.length ? 'Select astrologer…' : 'Loading astrologers…'}</option>
+              {sortedAstrologers.map((a) => <option key={a.id} value={a.id}>{astroLabel(a)}{a.approval_status && a.approval_status !== 'approved' ? ` (${a.approval_status})` : ''}</option>)}
             </select></div>
           <div className="field"><label>Reviewer name (shown to customers)</label>
             <input type="text" value={adding.authorName} onChange={(e) => setNew('authorName', e.target.value)} /></div>

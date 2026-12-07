@@ -66,12 +66,24 @@ export function unreachableReason(state) {
 // those are the existing default experience, not a language-preference ask.
 export const LANGUAGE_PRIORITY_LANGUAGES = ['Tamil', 'Telugu', 'Malayalam', 'Kannada'];
 
-/** Does this astrologer list a given language among their `language` array? */
+/**
+ * Does this astrologer list a given language? `language` on the formatted
+ * astrologer is normally an array of single words (["Hindi", "Tamil"]), but
+ * vendor-entered data also arrives as one combined string ("English Hindi",
+ * "Tamil, Telugu", " tamil "), so every entry is split into words and compared
+ * case-insensitively. Whole words only, so nothing matches by substring.
+ */
 function speaksLanguage(item, language) {
   if (!item || !language) return false;
-  const langs = Array.isArray(item.language) ? item.language : (item.language ? [item.language] : []);
-  return langs.some((l) => typeof l === 'string' && l.toLowerCase() === language.toLowerCase());
+  const wanted = String(language).toLowerCase();
+  const raw = item.language;
+  const langs = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+  return langs.some((l) => typeof l === 'string'
+    && l.toLowerCase().split(/[^a-z]+/).includes(wanted));
 }
+
+const isPriorityLanguage = (language) => typeof language === 'string'
+  && LANGUAGE_PRIORITY_LANGUAGES.some((l) => l.toLowerCase() === language.trim().toLowerCase());
 
 /**
  * Reachable astrologers first, unreachable ones (offline or logged out, per
@@ -103,13 +115,13 @@ export function sortReachableFirst(list, language) {
   for (const item of list) {
     (unreachableState(item) ? unreachable : reachable).push(item);
   }
-  if (!LANGUAGE_PRIORITY_LANGUAGES.includes(language)) {
+  if (!isPriorityLanguage(language)) {
     return [...reachable, ...unreachable];
   }
   const languageFirst = (group) => {
     const match = [];
     const rest = [];
-    for (const item of group) (speaksLanguage(item, language) ? match : rest).push(item);
+    for (const item of group) (speaksLanguage(item, language.trim()) ? match : rest).push(item);
     return [...match, ...rest];
   };
   return [...languageFirst(reachable), ...languageFirst(unreachable)];

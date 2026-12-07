@@ -34,9 +34,14 @@ export default function PlatformReviews() {
 
   const load = async () => {
     setLoading(true);
-    const { data } = await client.get('/api/admin/platform-reviews');
-    setRows(data.data || []);
-    setLoading(false);
+    try {
+      const { data } = await client.get('/api/admin/platform-reviews');
+      setRows(data.data || []);
+    } catch (e) {
+      alert(e.response?.data?.message || e.message);
+    } finally {
+      setLoading(false);
+    }
   };
   useEffect(() => { load(); }, []);
 
@@ -47,13 +52,17 @@ export default function PlatformReviews() {
   }, [rows, tab]);
 
   const toggleHide = async (r) => {
-    await client.patch(`/api/admin/platform-reviews/${r.id}`, { is_hidden: !r.is_hidden });
+    try {
+      await client.patch(`/api/admin/platform-reviews/${r.id}`, { is_hidden: !r.is_hidden });
+    } catch (e) { alert(e.response?.data?.message || e.message); }
     await load();
   };
 
   const remove = async (r) => {
     if (!confirm(`Delete this platform review by ${r.customer_name}?`)) return;
-    await client.delete(`/api/admin/platform-reviews/${r.id}`);
+    try {
+      await client.delete(`/api/admin/platform-reviews/${r.id}`);
+    } catch (e) { alert(e.response?.data?.message || e.message); }
     await load();
   };
 
