@@ -61,6 +61,18 @@ export function unreachableReason(state) {
   return state === UNREACHABLE_LOGGED_OUT ? 'astrologer_logged_out' : 'astrologer_offline';
 }
 
+// Languages the owner wants astrologers prioritized for when the customer's app
+// language is set to one of these. English and Hindi are deliberately excluded —
+// those are the existing default experience, not a language-preference ask.
+export const LANGUAGE_PRIORITY_LANGUAGES = ['Tamil', 'Telugu', 'Malayalam', 'Kannada'];
+
+/** Does this astrologer list a given language among their `language` array? */
+function speaksLanguage(item, language) {
+  if (!item || !language) return false;
+  const langs = Array.isArray(item.language) ? item.language : (item.language ? [item.language] : []);
+  return langs.some((l) => typeof l === 'string' && l.toLowerCase() === language.toLowerCase());
+}
+
 /**
  * Reachable astrologers first, unreachable ones (offline or logged out, per
  * unreachableState() above) pushed to the bottom as one block — not interleaved, not
@@ -76,15 +88,31 @@ export function unreachableReason(state) {
  * relative order WITHIN each group is exactly the order the backend returned — a sort
  * comparator that returns 0 for "same group" relies on the engine's sort being stable,
  * and nothing here needs to depend on that.
+ *
+ * `language` (optional) is the customer's current app language. When it is one of
+ * LANGUAGE_PRIORITY_LANGUAGES, each of the two reachability groups above is further
+ * split so astrologers who list that language come first WITHIN their group — nobody
+ * is removed or moved across the reachable/unreachable boundary, they are only
+ * reordered within it. English/Hindi (or no language passed) leave the result exactly
+ * as before.
  */
-export function sortReachableFirst(list) {
+export function sortReachableFirst(list, language) {
   if (!Array.isArray(list)) return list;
   const reachable = [];
   const unreachable = [];
   for (const item of list) {
     (unreachableState(item) ? unreachable : reachable).push(item);
   }
-  return [...reachable, ...unreachable];
+  if (!LANGUAGE_PRIORITY_LANGUAGES.includes(language)) {
+    return [...reachable, ...unreachable];
+  }
+  const languageFirst = (group) => {
+    const match = [];
+    const rest = [];
+    for (const item of group) (speaksLanguage(item, language) ? match : rest).push(item);
+    return [...match, ...rest];
+  };
+  return [...languageFirst(reachable), ...languageFirst(unreachable)];
 }
 
 // ── Per-section ordering ────────────────────────────────────────────────────

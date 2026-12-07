@@ -4642,7 +4642,7 @@ app.get('/api/reviews/astrologer/:id', async (req, res) => {
   try {
     const { data, error } = await supabaseService
       .from('reviews')
-      .select('id, rating, comment, admin_reply, created_at, customer_id')
+      .select('id, rating, comment, admin_reply, created_at, customer_id, author_name')
       .eq('astrologer_id', req.params.id)
       .eq('is_hidden', false)
       .order('created_at', { ascending: false });
@@ -4657,7 +4657,9 @@ app.get('/api/reviews/astrologer/:id', async (req, res) => {
       (custs || []).forEach((c) => { names[c.id] = (c.name || '').trim().split(' ')[0] || 'Customer'; });
     }
     return res.status(200).json(rows.map((r) => ({
-      user: { firstName: names[r.customer_id] || 'Customer' },
+      // Real customer -> their first name. Admin-added review (no customer_id) ->
+      // the display name the admin gave it.
+      user: { firstName: names[r.customer_id] || (r.author_name || '').trim().split(' ')[0] || 'Customer' },
       rating: r.rating,
       comment: r.comment || '',
       adminReply: r.admin_reply || '',
@@ -4865,7 +4867,7 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
   try {
     const { data, error } = await supabaseService
       .from('reviews')
-      .select('rating, comment, created_at, customer_id, astrologer_id')
+      .select('rating, comment, created_at, customer_id, astrologer_id, author_name')
       .eq('is_hidden', false)
       .order('created_at', { ascending: false })
       .limit(40);
@@ -4892,7 +4894,12 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
       (a || []).forEach((x) => { astroNames[x.id] = `${x.first_name || ''} ${x.last_name || ''}`.trim() || 'Astrologer'; });
     }
     const formatted = rows.map((r) => ({
-      user: { firstName: custNames[r.customer_id] || 'Customer', profilePic: custPics[r.customer_id] || null },
+      // Real customer -> their name/photo. Admin-added review (no customer_id) ->
+      // the display name the admin gave it, no photo (admin didn't upload one here).
+      user: {
+        firstName: custNames[r.customer_id] || (r.author_name || '').trim().split(' ')[0] || 'Customer',
+        profilePic: custPics[r.customer_id] || null,
+      },
       astrologerName: astroNames[r.astrologer_id] || 'Astrologer',
       rating: r.rating,
       comment: r.comment || '',
@@ -4908,6 +4915,32 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
     return res.status(200).json([...withPhoto, ...withoutPhoto].slice(0, 20));
   } catch (e) {
     noteReadFailure('reviews-all', e);
+    return res.status(200).json([]);
+  }
+});
+
+// Platform reviews — about the Astrowani app itself, not any one astrologer.
+// Fully admin-authored (name, photo, rating, comment), managed from the admin
+// Platform Reviews page. Public, no auth required — same posture as the
+// astrologer reviews list above.
+app.get('/api/platform-reviews', async (req, res) => {
+  try {
+    const { data, error } = await supabaseService
+      .from('platform_reviews')
+      .select('customer_name, customer_photo, rating, comment, created_at')
+      .eq('is_hidden', false)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false })
+      .limit(40);
+    if (error) throw error;
+    return res.status(200).json((data || []).map((r) => ({
+      user: { firstName: (r.customer_name || 'Customer').trim().split(' ')[0] || 'Customer', profilePic: r.customer_photo || null },
+      rating: r.rating,
+      comment: r.comment || '',
+      createdAt: r.created_at,
+    })));
+  } catch (e) {
+    noteReadFailure('platform-reviews', e);
     return res.status(200).json([]);
   }
 });

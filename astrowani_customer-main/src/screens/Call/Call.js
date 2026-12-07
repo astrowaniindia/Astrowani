@@ -536,7 +536,7 @@ import { sortReachableFirst } from '../../utils/astrologerAvailability';
 import { ensureCallPermissions } from '../../utils/callPermissions';
 
 const CallsList = ({navigation}) => {
-  const { t } = React.useContext(LanguageContext);
+  const { t, language } = React.useContext(LanguageContext);
   const [calls, setCalls] = useState([]);
   const [loading, setLoading] = useState(false);
   const [filteredCalls, setFilteredCalls] = useState([]);
@@ -842,14 +842,14 @@ const CallsList = ({navigation}) => {
       // (red "Unavailable" when off) rather than hiding the astrologer.
       const response = await Instance.get('/api/astrologers');
       if (response?.data.data) {
-        setCalls(sortReachableFirst(response.data.data));
+        setCalls(sortReachableFirst(response.data.data, language));
       }
     } catch (error) {
       console.error('Error fetching calls:', error);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [language]);
 
   // Re-fetch on focus + live sync on any astrologer change
   useFocusEffect(

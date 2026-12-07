@@ -30,6 +30,7 @@ import Reports from './pages/Reports';
 import AdminWallet from './pages/AdminWallet';
 import NewSignupFlow from './pages/NewSignupFlow';
 import Reviews from './pages/Reviews';
+import PlatformReviews from './pages/PlatformReviews';
 import NewEntries from './pages/NewEntries';
 import Notifications from './pages/Notifications';
 import NotificationCenter from './pages/NotificationCenter';
@@ -97,6 +98,7 @@ export default function App() {
         <Route path="new-astrologers" element={<NewEntries />} />
         <Route path="astrologers" element={<Astrologers />} />
         <Route path="reviews" element={<Reviews />} />
+        <Route path="platform-reviews" element={<PlatformReviews />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="customers" element={<Customers />} />
         <Route path="sessions" element={<Sessions />} />

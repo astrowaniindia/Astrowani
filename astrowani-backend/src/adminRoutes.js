@@ -2128,14 +2128,45 @@ module.exports = function registerAdminRoutes(app) {
       data: rows.map((r) => ({
         ...r,
         astrologerName: astroNames[r.astrologer_id] || '—',
-        customerName: custInfo[r.customer_id]?.name || 'Customer',
+        // Real customer review -> their account name. Admin-added review (no
+        // customer_id) -> whatever display name the admin gave it.
+        customerName: custInfo[r.customer_id]?.name || r.author_name || 'Customer',
         customerMobile: custInfo[r.customer_id]?.mobile || '',
       })),
     });
   }));
 
+  // Admin adds a brand-new review for an astrologer — no real customer or
+  // completed session required. Any number of these can exist per astrologer.
+  app.post('/api/admin/reviews', requireAdmin, h(async (req, res) => {
+    const { astrologerId, rating, comment, authorName, isHidden } = req.body || {};
+    const numRating = Number(rating);
+    if (!astrologerId) return res.status(400).json({ success: false, message: 'astrologerId is required' });
+    if (!numRating || numRating < 1 || numRating > 5) {
+      return res.status(400).json({ success: false, message: 'rating must be between 1 and 5' });
+    }
+    const { data, error } = await db
+      .from('reviews')
+      .insert([{
+        astrologer_id: astrologerId,
+        customer_id: null,
+        rating: numRating,
+        comment: (comment || '').trim(),
+        author_name: (authorName || '').trim() || 'Customer',
+        is_admin_added: true,
+        is_hidden: !!isHidden,
+      }])
+      .select().single();
+    if (error) throw error;
+    await recompute(astrologerId);
+    return res.json({ success: true, data });
+  }));
+
+  // Edit any review (real or admin-added): rating, comment, admin's internal note,
+  // admin's public reply, visibility, and — for an admin-added review only — its
+  // display name. Deliberately no DELETE route: a review is hidden, never removed.
   app.patch('/api/admin/reviews/:id', requireAdmin, h(async (req, res) => {
-    const allowed = ['is_hidden', 'rating', 'comment', 'admin_note', 'admin_reply'];
+    const allowed = ['is_hidden', 'rating', 'comment', 'admin_note', 'admin_reply', 'author_name'];
     const body = { updated_at: new Date().toISOString() };
     for (const k of allowed) if (k in (req.body || {})) body[k] = req.body[k];
     const { data, error } = await db.from('reviews').update(body).eq('id', req.params.id).select().single();
@@ -2144,11 +2175,52 @@ module.exports = function registerAdminRoutes(app) {
     return res.json({ success: true, data });
   }));
 
-  app.delete('/api/admin/reviews/:id', requireAdmin, h(async (req, res) => {
-    const { data: row } = await db.from('reviews').select('astrologer_id').eq('id', req.params.id).single();
-    const { error } = await db.from('reviews').delete().eq('id', req.params.id);
+  // ── Platform reviews (about the Astrowani app itself, not any astrologer) ──
+  // Fully admin-authored: name, photo, rating and comment are all editable, and
+  // the admin can add or delete entries freely — there is no real customer
+  // behind a row here, so there is nothing to protect by refusing delete.
+  app.get('/api/admin/platform-reviews', requireAdmin, h(async (req, res) => {
+    const { data, error } = await db
+      .from('platform_reviews').select('*')
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
     if (error) throw error;
-    if (row) await recompute(row.astrologer_id);
+    return res.json({ success: true, data: data || [] });
+  }));
+
+  app.post('/api/admin/platform-reviews', requireAdmin, h(async (req, res) => {
+    const { customerName, customerPhoto, rating, comment, isHidden, sortOrder } = req.body || {};
+    const numRating = Number(rating);
+    if (!numRating || numRating < 1 || numRating > 5) {
+      return res.status(400).json({ success: false, message: 'rating must be between 1 and 5' });
+    }
+    const { data, error } = await db
+      .from('platform_reviews')
+      .insert([{
+        customer_name: (customerName || '').trim() || 'Customer',
+        customer_photo: customerPhoto || null,
+        rating: numRating,
+        comment: (comment || '').trim(),
+        is_hidden: !!isHidden,
+        sort_order: Number(sortOrder) || 0,
+      }])
+      .select().single();
+    if (error) throw error;
+    return res.json({ success: true, data });
+  }));
+
+  app.patch('/api/admin/platform-reviews/:id', requireAdmin, h(async (req, res) => {
+    const allowed = ['customer_name', 'customer_photo', 'rating', 'comment', 'is_hidden', 'sort_order'];
+    const body = { updated_at: new Date().toISOString() };
+    for (const k of allowed) if (k in (req.body || {})) body[k] = req.body[k];
+    const { data, error } = await db.from('platform_reviews').update(body).eq('id', req.params.id).select().single();
+    if (error) throw error;
+    return res.json({ success: true, data });
+  }));
+
+  app.delete('/api/admin/platform-reviews/:id', requireAdmin, h(async (req, res) => {
+    const { error } = await db.from('platform_reviews').delete().eq('id', req.params.id);
+    if (error) throw error;
     return res.json({ success: true });
   }));
 

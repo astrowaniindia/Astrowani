@@ -89,6 +89,7 @@ const ALL_GROUPS = [
       { to: '/customers', label: 'Customer Tracking', badge: 'Live' },
       { to: '/leaderboard', label: 'Earnings Leaderboard' },
       { to: '/reviews', label: 'Customer Reviews' },
+      { to: '/platform-reviews', label: 'Platform Reviews' },
       { to: '/withdrawals', label: 'Payout Requests' },
     ],
   },

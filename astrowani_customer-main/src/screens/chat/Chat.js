@@ -14,7 +14,7 @@ import useAstrologerListSync from '../../hooks/useAstrologerListSync';
 import { sortReachableFirst } from '../../utils/astrologerAvailability';
 
 const Chat = ({ navigation }) => {
-  const { t } = React.useContext(LanguageContext);
+  const { t, language } = React.useContext(LanguageContext);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [specialAstro, setSpecialAstro] = useState([]);
@@ -28,7 +28,7 @@ const Chat = ({ navigation }) => {
       // Show ALL astrologers — the Chat button reflects is_chat_enabled per card
       // (red "Unavailable" when off) rather than hiding the astrologer.
       const response = await Instance.get(`/api/astrologers`);
-      setSpecialAstro(sortReachableFirst(response.data.data || []));
+      setSpecialAstro(sortReachableFirst(response.data.data || [], language));
       setError(null); // clear any stale error from a prior failed attempt
     } catch (err) {
       console.log('getAllAstrologers error:', err);
@@ -36,7 +36,7 @@ const Chat = ({ navigation }) => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [language]);
 
   // Re-fetch whenever the screen regains focus (catches vendor toggle changes)
   useFocusEffect(

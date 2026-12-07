@@ -34,7 +34,7 @@ import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
 
 const Video = ({navigation}) => {
-  const {t} = React.useContext(LanguageContext);
+  const {t, language} = React.useContext(LanguageContext);
   const [astrologer, setAstrologer] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -107,14 +107,14 @@ const Video = ({navigation}) => {
       const response = await Instance.get('/api/astrologers', {
         headers: {Authorization: token},
       });
-      setAstrologer(sortReachableFirst(response.data.data));
+      setAstrologer(sortReachableFirst(response.data.data, language));
       setError(null); // clear any stale error from a prior failed attempt
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [language]);
 
   // Re-fetch on focus + live sync on any astrologer change
   useFocusEffect(
