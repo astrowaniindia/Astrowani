@@ -18,6 +18,20 @@ const POSTHOG_HOST = 'https://us.i.posthog.com';
 export const posthog = new PostHog(POSTHOG_API_KEY, {
   host: POSTHOG_HOST,
   disabled: POSTHOG_API_KEY.startsWith('REPLACE_WITH_'),
+  // enableSessionReplay is left OFF on purpose: recording starts only from
+  // applySessionReplaySetting() so the admin's sample rate applies. See the customer
+  // app's Analytics.js. Needs @posthog/react-native-plugin, or startSessionRecording()
+  // silently does nothing.
+  sessionReplayConfig: {
+    maskAllTextInputs: true,
+    maskAllImages: true,
+    captureLog: false,
+    captureNetworkTelemetry: false,
+  },
+  // Default ON once the plugin is installed, and it hooks native notification handling.
+  // This app's incoming-request ringing (FCM, notifee, CallKit/VoIP) must not be touched.
+  capturePushNotificationSubscriptions: false,
+  capturePushNotificationOpened: false,
 });
 
 export function identifyVendor(astrologerId) {

@@ -19,6 +19,23 @@ const POSTHOG_HOST = 'https://us.i.posthog.com';
 export const posthog = new PostHog(POSTHOG_API_KEY, {
   host: POSTHOG_HOST,
   disabled: POSTHOG_API_KEY.startsWith('REPLACE_WITH_'),
+  // enableSessionReplay is left OFF on purpose. Recording is started only by
+  // applySessionReplaySetting() below, which applies the admin's app_settings sample
+  // rate. With it on, the SDK would record every session itself and ignore that rate.
+  // startSessionRecording() still works without it: it starts the native recorder itself,
+  // as long as @posthog/react-native-plugin is installed (without the plugin it silently
+  // does nothing, which is why no recording existed before 2026-12-07).
+  sessionReplayConfig: {
+    maskAllTextInputs: true,
+    maskAllImages: true,
+    // Our own console output can carry ids and phone numbers; keep it out of recordings.
+    captureLog: false,
+    captureNetworkTelemetry: false,
+  },
+  // The plugin switches these on by default and hooks native notification handling.
+  // FCM + the app's own handlers own that here, and notification_sends already tracks opens.
+  capturePushNotificationSubscriptions: false,
+  capturePushNotificationOpened: false,
 });
 
 export function identifyCustomer(customerId) {

@@ -15,6 +15,7 @@
   "dependencies": {
     "@hot-updater/react-native": "^0.35.10",
     "@notifee/react-native": "^9.1.8",
+    "@posthog/react-native-plugin": "^2.13.3",
     "@react-native-async-storage/async-storage": "^2.0.0",
     "@react-native-community/datetimepicker": "^8.2.0",
     "@react-native-firebase/app": "^21.6.0",
