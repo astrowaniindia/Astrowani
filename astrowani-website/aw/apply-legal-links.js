@@ -12,7 +12,7 @@
  * link to a redirect as a weaker signal for the page it lands on.
  *
  * Links are ROOT-ABSOLUTE: "/privacy-policy/" on an English page,
- * "/hi/privacy-policy/" on a Hindi one. They were relative ("privacy-policy/")
+ * "/hi/privacy-policy/" on a Hindi one (/ta/, /te/, /kn/, /ml/ likewise). They were relative ("privacy-policy/")
  * until 2026-12-08 and leaned on the page's <base href>; a crawler that ignores
  * <base> resolved them against the page's own folder, so from a legal page
  * (served one folder deep) or an /astrologers/<slug> profile it asked for
@@ -24,9 +24,9 @@
  * Rewritten: href="<file>.html…" (the bare file name) and the old relative
  * href="<legal>/…". Absolute URLs are left alone: the ones inside the SEO block
  * belong to apply-seo.js, which rewrites that block wholesale anyway.
- * make-hindi-pages.js maps "/<legal>/" to "/hi/<legal>/" when it copies a page.
+ * make-lang-pages.js maps "/<legal>/" to "/<lang>/<legal>/" when it copies a page.
  *
- * RUN ORDER: before make-hindi-pages.js (the Hindi pages are copied from these)
+ * RUN ORDER: before make-lang-pages.js (the translated pages are copied from these)
  * and before apply-seo.js. Idempotent: a second run changes nothing.
  */
 const fs = require('fs');
@@ -54,7 +54,8 @@ let links = 0;
 for (const rel of files) {
   const p = path.join(ROOT, rel);
   const before = fs.readFileSync(p, 'utf8');
-  const prefix = rel.startsWith('hi/') ? '/hi/' : '/';
+  // A translated page links to its own language's copy: /hi/, /ta/, ...
+  const prefix = rel.includes('/') ? `/${rel.split('/')[0]}/` : '/';
   const after = before
     .replace(re, (_, file, rest = '') => {
       links++;

@@ -233,6 +233,7 @@ node aw/apply-srcset.js              # responsive images
 node aw/apply-critical-css.js        # homepage first-screen CSS
 node aw/version-images.js            # ?h= content hashes on images
 node aw/bump-version.js <N>          # ?v= on CSS/JS (when CSS/JS changed)
+node aw/apply-legal-links.js         # root-absolute links to the legal pages
 node aw/make-lang-pages.js           # rebuilds every /hi/ /ta/ /te/ /kn/ /ml/ page from the English one
 node aw/apply-seo.js                 # titles, descriptions, canonical, hreflang, JSON-LD
 node aw/version-images.js            # once more, for the rebuilt translated pages
