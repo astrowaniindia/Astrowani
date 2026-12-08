@@ -17,8 +17,8 @@ _Last updated: 2026-11-16 (evening)._
 | **Where it will run** | `astrowani.com`, which is still the old WordPress site. The switch is the **last** step before launch (see §7). |
 | **What it is built with** | Plain HTML pages + `style.css`, `aw/aw.css`, `script.js` and small modules in `aw/`. No framework. The pages are generated and maintained by scripts in `aw/` (see §5). |
 | **Backend** | The same Node backend as the apps (`astrowani-backend/`) serves the API, the server-rendered blog/astrologer/story pages, and the sitemap. |
-| **Languages** | English at `/`, Hindi at `/hi/` — real Hindi pages with their own addresses and `hreflang`, not a translate button. |
-| **Size today** | 136 English pages + 132 Hindi pages (static), plus every blog article, astrologer profile and Web Story rendered by the backend. |
+| **Languages** | English at `/`, plus Hindi `/hi/`, Tamil `/ta/`, Telugu `/te/`, Kannada `/kn/` and Malayalam `/ml/`: real translated pages with their own addresses and `hreflang`, not a translate button. |
+| **Size today** | 136 English pages + 132 Hindi pages + 131 pages each in Tamil, Telugu, Kannada and Malayalam (static), plus every blog article, astrologer profile and Web Story rendered by the backend. |
 
 ### What a visitor can do on it
 - Browse and filter astrologers, open each astrologer's profile page.
@@ -162,6 +162,19 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
 ---
 
 
+### 2026-12-08: Tamil, Telugu, Kannada and Malayalam
+
+- Every page now exists in **Tamil (`/ta/`), Telugu (`/te/`), Kannada (`/kn/`) and Malayalam (`/ml/`)**,
+  131 pages each, with `hreflang` across all six versions, a canonical per page and sitemap entries
+  (`astrowani-backend/src/blogSitemap.js`, `OTHER_LANGS`). Blog articles, astrologer profiles and Web
+  Stories are still English and Hindi only.
+- All 2,830 strings are translated in every language (`aw/strings-*.json`). The 78 compatibility pages were
+  generated from per-language sentence templates, so the grammar repeats; the rest was translated by hand.
+- `aw/make-hindi-pages.js` became `aw/make-lang-pages.js` (languages listed in `aw/languages.js`).
+- Known: the astrologer roster's specialty and language labels ("Vedic Astrology", "Chat", "Call") come from
+  the roster data and stay English on every translated page, Hindi included.
+- **Deploy needs nginx first**: the `/ta/ /te/ /kn/ /ml/` locations must be routed before the pages are linked.
+
 ### 2026-12-04: no em dashes anywhere
 
 - Every em dash was removed from the site: pages, scripts, generators and `aw/hindi-strings.json` (commit `221ecee1`). One spaced dash in a sentence became a colon, a pair became commas, and a dash standing alone as an empty value became an ellipsis.
@@ -220,13 +233,23 @@ node aw/apply-srcset.js              # responsive images
 node aw/apply-critical-css.js        # homepage first-screen CSS
 node aw/version-images.js            # ?h= content hashes on images
 node aw/bump-version.js <N>          # ?v= on CSS/JS (when CSS/JS changed)
-node aw/make-hindi-pages.js          # rebuilds every /hi/ page from the English one
+node aw/make-lang-pages.js           # rebuilds every /hi/ /ta/ /te/ /kn/ /ml/ page from the English one
 node aw/apply-seo.js                 # titles, descriptions, canonical, hreflang, JSON-LD
-node aw/version-images.js            # once more, for the rebuilt Hindi pages
+node aw/version-images.js            # once more, for the rebuilt translated pages
 ```
 
 Rules: **every script must report 0 changes on a second run** — if one doesn't, that is the
-bug. Hindi pages are always rebuilt from English, so never hand-edit a file in `hi/`.
+bug. Translated pages are always rebuilt from English, so never hand-edit a file in `hi/`, `ta/`,
+`te/`, `kn/` or `ml/`. (`make-lang-pages.js` replaced `make-hindi-pages.js`, which still works
+and builds Hindi only.) Note that `make-lang-pages.js` + `apply-seo.js` rewrite ~650 files on
+every run and put back identical bytes: judge "0 changes" with `git status`, not by their counts.
+
+**Translations** live in `aw/hindi-strings.json` and `aw/strings-{ta,te,kn,ml}.json`, keyed by
+the exact English text. `node aw/lang-todo.js stats` shows coverage per language,
+`node aw/lang-todo.js next <lang> <chars>` prints untranslated strings as `id|English`, and
+`node aw/lang-todo.js merge <lang> <file>` merges `id|translation` lines back. A page below 90%
+coverage is not built. When English copy changes, its translations go stale and must be redone
+in all five languages, or the page falls back towards English.
 
 ---
 
@@ -279,7 +302,9 @@ excluding the store-reviewer number (…9999999999) and the analytics-excluded c
    app update together.
 7. **Lal Kitab**: astrologers who offer it should add it to their specialties in the astrologer
    app. Replace the category image from admin if a different one is preferred.
-8. A **Hindi speaker** should read some horoscope, compatibility and report pages.
+8. A **native speaker of each language** (Hindi, Tamil, Telugu, Kannada, Malayalam) should read
+   some horoscope, compatibility, calculator and legal pages. The four South Indian languages were
+   translated by Claude and have not been reviewed by a native speaker.
 9. **EU consent banner** — not needed for India; an open question for EU visitors.
 10. Google Business Profile, Wikidata, Reddit/Quora presence.
 
@@ -332,3 +357,4 @@ Full list: `git log --reverse -- astrowani-website`. Key commits:
 | 2026-11-16 | `519c2250` | Content-hashed image URLs |
 | 2026-11-16 | `e9381f9e` | Homepage critical CSS |
 | 2026-11-16 | `1df59c01` | Promo image says 7 minutes |
+| 2026-12-08 | `claude/website-languages` | Tamil, Telugu, Kannada and Malayalam pages |
