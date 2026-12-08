@@ -237,6 +237,7 @@ a.ch-cta {
    numbers equal.
    ============================================================ */
 .m-nav-toggle { display: none; }
+.m-lang { display: none; }
 
 @media (max-width: 960px) {
   /* Hide the desktop menu rows and the account area on BOTH nav variants:
@@ -251,6 +252,21 @@ a.ch-cta {
 
   .nav-inner, .ch-nav-pill { justify-content: space-between; gap: 10px; }
 
+  /* Language button beside the hamburger. margin-left:auto pushes it (and the
+     hamburger after it) to the right edge, whatever sits on the left. */
+  .m-lang { display: block; margin-left: auto; flex: 0 0 auto; }
+  .m-lang + .m-nav-toggle { margin-left: 2px; }
+  .m-lang-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 9px;
+    border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent);
+    background: color-mix(in srgb, var(--cream) 8%, transparent); color: var(--cream);
+    font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .m-lang-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  .m-lang-btn .m-lang-caret { width: 12px; height: 12px; opacity: .75; }
+  .m-lang-btn[aria-expanded="true"] .m-lang-caret { transform: rotate(180deg); }
+  .m-lang .aw-lang-menu { right: 0; }
   .m-nav-toggle {
     display: flex; flex-direction: column; justify-content: center; gap: 5px;
     width: 46px; height: 46px; padding: 0 11px; flex: 0 0 auto;
@@ -270,6 +286,7 @@ a.ch-cta {
    hamburger, which only exists on mobile, and keeping it here means a tablet
    rotating mid-session cannot strand it half-styled. */
 .m-nav { position: fixed; inset: 0; z-index: 120; visibility: hidden; }
+@media (max-width: 350px) { .m-lang-name { display: none; } }
 .m-nav.is-open { visibility: visible; }
 .m-nav-scrim {
   position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease;

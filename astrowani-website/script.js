@@ -490,6 +490,41 @@ function injectNavUtilButtons() {
  * the live wallet balance, so the drawer shows the balance without that module
  * needing to know a drawer exists.
  */
+/**
+ * The phone header's language button, beside the hamburger: globe + the current
+ * language's own name + a caret, opening the same list as the desktop menu.
+ * Languages were only inside the drawer before, where nobody looks for them.
+ */
+const AW_GLOBE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-8.5 9h17M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+function awMobileLangHtml() {
+  const langs = awMenuLangs();
+  if (langs.length < 2) return '';
+  const cur = SITE_LANGS.find((l) => l.code === awPageLang()) || SITE_LANGS[0];
+  return `<div class="aw-lang m-lang" data-no-l10n>
+      <button type="button" class="m-lang-btn" title="Language / भाषा" aria-label="Choose language" aria-haspopup="true" aria-expanded="false">
+        ${AW_GLOBE_SVG}<span class="m-lang-name" lang="${cur.code}">${cur.native}</span>
+        <svg class="m-lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="aw-lang-menu" role="menu" hidden>${langs.map((l) =>
+        `<li><button type="button" class="aw-lang-opt${l.code === cur.code ? ' is-current' : ''}" data-lang-code="${l.code}" lang="${l.code}"${l.code === cur.code ? ' aria-current="true"' : ''}>${l.native}</button></li>`).join('')}</ul>
+    </div>`;
+}
+function awWireMobileLang() {
+  document.querySelectorAll('.m-lang').forEach((box) => {
+    const btn = box.querySelector('.m-lang-btn');
+    const menu = box.querySelector('.aw-lang-menu');
+    const setOpen = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden); });
+    menu.addEventListener('click', (e) => {
+      const opt = e.target.closest('.aw-lang-opt');
+      if (!opt) return;
+      setOpen(false);
+      awSwitchLang(opt.dataset.langCode);
+    });
+    document.addEventListener('click', (e) => { if (!box.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  });
+}
 function injectMobileNav() {
   if (document.querySelector('.m-nav-toggle')) return;
 
@@ -503,7 +538,8 @@ function injectMobileNav() {
     <button type="button" class="m-nav-toggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>`;
-  bars.forEach((bar) => bar.insertAdjacentHTML('beforeend', burger()));
+  bars.forEach((bar) => bar.insertAdjacentHTML('beforeend', awMobileLangHtml() + burger()));
+  awWireMobileLang();
 
   // Bare identifier, not window.*: ASTROWANI_NAV_MENUS is a top-level `const`,
   // which does not become a property of window.
