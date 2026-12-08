@@ -190,3 +190,55 @@ img { max-width: 100%; height: auto; display: block; }
 }
 /* from aw/aw.css */
 [data-aw-action] { cursor: pointer; font: inherit; }
+/* Added 2026-12-08 by hand (not re-extracted): language button in the phone
+   header, header buttons that never wrap, and the fit-to-content nav classes. */
+.m-lang { display: none; }
+.ch-nav-auth > *, .nav-right > a, .nav-right > button { white-space: nowrap; }
+@media (max-width: 960px) {
+  .m-lang { display: block; margin-left: auto; flex: 0 0 auto; }
+  .m-lang + .m-nav-toggle { margin-left: 2px; }
+  .m-lang-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 9px;
+    border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent);
+    background: color-mix(in srgb, var(--cream) 8%, transparent); color: var(--cream);
+    font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .m-lang-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  .m-lang-btn .m-lang-caret { width: 12px; height: 12px; opacity: .75; }
+  .m-lang-btn[aria-expanded="true"] .m-lang-caret { transform: rotate(180deg); }
+  .m-lang .aw-lang-menu { right: 0; }
+}
+/* ============================================================
+   FIT-TO-CONTENT NAV (GENERATED copies of the two blocks above: keep in step).
+   The breakpoints above assume English. Tamil, Malayalam, a long account name
+   ... can need far more room, and the bar then overflowed under the language
+   button at ANY width (seen at 1920px on /ta/). script.js awFitNav() measures
+   the real bar: if it does not fit it adds html.aw-nav-snug (the 961-1199px
+   tightening), and if THAT does not fit, html.aw-nav-tight (the phone header).
+   ============================================================ */
+html.aw-nav-snug #site-nav .nav-inner, html.aw-nav-snug #site-nav-floating .nav-inner {gap: 12px; padding-left: 16px; padding-right: 16px; }
+html.aw-nav-snug .nav-links {gap: 10px; font-size: 12.5px; }
+html.aw-nav-snug .nav-right {gap: 8px; }
+html.aw-nav-snug #site-nav .nav-inner > a:first-child > span, html.aw-nav-snug #site-nav-floating .nav-inner > a:first-child > span {display: none !important; }
+html.aw-nav-snug .ch-nav-pill {gap: 10px; padding-left: 14px; padding-right: 14px; }
+html.aw-nav-snug .ch-nav-links {gap: 10px; font-size: 12.5px; }
+html.aw-nav-snug .ch-nav-brand > span {display: none; }
+html.aw-nav-snug .nav-right .btn-gold, html.aw-nav-snug .ch-nav-auth .btn-gold {padding: 9px 16px !important; font-size: 13px !important; }
+html.aw-nav-snug .nav-links, html.aw-nav-snug .ch-nav-links {gap: 7px; font-size: 12px; }
+html.aw-nav-snug #site-nav .nav-inner, html.aw-nav-snug #site-nav-floating .nav-inner {gap: 10px; padding-left: 12px; padding-right: 12px; }
+html.aw-nav-snug .ch-nav-pill {gap: 8px; padding-left: 12px; padding-right: 12px; }
+html.aw-nav-tight .nav-links, html.aw-nav-tight .ch-nav-links, html.aw-nav-tight .nav-right, html.aw-nav-tight .ch-nav-auth, html.aw-nav-tight .nav-util-group, html.aw-nav-tight .ch-nav-wrap .nav-util-group {display: none !important; }
+html.aw-nav-tight .nav-inner, html.aw-nav-tight .ch-nav-pill {justify-content: space-between; gap: 10px; }
+html.aw-nav-tight .m-lang {display: block; margin-left: auto; flex: 0 0 auto; }
+html.aw-nav-tight .m-lang + .m-nav-toggle {margin-left: 2px; }
+html.aw-nav-tight .m-lang-btn {display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 9px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent); background: color-mix(in srgb, var(--cream) 8%, transparent); color: var(--cream); font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.aw-nav-tight .m-lang-btn svg {width: 16px; height: 16px; flex: 0 0 auto; }
+html.aw-nav-tight .m-lang-btn .m-lang-caret {width: 12px; height: 12px; opacity: .75; }
+html.aw-nav-tight .m-lang-btn[aria-expanded="true"] .m-lang-caret {transform: rotate(180deg); }
+html.aw-nav-tight .m-lang .aw-lang-menu {right: 0; }
+html.aw-nav-tight .m-nav-toggle {display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 0 11px; flex: 0 0 auto; background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.aw-nav-tight .m-nav-toggle span {display: block; height: 2.5px; width: 100%; border-radius: 2px; background: var(--cream); transition: transform .2s ease, opacity .2s ease; }
+html.aw-nav-tight .m-nav-toggle[aria-expanded="true"] span:nth-child(1) {transform: translateY(7.5px) rotate(45deg); }
+html.aw-nav-tight .m-nav-toggle[aria-expanded="true"] span:nth-child(2) {opacity: 0; }
+html.aw-nav-tight .m-nav-toggle[aria-expanded="true"] span:nth-child(3) {transform: translateY(-7.5px) rotate(-45deg); }

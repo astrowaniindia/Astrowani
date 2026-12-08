@@ -260,6 +260,14 @@ they open, before it paints. It only targets versions that have an hreflang link
 404), never acts for a first-time visitor or a crawler (no preference stored), and `?lang=keep`
 opens a page as-is. A new language menu must call `awSwitchLang`, not navigate on its own.
 
+**The header fits itself to its content.** The width breakpoints in `style.css` are sized for
+English; Tamil or Malayalam menus, or a signed-in name, need much more room. `awFitNav()` in
+`script.js` measures the real bar and, only if it overflows, adds `html.aw-nav-snug` (tighter
+spacing, wordmark hidden) and then `html.aw-nav-tight` (the phone header). Those classes are
+generated copies of the two breakpoint blocks: change one, change the other. Header buttons
+never wrap, so an overflow cannot hide as a two-line button. The homepage's inlined CSS
+(`aw/critical-index.css`) carries the same rules.
+
 ---
 
 ## 6. The "What India asks an astrologer" report

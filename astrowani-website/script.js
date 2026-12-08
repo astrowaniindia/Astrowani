@@ -646,7 +646,7 @@ function injectMobileNav() {
   // Rotating back to a wide screen must not leave a drawer covering the page.
   window.addEventListener('resize', () => {
     // Same width as the phone-menu switch in style.css (MOBILE NAV block).
-    if (window.innerWidth > 960 && panel.classList.contains('is-open')) close();
+    if (window.innerWidth > 960 && panel.classList.contains('is-open') && !document.documentElement.classList.contains('aw-nav-tight')) close();
   });
 }
 
@@ -1721,3 +1721,41 @@ function awInitAppPromo() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', awInitAppPromo);
 else awInitAppPromo();
+
+/**
+ * FIT THE HEADER TO ITS CONTENT. The CSS breakpoints are sized for English; a
+ * Tamil or Malayalam menu, or a long first name in the account button, needs
+ * far more room and used to overflow under the language button even at 1920px.
+ * This measures the real bar and steps down only as far as needed:
+ *   fits                 -> nothing
+ *   overflows            -> html.aw-nav-snug  (tighter spacing, wordmark hidden)
+ *   still overflows      -> html.aw-nav-tight (phone header: logo, language, menu)
+ * Each step is measured with the classes actually applied, synchronously, so
+ * nothing paints in between. Re-run on resize, font load and account changes.
+ */
+function awFitNav() {
+  const root = document.documentElement;
+  const bars = [...document.querySelectorAll('.ch-nav-wrap, .ch-nav-pill, #site-nav .nav-inner, #site-nav-floating .nav-inner')];
+  if (!bars.length) return;
+  const overflows = () => bars.some((el) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1);
+  root.classList.remove('aw-nav-snug', 'aw-nav-tight');
+  if (window.innerWidth <= 960 || !overflows()) return;
+  root.classList.add('aw-nav-snug');
+  if (!overflows()) return;
+  root.classList.add('aw-nav-tight');
+}
+(function awWatchNavFit() {
+  let raf = 0;
+  const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(awFitNav); };
+  const start = () => {
+    awFitNav();
+    window.addEventListener('resize', schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    window.addEventListener('load', schedule);
+    // The account area repaints after sign-in and when the balance arrives.
+    const mo = new MutationObserver(schedule);
+    document.querySelectorAll('.ch-nav-auth, .nav-right').forEach((el) => mo.observe(el, { childList: true, subtree: true, characterData: true }));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
