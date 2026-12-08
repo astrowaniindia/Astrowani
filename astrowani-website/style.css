@@ -70,6 +70,12 @@
 .nav-util-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
 .nav-util-btn svg { width: 17px; height: 17px; }
 .nav-util-btn .i18n-glyph { font-size: 13px; line-height: 1; letter-spacing: .02em; }
+/* Language button: globe + the current language's own name + a caret, so it
+   reads as "change language" at a glance (a bare "EN" circle did not). */
+.nav-lang-btn { width: auto; border-radius: 19px; padding: 0 12px 0 11px; gap: 7px; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 14px; font-weight: 700; }
+.nav-lang-btn .i18n-caret { width: 13px; height: 13px; opacity: .75; }
+.nav-lang-btn[aria-expanded="true"] .i18n-caret { transform: rotate(180deg); }
+@media (max-width: 1100px) { .nav-lang-btn .i18n-name { display: none; } }
 /* Language menu (script.js injectNavUtilButtons): six languages, opened from the button. */
 .aw-lang { position: relative; }
 .aw-lang-menu {

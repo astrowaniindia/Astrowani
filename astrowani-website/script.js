@@ -432,8 +432,10 @@ function injectNavUtilButtons() {
     `<li><button type="button" class="aw-lang-opt${l.code === cur.code ? ' is-current' : ''}" data-lang-code="${l.code}" lang="${l.code}"${l.code === cur.code ? ' aria-current="true"' : ''}>${l.native}</button></li>`).join('');
   const html = `<div class="nav-util-group">
     <div class="aw-lang">
-      <button type="button" class="nav-util-btn" data-role="lang" title="Language / भाषा" aria-label="Choose language" aria-haspopup="true" aria-expanded="false">
-        <span class="i18n-glyph">${cur.glyph}</span>
+      <button type="button" class="nav-util-btn nav-lang-btn" data-role="lang" title="Language / भाषा" aria-label="Choose language" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-8.5 9h17M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span class="i18n-name" lang="${cur.code}">${cur.native}</span>
+        <svg class="i18n-caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
       </button>
       <ul class="aw-lang-menu" role="menu" data-no-l10n hidden>${items}</ul>
     </div>
