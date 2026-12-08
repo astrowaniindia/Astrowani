@@ -57,6 +57,20 @@ function offline() {
   ok(first.attempts === 5 && first.failed === 3 && ret.attempts === 2 && ret.failed === 1, 'first-time vs returning split at the first success');
   ok(r.byHour.reduce((s, h) => s + h.attempts, 0) === 7, 'hours add up');
   ok(r.byDay.reduce((s, d) => s + d.attempts, 0) === 7, 'days add up');
+  {
+    const perMethod = {};
+    for (const d of r.byDay) for (const [k, v] of Object.entries(d.methods || {})) {
+      perMethod[k] = perMethod[k] || { attempts: 0, failed: 0 };
+      perMethod[k].attempts += v.attempts; perMethod[k].failed += v.failed;
+    }
+    const used = r.byMethod.filter((m) => m.attempts > 0);
+    ok(used.length > 0 && used.every((m) => perMethod[m.key]
+      && perMethod[m.key].attempts === m.attempts && perMethod[m.key].failed === m.failed),
+    'per-day method lines add up to each method total');
+    const busy = r.byDay.filter((d) => d.attempts > 0);
+    ok(busy.length > 0 && busy.every((d) => typeof d.failRate === 'number' && d.failRate >= 0 && d.failRate <= 100), 'daily failure rate is set on days with payments');
+    ok(r.byDay.filter((d) => !d.attempts).every((d) => d.failRate === null), 'empty days have no rate (a gap, not 0%)');
+  }
   ok(routes.purposeOf(null, 'More minutes with your astrologer') === 'More minutes after free call', 'more-minutes purpose');
   ok(routes.purposeOf('wallet', 'आपके ज्योतिषी के साथ और मिनट') === 'More minutes after free call', 'Hindi more-minutes purpose');
   ok(routes.purposeOf('shagun', '') === 'Shagun / Dakshina' && routes.purposeOf('shop', 'x') === 'Wani Shop order', 'shagun and shop purposes');

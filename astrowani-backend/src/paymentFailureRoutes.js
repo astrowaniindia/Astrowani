@@ -345,11 +345,15 @@ function buildReport({ payments, customers, activity, enabled, from, to, days })
 
   const days_ = [];
   for (let t = from; t <= to; t += 86400e3) days_.push(istDay(t));
-  const byDayMap = new Map([...new Set(days_)].map((d) => [d, { day: d, attempts: 0, paid: 0, failed: 0 }]));
+  const byDayMap = new Map([...new Set(days_)].map((d) => [d, { day: d, attempts: 0, paid: 0, failed: 0, methods: {} }]));
   for (const p of P) {
     const d = byDayMap.get(istDay(p.at));
-    if (d) { d.attempts += 1; if (p.paid) d.paid += 1; if (p.failed) d.failed += 1; }
+    if (!d) continue;
+    d.attempts += 1; if (p.paid) d.paid += 1; if (p.failed) d.failed += 1;
+    const m = d.methods[p.methodKey] || (d.methods[p.methodKey] = { attempts: 0, failed: 0 });
+    m.attempts += 1; if (p.failed) m.failed += 1;
   }
+  for (const d of byDayMap.values()) d.failRate = d.attempts ? pct(d.failed, d.attempts) : null;
   const byHour = Array.from({ length: 24 }, (_, h) => ({ hour: h, attempts: 0, failed: 0 }));
   for (const p of P) { const h = byHour[istHour(p.at)]; h.attempts += 1; if (p.failed) h.failed += 1; }
   byHour.forEach((h) => { h.failRate = pct(h.failed, h.attempts); });
