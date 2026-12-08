@@ -1269,7 +1269,13 @@ html[data-lang="hi"] .lang-en { display: none; }
   .aw-app-promo.is-open .aw-app-promo-card { opacity: 1; }
 }
 .aw-app-promo-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(244, 216, 188, 0.12); color: #F4D8BC; font-size: 22px; line-height: 1; cursor: pointer; }
-.aw-app-promo-top { display: flex; align-items: center; gap: 14px; padding-right: 34px; }
+.aw-app-promo-lang { position: absolute; top: 10px; right: 54px; }
+.aw-app-promo-langbtn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 17px; background: rgba(244, 216, 188, 0.12); color: #F4D8BC; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.aw-app-promo-langbtn:hover, .aw-app-promo-langbtn:focus-visible { background: rgba(244, 216, 188, 0.2); outline: none; }
+.aw-app-promo-lang .aw-lang-menu { background: #4A2214; border-color: rgba(255, 215, 0, 0.3); color: #F4D8BC; }
+.aw-app-promo-lang .aw-lang-opt { color: #F4D8BC; }
+.aw-app-promo-lang .aw-lang-opt.is-current { color: #FFD700; }
+.aw-app-promo-top { display: flex; align-items: center; gap: 14px; padding-right: 34px; padding-top: 30px; }
 .aw-app-promo-mascot { width: 58px; height: auto; flex: none; }
 .aw-app-promo-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFD700; }
 .aw-app-promo-title { margin: 0; font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 25px; line-height: 1.25; text-wrap: balance; color: #F4D8BC; font-weight: 400; }
@@ -1306,6 +1312,8 @@ body.aw-has-app-bar { padding-bottom: 72px; }
 @media (min-width: 960px) {
   .aw-app-promo-card { max-width: 540px; padding: 34px 34px 24px; }
   .aw-app-promo-x { top: 14px; right: 16px; width: 38px; height: 38px; }
+  .aw-app-promo-lang { top: 16px; right: 64px; }
+  .aw-app-promo-top { padding-top: 0; }
   .aw-app-promo-top { gap: 18px; padding-right: 40px; }
   .aw-app-promo-mascot { width: 76px; }
   .aw-app-promo-eyebrow { font-size: 13px; margin-bottom: 8px; }

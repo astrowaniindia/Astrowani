@@ -1525,6 +1525,50 @@ function awShowPromoBar() {
   document.body.appendChild(bar);
   document.body.classList.add('aw-has-app-bar');
 }
+const AW_PROMO_REOPEN_KEY = 'aw-promo-reopen';
+/**
+ * The language button on the promo card: the same languages, and the same
+ * switch, as the header's menu. Choosing one goes to that language's version of
+ * the page and reopens the promo there; on an English-only page (in-place Hindi
+ * swap, no navigation) the card is rebuilt in the new language where it stands.
+ */
+function awPromoLangButton(wrap, rebuild) {
+  const box = wrap.querySelector('.aw-app-promo-lang');
+  const langs = awMenuLangs();
+  if (!box || langs.length < 2) { if (box) box.remove(); return; }
+  const cur = SITE_LANGS.find((l) => l.code === awPageLang()) || SITE_LANGS[0];
+  box.innerHTML = `<button type="button" class="aw-app-promo-langbtn" title="Language / भाषा" aria-label="Choose language" aria-haspopup="true" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-8.5 9h17M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+      <span lang="${cur.code}"></span></button>
+    <ul class="aw-lang-menu" role="menu" hidden>${langs.map((l) =>
+      `<li><button type="button" class="aw-lang-opt${l.code === cur.code ? ' is-current' : ''}" data-lang-code="${l.code}" lang="${l.code}"${l.code === cur.code ? ' aria-current="true"' : ''}></button></li>`).join('')}</ul>`;
+  box.querySelector('.aw-app-promo-langbtn span').textContent = cur.native;
+  box.querySelectorAll('.aw-lang-opt').forEach((b) => {
+    b.textContent = (SITE_LANGS.find((l) => l.code === b.dataset.langCode) || {}).native || b.dataset.langCode;
+  });
+  const btn = box.querySelector('.aw-app-promo-langbtn');
+  const menu = box.querySelector('.aw-lang-menu');
+  const setOpen = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden); });
+  wrap.querySelector('.aw-app-promo-card').addEventListener('click', (e) => { if (!e.target.closest('.aw-app-promo-lang')) setOpen(false); });
+  menu.addEventListener('click', (e) => {
+    const opt = e.target.closest('.aw-lang-opt');
+    if (!opt) return;
+    setOpen(false);
+    const code = opt.dataset.langCode;
+    if (code === awPageLang()) return;
+    awPromoTrack('app_promo_language', { to: code });
+    const target = langs.find((l) => l.code === code);
+    if (target && target.href) {
+      try { sessionStorage.setItem(AW_PROMO_REOPEN_KEY, '1'); } catch (_) {}
+      awSwitchLang(code);
+      return;
+    }
+    // In-place swap (English-only page): rebuild the card in the new language.
+    awSwitchLang(code);
+    rebuild();
+  });
+}
 function awShowPromo() {
   if (document.getElementById('aw-app-promo')) return;
   // Someone already in the login / consult window is busy: do not stack on top of
@@ -1541,6 +1585,7 @@ function awShowPromo() {
     <div class="aw-app-promo-scrim"></div>
     <div class="aw-app-promo-card">
       <button type="button" class="aw-app-promo-x" aria-label="${t.close}">×</button>
+      <div class="aw-lang aw-app-promo-lang" data-no-l10n></div>
       <div class="aw-app-promo-top">
         <img src="/assets/mascot.png" alt="" width="72" height="140" class="aw-app-promo-mascot" loading="lazy">
         <div>
@@ -1586,6 +1631,11 @@ function awShowPromo() {
   wrap.querySelector('.aw-app-promo-scrim').addEventListener('click', () => close('outside'));
   cta.addEventListener('click', () => close('cta'));
   document.addEventListener('keydown', onKey);
+  awPromoLangButton(wrap, () => {
+    document.removeEventListener('keydown', onKey);
+    wrap.remove();
+    awShowPromo();
+  });
 
   document.body.appendChild(wrap);
   requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('is-open')));
@@ -1595,6 +1645,11 @@ function awInitAppPromo() {
   try {
     if (/[?&]no_app_promo\b/.test(location.search)) return;
     if (awPromoIsIos() || !awPromoAllowedHere()) return;
+    // Arrived here by switching language from the popup: show it again at once,
+    // now in this page's language, rather than making them wait for it.
+    let reopen = false;
+    try { reopen = sessionStorage.getItem(AW_PROMO_REOPEN_KEY) === '1'; sessionStorage.removeItem(AW_PROMO_REOPEN_KEY); } catch (_) {}
+    if (reopen) { setTimeout(awShowPromo, 400); return; }
     let snoozed = false;
     try {
       const at = Number(localStorage.getItem(AW_PROMO_KEY) || 0);
