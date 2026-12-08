@@ -252,6 +252,14 @@ the exact English text. `node aw/lang-todo.js stats` shows coverage per language
 coverage is not built. When English copy changes, its translations go stale and must be redone
 in all five languages, or the page falls back towards English.
 
+**Language switching.** Every menu that switches language (desktop header, phone header,
+drawer, app-promo popup) goes through `awSwitchLang` in `script.js`, which saves the choice as
+`localStorage['aw-lang-pref']`. A small inline script that `aw/apply-seo.js` writes after each
+page's hreflang links then sends a returning visitor to that language's version of any page
+they open, before it paints. It only targets versions that have an hreflang link (so it cannot
+404), never acts for a first-time visitor or a crawler (no preference stored), and `?lang=keep`
+opens a page as-is. A new language menu must call `awSwitchLang`, not navigate on its own.
+
 ---
 
 ## 6. The "What India asks an astrologer" report
