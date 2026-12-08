@@ -63,6 +63,16 @@ const ALL_GROUPS = [
     ],
   },
   {
+    // Its own section so it is one click away in every workspace: failed Razorpay
+    // payments, why, and a call list of the customers behind each payment method.
+    id: 'payments',
+    workspace: 'overview',
+    title: 'Payment Failures',
+    items: [
+      { to: '/payment-failures', label: 'Payment Failures', badge: 'New' },
+    ],
+  },
+  {
     id: 'overview',
     workspace: 'overview',
     title: 'Executive Center',
@@ -187,7 +197,7 @@ export default function Layout() {
     }
 
     if (activeWorkspace !== 'all') {
-      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye');
+      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye' || g.id === 'payments');
     }
 
     return groups;

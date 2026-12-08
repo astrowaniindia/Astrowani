@@ -2134,3 +2134,38 @@ table td:first-child img {
 
 /* Astrologer full-history window (Astrologers Directory -> Details). */
 .modal.modal-xl { max-width: 1240px; }
+
+/* ── Payment Failures (pages/PaymentFailures.jsx) ───────────── */
+.pf-h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.pf-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--text-muted); }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }
+.pf-chart { padding: 18px; }
+.pf-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.pf-method { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); cursor: pointer; font: inherit; }
+.pf-method:hover:not(:disabled) { border-color: var(--crimson); box-shadow: var(--shadow-sm); }
+.pf-method:disabled { cursor: default; opacity: .65; }
+.pf-method-all { background: var(--surface-muted); }
+.pf-method-name { font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pf-method-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--border); }
+.pf-method-bar span { height: 100%; }
+.pf-method-nums { font-size: 12.5px; color: var(--text-muted); }
+.pf-method-cta { font-size: 12.5px; font-weight: 700; color: var(--crimson); }
+.pf-tag { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 6px; background: var(--border); color: var(--text-muted); }
+.pf-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.pf-search { flex: 1 1 220px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); font-size: 14px; }
+.pf-table { max-height: 62vh; overflow: auto; }
+.pf-table td { vertical-align: top; font-size: 13px; }
+.pf-row { cursor: pointer; }
+.pf-small { font-size: 11.5px; margin-top: 2px; }
+.pf-nowrap { white-space: nowrap; }
+.pf-copy { padding: 2px 8px; font-size: 11px; }
+.pf-pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+.pf-pill.ok { background: color-mix(in srgb, var(--emerald) 15%, transparent); color: var(--emerald); }
+.pf-pill.bad { background: color-mix(in srgb, var(--crimson) 15%, transparent); color: var(--crimson); }
+.pf-gone { color: var(--crimson); }
+.pf-timeline-row td { background: var(--surface-muted); }
+.pf-timeline { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 12.5px; }
+.pf-t-time { display: inline-block; min-width: 260px; color: var(--text-secondary); }
+.pf-t-ok { color: var(--emerald); font-weight: 600; }
+.pf-t-bad { color: var(--crimson); font-weight: 600; }
