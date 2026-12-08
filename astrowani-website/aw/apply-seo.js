@@ -508,6 +508,7 @@ function block(file, cfg, html) {
     lines.push(`<link rel="alternate" hreflang="en-IN" href="${enUrl}">`);
     for (const [hl, u] of versions) lines.push(`<link rel="alternate" hreflang="${hl}" href="${u}">`);
     lines.push(`<link rel="alternate" hreflang="x-default" href="${enUrl}">`);
+    lines.push(langPrefScript());
   }
 
   // Structured data. One @graph rather than several separate blocks, so the
@@ -535,6 +536,27 @@ function block(file, cfg, html) {
 
   lines.push(END);
   return lines.join('\n');
+}
+
+/**
+ * REMEMBER THE CHOSEN LANGUAGE. A visitor who picked a language in a menu
+ * (script.js awSwitchLang saves it as localStorage 'aw-lang-pref') is sent to
+ * that language's version of any page they open later, by this script.
+ *
+ * - It sits right after the hreflang links because those ARE the list of
+ *   versions that exist: no link for a language, no redirect, so it can never
+ *   lead to a 404. It runs in <head>, before anything paints: no flash.
+ * - Only a choice made in a menu counts. Arriving on /ta/ from Google sets
+ *   nothing, and crawlers have no storage, so search results are untouched.
+ * - location.replace keeps the back button sane; the path is taken from the
+ *   link and the query and #hash are kept.
+ * - ?lang=keep opens a page as it is, for checking a specific version.
+ */
+function langPrefScript() {
+  const map = Object.fromEntries(SITE_LANG_CODES.map((c) => [c, c === 'en' ? 'en-IN' : byCode(c).hreflang]));
+  return `<script>try{var p=localStorage.getItem('aw-lang-pref'),c=(document.documentElement.lang||'en').slice(0,2).toLowerCase(),h=${JSON.stringify(map)}[p],l;`
+    + `if(h&&p!==c&&!/[?&]lang=keep\\b/.test(location.search)&&(l=document.querySelector('link[rel="alternate"][hreflang="'+h+'"]'))){`
+    + `var u=new URL(l.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)}}catch(e){}</script>`;
 }
 
 const check = process.argv.includes('--check');

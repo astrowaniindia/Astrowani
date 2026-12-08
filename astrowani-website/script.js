@@ -399,7 +399,16 @@ function awLangTargets() {
  * OLD in-place Hindi swap rather than navigating away, because leaving them
  * would drop someone out of a live consultation or a payment.
  */
+const AW_LANG_PREF_KEY = 'aw-lang-pref'; // read by the <head> script from aw/apply-seo.js
 function awSwitchLang(code) {
+  // Remember the choice: the inline script aw/apply-seo.js puts in every
+  // page's <head> sends a returning visitor to this language's version of
+  // whatever page they open, before it paints. astro-lang drives the old
+  // in-place Hindi swap on the English-only working pages, so it follows too.
+  try {
+    localStorage.setItem(AW_LANG_PREF_KEY, code);
+    localStorage.setItem('astro-lang', code === 'hi' ? 'hi' : 'en');
+  } catch (_) {}
   const target = awLangTargets().find((t) => t.code === code);
   if (target && target.current) return;
   try { window.dispatchEvent(new CustomEvent('aw-track', { detail: { name: 'language_toggled', props: { from: awPageLang(), to: code } } })); } catch (_) {}
@@ -407,7 +416,6 @@ function awSwitchLang(code) {
   // No version of this page in that language: only the English-only pages
   // with the old in-place Hindi dictionary get here (see awMenuLangs).
   if (code === 'hi' || code === 'en') {
-    localStorage.setItem('astro-lang', code);
     astroApplyLang(code);
   }
 }
