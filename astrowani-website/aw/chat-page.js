@@ -1,14 +1,14 @@
-import { api } from './api.js?v=78';
-import { getSocket, joinSessionWithRetry } from './socket.js?v=78';
-import { toast, esc, confirmDialog } from './ui.js?v=78';
-import { isSignedIn, getUser } from './session.js?v=78';
-import { requireSignIn } from './auth.js?v=78';
-import { fetchBalance, ensureFunds } from './wallet.js?v=78';
-import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=78';
-import { requestConsultation, RequestClosed } from './request.js?v=78';
-import { trackViewportHeight, keepScrolledToLatest } from './mobile.js?v=78';
-import { attachChatImages, captionOf, openLightbox } from './chat-image.js?v=78';
-import { track } from './analytics.js?v=78';
+import { api } from './api.js?v=79';
+import { getSocket, joinSessionWithRetry } from './socket.js?v=79';
+import { toast, esc, confirmDialog } from './ui.js?v=79';
+import { isSignedIn, getUser } from './session.js?v=79';
+import { requireSignIn } from './auth.js?v=79';
+import { fetchBalance, ensureFunds } from './wallet.js?v=79';
+import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=79';
+import { requestConsultation, RequestClosed } from './request.js?v=79';
+import { trackViewportHeight, keepScrolledToLatest } from './mobile.js?v=79';
+import { attachChatImages, captionOf, openLightbox } from './chat-image.js?v=79';
+import { track } from './analytics.js?v=79';
 
 /**
  * chat.html: the chat consultation screen.
