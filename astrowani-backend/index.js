@@ -1184,6 +1184,9 @@ require('./src/birdEyeRoutes')(app);
 require('./src/birdEyeFreeCallRoutes')(app);
 // Bird Eye for the free 5-minute AI chat (/api/admin/bird-eye/free-chat/*).
 require('./src/birdEyeFreeChatRoutes')(app);
+// Payment failures report (/api/admin/payment-failures): Razorpay's payments tied to
+// customers and what they did next. Needs adminRoutes' requireAdmin.
+require('./src/paymentFailureRoutes')(app);
 // The whole customer journey in one ordered list (journeyCatalogue.js), one query.
 require('./src/journeyRoutes')(app);
 require('./src/sentryRoutes')(app);

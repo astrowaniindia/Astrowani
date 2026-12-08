@@ -41,6 +41,7 @@ import Analytics from './pages/Analytics';
 import BirdEye from './pages/BirdEye';
 import BirdEyeFreeCall from './pages/BirdEyeFreeCall';
 import BirdEyeFreeChat from './pages/BirdEyeFreeChat';
+import PaymentFailures from './pages/PaymentFailures';
 import Support from './pages/Support';
 import SupportInbox from './pages/SupportInbox';
 import FreeBotChat from './pages/FreeBotChat';
@@ -63,6 +64,7 @@ export default function App() {
         <Route path="bird-eye" element={<BirdEye />} />
         <Route path="bird-eye-free-call" element={<BirdEyeFreeCall />} />
         <Route path="bird-eye-free-chat" element={<BirdEyeFreeChat />} />
+        <Route path="payment-failures" element={<PaymentFailures />} />
         <Route path="analytics" element={<Analytics />} />
         <Route path="blogs" element={<Blogs />} />
         <Route path="banners" element={<Banners />} />
