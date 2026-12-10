@@ -1,7 +1,7 @@
-import { isSignedIn, getUser, onAuthChange } from './session.js?v=90';
-import { requireSignIn } from './auth.js?v=90';
-import { fetchBalance, cachedBalance, onWalletChange } from './wallet.js?v=90';
-import { esc } from './ui.js?v=90';
+import { isSignedIn, getUser, onAuthChange } from './session.js?v=91';
+import { requireSignIn } from './auth.js?v=91';
+import { fetchBalance, cachedBalance, onWalletChange } from './wallet.js?v=91';
+import { esc } from './ui.js?v=91';
 
 /**
  * The nav. "Login / Sign up" becomes the live wallet balance and an account
@@ -66,18 +66,7 @@ export function wireAccountUi() {
     const el = e.target.closest('[data-aw-action="signin"]');
     if (!el) return;
     e.preventDefault();
-    // Cleared first, so only a sign-up made in THIS popup counts.
-    try { sessionStorage.removeItem('aw_just_signed_up'); } catch (_) {}
-    requireSignIn().then((ok) => {
-      // The website's sign-up leads to the free call: a NEW customer who signed
-      // up from the menu goes straight there. A returning customer logging in
-      // stays where they are.
-      let fresh = false;
-      try { fresh = sessionStorage.getItem('aw_just_signed_up') === '1'; sessionStorage.removeItem('aw_just_signed_up'); } catch (_) {}
-      if (ok && fresh && !/free-call\.html$/.test(location.pathname)) {
-        window.location.href = '/free-call.html?from=menu_signup';
-      }
-    });
+    requireSignIn();
   });
 
   onAuthChange(paintNav);

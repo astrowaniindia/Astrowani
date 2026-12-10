@@ -1716,8 +1716,7 @@ function awShowPromo() {
 function awInitAppPromo() {
   try {
     if (/[?&]no_app_promo\b/.test(location.search)) return;
-    // No iPhone exclusion any more: the free call is on the website, not in an Android app.
-    if (!awPromoAllowedHere()) return;
+    if (awPromoIsIos() || !awPromoAllowedHere()) return;
     // Arrived here by switching language from the popup: show it again at once,
     // now in this page's language, rather than making them wait for it.
     let reopen = false;
