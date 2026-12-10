@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=89';
-import { esc } from './ui.js?v=89';
-import { isSignedIn, onAuthChange } from './session.js?v=89';
-import { requireSignIn } from './auth.js?v=89';
-import { track } from './analytics.js?v=89';
+import { api, ApiError } from './api.js?v=90';
+import { esc } from './ui.js?v=90';
+import { isSignedIn, onAuthChange } from './session.js?v=90';
+import { requireSignIn } from './auth.js?v=90';
+import { track } from './analytics.js?v=90';
 
 /**
  * free-call.html: the free intro call, on the website.
@@ -90,7 +90,7 @@ function card(a) {
     <div class="aw-free-meta">${a.experience ? `${esc(a.experience)} yrs exp · ` : ''}${esc(rating)}</div>
     ${langs ? `<div class="aw-free-meta">${esc(langs)}</div>` : ''}
     <button type="button" class="aw-btn ${busy ? 'aw-btn-ghost' : 'aw-btn-gold'} aw-btn-block" data-free-call="${esc(a.id)}" ${busy ? 'disabled' : ''}>
-      ${busy ? 'Busy right now' : 'Call free'}
+      ${busy ? 'Busy' : 'Call free'}
     </button>
   </div>`;
 }
