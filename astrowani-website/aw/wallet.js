@@ -1,7 +1,7 @@
-import { api, ApiError } from './api.js?v=86';
-import { getUser, isSignedIn, onAuthChange } from './session.js?v=86';
-import { loadScript } from './ui.js?v=86';
-import { track } from './analytics.js?v=86';
+import { api, ApiError } from './api.js?v=87';
+import { getUser, isSignedIn, onAuthChange } from './session.js?v=87';
+import { loadScript } from './ui.js?v=87';
+import { track } from './analytics.js?v=87';
 
 /**
  * The wallet. Deliberately thin: it reads and tops up the SAME balance the app
@@ -106,7 +106,8 @@ export function startRecharge(amount) {
         currency: order.currency || 'INR',
         name: 'Astrowani',
         description: 'Wallet recharge',
-        prefill: { name: user.name || '', contact: user.phoneNumber || '' },
+        // +91 form: Razorpay asks for the number again when it cannot read it.
+        prefill: { name: user.name || '', contact: user.phoneNumber ? `+91${String(user.phoneNumber).replace(/\D/g, '').slice(-10)}` : '' },
         theme: { color: '#592A19' },
         handler: async (response) => {
           // THE CREDIT HAPPENS SERVER-SIDE, AFTER SIGNATURE VERIFICATION. The

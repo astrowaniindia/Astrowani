@@ -1,6 +1,6 @@
-import { toast } from './ui.js?v=86';
-import { findAstrologer } from './astrologers.js?v=86';
-import { track } from './analytics.js?v=86';
+import { toast } from './ui.js?v=87';
+import { findAstrologer } from './astrologers.js?v=87';
+import { track } from './analytics.js?v=87';
 
 /**
  * Turning a "Chat / Call / Video" button into a consultation.

@@ -1,7 +1,7 @@
-import { esc, toast } from './ui.js?v=86';
-import { isSignedIn, getUser, signOut, onAuthChange } from './session.js?v=86';
-import { requireSignIn } from './auth.js?v=86';
-import { fetchBalance, fetchTransactions, startRecharge, onWalletChange, cachedBalance } from './wallet.js?v=86';
+import { esc, toast } from './ui.js?v=87';
+import { isSignedIn, getUser, signOut, onAuthChange } from './session.js?v=87';
+import { requireSignIn } from './auth.js?v=87';
+import { fetchBalance, fetchTransactions, startRecharge, onWalletChange, cachedBalance } from './wallet.js?v=87';
 
 /**
  * wallet.html: balance, add money, and the full transaction history.
@@ -39,6 +39,9 @@ export async function initWalletPage() {
     .map((a) => `<button type="button" class="aw-amount" data-amt="${a}">₹${a}</button>`)
     .join('');
 
+  const pending = readPendingConsultation();
+  if (pending) showPendingNotice(pending);
+
   el('aw-amount-grid').addEventListener('click', (e) => {
     const btn = e.target.closest('.aw-amount');
     if (!btn) return;
@@ -67,6 +70,7 @@ export async function initWalletPage() {
       toast(`₹${amount} added to your wallet.`, { kind: 'success' });
       paintBalance();
       loadHistory();
+      if (pending) await returnToConsultation(pending);
     } else if (result.message) {
       err.textContent = result.message;
       err.hidden = false;
@@ -113,4 +117,75 @@ async function loadHistory() {
       <div class="aw-history-amt ${credit ? 'is-credit' : 'is-debit'}">${credit ? '+' : '−'}₹${esc(Math.abs(Number(t.amount)))}</div>
     </div>`;
   }).join('');
+}
+
+// ---------- coming here from a chat or call that needed money ----------
+// wallet.js ensureFunds() sends a customer here with ?need=<rupees> and keeps
+// where they were (aw_wallet_return) and why (aw_wallet_reason). A first-time
+// website customer always has ₹0, so this is the path of nearly every first
+// paid consultation: say why they are here, pre-select enough, and once the
+// money is in take them straight back to the astrologer they chose.
+
+function readPendingConsultation() {
+  try {
+    const need = Number(new URLSearchParams(location.search).get('need')) || 0;
+    const reason = sessionStorage.getItem('aw_wallet_reason') || '';
+    const raw = sessionStorage.getItem('aw_wallet_return') || '';
+    let back = '';
+    if (raw) {
+      // Same site only: never send someone to an address another page wrote.
+      const u = new URL(raw, location.href);
+      if (u.origin === location.origin) back = u.pathname + u.search;
+    }
+    if (!need && !back) return null;
+    return { need, reason, back };
+  } catch (_) { return null; }
+}
+
+function clearPendingConsultation() {
+  try {
+    sessionStorage.removeItem('aw_wallet_return');
+    sessionStorage.removeItem('aw_wallet_reason');
+  } catch (_) {}
+}
+
+function showPendingNotice({ need, reason, back }) {
+  const form = el('aw-recharge-form');
+  if (form && !el('aw-wallet-need')) {
+    const box = document.createElement('div');
+    box.id = 'aw-wallet-need';
+    box.className = 'aw-wallet-need';
+    box.setAttribute('role', 'status');
+    box.style.cssText = 'margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(244,196,48,.14);border:1px solid rgba(244,196,48,.45);font-size:14px;line-height:1.5;';
+    box.innerHTML = `<strong>Add money to start your consultation.</strong><br>${esc(reason || (need ? `You need at least ₹${need} to start.` : ''))}`
+      + (back ? `<br><a href="${esc(back)}" style="text-decoration:underline;">I already have enough, take me back</a>` : '');
+    const grid = el('aw-amount-grid');
+    (grid || form).parentNode.insertBefore(box, grid || form);
+  }
+  // Pre-select the smallest amount that covers it, so one tap is enough.
+  if (need > 0) {
+    const pick = PRESETS.find((a) => a >= need);
+    const value = pick || Math.ceil(need);
+    el('aw-amount-input').value = String(value);
+    el('aw-amount-grid').querySelectorAll('.aw-amount').forEach((b) => {
+      b.classList.toggle('is-active', Number(b.dataset.amt) === value);
+    });
+  }
+}
+
+async function returnToConsultation({ need, back }) {
+  if (!back) { clearPendingConsultation(); return; }
+  const balance = (await fetchBalance({ force: true })) ?? 0;
+  if (balance >= need) {
+    clearPendingConsultation();
+    toast('Taking you back to your astrologer…', { kind: 'success' });
+    setTimeout(() => { window.location.href = back; }, 1200);
+    return;
+  }
+  // The payment went through but the balance has not caught up yet (the
+  // webhook settles it): never bounce them in a loop, let them choose.
+  const box = el('aw-wallet-need');
+  if (box) {
+    box.innerHTML = `<strong>Payment received.</strong> Your balance is updating. <a href="${esc(back)}" style="text-decoration:underline;">Continue to your astrologer</a>`;
+  }
 }
