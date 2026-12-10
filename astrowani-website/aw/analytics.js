@@ -1,5 +1,6 @@
-import { getUser, onAuthChange } from './session.js?v=85';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=85';
+import { getUser, onAuthChange } from './session.js?v=86';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=86';
+import { initGoogleTag, reportConversion } from './google-tag.js?v=86';
 
 /**
  * Product analytics for the website: PostHog, the SAME PROJECT as both apps.
@@ -160,6 +161,7 @@ export function track(name, props) {
     const clean = sanitiseProps(props);
     if (posthog) posthog.capture(name, clean);
     else if (queue.length < QUEUE_LIMIT) queue.push([name, clean]);
+    reportConversion(name, clean);
   } catch (_) {}
 }
 
@@ -480,6 +482,7 @@ export function initAnalytics() {
     // waiting for the load means a visitor who leaves during the idle window is
     // still counted, which is most of a bounce rate.
     trackPageview(sourceProps());
+    initGoogleTag();
 
     wireDelegatedClicks();
     wireBridgedEvents();
