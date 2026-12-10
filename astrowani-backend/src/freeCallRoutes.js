@@ -3021,7 +3021,7 @@ module.exports = function registerFreeCallRoutes(app) {
     }
     // And don't let the astrologer start a free call on top of a paid one of their own.
     // liveIsBusy: a free call never interrupts a live, even with live consultations on.
-    const selfBusy = await checkAstrologerBusy(db, astrologerId, { liveIsBusy: true });
+    const selfBusy = await checkAstrologerBusy(db, astrologerId, { liveIsBusy: true, ignoreAdminBusy: true });
     if (selfBusy.busy) {
       return res.status(409).json({
         success: false, code: 'SELF_BUSY',

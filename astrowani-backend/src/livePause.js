@@ -79,7 +79,7 @@ function scheduleResumeFallback(supabase, io, astrologerId) {
       const live = await activeLiveFor(supabase, astrologerId);
       if (!live || live.is_paused === false) return;
       const { checkAstrologerBusy } = require('./busyStatus');
-      const busy = await checkAstrologerBusy(supabase, astrologerId, { liveIsBusy: false });
+      const busy = await checkAstrologerBusy(supabase, astrologerId, { liveIsBusy: false, ignoreAdminBusy: true });
       if (!busy.busy) await resumeIfPaused(supabase, io, astrologerId);
     } catch (e) {
       console.error('[livePause] resume fallback failed:', e.message);

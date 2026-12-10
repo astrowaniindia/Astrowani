@@ -7,6 +7,7 @@
 // "notify me" waitlist) so the two can never disagree about what "busy" means.
 
 const holds = require('./astrologerHolds');
+const adminBusy = require('./adminBusy');
 
 /**
  * How long an UNANSWERED request may keep an astrologer "busy".
@@ -117,6 +118,12 @@ async function checkAstrologerBusy(supabase, astrologerId, opts = {}) {
         holdCustomerId: hold.customer_id,
       };
     }
+    // Admin "Make busy" (src/adminBusy.js). Checked LAST so a real consultation always
+    // wins, and reported as 'session' so a customer cannot tell it apart.
+    if (opts.ignoreAdminBusy !== true) {
+      const forced = (await adminBusy.activeMap(supabase))[astrologerId];
+      if (forced) return { busy: true, busySince: forced.at || null, reason: 'session', adminBusy: true };
+    }
     return { busy: false, busySince: null, reason: null };
   } catch (e) {
     console.error('[busyStatus] checkAstrologerBusy error:', e.message);
@@ -185,6 +192,14 @@ async function buildBusyMap(supabase, opts = {}) {
         });
       }
     });
+    // Admin "Make busy" last, so it never overwrites a real reason. `adminBusy: true`
+    // is for admin screens only; customers just see an ordinary busy 'session'.
+    if (opts.ignoreAdminBusy !== true) {
+      const forced = await adminBusy.activeMap(supabase);
+      Object.entries(forced).forEach(([id, f]) => {
+        if (!isBusyAlready(id)) markBusy(id, { isBusy: true, busySince: f.at || null, reason: 'session', adminBusy: true });
+      });
+    }
   } catch (e) {
     console.error('[busyStatus] buildBusyMap error:', e.message);
   }

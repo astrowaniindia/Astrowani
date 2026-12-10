@@ -82,7 +82,7 @@ async function buildStatus() {
       .eq('is_active', true)
       .limit(1000), []),
     safe(db.from('live_sessions').select('id, astrologer_id, started_at').eq('is_active', true).limit(500), []),
-    buildBusyMap(db).catch(() => ({})),
+    buildBusyMap(db, { ignoreAdminBusy: true }).catch(() => ({})),
     freeCallPool(),
   ]);
 
