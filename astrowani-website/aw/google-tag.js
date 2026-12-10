@@ -22,12 +22,12 @@
  */
 import { scrubUrl } from './analytics-scrub.js?v=86';
 
-export const GOOGLE_TAG_ID = '';
+export const GOOGLE_TAG_ID = 'AW-18456813756';
 
 export const CONVERSION_LABELS = {
-  signup_completed: '',
-  wallet_recharged: '',
-  app_store_click: '',
+  signup_completed: 'aSuhCPGf3skdELzB8uBE',
+  wallet_recharged: '94H-CPSf3skdELzB8uBE',
+  app_store_click: 'R7YWCNW738kdELzB8uBE',
 };
 
 // The platform keeps half of every recharge (50/50 split, CLAUDE.md DB).
