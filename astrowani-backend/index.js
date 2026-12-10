@@ -1144,6 +1144,12 @@ require('./src/adminRoutes')(app);
 try { require('./src/adminLiveStatusRoutes')(app); } catch (err) {
   console.error('[startup] admin live-status route not registered:', err.message);
 }
+// Admin "Make busy": show any astrologer as busy to customers (src/adminBusy.js).
+try {
+  require('./src/adminBusyRoutes')(app, { onChange: () => astrologerListCache.invalidate('astrologers:') });
+} catch (err) {
+  console.error('[startup] admin make-busy routes not registered:', err.message);
+}
 // Admin: online time per astrologer per day + per-astrologer notes. Guarded like the card above.
 try { require('./src/adminAstrologerTimeNotesRoutes')(app); } catch (err) {
   console.error('[startup] astrologer online-time/notes routes not registered:', err.message);

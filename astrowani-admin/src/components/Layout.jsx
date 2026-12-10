@@ -95,6 +95,7 @@ const ALL_GROUPS = [
     title: 'Astrologers & Users',
     items: [
       { to: '/astrologers', label: 'Astrologers Directory' },
+      { to: '/make-busy', label: 'Make Astrologer Busy', badge: 'New' },
       { to: '/new-entries', label: 'New Astrologers', badge: 'Review' },
       { to: '/customers', label: 'Customer Tracking', badge: 'Live' },
       { to: '/leaderboard', label: 'Earnings Leaderboard' },
