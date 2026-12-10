@@ -30,6 +30,9 @@ export const CONVERSION_LABELS = {
   app_store_click: '',
 };
 
+// The platform keeps half of every recharge (50/50 split, CLAUDE.md DB).
+const PLATFORM_SHARE = 0.5;
+
 const LIVE_HOSTS = ['astrowani.com', 'www.astrowani.com'];
 
 let started = false;
@@ -87,7 +90,10 @@ export function reportConversion(name, props) {
     if (name === 'app_store_click' && props && props.app === 'astrologer') return;
     const params = { send_to: `${GOOGLE_TAG_ID}/${label}` };
     if (name === 'wallet_recharged') {
-      const value = Number(props && props.amount) || 0;
+      // Half the recharge: the platform's share, the same value the customer
+      // app reports for its purchase conversion, so a rupee recharged on the
+      // website and in the app are worth the same to Google's bidding.
+      const value = Math.round((Number(props && props.amount) || 0) * PLATFORM_SHARE * 100) / 100;
       if (value > 0) { params.value = value; params.currency = 'INR'; }
     }
     // Beacon, so a tap that leaves for the Play Store is still delivered.
