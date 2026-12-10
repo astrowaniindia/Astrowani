@@ -172,6 +172,7 @@ const PAGES = {
   'wallet.html': { desc: 'Your Astrowani wallet.', noindex: true },
   'chat.html': { desc: 'Astrowani consultation.', noindex: true },
   'call.html': { desc: 'Astrowani consultation.', noindex: true },
+  'free-call.html': { desc: 'Your first call with a verified Astrowani astrologer is free: 7 minutes, in your browser, no app and no payment.', noindex: true },
   'concept-hero.html': { desc: 'Astrowani design concept.', noindex: true },
 };
 

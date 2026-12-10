@@ -725,3 +725,16 @@ body.aw-imgedit-open { overflow: hidden; }
   .aw-faq > summary { padding: 13px 42px 13px 14px; font-size: 14.5px; }
   .aw-faq > p { padding: 0 14px 14px; }
 }
+
+/* ---------- free-call.html ---------- */
+.aw-free-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: center; padding: 0; margin: 0 0 22px; font-size: 15px; color: var(--ink-soft); }
+.aw-free-note { max-width: 560px; margin: 0 auto 24px; text-align: center; }
+.aw-free-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.aw-free-card { background: var(--cream, #fff8ef); border: 1px solid var(--border-soft); border-radius: 18px; padding: 18px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.aw-free-card.is-busy { opacity: .6; }
+.aw-free-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.aw-free-name { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 19px; color: var(--maroon); margin-top: 4px; }
+.aw-free-meta { font-size: 13px; color: var(--ink-soft); }
+.aw-free-card .aw-btn { margin-top: 8px; }
+.aw-free-small { text-align: center; font-size: 13px; color: var(--ink-soft); margin: 22px 0 0; }
+@media (max-width: 480px) { .aw-free-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .aw-free-photo { width: 72px; height: 72px; } }

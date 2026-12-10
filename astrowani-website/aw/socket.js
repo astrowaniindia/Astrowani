@@ -1,6 +1,6 @@
-import { SOCKET_URL } from './config.js?v=87';
-import { getToken, getUser, isSignedIn, onAuthChange } from './session.js?v=87';
-import { loadScript } from './ui.js?v=87';
+import { SOCKET_URL } from './config.js?v=88';
+import { getToken, getUser, isSignedIn, onAuthChange } from './session.js?v=88';
+import { loadScript } from './ui.js?v=88';
 
 /**
  * One Socket.io connection per tab, shared by everything that needs it.

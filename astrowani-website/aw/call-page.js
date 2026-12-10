@@ -1,13 +1,13 @@
-import { api } from './api.js?v=87';
-import { getSocket, joinSessionWithRetry } from './socket.js?v=87';
-import { toast, esc, confirmDialog } from './ui.js?v=87';
-import { isSignedIn } from './session.js?v=87';
-import { requireSignIn } from './auth.js?v=87';
-import { fetchBalance, ensureFunds } from './wallet.js?v=87';
-import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=87';
-import { requestConsultation, RequestClosed } from './request.js?v=87';
-import { trackViewportHeight, keepAwake, ensureAudioPlays } from './mobile.js?v=87';
-import { track } from './analytics.js?v=87';
+import { api } from './api.js?v=88';
+import { getSocket, joinSessionWithRetry } from './socket.js?v=88';
+import { toast, esc, confirmDialog } from './ui.js?v=88';
+import { isSignedIn } from './session.js?v=88';
+import { requireSignIn } from './auth.js?v=88';
+import { fetchBalance, ensureFunds } from './wallet.js?v=88';
+import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=88';
+import { requestConsultation, RequestClosed } from './request.js?v=88';
+import { trackViewportHeight, keepAwake, ensureAudioPlays } from './mobile.js?v=88';
+import { track } from './analytics.js?v=88';
 
 /**
  * call.html: the voice / video consultation screen.
@@ -35,7 +35,11 @@ export async function initCallPage() {
   const params = new URLSearchParams(location.search);
   const astrologerId = params.get('astrologer');
   const resumeSession = params.get('session');
-  const video = params.get('type') === 'video';
+  // ?free=1 is the free intro call (free-call.html). It is audio only, needs
+  // no wallet, and ends itself after the offer's minutes.
+  const free = params.get('free') === '1';
+  const video = !free && params.get('type') === 'video';
+  const freeMinutes = Math.max(1, Math.min(30, Number(params.get('mins')) || 7));
 
   document.body.classList.toggle('is-video-call', video);
 
@@ -56,6 +60,7 @@ export async function initCallPage() {
       astro,
       rate: Number(info.perMinuteCharge) || 0,
       video: info.callType === 'video',
+      freeSeconds: free ? freeMinutes * 60 : 0,
     });
   }
 
@@ -63,15 +68,30 @@ export async function initCallPage() {
 
   setStage('Getting ready…', 'Checking the astrologer is free.');
   if (!findAstrologer(astrologerId)) await refreshRoster();
-  const astro = findAstrologer(astrologerId);
+  // The free-call page leaves the card it showed, so an astrologer missing
+  // from the public roster can still be named on this screen.
+  const astro = findAstrologer(astrologerId) || (free ? freeCardFor(astrologerId) : null);
   if (!astro) return setStage('Astrologer unavailable', 'We could not find that astrologer.', { home: true });
 
   paintPeer(astro);
-  const rate = (video ? astro.video : astro.call) || 0;
+  const rate = free ? 0 : ((video ? astro.video : astro.call) || 0);
 
-  const funded = await ensureFunds({ rate, minutes: 5, label: video ? 'video call' : 'call' });
-  if (!funded) {
-    return setStage('Not enough balance', `You need at least ₹${rate * 5} to call ${astro.name}.`, { home: true });
+  if (!free) {
+    const funded = await ensureFunds({ rate, minutes: 5, label: video ? 'video call' : 'call' });
+    if (!funded) {
+      return setStage('Not enough balance', `You need at least ₹${rate * 5} to call ${astro.name}.`, { home: true });
+    }
+  }
+
+  // ASK FOR THE MICROPHONE BEFORE RINGING ANYONE. Asked after the astrologer
+  // accepts, the browser's permission prompt races the connect timeout and the
+  // astrologer sits in a silent call (the app lost 14% of calls this way,
+  // CLAUDE.md EH). A customer who says no rings nobody and, on the free call,
+  // keeps their free call.
+  setStage('Allow your microphone', video ? 'Your browser will ask for the microphone and camera.' : 'Your browser will ask for the microphone so the astrologer can hear you.');
+  const micOk = await primeMedia(video);
+  if (!micOk) {
+    return setStage('Microphone needed', 'Please allow microphone access in your browser, then try again.' + (free ? ' Your free call has not been used.' : ''), { home: true });
   }
 
   let cancelRequest = null;
@@ -80,9 +100,9 @@ export async function initCallPage() {
   });
 
   try {
-    track('call_initiated', { astrologer_id: astro.id, rate, call_type: video ? 'video' : 'audio' });
-    const { sessionId } = await requestConsultation({
-      kind: 'call',
+    track('call_initiated', { astrologer_id: astro.id, rate, call_type: video ? 'video' : 'audio', free_call: free });
+    const { sessionId, ring } = await requestConsultation({
+      kind: free ? 'free' : 'call',
       astrologer: astro,
       callType: video ? 'video' : 'audio',
       onStatus: (text, { cancel }) => {
@@ -91,18 +111,47 @@ export async function initCallPage() {
         if (t) t.textContent = text;
       },
     });
-    runCall({ sessionId, astro, rate, video });
+    const mins = free ? (Number(ring?.durationMinutes) || freeMinutes) : 0;
+    // A refresh mid-call must come back to THIS call, in free mode.
+    if (free) {
+      try { history.replaceState(null, '', `call.html?session=${encodeURIComponent(sessionId)}&free=1&mins=${mins}`); } catch (_) {}
+    }
+    runCall({ sessionId, astro, rate, video, freeSeconds: mins * 60 });
   } catch (err) {
     track('consult_blocked', {
       mode: video ? 'video' : 'call',
       astrologer_id: astro.id,
       reason: err instanceof RequestClosed ? 'request_closed' : 'error',
     });
-    setStage('Call not started', err instanceof RequestClosed ? err.message : 'Please try again in a moment.', { home: true });
+    setStage(free ? 'Free call not started' : 'Call not started',
+      err instanceof RequestClosed ? err.message : 'Please try again in a moment.',
+      { home: !free, freeHome: free });
   }
 }
 
-function setStage(title, detail, { cancel, home } = {}) {
+function freeCardFor(id) {
+  try {
+    const c = JSON.parse(sessionStorage.getItem('aw_free_astro') || 'null');
+    if (c && String(c.id) === String(id)) return { id: c.id, name: c.name || 'Astrologer', photoUrl: c.image || '', photo: `${c.id}.jpg` };
+  } catch (_) {}
+  return null;
+}
+
+/** Opens and immediately releases the mic (and camera): settles the permission prompt. */
+async function primeMedia(video) {
+  if (!navigator.mediaDevices?.getUserMedia) return false;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!video });
+    s.getTracks().forEach((t) => t.stop());
+    return true;
+  } catch (err) {
+    // Only a refusal stops the call. Anything else (an odd device error) goes
+    // ahead: the call screen asks again and reports a real failure itself.
+    return !(err && (err.name === 'NotAllowedError' || err.name === 'SecurityError'));
+  }
+}
+
+function setStage(title, detail, { cancel, home, freeHome } = {}) {
   const stage = el('aw-call-stage');
   const live = el('aw-call-live');
   if (live) live.hidden = true;
@@ -114,6 +163,7 @@ function setStage(title, detail, { cancel, home } = {}) {
       <p class="aw-stage-text">${esc(detail || '')}</p>
       ${cancel ? '<button type="button" class="aw-btn aw-btn-ghost" data-act="cancel">Cancel</button>' : ''}
       ${home ? '<a class="aw-btn aw-btn-gold" href="astrologers.html">Back to astrologers</a>' : ''}
+      ${freeHome ? '<a class="aw-btn aw-btn-gold" href="free-call.html">Choose another astrologer</a>' : ''}
     </div>`;
   if (cancel) stage.querySelector('[data-act="cancel"]').addEventListener('click', cancel);
 }
@@ -147,7 +197,8 @@ function paintPeer(astro) {
   if (name) name.textContent = astro.name;
 }
 
-function runCall({ sessionId, astro, rate, video }) {
+function runCall({ sessionId, astro, rate, video, freeSeconds = 0 }) {
+  const free = freeSeconds > 0;
   const stage = el('aw-call-stage');
   const live = el('aw-call-live');
   const statusEl = el('aw-call-status');
@@ -159,7 +210,7 @@ function runCall({ sessionId, astro, rate, video }) {
   paintPeer(astro);
   stage.hidden = true;
   live.hidden = false;
-  if (rateEl) rateEl.textContent = `₹${rate}/min · billed per minute`;
+  if (rateEl) rateEl.textContent = free ? `Free call · ${Math.round(freeSeconds / 60)} minutes, no charge` : `₹${rate}/min · billed per minute`;
   document.body.classList.toggle('is-video-call', video);
 
   // A phone that locks mid-call suspends the page and drops the socket, which
@@ -175,7 +226,16 @@ function runCall({ sessionId, astro, rate, video }) {
   function paintTimer() {
     if (!connected || ended) return;
     const s = Math.floor((Date.now() - connectedAt) / 1000);
-    setStatus(`${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`);
+    const mmss = (v) => `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
+    if (free) {
+      // The free call ends itself at its minutes, like the app's screen does;
+      // the server's sweep (endOverdueFreeCalls) is only the backstop.
+      const left = Math.max(0, freeSeconds - s);
+      setStatus(`${mmss(left)} left · free`);
+      if (left <= 0) finish(`Your free ${Math.round(freeSeconds / 60)}-minute call is complete. To keep talking, recharge your wallet and call again.`);
+      return;
+    }
+    setStatus(mmss(s));
   }
 
   function markConnected() {
@@ -186,7 +246,7 @@ function runCall({ sessionId, astro, rate, video }) {
     // request was accepted. The app learned this distinction expensively: the
     // gap between accepted and connected is where the 14% of calls that died in
     // the permission-prompt race lived, and only a connect event can see it.
-    track('call_connected', { astrologer_id: astro.id, call_type: video ? 'video' : 'audio' });
+    track('call_connected', { astrologer_id: astro.id, call_type: video ? 'video' : 'audio', free_call: free });
     live.classList.add('is-connected');
     clearInterval(tick);
     tick = setInterval(paintTimer, 1000);
@@ -277,6 +337,7 @@ function runCall({ sessionId, astro, rate, video }) {
     if (ended) return;
     ended = true;
     track('call_ended', {
+      free_call: free,
       astrologer_id: astro.id,
       call_type: video ? 'video' : 'audio',
       connected,
@@ -331,7 +392,7 @@ function runCall({ sessionId, astro, rate, video }) {
   el('aw-ctl-end').addEventListener('click', async () => {
     const ok = await confirmDialog({
       title: 'End this call?',
-      message: 'Billing stops as soon as the call ends.',
+      message: free ? 'Your free call ends now and cannot be restarted.' : 'Billing stops as soon as the call ends.',
       confirmLabel: 'End call',
       cancelLabel: 'Stay on call',
     });
