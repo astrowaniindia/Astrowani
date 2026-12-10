@@ -17,7 +17,7 @@
 
 const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
-const { QR_PREFIX, MAX_SOURCE_LEN, normalizeSource, isQrSource, resolveFromRequest } = require('./acquisition');
+const { QR_PREFIX, MAX_SOURCE_LEN, normalizeSource, isQrSource, isWebSource, resolveFromRequest } = require('./acquisition');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://fxpoustnddrgumhwdcma.supabase.co';
 const db = createClient(SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -199,6 +199,32 @@ module.exports = function registerQrTrackingRoutes(app) {
       .catch((e) => warnOnce('scan insert', e));
   });
 
+  // ── A tap on a "Get the app" button on astrowani.com ───────────────────────
+  // The website's Play Store buttons go straight to Play (no extra hop through /q/), so
+  // the page reports the tap itself. Stored in qr_scan_events under its web_<page>
+  // source, which is how the Tracking Links page counts website taps. Always 204: this
+  // runs as the person leaves the page and nothing may wait on it.
+  app.post('/api/acquisition/web-tap', (req, res) => {
+    res.status(204).end();
+    const raw = String((req.body && req.body.source) || '');
+    if (raw.length > MAX_SOURCE_LEN) return;
+    const source = normalizeSource(raw);
+    if (!source || !isWebSource(source)) return;
+    const ua = String(req.headers['user-agent'] || '');
+    if (BOT_UA.test(ua)) return;
+    if (!allowLog(`webtap:${req.ip}`, 30)) return;
+    db.from('qr_scan_events')
+      .insert({
+        source,
+        visitor_hash: visitorHash(req),
+        is_android: /android/i.test(ua) || /android/i.test(String(req.headers['sec-ch-ua-platform'] || '')),
+        user_agent: ua.slice(0, 200),
+        platform_hint: String(req.headers['sec-ch-ua-platform'] || '').slice(0, 40),
+      })
+      .then(({ error }) => { if (error) warnOnce('web tap insert', error); })
+      .catch((e) => warnOnce('web tap insert', e));
+  });
+
   // ── An install that opened the app ─────────────────────────────────────────
   app.post('/api/acquisition/first-open', async (req, res) => {
     // Always 200: the app fires this in the background and has nothing useful to do with
@@ -216,7 +242,9 @@ module.exports = function registerQrTrackingRoutes(app) {
         acquisitionSource: body.acquisitionSource,
         acquisitionRaw: body.acquisitionRaw,
       });
-      if (!source || !isQrSource(source)) return res.json({ success: true, recorded: false });
+      // Website installs (web_<page>, see astrowani-website/script.js) are recorded too, so the
+      // Tracking Links page can show "tapped on the website -> opened the app".
+      if (!source || !(isQrSource(source) || isWebSource(source))) return res.json({ success: true, recorded: false });
 
       // ignoreDuplicates: a retry of the same install (same installId) is a no-op, so the
       // count is installs, not launches.

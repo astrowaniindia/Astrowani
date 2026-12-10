@@ -92,6 +92,32 @@ function awTagAllPlayLinks(root) {
 // again at the moment of the tap for links rendered later by script.
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => awTagAllPlayLinks());
 else awTagAllPlayLinks();
+// Count the tap itself, so Admin -> Tracking Links can show "tapped on the website ->
+// opened the app -> signed up -> paid" per page. Same-origin /api/ (nginx proxies it),
+// keepalive so it survives the page navigating to Play, and never awaited: a lost
+// count is fine, a delayed Play Store is not.
+function awReportPlayTap(a) {
+  try {
+    if (!a || !/^https:\/\/play\.google\.com\/store\/apps\/details/.test(a.href)) return;
+    const u = new URL(a.href);
+    if (u.searchParams.get('id') !== 'com.astrowanicustomer') return;
+    const ref = new URLSearchParams(u.searchParams.get('referrer') || '');
+    const source = ref.get('utm_source') || '';
+    if (!/^web_[a-z0-9_]{1,60}$/.test(source)) return;
+    fetch('/api/acquisition/web-tap', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (_) { /* counting must never break the link */ }
+}
+['click', 'auxclick'].forEach((type) => {
+  document.addEventListener(type, (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="play.google.com"]');
+    if (a) { awTagPlayLink(a); awReportPlayTap(a); }
+  }, true);
+});
 ['pointerdown', 'click', 'auxclick', 'contextmenu'].forEach((type) => {
   document.addEventListener(type, (e) => {
     const a = e.target.closest && e.target.closest('a[href*="play.google.com"]');
