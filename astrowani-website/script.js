@@ -1493,11 +1493,11 @@ function awPromoText() {
       title: ['ज्योतिषी से ', `${m} मिनट फ्री`, ' में बात करें'],
       body: 'प्यार, करियर, शादी या पैसा: कुछ भी पूछें और सही जवाब पाएं।',
       perks: ['सत्यापित ज्योतिषी', 'हिंदी और अंग्रेज़ी', 'पहली कॉल ₹0'],
-      cta: 'ऐप डाउनलोड करें, फ्री कॉल पाएं',
-      note: 'Google Play पर मुफ़्त',
+      cta: 'अभी अपनी फ्री कॉल पाएं',
+      note: 'यहीं वेबसाइट पर, ऐप की ज़रूरत नहीं',
       bar: `${m} मिनट की फ्री कॉल`,
       barWide: `ज्योतिषी से ${m} मिनट फ्री में बात करें`,
-      barCta: 'ऐप पाएं',
+      barCta: 'फ्री कॉल करें',
       close: 'बंद करें',
     },
     ta: {
@@ -1505,11 +1505,11 @@ function awPromoText() {
       title: ['ஜோதிடருடன் ', `${m} நிமிடங்கள் இலவசமாக`, ' பேசுங்கள்'],
       body: 'காதல், தொழில், திருமணம் அல்லது பணம்: எதையும் கேளுங்கள், உண்மையான பதில்களைப் பெறுங்கள்.',
       perks: ['சரிபார்க்கப்பட்ட நிபுணர்கள்', 'பல மொழிகளில்', 'முதல் அழைப்பு ₹0'],
-      cta: 'ஆப்பைப் பதிவிறக்கி இலவச அழைப்பைப் பெறுங்கள்',
-      note: 'Google Play-ல் இலவசம்',
+      cta: 'இப்போதே இலவச அழைப்பைப் பெறுங்கள்',
+      note: 'இங்கேயே இணையதளத்தில், ஆப் தேவையில்லை',
       bar: `${m} நிமிட இலவச அழைப்பு`,
       barWide: `ஜோதிடருடன் ${m} நிமிடங்கள் இலவசமாகப் பேசுங்கள்`,
-      barCta: 'ஆப்பைப் பெறுங்கள்',
+      barCta: 'இலவசமாக அழையுங்கள்',
       close: 'மூடு',
     },
     te: {
@@ -1517,11 +1517,11 @@ function awPromoText() {
       title: ['జ్యోతిష్కుడితో ', `${m} నిమిషాలు ఉచితంగా`, ' మాట్లాడండి'],
       body: 'ప్రేమ, కెరీర్, పెళ్లి లేదా డబ్బు: ఏదైనా అడగండి, నిజమైన సమాధానాలు పొందండి.',
       perks: ['ధృవీకరించిన నిపుణులు', 'పలు భాషల్లో', 'మొదటి కాల్ ₹0'],
-      cta: 'యాప్ డౌన్‌లోడ్ చేసి ఉచిత కాల్ పొందండి',
-      note: 'Google Play‌లో ఉచితం',
+      cta: 'ఇప్పుడే ఉచిత కాల్ పొందండి',
+      note: 'ఇక్కడే వెబ్‌సైట్‌లో, యాప్ అవసరం లేదు',
       bar: `${m} నిమిషాల ఉచిత కాల్`,
       barWide: `జ్యోతిష్కుడితో ${m} నిమిషాలు ఉచితంగా మాట్లాడండి`,
-      barCta: 'యాప్ పొందండి',
+      barCta: 'ఉచితంగా కాల్ చేయండి',
       close: 'మూసివేయండి',
     },
     kn: {
@@ -1529,11 +1529,11 @@ function awPromoText() {
       title: ['ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ', `${m} ನಿಮಿಷ ಉಚಿತವಾಗಿ`, ' ಮಾತನಾಡಿ'],
       body: 'ಪ್ರೀತಿ, ವೃತ್ತಿ, ಮದುವೆ ಅಥವಾ ಹಣ: ಏನನ್ನಾದರೂ ಕೇಳಿ, ನಿಜವಾದ ಉತ್ತರಗಳನ್ನು ಪಡೆಯಿರಿ.',
       perks: ['ಪರಿಶೀಲಿತ ತಜ್ಞರು', 'ಹಲವು ಭಾಷೆಗಳಲ್ಲಿ', 'ಮೊದಲ ಕರೆ ₹0'],
-      cta: 'ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಉಚಿತ ಕರೆ ಪಡೆಯಿರಿ',
-      note: 'Google Play ನಲ್ಲಿ ಉಚಿತ',
+      cta: 'ಈಗಲೇ ಉಚಿತ ಕರೆ ಪಡೆಯಿರಿ',
+      note: 'ಇಲ್ಲೇ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ, ಆ್ಯಪ್ ಬೇಕಿಲ್ಲ',
       bar: `${m} ನಿಮಿಷದ ಉಚಿತ ಕರೆ`,
       barWide: `ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ${m} ನಿಮಿಷ ಉಚಿತವಾಗಿ ಮಾತನಾಡಿ`,
-      barCta: 'ಆ್ಯಪ್ ಪಡೆಯಿರಿ',
+      barCta: 'ಉಚಿತವಾಗಿ ಕರೆ ಮಾಡಿ',
       close: 'ಮುಚ್ಚಿ',
     },
     ml: {
@@ -1541,11 +1541,11 @@ function awPromoText() {
       title: ['ജ്യോതിഷിയുമായി ', `${m} മിനിറ്റ് സൗജന്യമായി`, ' സംസാരിക്കൂ'],
       body: 'പ്രണയം, ജോലി, വിവാഹം അല്ലെങ്കിൽ പണം: എന്തും ചോദിക്കൂ, യഥാർത്ഥ ഉത്തരങ്ങൾ നേടൂ.',
       perks: ['പരിശോധിച്ച വിദഗ്ധർ', 'പല ഭാഷകളിൽ', 'ആദ്യ കോൾ ₹0'],
-      cta: 'ആപ്പ് ഡൗൺലോഡ് ചെയ്ത് സൗജന്യ കോൾ നേടൂ',
-      note: 'Google Play-ൽ സൗജന്യം',
+      cta: 'ഇപ്പോൾ തന്നെ സൗജന്യ കോൾ നേടൂ',
+      note: 'ഇവിടെ വെബ്സൈറ്റിൽ തന്നെ, ആപ്പ് വേണ്ട',
       bar: `${m} മിനിറ്റ് സൗജന്യ കോൾ`,
       barWide: `ജ്യോതിഷിയുമായി ${m} മിനിറ്റ് സൗജന്യമായി സംസാരിക്കൂ`,
-      barCta: 'ആപ്പ് നേടൂ',
+      barCta: 'സൗജന്യമായി വിളിക്കൂ',
       close: 'അടയ്ക്കുക',
     },
   };
@@ -1554,26 +1554,26 @@ function awPromoText() {
     title: ['Talk to an astrologer ', `FREE for ${m} minutes`, ''],
     body: 'Love, career, marriage or money: ask anything and get real answers.',
     perks: ['Verified experts', 'Hindi & English', '₹0 first call'],
-    cta: 'Download app & get free call',
-    note: 'Free on Google Play',
+    cta: 'Get my free call now',
+    note: 'Right here on the website, no app needed',
     bar: `${m}-min FREE call`,
     barWide: `Talk to an astrologer FREE for ${m} minutes`,
-    barCta: 'Get the app',
+    barCta: 'Call free',
     close: 'Close',
   };
 }
 function awPromoTrack(name, props) {
   try { window.dispatchEvent(new CustomEvent('aw-track', { detail: { name, props: props || {} } })); } catch (_) {}
 }
+// The popup and the bottom bar used to send people to the Play Store. They now
+// lead to the free call on the website itself: sign up, pick an astrologer,
+// talk (free-call.html). The English page, from any language directory.
 function awPromoStoreLink(placement, cls, html) {
   const a = document.createElement('a');
-  a.href = ASTROWANI_APP_LINK;
+  a.href = `/free-call.html?start=1&from=${encodeURIComponent(placement)}`;
   a.className = cls;
-  a.rel = 'noopener';
-  a.dataset.awCampaign = placement;
   a.dataset.awPlacement = placement;
   a.innerHTML = html;
-  awTagPlayLink(a);
   return a;
 }
 function awShowPromoBar() {
@@ -1684,7 +1684,7 @@ function awShowPromo() {
   t.perks.forEach((p) => { const li = document.createElement('li'); li.textContent = p; perks.appendChild(li); });
   wrap.querySelector('.aw-app-promo-body').textContent = t.body;
   const cta = awPromoStoreLink('promo_popup', 'aw-app-promo-cta',
-    '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3 13.8 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1zm11.3 10.8 2.6 2.5-11.2 6.4 8.6-8.9zm3.7-3.6 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-2.8 2.9-2.9zM6.3 2l11.2 6.4-2.6 2.5L6.3 2z"/></svg><span></span>');
+    '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span></span>');
   cta.querySelector('span').textContent = t.cta;
   wrap.querySelector('.aw-app-promo-actions').appendChild(cta);
 
@@ -1716,7 +1716,8 @@ function awShowPromo() {
 function awInitAppPromo() {
   try {
     if (/[?&]no_app_promo\b/.test(location.search)) return;
-    if (awPromoIsIos() || !awPromoAllowedHere()) return;
+    // No iPhone exclusion any more: the free call is on the website, not in an Android app.
+    if (!awPromoAllowedHere()) return;
     // Arrived here by switching language from the popup: show it again at once,
     // now in this page's language, rather than making them wait for it.
     let reopen = false;

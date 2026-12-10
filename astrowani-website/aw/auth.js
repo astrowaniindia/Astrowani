@@ -1,7 +1,7 @@
-import { api, ApiError } from './api.js?v=88';
-import { signIn, isSignedIn, getUser, getToken } from './session.js?v=88';
-import { createOverlay, toast, esc } from './ui.js?v=88';
-import { track } from './analytics.js?v=88';
+import { api, ApiError } from './api.js?v=89';
+import { signIn, isSignedIn, getUser, getToken } from './session.js?v=89';
+import { createOverlay, toast, esc } from './ui.js?v=89';
+import { track } from './analytics.js?v=89';
 
 /**
  * Sign-in / sign-up in one popup: phone -> OTP -> (name, only for a brand new
@@ -188,6 +188,9 @@ export function requireSignIn({ reason } = {}) {
         // two outcomes, and the backend's isNewAccount is the only thing that can
         // tell them apart: the same request creates or finds the account.
         track(res.isNewAccount ? 'signup_completed' : 'login_completed', { surface: 'web_popup' });
+        // Read by aw/account.js: a brand-new customer who signed up from the
+        // menu is taken straight to their free call.
+        if (res.isNewAccount) { try { sessionStorage.setItem('aw_just_signed_up', '1'); } catch (_) {} }
 
         signIn(res.token, {
           id: res.user?.id,

@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=88';
-import { esc } from './ui.js?v=88';
-import { isSignedIn, onAuthChange } from './session.js?v=88';
-import { requireSignIn } from './auth.js?v=88';
-import { track } from './analytics.js?v=88';
+import { api, ApiError } from './api.js?v=89';
+import { esc } from './ui.js?v=89';
+import { isSignedIn, onAuthChange } from './session.js?v=89';
+import { requireSignIn } from './auth.js?v=89';
+import { track } from './analytics.js?v=89';
 
 /**
  * free-call.html: the free intro call, on the website.
@@ -25,9 +25,17 @@ let minutes = 7;
 let refreshTimer = null;
 
 export async function initFreeCallPage() {
+  const params = new URLSearchParams(location.search);
+  const from = (params.get('from') || '').replace(/[^a-z0-9_]/gi, '').slice(0, 40) || null;
   onAuthChange(() => load());
-  track('free_call_page_viewed', { signed_in: isSignedIn() });
+  track('free_call_page_viewed', { signed_in: isSignedIn(), from });
   await load();
+  // Arrived from a "get your free call" button: sign-up is the first step, so
+  // open it at once rather than making them find it. The list behind it shows
+  // who they will be talking to; closing the popup leaves them on that list.
+  if (params.get('start') === '1' && !isSignedIn()) {
+    await requireSignIn({ reason: `Sign up with your mobile number to get your free ${minutes}-minute call.` });
+  }
   // Busy flags change minute to minute; keep the list honest while it is open.
   refreshTimer = setInterval(() => { if (document.visibilityState === 'visible') load({ quiet: true }); }, REFRESH_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load({ quiet: true }); });
