@@ -1,6 +1,6 @@
-import { api, ApiError } from './api.js?v=92';
-import { RING_TIMEOUT_MS, REQUEST_POLL_MS } from './config.js?v=92';
-import { getSocket, joinPersonalRoom } from './socket.js?v=92';
+import { api, ApiError } from './api.js?v=93';
+import { RING_TIMEOUT_MS, REQUEST_POLL_MS } from './config.js?v=93';
+import { getSocket, joinPersonalRoom } from './socket.js?v=93';
 
 /**
  * Ask an astrologer for a consultation and wait for them to pick up.
@@ -42,6 +42,7 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
     let ringInfo = null;
     let ringTimeoutMs = RING_TIMEOUT_MS;
     let sessionId = null;
+    let roomId = null;
     let settled = false;
     let socket = null;
     let pollTimer = null;
@@ -54,9 +55,11 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
      */
     function onPageHide() {
       if (settled || !requestId) return;
-      try {
-        socket?.emit('cancel_call', { astrologer_id: astrologer.id, requestId, roomId: sessionId });
-      } catch (_) {}
+      if (!free) {
+        try {
+          socket?.emit('cancel_call', { astrologer_id: astrologer.id, requestId, roomId: roomId || undefined });
+        } catch (_) {}
+      }
       try { postCancel('cancelled', { keepalive: true }).catch(() => {}); } catch (_) {}
     }
 
@@ -137,7 +140,13 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
         // Realtime listener sees, the socket emit is the fast path that
         // dismisses their incoming-call popup immediately.
         try { await postCancel(missed ? 'missed' : 'cancelled'); } catch (_) {}
-        try { socket?.emit('cancel_call', { astrologer_id: astrologer.id, requestId, roomId: sessionId }); } catch (_) {}
+        // NOT for a free call: its endpoint already tells the astrologer, socket AND
+        // push. And it must be the ROOM id, never the session id: the astrologer's
+        // ringing notification is keyed on the room id, so the session id matched
+        // nothing and their phone kept ringing (2026-12-11).
+        if (!free) {
+          try { socket?.emit('cancel_call', { astrologer_id: astrologer.id, requestId, roomId: roomId || undefined, }); } catch (_) {}
+        }
       }
       reject(new RequestClosed(message || 'Request cancelled.', { reason: 'cancelled' }));
     }
@@ -161,6 +170,7 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
           const res = await api.post('/api/free-call/instant/ring', { astrologerId: astrologer.id });
           requestId = res?.requestId;
           sessionId = res?.sessionId || null;
+          roomId = res?.roomId || null;
           ringInfo = res || null;
           if (Number(res?.ringTimeoutSeconds) > 0) ringTimeoutMs = Number(res.ringTimeoutSeconds) * 1000;
         } else if (kind === 'chat') {
@@ -170,6 +180,7 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
           const res = await api.post('/api/call/initiate', { receiverId: astrologer.id, callType });
           requestId = res?.data?.requestId;
           sessionId = res?.data?.sessionId || null;
+          roomId = res?.data?.roomId || null;
         }
       } catch (err) {
         const b = err instanceof ApiError ? err.body : null;

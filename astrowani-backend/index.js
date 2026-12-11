@@ -1281,6 +1281,7 @@ require('./src/appleNotificationRoutes')(app);
 // Free 12-minute introductory call — customer booking + admin management.
 // Also needs adminRoutes' requireAdmin, so it registers after it.
 const freeCallRoutes = require('./src/freeCallRoutes');
+const { pushRingCancelled } = require('./src/ringAstrologer');
 freeCallRoutes(app);
 // Lets it tell an astrologer why they have just been reserved for a "more minutes"
 // offer. Unconditional, like sessionManager.attachIo — notifying people must not be
@@ -4314,7 +4315,9 @@ app.post('/api/requests/:kind/:id/status', async (req, res) => {
       .eq('id', req.params.id)
       .eq(target.owner, customer.id)
       .eq('status', 'pending')
-      .select(`id, ${target.vendor}`);
+      // room_id for a call: the astrologer app keys its ringing notification on it,
+      // and the cancel push below must name it to pull that notification down.
+      .select(target.table === 'call_requests' ? `id, room_id, ${target.vendor}` : `id, ${target.vendor}`);
     if (error) {
       // A malformed id (not a uuid) is the client's mistake, not ours.
       if (error.code === '22P02') return res.status(400).json({ success: false, message: 'Invalid request id' });
@@ -4343,6 +4346,9 @@ app.post('/api/requests/:kind/:id/status', async (req, res) => {
           // The account room too: ringRoomFor targets the newest signed-in DEVICE, and a
           // popup showing on an older one must still come down.
           io.to(String(vendorId)).emit('request_cancelled', payload);
+          // Push too: an astrologer with the app in the background has no socket and
+          // their phone would ring on for a customer who already left.
+          pushRingCancelled(supabaseService, vendorId, { roomId: changedRow.room_id, callerId: customer.id });
         }
       } catch (emitErr) {
         console.warn('[requests] cancel relay failed:', emitErr.message);

@@ -1,13 +1,13 @@
-import { api } from './api.js?v=92';
-import { getSocket, joinSessionWithRetry } from './socket.js?v=92';
-import { toast, esc, confirmDialog } from './ui.js?v=92';
-import { isSignedIn } from './session.js?v=92';
-import { requireSignIn } from './auth.js?v=92';
-import { fetchBalance, ensureFunds } from './wallet.js?v=92';
-import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=92';
-import { requestConsultation, RequestClosed } from './request.js?v=92';
-import { trackViewportHeight, keepAwake, ensureAudioPlays } from './mobile.js?v=92';
-import { track } from './analytics.js?v=92';
+import { api } from './api.js?v=93';
+import { getSocket, joinSessionWithRetry } from './socket.js?v=93';
+import { toast, esc, confirmDialog } from './ui.js?v=93';
+import { isSignedIn } from './session.js?v=93';
+import { requireSignIn } from './auth.js?v=93';
+import { fetchBalance, ensureFunds } from './wallet.js?v=93';
+import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=93';
+import { requestConsultation, RequestClosed } from './request.js?v=93';
+import { trackViewportHeight, keepAwake, ensureAudioPlays } from './mobile.js?v=93';
+import { track } from './analytics.js?v=93';
 
 /**
  * call.html: the voice / video consultation screen.
@@ -161,7 +161,7 @@ function setStage(title, detail, { cancel, home, freeHome } = {}) {
       <div class="aw-stage-spinner" ${cancel ? '' : 'hidden'}></div>
       <h2 class="aw-stage-title">${esc(title)}</h2>
       <p class="aw-stage-text">${esc(detail || '')}</p>
-      ${cancel ? '<button type="button" class="aw-btn aw-btn-ghost" data-act="cancel">Cancel</button>' : ''}
+      ${cancel ? '<button type="button" class="aw-btn aw-btn-ghost" data-act="cancel">Cancel call</button>' : ''}
       ${home ? '<a class="aw-btn aw-btn-gold" href="astrologers.html">Back to astrologers</a>' : ''}
       ${freeHome ? '<a class="aw-btn aw-btn-gold" href="free-call.html">Choose another astrologer</a>' : ''}
     </div>`;

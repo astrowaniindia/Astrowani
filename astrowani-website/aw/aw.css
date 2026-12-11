@@ -190,6 +190,12 @@
 .aw-call-screen .aw-stage-title { color: var(--cream); }
 .aw-stage-text { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 22px; }
 .aw-call-screen .aw-stage-text { color: var(--cream-muted); }
+/* The ghost button is dark-on-light; on the maroon call/chat screens it was all
+   but invisible, so nobody could find Cancel while it rang (2026-12-11). */
+.aw-call-screen .aw-stage .aw-btn-ghost,
+.aw-chat-screen .aw-stage .aw-btn-ghost { color: var(--cream); border-color: var(--cream); min-width: 160px; }
+.aw-call-screen .aw-stage .aw-btn-ghost:not(:disabled):hover,
+.aw-chat-screen .aw-stage .aw-btn-ghost:not(:disabled):hover { background: color-mix(in srgb, var(--cream) 14%, transparent); }
 .aw-stage-spinner {
   width: 46px; height: 46px; margin: 0 auto 20px; border-radius: 50%;
   border: 3px solid color-mix(in srgb, var(--gold) 30%, transparent);
