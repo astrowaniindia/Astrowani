@@ -1,19 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import client from '../api/client';
 
-// Send the free 7-minute call to customers as a push + in-app notification.
-// Works whether the public offer is on or off: the invite itself lets these
-// customers book (backend: /api/admin/free-call-invites/*). Anyone without a live
-// free-call booking can be invited; people who already booked are skipped.
+// "Give a free call": one card for both jobs (backend: /api/admin/free-call-invites/*).
+//
+//   - Everyone who hasn't had one yet: a bulk invite. People who already used their
+//     free call are left out on purpose, so one click can never hand a second free
+//     call to everybody who already had one.
+//   - Specific customers: the admin picked these people, so anyone who already used
+//     their free call gets it back (their old booking is cancelled, history kept).
+//     Someone with a free call still coming up is skipped.
+//
+// Works whether the public offer is on or off: the invite itself opens the offer.
 
 const DEFAULT_TITLE = 'A free 7-minute call is waiting for you';
-const DEFAULT_BODY = 'Talk to a verified astrologer for 7 minutes, free. Tap to pick a time, and our astrologer will call you.';
+const DEFAULT_BODY = 'Talk to a verified astrologer for 7 minutes, free. Open the app to start your call.';
 
 const customerLabel = (c) => `${c.name || 'Customer'} (${c.mobile || c.phone || '—'})`;
 
 export default function FreeCallInviteCard() {
   const [open, setOpen] = useState(false);
-  const [audience, setAudience] = useState('all_not_booked');
+  const [audience, setAudience] = useState('customers');
   const [title, setTitle] = useState(DEFAULT_TITLE);
   const [body, setBody] = useState(DEFAULT_BODY);
   const [validDays, setValidDays] = useState(7);
@@ -25,19 +31,6 @@ export default function FreeCallInviteCard() {
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-
-  // ── "Grant another free call" — a single already-used customer, not a batch ──
-  // The invite flow above deliberately skips anyone with a live booking (that's
-  // the whole point of a bulk send). This is the opposite case: one specific
-  // customer who already had their free call and needs it back, without deleting
-  // their account. It cancels their existing booking row AND writes the invite.
-  const [regrantOpen, setRegrantOpen] = useState(false);
-  const [regrantQuery, setRegrantQuery] = useState('');
-  const [regrantCustomers, setRegrantCustomers] = useState([]);
-  const [regrantTarget, setRegrantTarget] = useState(null);
-  const [regranting, setRegranting] = useState(false);
-  const [regrantResult, setRegrantResult] = useState(null);
-  const [regrantError, setRegrantError] = useState('');
 
   const loadSummary = () => {
     client.get('/api/admin/free-call-invites/summary')
@@ -52,7 +45,7 @@ export default function FreeCallInviteCard() {
     }
   }, [open, audience, customers.length]);
 
-  // Live recipient count so the admin knows how many people a send reaches.
+  // Live count so the admin knows who a send reaches, and who gets it back.
   useEffect(() => {
     if (!open) return undefined;
     setPreview(null);
@@ -64,41 +57,22 @@ export default function FreeCallInviteCard() {
     return () => { cancelled = true; };
   }, [open, audience, selectedIds]);
 
+  // Nothing is listed until the admin types, so the list stays short and the
+  // ticked people stay visible at the top.
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    const list = q ? customers.filter((c) => customerLabel(c).toLowerCase().includes(q)) : customers;
-    return list.slice(0, 200);
+    if (!q) return [];
+    return customers.filter((c) => customerLabel(c).toLowerCase().includes(q)).slice(0, 50);
   }, [customers, filter]);
 
-  const toggle = (id) => setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  const selected = useMemo(
+    () => customers.filter((c) => selectedIds.includes(c.id)),
+    [customers, selectedIds],
+  );
 
-  useEffect(() => {
-    if (regrantOpen && regrantCustomers.length === 0) {
-      client.get('/api/admin/customers').then(({ data }) => setRegrantCustomers(data.data || [])).catch(() => {});
-    }
-  }, [regrantOpen, regrantCustomers.length]);
-
-  const regrantFiltered = useMemo(() => {
-    const q = regrantQuery.trim().toLowerCase();
-    if (!q) return [];
-    return regrantCustomers.filter((c) => customerLabel(c).toLowerCase().includes(q)).slice(0, 20);
-  }, [regrantCustomers, regrantQuery]);
-
-  const regrant = async () => {
-    if (!regrantTarget) return;
-    setRegrantError('');
-    setRegrantResult(null);
-    if (!window.confirm(`Give ${customerLabel(regrantTarget)} another free call? This cancels their old booking (keeping its history) and puts the free-call bubble back on their Home screen.`)) return;
-    setRegranting(true);
-    try {
-      const { data } = await client.post('/api/admin/free-call-invites/regrant', { customerId: regrantTarget.id });
-      setRegrantResult(data);
-      loadSummary();
-    } catch (e) {
-      setRegrantError(e.response?.data?.message || 'Could not grant another free call.');
-    } finally {
-      setRegranting(false);
-    }
+  const toggle = (id) => {
+    setResult(null);
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   const send = async () => {
@@ -106,10 +80,17 @@ export default function FreeCallInviteCard() {
     setResult(null);
     if (!title.trim() || !body.trim()) { setError('Title and message are both required.'); return; }
     if (audience === 'customers' && !selectedIds.length) { setError('Pick at least one customer.'); return; }
-    const who = audience === 'customers'
-      ? `${selectedIds.length} selected customer(s)`
-      : `${preview?.recipientCount ?? 'all'} customers who have not booked a free call`;
-    if (!window.confirm(`Send the free call invite to ${who}? It stays valid for ${validDays} day(s).`)) return;
+
+    let who;
+    if (audience === 'customers') {
+      const count = preview?.recipientCount ?? selectedIds.length;
+      who = `${count} customer(s)`;
+      if (preview?.regrantCount) who += `, ${preview.regrantCount} of whom already used their free call and will get it again`;
+    } else {
+      who = `${preview?.recipientCount ?? 'all'} customers who haven't had a free call yet`;
+    }
+    if (!window.confirm(`Give a free call to ${who}? It stays valid for ${validDays} day(s).`)) return;
+
     setSending(true);
     try {
       const { data } = await client.post('/api/admin/free-call-invites/send', {
@@ -121,9 +102,10 @@ export default function FreeCallInviteCard() {
       });
       setResult(data);
       setSelectedIds([]);
+      setFilter('');
       loadSummary();
     } catch (e) {
-      setError(e.response?.data?.message || 'Could not send the invite.');
+      setError(e.response?.data?.message || 'Could not give the free call.');
     } finally {
       setSending(false);
     }
@@ -133,17 +115,18 @@ export default function FreeCallInviteCard() {
     <div className="card" style={{ marginBottom: 20 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
         <div>
-          <h3 style={{ margin: 0 }}>🎁 Invite customers to a free call</h3>
+          <h3 style={{ margin: 0 }}>🎁 Give a free call</h3>
           <p className="muted" style={{ margin: '4px 0 0' }}>
-            Sends a notification that opens the booking (birth details, then time slot). Works even
-            while the offer is switched off. Only people without a free call booked can be invited.
+            Puts the free-call bubble on their Home screen and sends them a notification. Works even
+            while the offer is switched off. Customers you pick get it even if they already used
+            their free call (their old one is kept in history).
             {summary && !summary.tableMissing && (
-              <> · <strong>{summary.active}</strong> active invites · <strong>{summary.bookedFromInvites}</strong> booked after an invite</>
+              <> · <strong>{summary.active}</strong> active · <strong>{summary.bookedFromInvites}</strong> used after being given</>
             )}
           </p>
         </div>
         <button className="btn secondary sm" onClick={() => setOpen((v) => !v)}>
-          {open ? 'Close' : 'Send invite'}
+          {open ? 'Close' : 'Give a free call'}
         </button>
       </div>
 
@@ -156,16 +139,32 @@ export default function FreeCallInviteCard() {
       {open && (
         <div style={{ marginTop: 16 }}>
           <div className="btn-group" style={{ marginBottom: 12 }}>
-            <button className={`btn sm ${audience === 'all_not_booked' ? '' : 'ghost'}`} onClick={() => setAudience('all_not_booked')}>
-              Everyone who hasn't booked
-            </button>
-            <button className={`btn sm ${audience === 'customers' ? '' : 'ghost'}`} onClick={() => setAudience('customers')}>
+            <button className={`btn sm ${audience === 'customers' ? '' : 'ghost'}`} onClick={() => { setAudience('customers'); setResult(null); }}>
               Specific customers
+            </button>
+            <button className={`btn sm ${audience === 'all_not_booked' ? '' : 'ghost'}`} onClick={() => { setAudience('all_not_booked'); setResult(null); }}>
+              Everyone who hasn't had one
             </button>
           </div>
 
+          {audience === 'all_not_booked' && (
+            <p className="muted" style={{ margin: '0 0 12px' }}>
+              Everyone who has never had a free call. People who already used theirs are left out;
+              pick them under "Specific customers" to give it again.
+            </p>
+          )}
+
           {audience === 'customers' && (
             <div style={{ marginBottom: 12 }}>
+              {selected.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                  {selected.map((c) => (
+                    <button key={c.id} className="btn ghost sm" onClick={() => toggle(c.id)} title="Remove">
+                      {customerLabel(c)} ✕
+                    </button>
+                  ))}
+                </div>
+              )}
               <input
                 type="text"
                 value={filter}
@@ -173,24 +172,30 @@ export default function FreeCallInviteCard() {
                 placeholder="Search customers by name or phone…"
                 style={{ width: '100%', marginBottom: 8 }}
               />
-              <div style={{ border: '1px solid var(--border)', borderRadius: 8, maxHeight: 200, overflowY: 'auto' }}>
-                {filtered.map((c) => (
-                  <label key={c.id} style={{ display: 'flex', gap: 8, padding: '6px 10px', cursor: 'pointer' }}>
-                    <input type="checkbox" checked={selectedIds.includes(c.id)} onChange={() => toggle(c.id)} />
-                    {customerLabel(c)}
-                  </label>
-                ))}
-                {!filtered.length && <div className="muted" style={{ padding: 10 }}>No customers found.</div>}
-              </div>
+              {filter.trim() && (
+                <div style={{ border: '1px solid var(--border)', borderRadius: 8, maxHeight: 200, overflowY: 'auto' }}>
+                  {filtered.map((c) => (
+                    <label key={c.id} style={{ display: 'flex', gap: 8, padding: '6px 10px', cursor: 'pointer' }}>
+                      <input type="checkbox" checked={selectedIds.includes(c.id)} onChange={() => toggle(c.id)} />
+                      {customerLabel(c)}
+                    </label>
+                  ))}
+                  {!filtered.length && (
+                    <div className="muted" style={{ padding: 10 }}>
+                      {customers.length ? 'No customers found.' : 'Loading customers…'}
+                    </div>
+                  )}
+                </div>
+              )}
               <div className="muted" style={{ marginTop: 6 }}>{selectedIds.length} selected</div>
             </div>
           )}
 
-          <label style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Title</label>
+          <label style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Notification title</label>
           <input type="text" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} style={{ width: '100%', marginBottom: 10 }} />
-          <label style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Message</label>
+          <label style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Notification message</label>
           <textarea value={body} maxLength={500} rows={3} onChange={(e) => setBody(e.target.value)} style={{ width: '100%', marginBottom: 10 }} />
-          <label style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Invite valid for (days)</label>
+          <label style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Valid for (days)</label>
           <input
             type="number"
             min={1}
@@ -204,78 +209,27 @@ export default function FreeCallInviteCard() {
             <p className="muted" style={{ margin: '0 0 12px' }}>
               Will reach <strong>{preview.recipientCount}</strong> customer(s)
               ({preview.withPushToken} can get a push; everyone gets it in their in-app notifications).
-              {preview.skippedBooked > 0 && <> {preview.skippedBooked} skipped: already booked.</>}
+              {preview.regrantCount > 0 && <> <strong>{preview.regrantCount}</strong> already used their free call and will get it again.</>}
+              {preview.skippedUpcoming > 0 && <> {preview.skippedUpcoming} skipped: a free call is already coming up.</>}
+              {preview.skippedBooked > 0 && <> {preview.skippedBooked} left out: already had one.</>}
             </p>
           )}
 
           {error && <p style={{ color: '#c0392b', margin: '0 0 10px' }}>{error}</p>}
           {result && (
             <p style={{ color: '#1e8449', margin: '0 0 10px' }}>
-              Sent to {result.recipientCount} customer(s). Push delivered {result.pushSuccess}, failed {result.pushFailure},
-              no push token {result.noPushToken}. Valid until {new Date(result.expiresAt).toLocaleString()}.
+              Given to {result.recipientCount} customer(s)
+              {result.regrantCount > 0 && <> ({result.regrantCount} got it again)</>}.
+              Push delivered {result.pushSuccess}, failed {result.pushFailure}, no push token {result.noPushToken}.
+              Valid until {new Date(result.expiresAt).toLocaleString()}.
             </p>
           )}
 
-          <button className="btn" onClick={send} disabled={sending}>
-            {sending ? 'Sending…' : 'Send invite'}
+          <button className="btn" onClick={send} disabled={sending || (audience === 'customers' && !selectedIds.length)}>
+            {sending ? 'Giving…' : 'Give free call'}
           </button>
         </div>
       )}
-
-      <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-          <div>
-            <h3 style={{ margin: 0 }}>🔁 Grant another free call</h3>
-            <p className="muted" style={{ margin: '4px 0 0' }}>
-              For a customer who already used their free call. Cancels their old booking
-              (keeps its history, deletes nothing) and puts the gift bubble back on their Home
-              screen — no need to delete their account and have them sign up again.
-            </p>
-          </div>
-          <button className="btn secondary sm" onClick={() => setRegrantOpen((v) => !v)}>
-            {regrantOpen ? 'Close' : 'Grant another free call'}
-          </button>
-        </div>
-
-        {regrantOpen && (
-          <div style={{ marginTop: 14 }}>
-            <input
-              type="text"
-              value={regrantQuery}
-              onChange={(e) => { setRegrantQuery(e.target.value); setRegrantTarget(null); setRegrantResult(null); setRegrantError(''); }}
-              placeholder="Search customer by name or phone…"
-              style={{ width: '100%', marginBottom: 8 }}
-            />
-            {regrantQuery.trim() && !regrantTarget && (
-              <div style={{ border: '1px solid var(--border)', borderRadius: 8, maxHeight: 180, overflowY: 'auto', marginBottom: 10 }}>
-                {regrantFiltered.map((c) => (
-                  <div
-                    key={c.id}
-                    onClick={() => { setRegrantTarget(c); setRegrantQuery(customerLabel(c)); }}
-                    style={{ padding: '6px 10px', cursor: 'pointer' }}
-                  >
-                    {customerLabel(c)}
-                  </div>
-                ))}
-                {!regrantFiltered.length && <div className="muted" style={{ padding: 10 }}>No customers found.</div>}
-              </div>
-            )}
-
-            {regrantError && <p style={{ color: '#c0392b', margin: '0 0 10px' }}>{regrantError}</p>}
-            {regrantResult && (
-              <p style={{ color: '#1e8449', margin: '0 0 10px' }}>
-                Done. Released {regrantResult.cancelledBookings} old booking(s). Push delivered {regrantResult.pushSuccess},
-                failed {regrantResult.pushFailure}, no push token {regrantResult.noPushToken}.
-                Valid until {new Date(regrantResult.expiresAt).toLocaleString()}.
-              </p>
-            )}
-
-            <button className="btn" onClick={regrant} disabled={!regrantTarget || regranting}>
-              {regranting ? 'Granting…' : regrantTarget ? `Grant to ${regrantTarget.name || regrantTarget.mobile}` : 'Pick a customer first'}
-            </button>
-          </div>
-        )}
-      </div>
     </div>
   );
 }
