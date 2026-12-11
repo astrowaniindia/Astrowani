@@ -636,6 +636,7 @@ module.exports = function registerSupportRoutes(app) {
     // What they last said, so triage can happen from the list — telling "my ₹500
     // was deducted" from "nice app" should not need a click into each thread.
     const lastSaid = {};
+    const lastSaidAt = {};
     if (rows.length) {
       const { data: msgs } = await db.from('support_messages')
         .select('conversation_id, body, created_at')
@@ -643,17 +644,23 @@ module.exports = function registerSupportRoutes(app) {
         .eq('sender', 'user')
         .order('created_at', { ascending: false })
         .limit(1000);
-      (msgs || []).forEach((m) => { if (!lastSaid[m.conversation_id]) lastSaid[m.conversation_id] = m.body; });
+      (msgs || []).forEach((m) => {
+        if (lastSaid[m.conversation_id] !== undefined) return;
+        lastSaid[m.conversation_id] = m.body;
+        lastSaidAt[m.conversation_id] = m.created_at;
+      });
     }
 
     const now = Date.now();
-    const RANK = { urgent: 0, high: 1, normal: 2, low: 3 };
-    const out = rows.map((r) => ({
+        const out = rows.map((r) => ({
       ...r,
       partyName: names[r.customer_id || r.astrologer_id] || '—',
       partyPhone: phones[r.customer_id || r.astrologer_id] || null,
       assignedName: r.assigned_admin_id ? ownerNames[r.assigned_admin_id] || 'Admin' : null,
       lastUserMessage: lastSaid[r.id] ? String(lastSaid[r.id]).slice(0, 160) : null,
+      // When THEY last wrote. The list is ordered by this, so a row only moves when
+      // the person sends something, never when we, the bot or a system note reply.
+      lastUserAt: lastSaidAt[r.id] || r.last_message_at || r.created_at || null,
       // Our turn to answer. The column is the authority; see sql/support_alerts.sql.
       waitingOnUs: !!r.awaiting_reply_since,
       waitingMinutes: r.awaiting_reply_since
@@ -670,18 +677,12 @@ module.exports = function registerSupportRoutes(app) {
         : null,
     }));
 
-    // Worst first: waiting on us, then priority, then who has waited longest. The
-    // page's own comment always said "ordered by SLA, not by arrival" — it was in
-    // fact ordered by last_message_at, which buries a breached urgent conversation
-    // under every chatty one.
-    out.sort((a, b) => {
-      if (status === 'recent') return new Date(b.last_message_at || 0) - new Date(a.last_message_at || 0);
-      if (a.waitingOnUs !== b.waitingOnUs) return a.waitingOnUs ? -1 : 1;
-      const pa = RANK[a.priority] ?? 2; const pb = RANK[b.priority] ?? 2;
-      if (pa !== pb) return pa - pb;
-      if (a.waitingOnUs) return (b.waitingMinutes || 0) - (a.waitingMinutes || 0);
-      return new Date(b.last_message_at || 0) - new Date(a.last_message_at || 0);
-    });
+    // Every view is ordered the same way: whoever wrote to us most recently on top.
+    // (It used to be "worst first" outside Recent, but that order shifted by itself
+    // as waiting times grew and as replies went out, which made the list jump about.
+    // Owner's decision 2026-12-11: newest message from the person first, always.)
+    // The red "Not replied" chip still shows who is waiting.
+    out.sort((a, b) => new Date(b.lastUserAt || 0) - new Date(a.lastUserAt || 0));
 
     return res.json({ success: true, data: out });
   }));

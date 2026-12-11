@@ -196,10 +196,16 @@
 .si-numbers b { font-size: 18px; color: var(--text-primary); margin-right: 3px; }
 .si-num-red b { color: var(--crimson); }
 .si-num-amber b { color: var(--amber); }
-.si-app-filter {
-  margin-left: auto; border: 1px solid var(--border); border-radius: 16px; padding: 4px 8px;
-  font-size: 12px; background: var(--surface); color: var(--text-primary); width: auto;
+/* Everyone / Customers / Astrologers: one segmented row under the views. */
+.si-who { display: flex; gap: 0; padding: 6px 10px 8px; border-bottom: 1px solid var(--border-light); }
+.si-who-btn {
+  flex: 1; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+  font-size: 12px; font-weight: 600; padding: 6px 8px; cursor: pointer; margin-left: -1px;
 }
+.si-who-btn:first-child { border-radius: 16px 0 0 16px; margin-left: 0; }
+.si-who-btn:last-child { border-radius: 0 16px 16px 0; }
+.si-who-btn:hover { background: var(--surface-muted); }
+.si-who-btn.active { background: var(--maroon); border-color: var(--maroon); color: #fff; position: relative; }
 .si-views { align-items: center; }
 .si-wait { font-size: 11.5px; font-weight: 800; color: var(--amber); white-space: nowrap; }
 .si-wait.late { color: var(--crimson); }
