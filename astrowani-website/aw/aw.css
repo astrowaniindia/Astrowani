@@ -776,6 +776,10 @@ body.aw-imgedit-open { overflow: hidden; }
   background: var(--gold); color: var(--maroon); font-size: 12px; font-weight: 800; line-height: 24px; }
 .pj-step-title { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 19px; color: var(--maroon); }
 .pj-step-desc { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-top: 6px; }
+/* step photos (aw/puja-step-photos.js): the icon circle sits over the bottom edge of the photo */
+.pj-step-photo { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--band-tint); box-shadow: 0 12px 24px -16px var(--shadow-color); }
+.pj-step-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pj-step.has-photo .pj-step-icon { margin-top: -34px; border: 4px solid var(--page-bg); box-sizing: content-box; }
 
 .pj-trust { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
 .pj-trust-item { display: flex; gap: 14px; align-items: flex-start; background: var(--paper);
