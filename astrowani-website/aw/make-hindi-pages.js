@@ -274,7 +274,7 @@ const pujaKeys = new Set();
 const PUJA_RUNTIME_LABELS = (() => {
   const c = require('./puja-pages.js').catalog();
   return new Set([
-    ...c.pujas.map((x) => x.name), ...c.tiers.map((x) => x.name), ...c.languages,
+    ...c.pujas.map((x) => x.name), ...c.languages,
     ...c.slots.map((x) => x.label), ...c.countries.map((x) => x.name),
     ...c.cities.flatMap((x) => [x.name, x.state]),
     // …and every string literal in the two scripts themselves (step names,

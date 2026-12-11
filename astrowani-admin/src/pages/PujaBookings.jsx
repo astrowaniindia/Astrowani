@@ -83,7 +83,7 @@ export default function PujaBookings() {
             <div>
               <div style={{ fontSize: 17, fontWeight: 700 }}>
                 {pujas[b.puja_slug] || b.other_puja || b.puja_slug}
-                {b.package && <span className="muted" style={{ fontWeight: 400 }}> · {b.package}{b.samagri ? ', with samagri' : ''}</span>}
+                <span className="muted" style={{ fontWeight: 400 }}> · {b.samagri ? 'with samagri' : 'without samagri'}</span>
               </div>
               <div className="muted">{b.reference} · {new Date(b.created_at).toLocaleString()}</div>
             </div>
@@ -93,7 +93,7 @@ export default function PujaBookings() {
             <div><b>{b.customer_name}</b><br /><a href={`tel:${b.customer_phone || ''}`}>{b.customer_phone || '—'}</a></div>
             <div>{b.pandit_decides ? 'Pandit to suggest muhurat' : b.preferred_date} · {SLOT[b.time_slot] || b.time_slot}<br /><span className="muted">{b.language} · {b.mode === 'online' ? `Online (${b.country_slug})` : 'At home'}</span></div>
             <div>{b.mode === 'online' ? b.city_name : [b.address_line, b.locality, b.landmark, b.city_name, b.state, b.pincode].filter(Boolean).join(', ')}</div>
-            <div>Quoted from {inr(b.quoted_from)}<br /><span className="muted">Final {inr(b.final_price)}</span></div>
+            <div>Agreed price<br /><span className="muted">{b.final_price ? inr(b.final_price) : 'Not agreed yet'}</span></div>
           </div>
           {b.notes && <div className="muted" style={{ marginTop: 8 }}>Customer note: {b.notes}</div>}
           <Editor b={b} onSaved={replace} />

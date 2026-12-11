@@ -1,11 +1,12 @@
 /**
  * Behaviour for the generated "Book a Pandit" pages (aw/puja-pages.js):
- *   - the "Without / With samagri" toggle, which swaps every package price and
- *     carries the choice into each Book link;
+ *   - the "With / Without samagri" choice in the booking box, carried into every
+ *     Book link on the page;
+ *   - every Book link opens the booking popup (aw/puja-booking.js) over the page,
+ *     as on 99pandit.com. A modified click (new tab) and a page without this
+ *     script still go to book-puja.html, which shows the same form inline;
  *   - the hub's search box and category filter;
  *   - the "How it works" scroll story, which switches the phone screen step by step.
- * Everything works without it: prices default to "without samagri" and every
- * card is a plain link.
  */
 
 function wireSamagri() {
@@ -16,9 +17,6 @@ function wireSamagri() {
       const on = b.dataset.pjSamagri === mode;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-checked', String(on));
-    });
-    document.querySelectorAll('[data-pj-price]').forEach((el) => {
-      el.textContent = mode === 'with' ? el.dataset.with : el.dataset.without;
     });
     document.querySelectorAll('[data-pj-book]').forEach((a) => {
       const url = new URL(a.getAttribute('href'), location.href);
@@ -91,6 +89,23 @@ function wireStory() {
   steps.forEach((s) => io.observe(s));
 }
 
+// Any link to book-puja.html opens the popup with the choices that link carries.
+// The booking code (and its Hindi) loads on the first tap, not with the page.
+function wireBookPopup() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const url = new URL(a.getAttribute('href'), location.href);
+    if (!/(^|\/)book-puja\.html$/.test(url.pathname)) return;
+    e.preventDefault();
+    const v = new URL(import.meta.url).search;
+    import(`./puja-booking.js${v}`)
+      .then((m) => m.openPujaBooking(m.intentFromUrl(url.search)))
+      .catch(() => { location.href = url.href; });
+  });
+}
+
 wireSamagri();
+wireBookPopup();
 wireHubFilter();
 wireStory();

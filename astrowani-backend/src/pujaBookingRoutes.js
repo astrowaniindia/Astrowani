@@ -13,11 +13,11 @@
 // The customer id ALWAYS comes from the verified JWT (customerFromReq, which
 // refuses an astrologer token), never from the body or the path.
 //
-// Every puja, package, city and country is checked against pujaCatalog.json,
+// Every puja, city and country is checked against pujaCatalog.json,
 // which astrowani-website/aw/puja-pages.js writes from the same content file the
 // pages are built from, so the server and the pages cannot disagree about what
-// can be booked. The PRICE is never taken from the client: quoted_from is looked
-// up here.
+// can be booked. No price is taken or stored at request time: the price is
+// agreed on the call and recorded by the team as final_price.
 //
 // Until sql/puja_bookings.sql is applied, every route answers 503 NOT_LIVE
 // rather than 500, so the website shows "not available yet" instead of an error.
@@ -71,14 +71,9 @@ function validateBooking(body, { today = todayIst() } = {}) {
   const otherPuja = pujaSlug === 'other' ? str(b.otherPuja, 80) : null;
   if (pujaSlug === 'other' && (!otherPuja || otherPuja.length < 3)) return fail('Please tell us which puja.', 'otherPuja');
 
-  let pkg = null;
-  let quotedFrom = null;
+  // No packages and no prices (owner, 2026-12-12): the price is agreed on the
+  // call. A `package` field from an old page is simply ignored.
   const samagri = b.samagri === true;
-  if (puja) {
-    pkg = String(b.package || '');
-    if (!puja.packages[pkg]) return fail('Please choose a package.', 'package');
-    quotedFrom = puja.packages[pkg].price + (samagri ? puja.packages[pkg].samagri : 0);
-  }
 
   const mode = b.mode === 'online' ? 'online' : b.mode === 'home' ? 'home' : null;
   if (!mode) return fail('Please choose at home or online.', 'mode');
@@ -101,9 +96,7 @@ function validateBooking(body, { today = todayIst() } = {}) {
   const row = {
     puja_slug: puja ? puja.slug : 'other',
     other_puja: otherPuja,
-    package: pkg,
     samagri,
-    quoted_from: quotedFrom,
     mode,
     language,
     preferred_date: preferredDate,
@@ -147,7 +140,7 @@ function newReference() {
   return 'PJ-' + Array.from(bytes, (x) => A[x % A.length]).join('');
 }
 
-const PUBLIC_COLUMNS = 'id, reference, puja_slug, other_puja, package, samagri, quoted_from, mode, language, preferred_date, pandit_decides, time_slot, city_name, locality, status, pandit_name, final_price, created_at';
+const PUBLIC_COLUMNS = 'id, reference, puja_slug, other_puja, samagri, mode, language, preferred_date, pandit_decides, time_slot, city_name, locality, status, pandit_name, final_price, created_at';
 
 module.exports = function registerPujaBookingRoutes(app) {
   app.post('/api/puja/bookings', h(async (req, res) => {

@@ -9,13 +9,13 @@
  * generator is re-run. `node aw/puja-pages.js --check` fails if any of the three
  * outputs has drifted from this file.
  *
- * PRICES ARE DRAFTS (2026-12-11) FOR THE OWNER TO CORRECT. They are shown as
- * "starting from": the pandit confirms the final amount on the call, and the
- * customer pays the pandit after the puja (owner's decision, modelled on
- * 99pandit.com's doorstep booking). Nothing here is charged online.
+ * THERE ARE NO PRICES AND NO PACKAGES (owner, 2026-12-12). The Basic / Standard /
+ * Premium cards with "from Rs" prices were invented and have been removed. As on
+ * 99pandit.com, the customer picks the puja and "with or without samagri", our
+ * team calls back and agrees the price, and the customer pays after the puja.
+ * Nothing here is charged online. Do not put a price back without the owner.
  *
- * `price` is WITHOUT samagri; `samagri` is what the materials add on top, so the
- * "With samagri" price is price + samagri.
+ * `hours` is [shortest, longest] for how long the puja usually takes.
  *
  * CITIES: `live: false` keeps every page for that city `noindex` and out of the
  * sitemap. Turn a city live only once pandits are really signed up there: a
@@ -27,14 +27,6 @@
  * promises of health, wealth, marriage or childbirth outcomes. A puja is
  * described as what the tradition holds, never as a guaranteed result.
  */
-
-// Package tiers shared by every puja. `pandits` / `hours` / `adds` can be
-// overridden per puja below.
-const TIERS = [
-  { key: 'basic', name: 'Basic', note: 'The essential vidhi' },
-  { key: 'standard', name: 'Standard', note: 'Most families choose this', popular: true },
-  { key: 'premium', name: 'Premium', note: 'Full vidhi, more pandits' },
-];
 
 const PUJAS = [
   {
@@ -55,11 +47,11 @@ const PUJAS = [
       'Milk is boiled in the new kitchen, then aarti and prasad.',
     ],
     includes: ['Ganesh Puja', 'Kalash Sthapana', 'Vastu Shanti', 'Navagraha Puja', 'Havan', 'Lakshmi Puja'],
-    packages: { basic: { price: 3100, samagri: 1500, pandits: 1, hours: 2 }, standard: { price: 5100, samagri: 2100, pandits: 1, hours: 3, adds: 'Navagraha havan' }, premium: { price: 11000, samagri: 3100, pandits: 3, hours: 4, adds: 'Satyanarayan Katha and extended havan' } },
+    hours: [2, 4],
     faqs: [
       ['Should Griha Pravesh be done before moving in?', 'Traditionally yes: the puja is performed before the family starts living in the house. If you have already shifted, the pandit can still perform it, and will adjust the vidhi.'],
       ['Who decides the muhurat?', 'You can choose a date yourself, or pick "Let Pandit Ji decide" when booking and the pandit will suggest an auspicious date from the Panchang.'],
-      ['Can it be done in a rented flat?', 'Yes. Many families perform a simpler Griha Pravesh when moving into a rented home. Mention it in the booking notes and the pandit will suggest the right package.'],
+      ['Can it be done in a rented flat?', 'Yes. Many families perform a simpler Griha Pravesh when moving into a rented home. Mention it in the booking notes and the pandit will suggest what to include.'],
     ],
   },
   {
@@ -80,7 +72,7 @@ const PUJAS = [
       'Aarti, and the traditional sheera prasad is shared.',
     ],
     includes: ['Ganesh Puja', 'Kalash Sthapana', 'Satyanarayan Puja', 'Satyanarayan Katha', 'Aarti'],
-    packages: { basic: { price: 2100, samagri: 1100, pandits: 1, hours: 2 }, standard: { price: 3100, samagri: 1500, pandits: 1, hours: 2.5, adds: 'Navagraha puja' }, premium: { price: 5100, samagri: 2100, pandits: 2, hours: 3, adds: 'Havan after the katha' } },
+    hours: [2, 3],
     faqs: [
       ['When is Satyanarayan Puja usually done?', 'Most often on Purnima, the full moon, but families also hold it for a griha pravesh, a wedding, a birthday or any new beginning.'],
       ['How long does it take?', 'About two to three hours, including the katha and aarti.'],
@@ -105,11 +97,11 @@ const PUJAS = [
       'Aarti and prasad.',
     ],
     includes: ['Ganesh Puja', 'Shiv Puja', 'Rudram Path', 'Panchamrit Abhishek', 'Aarti'],
-    packages: { basic: { price: 2100, samagri: 1100, pandits: 1, hours: 1.5 }, standard: { price: 5100, samagri: 1500, pandits: 2, hours: 2.5, adds: 'Laghu Rudra chanting' }, premium: { price: 11000, samagri: 2500, pandits: 5, hours: 4, adds: 'Ekadash Rudra with havan' } },
+    hours: [1.5, 4],
     faqs: [
       ['When is the best time for Rudrabhishek?', 'Mondays, the month of Sawan and Mahashivratri are the most popular, but it can be done on any day the pandit finds suitable.'],
       ['Do we need our own Shivling?', 'It helps to have one at home. If you do not, mention it in the booking notes and the pandit can bring one as part of the samagri.'],
-      ['What is the difference between the packages?', 'The number of pandits and how much of the Rudram is chanted. Premium is an Ekadash Rudra, eleven recitations by several pandits, with a havan.'],
+      ['Can more pandits perform it?', 'Yes. A Laghu Rudra or an Ekadash Rudra, with several pandits and a havan, can be arranged. Tell our team on the call.'],
     ],
   },
   {
@@ -129,11 +121,11 @@ const PUJAS = [
       'Aarti, and prasad of boondi or laddoo.',
     ],
     includes: ['Ganesh Vandana', 'Sunderkand Path', 'Hanuman Chalisa', 'Aarti'],
-    packages: { basic: { price: 2100, samagri: 800, pandits: 1, hours: 2.5 }, standard: { price: 3100, samagri: 1100, pandits: 2, hours: 3, adds: 'Musical path with harmonium and dholak' }, premium: { price: 5100, samagri: 1500, pandits: 3, hours: 3.5, adds: 'Full bhajan mandali and havan' } },
+    hours: [2.5, 3.5],
     faqs: [
       ['How long does a Sunderkand Path take?', 'Around two and a half to three and a half hours, depending on the pace and whether bhajans are included.'],
       ['Which day is best?', 'Tuesday and Saturday are traditional, but it can be held on any day.'],
-      ['Do you bring musicians?', 'The Standard and Premium packages include a musical path. Mention any preference in the booking notes.'],
+      ['Do you bring musicians?', 'A musical path with harmonium and dholak can be arranged. Mention it in the booking notes.'],
     ],
   },
   {
@@ -154,9 +146,9 @@ const PUJAS = [
       'Aarti and prasad.',
     ],
     includes: ['Sankalp', 'Shiv Puja', 'Mahamrityunjay Mantra Jaap', 'Havan', 'Aarti'],
-    packages: { basic: { price: 5100, samagri: 1500, pandits: 1, hours: 4, adds: '11,000 jaap' }, standard: { price: 21000, samagri: 2500, pandits: 5, hours: 8, adds: '51,000 jaap' }, premium: { price: 51000, samagri: 4100, pandits: 11, hours: 16, adds: '1,25,000 jaap over several days' } },
+    hours: [4, 16],
     faqs: [
-      ['How many times is the mantra chanted?', 'That depends on the package: 11,000 for Basic, 51,000 for Standard and the full 1,25,000 for Premium.'],
+      ['How many times is the mantra chanted?', 'Usually 11,000, 51,000 or the full 1,25,000 times. You decide the count with Pandit Ji on the call.'],
       ['Can the person it is for be absent?', 'Yes. The sankalp is taken in their name, and a family member can sit for the puja on their behalf.'],
       ['Is this a substitute for treatment?', 'No. It is a traditional prayer. Please continue any treatment your doctor has advised.'],
     ],
@@ -179,11 +171,11 @@ const PUJAS = [
       'Aarti, and a daan suggested by the pandit.',
     ],
     includes: ['Ganesh Puja', 'Navagraha Mandal', 'Graha Mantra Jaap', 'Havan', 'Aarti'],
-    packages: { basic: { price: 3100, samagri: 1500, pandits: 1, hours: 2 }, standard: { price: 5100, samagri: 2100, pandits: 2, hours: 3, adds: 'Graha jaap for each planet' }, premium: { price: 11000, samagri: 3100, pandits: 3, hours: 4, adds: 'Extended jaap and full havan' } },
+    hours: [2, 4],
     faqs: [
       ['Do I need my kundli for this?', 'It helps the pandit focus on the grahas that matter, but it is not required. You can also first consult an astrologer on Astrowani.'],
       ['Can it be done for the whole family?', 'Yes. The sankalp can include several family members.'],
-      ['How long does it take?', 'Two to four hours depending on the package.'],
+      ['How long does it take?', 'Usually two to four hours, depending on how much of the jaap and havan is done.'],
     ],
   },
   {
@@ -204,7 +196,7 @@ const PUJAS = [
       'Havan, aarti, and visarjan of the Nag-Nagin in flowing water.',
     ],
     includes: ['Ganesh Puja', 'Navagraha Puja', 'Nag Puja', 'Rahu-Ketu Jaap', 'Rudrabhishek', 'Havan'],
-    packages: { basic: { price: 3100, samagri: 2100, pandits: 1, hours: 2.5 }, standard: { price: 5100, samagri: 2500, pandits: 2, hours: 3, adds: 'Rudrabhishek' }, premium: { price: 11000, samagri: 3500, pandits: 3, hours: 4, adds: 'Extended Rahu-Ketu jaap and havan' } },
+    hours: [2.5, 4],
     faqs: [
       ['How do I know if I have Kaal Sarp Dosh?', 'It is read from your birth chart. Talk to an astrologer on Astrowani before booking, so the puja is done only if it actually applies.'],
       ['Where is this puja usually done?', 'Trimbakeshwar and Ujjain are famous for it, but it is also performed at home with the full vidhi.'],
@@ -229,7 +221,7 @@ const PUJAS = [
       'Havan, aarti and daan.',
     ],
     includes: ['Ganesh Puja', 'Navagraha Puja', 'Mangal Puja', 'Mangal Mantra Jaap', 'Havan'],
-    packages: { basic: { price: 2100, samagri: 1500, pandits: 1, hours: 2 }, standard: { price: 5100, samagri: 2100, pandits: 2, hours: 3, adds: '10,000 Mangal jaap' }, premium: { price: 11000, samagri: 3100, pandits: 3, hours: 4, adds: 'Bhat puja and extended havan' } },
+    hours: [2, 4],
     faqs: [
       ['Is Mangal Dosh always a problem?', 'No. It is often cancelled by other placements in the chart. Check your kundli with an astrologer before booking.'],
       ['When should it be done?', 'Usually before marriage, on a Tuesday or a date the pandit chooses.'],
@@ -254,7 +246,7 @@ const PUJAS = [
       'Sindoor daan, mangalsutra and ashirwad.',
     ],
     includes: ['Ganesh Puja', 'Kanyadaan', 'Vivah Havan', 'Saat Phere', 'Saptapadi'],
-    packages: { basic: { price: 11000, samagri: 5100, pandits: 1, hours: 4 }, standard: { price: 21000, samagri: 7100, pandits: 2, hours: 5, adds: 'Haldi and tilak rituals' }, premium: { price: 51000, samagri: 11000, pandits: 3, hours: 8, adds: 'All pre-wedding rituals' } },
+    hours: [4, 8],
     faqs: [
       ['Can you match our regional tradition?', 'Yes. Mention your community and language when booking and we assign a pandit who follows that tradition.'],
       ['Do you help with the muhurat?', 'Yes. Choose "Let Pandit Ji decide" and the pandit will suggest wedding dates from the Panchang.'],
@@ -279,7 +271,7 @@ const PUJAS = [
       'Ashirwad, and the hair is offered as the family tradition requires.',
     ],
     includes: ['Ganesh Puja', 'Kuldevta Puja', 'Havan', 'Mundan', 'Ashirwad'],
-    packages: { basic: { price: 2100, samagri: 1100, pandits: 1, hours: 1.5 }, standard: { price: 3100, samagri: 1500, pandits: 1, hours: 2, adds: 'Havan' }, premium: { price: 5100, samagri: 2100, pandits: 2, hours: 2.5, adds: 'Navagraha puja and havan' } },
+    hours: [1.5, 2.5],
     faqs: [
       ['At what age is mundan done?', 'Traditionally in the first, third or fifth year. The pandit can suggest a muhurat.'],
       ['Do you arrange the barber?', 'Not yet: please arrange one yourself, or mention it in the notes and our team will try to help.'],
@@ -304,7 +296,7 @@ const PUJAS = [
       'Ashirwad from the elders.',
     ],
     includes: ['Ganesh Puja', 'Kuldevta Puja', 'Havan', 'Naam Sanskar', 'Ashirwad'],
-    packages: { basic: { price: 2100, samagri: 1100, pandits: 1, hours: 1.5 }, standard: { price: 3100, samagri: 1500, pandits: 1, hours: 2, adds: 'Nakshatra-based first letter' }, premium: { price: 5100, samagri: 2100, pandits: 2, hours: 2.5, adds: 'Navagraha puja and havan' } },
+    hours: [1.5, 2.5],
     faqs: [
       ['When is namkaran done?', 'Traditionally on the eleventh or twelfth day after birth, but it can be held later.'],
       ['Can the pandit suggest a letter for the name?', 'Yes. Add the baby\'s birth date, time and place in the notes.'],
@@ -329,7 +321,7 @@ const PUJAS = [
       'Aarti and prasad.',
     ],
     includes: ['Sankalp', 'Ganesh Sthapana', 'Shodashopachar Puja', 'Aarti'],
-    packages: { basic: { price: 1100, samagri: 800, pandits: 1, hours: 1 }, standard: { price: 2100, samagri: 1100, pandits: 1, hours: 1.5, adds: 'Ganesh Atharvashirsha path' }, premium: { price: 5100, samagri: 1500, pandits: 2, hours: 2.5, adds: 'Havan' } },
+    hours: [1, 2.5],
     faqs: [
       ['Can it be done at a shop or office?', 'Yes. Enter the shop or office address as the puja address.'],
       ['Is it done on Ganesh Chaturthi?', 'Yes, and on any day you choose. Bookings around Ganesh Chaturthi fill up early.'],
@@ -354,7 +346,7 @@ const PUJAS = [
       'Aarti and prasad.',
     ],
     includes: ['Ganesh Puja', 'Kalash Sthapana', 'Lakshmi Puja', 'Kuber Puja', 'Aarti'],
-    packages: { basic: { price: 1100, samagri: 1100, pandits: 1, hours: 1 }, standard: { price: 2100, samagri: 1500, pandits: 1, hours: 1.5, adds: 'Chopda pujan' }, premium: { price: 5100, samagri: 2100, pandits: 2, hours: 2.5, adds: 'Shri Suktam path and havan' } },
+    hours: [1, 2.5],
     faqs: [
       ['When should I book for Diwali?', 'As early as possible: the evening muhurat on Diwali is short and pandits are booked weeks ahead.'],
       ['Can it be done at my shop?', 'Yes, including chopda pujan for the new account books.'],
@@ -379,7 +371,7 @@ const PUJAS = [
       'Aarti, and the pandit suggests any traditional remedies.',
     ],
     includes: ['Ganesh Puja', 'Vastu Mandal', 'Vastu Purush Puja', 'Navagraha Puja', 'Havan'],
-    packages: { basic: { price: 3100, samagri: 1500, pandits: 1, hours: 2 }, standard: { price: 5100, samagri: 2100, pandits: 2, hours: 3, adds: 'Navagraha havan' }, premium: { price: 11000, samagri: 3100, pandits: 3, hours: 4, adds: 'Extended Vastu havan' } },
+    hours: [2, 4],
     faqs: [
       ['Is Vastu Shanti the same as Griha Pravesh?', 'They are different pujas, but Vastu Shanti is usually part of a Griha Pravesh. Book Griha Pravesh if you are moving into a new home.'],
       ['Can it be done for an office or shop?', 'Yes. Enter the office or shop address as the puja address.'],
@@ -448,4 +440,4 @@ const SLOTS = [
 // worse than none. While empty, no WhatsApp button is rendered.
 const WHATSAPP = '';
 
-module.exports = { TIERS, PUJAS, CATEGORIES, CITIES, COUNTRIES, LANGUAGES, SLOTS, WHATSAPP };
+module.exports = { PUJAS, CATEGORIES, CITIES, COUNTRIES, LANGUAGES, SLOTS, WHATSAPP };

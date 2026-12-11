@@ -1,39 +1,40 @@
-import { api, ApiError } from './api.js?v=90';
-import { requireSignIn } from './auth.js?v=90';
-import { isSignedIn, getUser, onAuthChange } from './session.js?v=90';
-import { toast, esc } from './ui.js?v=90';
-import { track } from './analytics.js?v=90';
-import { CATALOG } from './puja-catalog.js?v=90';
-import { T, fmtDate } from './i18n.js?v=90';
+import { api, ApiError } from './api.js?v=91';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=91';
+import { createOverlay, esc } from './ui.js?v=91';
+import { track } from './analytics.js?v=91';
+import { CATALOG } from './puja-catalog.js?v=91';
+import { T, fmtDate } from './i18n.js?v=91';
 
 /**
- * book-puja.html: the doorstep booking, as a real page with four steps.
+ * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page
+ * opens a three-step popup over the page.
  *
- *   1 Your details   sign in with mobile OTP (the site's one popup), name, language
- *   2 Puja details   puja, package, samagri, at home / online, date or "Pandit Ji decides", slot
- *   3 Address        where the pandit comes (or, online, the country and city)
- *   4 Review         summary, "pay after the puja", confirm
- *   then the confirmation screen with the booking number and what happens next.
+ *   1 Your details      mobile number verified with an OTP right here (no second
+ *                       popup), name, the language Pandit Ji should speak
+ *   2 Puja details      puja, with or without samagri, date or "Pandit Ji decides",
+ *                       time of day, notes
+ *   3 Address           where Pandit Ji comes (or, online, country and city), a
+ *                       short summary, and Confirm
+ *   then "Request sent" with the booking number and what happens next.
  *
- * It is a page and not a popup on purpose: popups on this site are for sign-in
- * only (owner's rule). Sign-in is the one step that opens the existing popup
- * (aw/auth.js), so the booking belongs to the same customer account as the app.
+ * The owner made booking the ONE exception to the site's rule that popups are for
+ * sign-in only. book-puja.html renders the same form inline, so a link opened in a
+ * new tab, or a page without the popup wiring (aw/puja-ui.js), still books.
  *
- * NOTHING IS PAID HERE. POST /api/puja/bookings stores a request; our team calls
- * back to confirm the pandit and the final price, and the customer pays the
- * pandit after the puja. The "from" prices are shown as a starting point only.
+ * NO PACKAGES AND NO PRICES. They were invented and removed (2026-12-12). Nothing
+ * is paid here: POST /api/puja/bookings stores a request, our team calls back to
+ * agree the price, and the customer pays after the puja.
  *
- * The URL carries the choices made on the puja/city pages
- * (?puja=&package=&city=&country=&mode=&samagri=), and the draft is kept in
- * sessionStorage so a reload or a sign-in never loses what was typed.
+ * Every visible string goes through T() (aw/i18n.js), so on a /hi/ page the whole
+ * flow is Hindi; the Hindi is in aw/puja-hindi-strings.json.
  */
 
 const DRAFT_KEY = 'aw_puja_draft';
-const STEPS = ['Your details', 'Puja details', 'Address', 'Review'];
-const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const STEPS = ['Your details', 'Puja details', 'Address'];
 const pujaBySlug = (s) => CATALOG.pujas.find((p) => p.slug === s);
 const cityBySlug = (s) => CATALOG.cities.find((c) => c.slug === s);
 const countryBySlug = (s) => CATALOG.countries.find((c) => c.slug === s);
+const RESEND_SECONDS = 30;
 
 function todayIso() {
   const d = new Date();
@@ -41,28 +42,33 @@ function todayIso() {
   return d.toISOString().slice(0, 10);
 }
 
-function initialDraft() {
-  const q = new URLSearchParams(location.search);
+/** The choices a Book link carries: ?puja=&city=&country=&mode=&samagri= */
+export function intentFromUrl(search) {
+  const q = new URLSearchParams(search);
+  const out = {};
+  if (q.get('puja') && (pujaBySlug(q.get('puja')) || q.get('puja') === 'other')) out.puja = q.get('puja');
+  if (['with', 'without'].includes(q.get('samagri'))) out.samagri = q.get('samagri');
+  if (cityBySlug(q.get('city'))) { out.city = q.get('city'); out.mode = 'home'; }
+  if (countryBySlug(q.get('country'))) { out.country = q.get('country'); out.mode = 'online'; }
+  if (q.get('mode') === 'online' || q.get('mode') === 'home') out.mode = q.get('mode');
+  return out;
+}
+
+function initialDraft(intent) {
   let saved = {};
   try { saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}'); } catch (_) {}
-  // A link from a puja/city page is a fresh intent: it wins over an old draft.
-  const fromUrl = {};
-  if (q.get('puja') && (pujaBySlug(q.get('puja')) || q.get('puja') === 'other')) fromUrl.puja = q.get('puja');
-  if (['basic', 'standard', 'premium'].includes(q.get('package'))) fromUrl.package = q.get('package');
-  if (['with', 'without'].includes(q.get('samagri'))) fromUrl.samagri = q.get('samagri');
-  if (cityBySlug(q.get('city'))) { fromUrl.city = q.get('city'); fromUrl.mode = 'home'; }
-  if (countryBySlug(q.get('country'))) { fromUrl.country = q.get('country'); fromUrl.mode = 'online'; }
-  if (q.get('mode') === 'online' || q.get('mode') === 'home') fromUrl.mode = q.get('mode');
-  const hasIntent = Object.keys(fromUrl).length > 0;
-  const base = hasIntent ? {} : saved;
+  // A Book link is a fresh intent: it wins over an old draft, but keeps what the
+  // person already typed about themselves and their address.
+  const hasIntent = Object.keys(intent).length > 0;
+  const keep = hasIntent
+    ? Object.fromEntries(['name', 'language', 'city', 'house', 'locality', 'landmark', 'pincode', 'state', 'otherCity', 'country', 'abroadCity'].filter((k) => saved[k]).map((k) => [k, saved[k]]))
+    : saved;
   const user = getUser() || {};
   return {
-    step: 0,
     name: user.name || '',
     language: 'Hindi',
     puja: '',
     otherPuja: '',
-    package: 'standard',
     samagri: 'without',
     mode: 'home',
     date: '',
@@ -79,179 +85,212 @@ function initialDraft() {
     country: '',
     abroadCity: '',
     agree: false,
-    ...base,
-    ...fromUrl,
-    step: hasIntent ? 0 : (base.step || 0),
+    ...keep,
+    ...intent,
+    step: hasIntent ? 0 : Math.min(saved.step || 0, 2),
   };
 }
 
+/** Open the booking popup over the current page. */
+export function openPujaBooking(intent = {}) {
+  const overlay = createOverlay({ className: 'pjb-overlay', dismissible: false });
+  mount(overlay.body, { intent, close: overlay.close });
+  return overlay;
+}
+
+/** book-puja.html: the same form, inline, from the URL's choices. */
 export function initBooking(root) {
   if (!root) return;
-  let d = initialDraft();
-  let busy = false;
+  mount(root, { intent: intentFromUrl(location.search), close: null });
+}
+
+function mount(host, { intent, close }) {
+  const popup = !!close;
+  let d = initialDraft(intent);
   let errors = {};
+  let busy = false;
+  let done = null; // the booking, once sent
+  // OTP state for step 1, when not signed in.
+  let otp = { phase: 'phone', phone: '', resendAt: 0, error: '' };
+  let timer = null;
 
   const save = () => { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (_) {} };
   const set = (patch) => { d = { ...d, ...patch }; save(); };
+  const unsubscribe = onAuthChange(() => { if (!busy) render(); });
+  const onKey = (e) => { if (e.key === 'Escape') shut(); };
+  if (popup) document.addEventListener('keydown', onKey);
 
-  track('puja_booking_opened', { puja: d.puja || 'none', city: d.city || '', mode: d.mode });
+  track('puja_booking_opened', { puja: d.puja || 'none', city: d.city || '', mode: d.mode, surface: popup ? 'popup' : 'page' });
+
+  function shut() {
+    clearInterval(timer);
+    document.removeEventListener('keydown', onKey);
+    if (typeof unsubscribe === 'function') unsubscribe();
+    close?.();
+  }
+
+  // ── small builders ────────────────────────────────────────────────────────
+  const err = (k) => (errors[k] ? `<span class="pjb-err">${esc(errors[k])}</span>` : '');
+  const field = (label, inner, k, hint = '') => `<label class="pjb-field${errors[k] ? ' has-err' : ''}"><span class="pjb-label">${label}</span>${inner}${hint ? `<span class="pjb-hint">${hint}</span>` : ''}${err(k)}</label>`;
+  const input = (k, attrs = '') => `<input class="pjb-input" name="${k}" value="${esc(d[k] || '')}" ${attrs}>`;
+  const select = (k, opts) => `<select class="pjb-input" name="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(d[k]) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  const seg = (k, opts) => `<div class="pjb-seg" role="radiogroup">${opts.map(([v, t, sub]) => `<label class="pjb-seg-opt ${d[k] === v ? 'is-on' : ''}"><input type="radio" name="${k}" value="${v}" ${d[k] === v ? 'checked' : ''}><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</label>`).join('')}</div>`;
+
+  function pujaName() {
+    const p = pujaBySlug(d.puja);
+    return p ? T(p.name) : d.puja === 'other' && d.otherPuja ? d.otherPuja : '';
+  }
+
+  function head() {
+    const name = pujaName();
+    return `<header class="pjb-head">
+      <div>
+        <div class="pjb-kicker">${T('Book a Pandit')}</div>
+        <div class="pjb-title">${name ? esc(name) : T('Choose your puja')}</div>
+      </div>
+      ${popup ? `<button type="button" class="pjb-close" data-act="close" aria-label="${T('Close')}">&times;</button>` : ''}
+    </header>`;
+  }
+
+  function modeTabs() {
+    return `<div class="pjb-tabs" role="tablist">
+      ${[['home', T('Pandit at home')], ['online', T('Online puja')]].map(([v, t]) => `<button type="button" role="tab" class="pjb-tab ${d.mode === v ? 'is-on' : ''}" aria-selected="${d.mode === v}" data-mode="${v}">${t}</button>`).join('')}
+    </div>`;
+  }
 
   function stepper() {
-    return `<ol class="pj-stepper" aria-label="${T('Booking steps')}">${STEPS.map((s, i) => `
+    return `<ol class="pjb-steps" aria-label="${T('Booking steps')}">${STEPS.map((s, i) => `
       <li class="${i < d.step ? 'is-done' : ''} ${i === d.step ? 'is-current' : ''}" ${i === d.step ? 'aria-current="step"' : ''}>
-        <span class="pj-stepper-dot">${i < d.step ? '✓' : i + 1}</span><span class="pj-stepper-label">${T(s)}</span>
+        <span class="pjb-dot">${i < d.step ? '✓' : i + 1}</span><span class="pjb-step-label">${T(i === 2 && d.mode === 'online' ? 'Where you are' : s)}</span>
       </li>`).join('')}</ol>`;
   }
 
-  const err = (k) => (errors[k] ? `<span class="pj-field-err">${esc(errors[k])}</span>` : '');
-  const field = (label, inner, k, hint = '') => `<label class="aw-field${errors[k] ? ' has-err' : ''}"><span class="aw-field-label">${label}</span>${inner}${hint ? `<span class="pj-hint">${hint}</span>` : ''}${err(k)}</label>`;
-  const input = (k, attrs = '') => `<input class="pj-input" name="${k}" value="${esc(d[k] || '')}" ${attrs}>`;
-  const select = (k, opts) => `<select class="pj-input" name="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(d[k]) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
-
-  const pandits = (n) => T(n === 1 ? '{n} pandit' : '{n} pandits', { n });
-
-  function summaryBox() {
-    const p = pujaBySlug(d.puja);
-    if (!p) return '';
-    const pk = p.packages[d.package];
-    const price = pk.price + (d.samagri === 'with' ? pk.samagri : 0);
-    return `<aside class="pj-summary aw-card">
-      <div class="pj-side-title">${T('Your puja')}</div>
-      <div class="pj-summary-name">${esc(T(p.name))}</div>
-      <div class="pj-summary-row"><span>${T('{tier} package', { tier: T(CATALOG.tiers.find((t) => t.key === d.package).name) })}</span><span>${T('from {price}', { price: inr(price) })}</span></div>
-      <div class="pj-summary-row"><span>${T('Samagri')}</span><span>${d.samagri === 'with' ? T('Included') : T('Not included')}</span></div>
-      <div class="pj-summary-row"><span>${pandits(pk.pandits)}</span><span>${T('about {hours} h', { hours: pk.hours })}</span></div>
-      <p class="pj-summary-note">${T('Pay after the puja. The final price is confirmed on the call.')}</p>
-    </aside>`;
+  // ── step 1: your details, with the OTP inline ──────────────────────────────
+  function phoneBlock() {
+    if (isSignedIn()) {
+      const u = getUser() || {};
+      return `<div class="pjb-field"><span class="pjb-label">${T('Mobile number')}</span>
+        <div class="pjb-verified"><span>+91 ${esc(u.phoneNumber || '')}</span><b>✓ ${T('Verified')}</b></div></div>`;
+    }
+    if (otp.phase === 'phone') {
+      return `<div class="pjb-field${otp.error ? ' has-err' : ''}"><span class="pjb-label">${T('Mobile number')}</span>
+        <div class="pjb-phone">
+          <span class="pjb-cc">+91</span>
+          <input class="pjb-input" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="98765 43210" value="${esc(otp.phone)}">
+          <button type="button" class="pjb-otp-btn" data-act="send-otp" ${busy ? 'disabled' : ''}>${busy ? T('Sending…') : T('Get OTP')}</button>
+        </div>
+        ${otp.error ? `<span class="pjb-err">${esc(otp.error)}</span>` : `<span class="pjb-hint">${T('Our team calls you on this number about the puja.')}</span>`}</div>`;
+    }
+    const left = Math.max(0, Math.ceil((otp.resendAt - Date.now()) / 1000));
+    return `<div class="pjb-field${otp.error ? ' has-err' : ''}"><span class="pjb-label">${T('Enter the OTP')}</span>
+      <div class="pjb-otp-sent">${T('Sent to {phone}', { phone: `+91 ${esc(otp.phone)}` })} · <button type="button" class="pjb-link" data-act="change-phone">${T('change')}</button></div>
+      <input class="pjb-input pjb-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">
+      ${otp.error ? `<span class="pjb-err">${esc(otp.error)}</span>` : ''}
+      <button type="button" class="pjb-link pjb-resend" data-act="resend" ${left > 0 ? 'disabled' : ''}>${left > 0 ? T('Resend OTP in {s}s', { s: left }) : T('Resend OTP')}</button></div>`;
   }
 
   function stepDetails() {
-    if (!isSignedIn()) {
-      return `<div class="aw-card pj-step-card">
-        <h2 class="aw-card-title">${T('Continue with your mobile number')}</h2>
-        <p class="aw-card-text">${T('We use your number to call you back about this puja. It is the same Astrowani account you use in the app.')}</p>
-        <button type="button" class="aw-btn aw-btn-gold aw-btn-block" data-act="signin">${T('Continue with mobile number')}</button>
-        <p class="aw-fineprint">${T('You will receive a one-time password by SMS.')}</p>
-      </div>`;
-    }
-    const u = getUser() || {};
-    return `<div class="aw-card pj-step-card">
-      <h2 class="aw-card-title">${T('Your details')}</h2>
-      <div class="pj-signed">${T('Signed in as')} <b>+91 ${esc(u.phoneNumber || '')}</b></div>
+    return `${phoneBlock()}
       ${field(T('Your name'), input('name', `autocomplete="name" placeholder="${T('Full name')}" maxlength="80"`), 'name')}
-      ${field(T('Pandit Ji should speak'), select('language', CATALOG.languages.map((l) => [l, T(l)])), 'language', T('We assign a pandit who performs the puja in this language.'))}
-    </div>`;
+      ${field(T('Pandit Ji should speak'), select('language', CATALOG.languages.map((l) => [l, T(l)])), 'language')}`;
   }
 
+  // ── step 2: puja details ──────────────────────────────────────────────────
   function stepPuja() {
-    const p = pujaBySlug(d.puja);
-    const pkgs = p ? CATALOG.tiers.map((t) => {
-      const pk = p.packages[t.key];
-      const price = pk.price + (d.samagri === 'with' ? pk.samagri : 0);
-      return `<label class="pj-radio-card ${d.package === t.key ? 'is-on' : ''}">
-        <input type="radio" name="package" value="${t.key}" ${d.package === t.key ? 'checked' : ''}>
-        <span class="pj-radio-title">${T(t.name)}</span>
-        <span class="pj-radio-price">${T('from {price}', { price: inr(price) })}</span>
-        <span class="pj-radio-sub">${pandits(pk.pandits)} · ${T('about {hours} h', { hours: pk.hours })}</span>
-      </label>`;
-    }).join('') : '';
-    const radios = (k, opts) => `<div class="pj-seg">${opts.map(([v, t]) => `<label class="pj-seg-opt ${d[k] === v ? 'is-on' : ''}"><input type="radio" name="${k}" value="${v}" ${d[k] === v ? 'checked' : ''}>${t}</label>`).join('')}</div>`;
-    return `<div class="aw-card pj-step-card">
-      <h2 class="aw-card-title">${T('Puja details')}</h2>
-      ${field(T('Which puja?'), select('puja', [['', T('Choose a puja')], ...CATALOG.pujas.map((x) => [x.slug, T(x.name)]), ['other', T('Other puja (describe it below)')]]), 'puja')}
+    return `${field(T('Which puja?'), select('puja', [['', T('Choose a puja')], ...CATALOG.pujas.map((x) => [x.slug, T(x.name)]), ['other', T('Other puja (describe it below)')]]), 'puja')}
       ${d.puja === 'other' ? field(T('Name of the puja'), input('otherPuja', `placeholder="${T('e.g. Durga Saptashati Path')}" maxlength="80"`), 'otherPuja') : ''}
-      ${p ? `<div class="aw-field"><span class="aw-field-label">${T('Package')}</span><div class="pj-radio-cards">${pkgs}</div></div>` : ''}
-      <div class="aw-field"><span class="aw-field-label">${T('Samagri (puja materials)')}</span>${radios('samagri', [['without', T('I will arrange it')], ['with', T('Pandit Ji brings it')]])}</div>
-      <div class="aw-field"><span class="aw-field-label">${T('Where')}</span>${radios('mode', [['home', T('At my home')], ['online', T('Online (video call)')]])}</div>
-      <div class="pj-two">
-        ${field(T('Preferred date'), `<input class="pj-input" type="date" name="date" min="${todayIso()}" value="${esc(d.date)}" ${d.panditDecides ? 'disabled' : ''}>`, 'date')}
-        ${field(T('Time of day'), select('slot', CATALOG.slots.map((s) => [s.key, T(s.label)])), 'slot')}
-      </div>
-      <label class="pj-check"><input type="checkbox" name="panditDecides" ${d.panditDecides ? 'checked' : ''}><span>${T('Let Pandit Ji decide the muhurat (auspicious date and time)')}</span></label>
-      ${field(T('Anything Pandit Ji should know? (optional)'), `<textarea class="pj-input" name="notes" rows="3" maxlength="600" placeholder="${T('Your community or tradition, number of people, gotra, a nearby landmark…')}">${esc(d.notes)}</textarea>`, 'notes')}
-    </div>`;
+      <div class="pjb-field"><span class="pjb-label">${T('Samagri (puja materials)')}</span>${seg('samagri', [['with', T('With samagri'), T('Pandit Ji brings it')], ['without', T('Without samagri'), T('I will arrange it')]])}</div>
+      <div class="pjb-field${errors.date ? ' has-err' : ''}"><span class="pjb-label">${T('Puja date')}</span>
+        <input class="pjb-input" type="date" name="date" min="${todayIso()}" value="${esc(d.date)}" ${d.panditDecides ? 'disabled' : ''}>
+        <label class="pjb-check"><input type="checkbox" name="panditDecides" ${d.panditDecides ? 'checked' : ''}><span>${T('Let Pandit Ji decide the muhurat (auspicious date and time)')}</span></label>
+        ${err('date')}</div>
+      ${field(T('Time of day'), select('slot', CATALOG.slots.map((s) => [s.key, T(s.label)])), 'slot')}
+      ${field(T('Anything Pandit Ji should know? (optional)'), `<textarea class="pjb-input" name="notes" rows="2" maxlength="600" placeholder="${T('Your community or tradition, number of people, gotra, a nearby landmark…')}">${esc(d.notes)}</textarea>`, 'notes')}`;
+  }
+
+  // ── step 3: address, summary, confirm ─────────────────────────────────────
+  function summary() {
+    const when = d.panditDecides ? T('Pandit Ji will suggest the muhurat') : (d.date ? fmtDate(d.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '');
+    const slot = T(CATALOG.slots.find((s) => s.key === d.slot)?.label || '');
+    const rows = [
+      [T('Puja'), `${pujaName()} · ${d.samagri === 'with' ? T('with samagri') : T('without samagri')}`, 1],
+      [T('When'), `${when} · ${slot}`, 1],
+      [T('Name'), `${d.name} · ${T(d.language)}`, 0],
+    ];
+    return `<dl class="pjb-summary">${rows.map(([k, v, step]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><button type="button" class="pjb-link" data-goto="${step}">${T('Edit')}</button></div>`).join('')}</dl>`;
   }
 
   function stepAddress() {
-    if (d.mode === 'online') {
-      return `<div class="aw-card pj-step-card">
-        <h2 class="aw-card-title">${T('Where are you?')}</h2>
-        <p class="aw-card-text">${T('For an online puja the pandit joins a video call. We only need to know your country and city to schedule it in your time.')}</p>
-        ${field(T('Country'), select('country', [['india', T('India')], ...CATALOG.countries.map((c) => [c.slug, T(c.name)]), ['other', T('Other country')]]), 'country')}
-        ${field(T('City'), input('abroadCity', `placeholder="${T('e.g. New Jersey')}" maxlength="80"`), 'abroadCity')}
-      </div>`;
-    }
-    const cities = [['', T('Choose your city')], ...CATALOG.cities.map((c) => [c.slug, `${T(c.name)}, ${T(c.state)}`]), ['other', T('Other city')]];
-    return `<div class="aw-card pj-step-card">
-      <h2 class="aw-card-title">${T('Puja address')}</h2>
-      <p class="aw-card-text">${T('Where should Pandit Ji come? Only our team and the assigned pandit see this.')}</p>
-      ${field(T('City'), select('city', cities), 'city')}
-      ${d.city === 'other' ? `<div class="pj-two">${field(T('City name'), input('otherCity', 'maxlength="60"'), 'otherCity')}${field(T('State'), input('state', 'maxlength="60"'), 'state')}</div>` : ''}
-      ${field(T('House / flat no., floor, building'), input('house', `autocomplete="address-line1" maxlength="120" placeholder="${T('e.g. Flat 204, Tower B, Shanti Residency')}"`), 'house')}
-      ${field(T('Area / locality'), input('locality', `autocomplete="address-line2" maxlength="120" placeholder="${T('e.g. Malviya Nagar')}"`), 'locality')}
-      <div class="pj-two">
-        ${field(T('Landmark (optional)'), input('landmark', `maxlength="120" placeholder="${T('e.g. near the Shiv temple')}"`), 'landmark')}
-        ${field(T('Pincode'), input('pincode', `inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="${T('6 digits')}"`), 'pincode')}
-      </div>
-    </div>`;
-  }
-
-  function placeText() {
-    if (d.mode === 'online') {
-      const c = d.country === 'india' ? T('India') : T(countryBySlug(d.country)?.name || 'Other country');
-      return `${T('Online video call')} · ${esc(d.abroadCity)}, ${esc(c)}`;
-    }
-    const c = cityBySlug(d.city);
-    const cityName = c ? `${T(c.name)}, ${T(c.state)}` : `${d.otherCity}, ${d.state}`;
-    return [d.house, d.locality, d.landmark, cityName, d.pincode].filter(Boolean).map(esc).join(', ');
-  }
-
-  function stepReview() {
-    const p = pujaBySlug(d.puja);
-    const pujaName = p ? T(p.name) : T('Other: {name}', { name: d.otherPuja });
-    const when = d.panditDecides ? T('Pandit Ji will suggest the muhurat') : fmtDate(d.date, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
-    const slot = T(CATALOG.slots.find((s) => s.key === d.slot)?.label || '');
-    // [label, value, step to go back to, value is already safe HTML]
-    const rows = [
-      [T('Puja'), pujaName, 1],
-      ...(p ? [[T('Package'), `${T(CATALOG.tiers.find((t) => t.key === d.package).name)}, ${d.samagri === 'with' ? T('with samagri') : T('without samagri')}`, 1]] : []),
-      [T('When'), `${when} · ${slot}`, 1],
-      [T('Where'), placeText(), 2, true],
-      [T('Language'), T(d.language), 0],
-      [T('Name'), d.name, 0],
-      ...(d.notes ? [[T('Notes'), d.notes, 1]] : []),
-    ];
-    return `<div class="aw-card pj-step-card">
-      <h2 class="aw-card-title">${T('Check and confirm')}</h2>
-      <dl class="pj-review">${rows.map(([k, v, step, safe]) => `<div class="pj-review-row"><dt>${k}</dt><dd>${safe ? v : esc(v)}</dd><button type="button" class="pj-edit" data-goto="${step}">${T('Edit')}</button></div>`).join('')}</dl>
-      <div class="pj-pay-note"><b>${T('Zero upfront payment.')}</b> ${T('Our team will call you to confirm the pandit and the final price. You pay Pandit Ji after the puja is complete.')}</div>
-      <label class="pj-check ${errors.agree ? 'has-err' : ''}"><input type="checkbox" name="agree" ${d.agree ? 'checked' : ''}><span>${T('I agree that Astrowani may call me on my number about this booking, and to the {terms}.', { terms: `<a href="https://astrowani.com/term_conditions/" target="_blank" rel="noopener">${T('Terms')}</a>` })}</span></label>
+    const place = d.mode === 'online'
+      ? `<p class="pjb-note">${T('For an online puja the pandit joins a video call. We only need to know your country and city to schedule it in your time.')}</p>
+        <div class="pjb-two">
+          ${field(T('Country'), select('country', [['india', T('India')], ...CATALOG.countries.map((c) => [c.slug, T(c.name)]), ['other', T('Other country')]]), 'country')}
+          ${field(T('City'), input('abroadCity', `placeholder="${T('e.g. New Jersey')}" maxlength="80"`), 'abroadCity')}
+        </div>`
+      : `${field(T('City'), select('city', [['', T('Choose your city')], ...CATALOG.cities.map((c) => [c.slug, `${T(c.name)}, ${T(c.state)}`]), ['other', T('Other city')]]), 'city')}
+        ${d.city === 'other' ? `<div class="pjb-two">${field(T('City name'), input('otherCity', 'maxlength="60"'), 'otherCity')}${field(T('State'), input('state', 'maxlength="60"'), 'state')}</div>` : ''}
+        ${field(T('House / flat no., floor, building'), input('house', `autocomplete="address-line1" maxlength="120" placeholder="${T('e.g. Flat 204, Tower B, Shanti Residency')}"`), 'house')}
+        <div class="pjb-two">
+          ${field(T('Area / locality'), input('locality', `autocomplete="address-line2" maxlength="120" placeholder="${T('e.g. Malviya Nagar')}"`), 'locality')}
+          ${field(T('Pincode'), input('pincode', `inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="${T('6 digits')}"`), 'pincode')}
+        </div>
+        ${field(T('Landmark (optional)'), input('landmark', `maxlength="120" placeholder="${T('e.g. near the Shiv temple')}"`), 'landmark')}`;
+    return `${place}
+      ${summary()}
+      <label class="pjb-check ${errors.agree ? 'has-err' : ''}"><input type="checkbox" name="agree" ${d.agree ? 'checked' : ''}><span>${T('I agree that Astrowani may call me on my number about this booking, and to the {terms}.', { terms: `<a href="https://astrowani.com/term_conditions/" target="_blank" rel="noopener">${T('Terms')}</a>` })}</span></label>
       ${err('agree')}
-      ${errors.form ? `<p class="aw-error">${esc(errors.form)}</p>` : ''}
-    </div>`;
+      ${errors.form ? `<p class="pjb-err pjb-form-err">${esc(errors.form)}</p>` : ''}`;
+  }
+
+  function trust() {
+    return `<ul class="pjb-trust">
+      <li>${T('Nothing to pay now')}</li><li>${T('Verified pandits')}</li><li>${T('Pay after the puja')}</li>
+    </ul>`;
+  }
+
+  function doneView() {
+    const steps = [
+      [T('Request received'), T('Just now'), true],
+      [T('Our team calls you'), T('Usually within 30 to 40 minutes, 8 am to 9 pm'), false],
+      [T('Pandit assigned and confirmed'), T('Name, date and final price agreed with you'), false],
+      [T('Puja performed'), T('Pay Pandit Ji after the puja'), false],
+    ];
+    return `${head()}
+      <div class="pjb-body pjb-done">
+        <div class="pjb-tick" aria-hidden="true">✓</div>
+        <h2 class="pjb-done-title">${T('Your request has been sent')}</h2>
+        <p class="pjb-done-ref">${T('booking number')} <b>${esc(done.reference)}</b></p>
+        <ol class="pjb-timeline">${steps.map(([t, s, ok]) => `<li class="${ok ? 'is-done' : ''}"><b>${t}</b><span>${s}</span></li>`).join('')}</ol>
+        <p class="pjb-note">${T('Nothing has been charged. Keep your phone nearby: our team will call you on {phone}.', { phone: `+91 ${esc((getUser() || {}).phoneNumber || '')}` })}</p>
+      </div>
+      <footer class="pjb-foot">
+        <a class="pjb-btn pjb-btn-ghost" href="my-pujas.html">${T('See my bookings')}</a>
+        ${popup ? `<button type="button" class="pjb-btn pjb-btn-gold" data-act="close">${T('Done')}</button>` : `<a class="pjb-btn pjb-btn-gold" href="book-pandit.html">${T('Book another puja')}</a>`}
+      </footer>`;
   }
 
   function render() {
-    const body = [stepDetails, stepPuja, stepAddress, stepReview][d.step]();
-    const canBack = d.step > 0;
-    const nextLabel = d.step === 3 ? (busy ? T('Sending…') : T('Confirm booking')) : T('Continue');
-    const showNext = d.step !== 0 || isSignedIn();
-    root.innerHTML = `${stepper()}
-      <div class="pj-book-grid">
-        <div>
-          ${body}
-          <div class="pj-nav">
-            ${canBack ? `<button type="button" class="aw-btn aw-btn-ghost" data-act="back">${T('Back')}</button>` : '<span></span>'}
-            ${showNext ? `<button type="button" class="aw-btn aw-btn-gold" data-act="next" ${busy ? 'disabled' : ''}>${nextLabel}</button>` : ''}
-          </div>
-        </div>
-        ${summaryBox()}
-      </div>`;
+    if (done) { host.innerHTML = `<div class="pjb${popup ? ' pjb-popup' : ''}">${doneView()}</div>`; return; }
+    const body = [stepDetails, stepPuja, stepAddress][d.step]();
+    const next = d.step === 2 ? (busy ? T('Sending…') : T('Confirm booking')) : T('Continue');
+    host.innerHTML = `<div class="pjb${popup ? ' pjb-popup' : ''}">
+      ${head()}
+      ${modeTabs()}
+      ${stepper()}
+      <div class="pjb-body">${body}</div>
+      <footer class="pjb-foot">
+        ${d.step > 0 ? `<button type="button" class="pjb-btn pjb-btn-ghost" data-act="back">${T('Back')}</button>` : '<span></span>'}
+        <button type="button" class="pjb-btn pjb-btn-gold" data-act="next" ${busy ? 'disabled' : ''}>${next}</button>
+      </footer>
+      ${trust()}
+    </div>`;
   }
 
+  // ── behaviour ─────────────────────────────────────────────────────────────
   function readForm() {
     const patch = {};
-    root.querySelectorAll('input[name], select[name], textarea[name]').forEach((el) => {
+    host.querySelectorAll('input[name], select[name], textarea[name]').forEach((el) => {
+      if (el.name === 'phone' || el.name === 'otp') return;
       if (el.type === 'radio') { if (el.checked) patch[el.name] = el.value; }
       else if (el.type === 'checkbox') patch[el.name] = el.checked;
       else if (!el.disabled) patch[el.name] = el.value.trim();
@@ -259,9 +298,78 @@ export function initBooking(root) {
     set(patch);
   }
 
+  const focusFirst = (sel) => requestAnimationFrame(() => host.querySelector(sel)?.focus());
+
+  function startResendTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!host.isConnected) return clearInterval(timer);
+      const btn = host.querySelector('[data-act="resend"]');
+      if (!btn) return;
+      const left = Math.max(0, Math.ceil((otp.resendAt - Date.now()) / 1000));
+      btn.disabled = left > 0;
+      btn.textContent = left > 0 ? T('Resend OTP in {s}s', { s: left }) : T('Resend OTP');
+      if (!left) clearInterval(timer);
+    }, 1000);
+  }
+
+  async function sendOtp() {
+    if (busy) return;
+    readForm();
+    const digits = String(host.querySelector('input[name="phone"]')?.value || otp.phone).replace(/\D/g, '').slice(-10);
+    otp.phone = digits;
+    if (digits.length !== 10) { otp.error = T('Please enter a valid 10-digit mobile number.'); render(); return; }
+    otp.error = '';
+    busy = true; render();
+    try {
+      await api.post('/api/users/mobile-otp-request', { phoneNumber: digits }, { auth: false });
+      track('login_otp_sent', { surface: 'puja_booking' });
+      busy = false;
+      otp = { ...otp, phase: 'otp', resendAt: Date.now() + RESEND_SECONDS * 1000 };
+      render();
+      startResendTimer();
+      focusFirst('input[name="otp"]');
+    } catch (e) {
+      busy = false;
+      otp.error = e instanceof ApiError ? e.message : T('Could not send the OTP. Please try again.');
+      track('login_failed', { stage: 'otp_request', surface: 'puja_booking' });
+      render();
+    }
+  }
+
+  async function verifyOtp(code) {
+    if (busy) return;
+    readForm();
+    busy = true;
+    const box = host.querySelector('input[name="otp"]');
+    if (box) box.disabled = true;
+    try {
+      const body = { phoneNumber: otp.phone, otp: code };
+      if (d.name) body.name = d.name;
+      const res = await api.post('/api/users/mobile-otp-verify', body, { auth: false });
+      if (!res?.token) throw new ApiError(res?.message || T('Could not sign you in.'));
+      track(res.isNewAccount ? 'signup_completed' : 'login_completed', { surface: 'puja_booking' });
+      busy = false;
+      clearInterval(timer);
+      otp = { phase: 'phone', phone: '', resendAt: 0, error: '' };
+      if (!d.name && res.user?.name) set({ name: res.user.name });
+      // signIn fires onAuthChange, which re-renders with the verified number.
+      signIn(res.token, { id: res.user?.id, phoneNumber: res.user?.phoneNumber || body.phoneNumber, name: d.name || res.user?.name || '' });
+      render();
+      if (!d.name) focusFirst('input[name="name"]');
+    } catch (e) {
+      busy = false;
+      otp.error = e instanceof ApiError ? e.message : T('Could not verify that OTP.');
+      track('login_failed', { stage: 'otp_verify', surface: 'puja_booking' });
+      render();
+      focusFirst('input[name="otp"]');
+    }
+  }
+
   function validate(step) {
     const e = {};
     if (step === 0) {
+      if (!isSignedIn()) e.phone = otp.phase === 'otp' ? T('Please enter the OTP you received.') : T('Please verify your mobile number.');
       if (!d.name || d.name.length < 2) e.name = T('Please enter your name.');
     } else if (step === 1) {
       if (!d.puja) e.puja = T('Please choose a puja.');
@@ -281,7 +389,6 @@ export function initBooking(root) {
         if (!d.locality) e.locality = T('Please enter the area or locality.');
         if (!/^[1-9][0-9]{5}$/.test(d.pincode)) e.pincode = T('Please enter a 6-digit pincode.');
       }
-    } else if (step === 3) {
       if (!d.agree) e.agree = T('Please tick to continue.');
     }
     return e;
@@ -292,7 +399,6 @@ export function initBooking(root) {
     return {
       pujaSlug: d.puja,
       otherPuja: d.puja === 'other' ? d.otherPuja : null,
-      package: d.puja === 'other' ? null : d.package,
       samagri: d.samagri === 'with',
       mode: d.mode,
       preferredDate: d.panditDecides ? null : d.date,
@@ -304,7 +410,7 @@ export function initBooking(root) {
       citySlug: d.mode === 'home' && c ? c.slug : null,
       cityName: d.mode === 'home' ? (c ? c.name : d.otherCity) : d.abroadCity,
       state: d.mode === 'home' ? (c ? c.state : d.state) : null,
-      countrySlug: d.mode === 'online' ? d.country : 'india',
+      countrySlug: d.mode === 'online' ? (d.country || 'india') : 'india',
       addressLine: d.mode === 'home' ? d.house : null,
       locality: d.mode === 'home' ? d.locality : null,
       landmark: d.mode === 'home' ? (d.landmark || null) : null,
@@ -312,15 +418,24 @@ export function initBooking(root) {
     };
   }
 
+  // A brand-new account has no name yet; the booking's name is the obvious one.
+  async function saveNameIfNew() {
+    const u = getUser() || {};
+    if (u.name || !d.name) return;
+    try { await api.put('/api/users/profile', { name: d.name }); } catch (_) { /* the booking still goes through */ }
+    signIn(getToken(), { ...u, name: d.name });
+  }
+
   async function submit() {
-    busy = true;
-    errors = {};
-    render();
+    busy = true; errors = {}; render();
     try {
+      await saveNameIfNew();
       const res = await api.post('/api/puja/bookings', payload());
-      track('puja_booking_requested', { puja: d.puja, package: d.package, mode: d.mode, city: d.city || d.country });
+      track('puja_booking_requested', { puja: d.puja, samagri: d.samagri, mode: d.mode, city: d.city || d.country, surface: popup ? 'popup' : 'page' });
       try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
-      showConfirmed(res.booking);
+      busy = false;
+      done = res.booking;
+      render();
     } catch (e) {
       busy = false;
       errors = { form: e instanceof ApiError ? e.message : T('Could not send your request. Please try again.') };
@@ -328,85 +443,68 @@ export function initBooking(root) {
     }
   }
 
-  function showConfirmed(b) {
-    const p = pujaBySlug(b.puja_slug);
-    const name = p ? T(p.name) : (b.other_puja || T('Puja'));
-    const steps = [
-      [T('Request received'), T('Just now'), true],
-      [T('Our team calls you'), T('Usually within 30 to 40 minutes, 8 am to 9 pm'), false],
-      [T('Pandit assigned and confirmed'), T('Name, date and final price agreed with you'), false],
-      [T('Puja performed'), T('Pay Pandit Ji after the puja'), false],
-    ];
-    root.innerHTML = `<div class="pj-done aw-card">
-      <div class="pj-done-tick" aria-hidden="true">✓</div>
-      <h2 class="aw-card-title">${T('Your request has been sent')}</h2>
-      <p class="aw-card-text">${esc(name)} · ${T('booking number')} <b>${esc(b.reference)}</b></p>
-      <ol class="pj-timeline">${steps.map(([t, s, done]) => `<li class="${done ? 'is-done' : ''}"><b>${t}</b><span>${s}</span></li>`).join('')}</ol>
-      <div class="pj-pay-note">${T('Nothing has been charged. Keep your phone nearby: our team will call you on {phone}.', { phone: `+91 ${esc((getUser() || {}).phoneNumber || '')}` })}</div>
-      <div class="pj-done-actions">
-        <a class="aw-btn aw-btn-gold" href="my-pujas.html">${T('See my bookings')}</a>
-        <a class="aw-btn aw-btn-ghost" href="book-pandit.html">${T('Book another puja')}</a>
-      </div>
-    </div>`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function goto(step) {
+    readForm();
+    errors = {};
+    set({ step });
+    render();
+    host.querySelector('.pjb-body')?.scrollTo?.({ top: 0 });
+    if (!popup) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  root.addEventListener('change', (e) => {
-    if (!e.target.name) return;
+  host.addEventListener('change', (e) => {
+    const n = e.target.name;
+    if (!n || n === 'phone' || n === 'otp') return;
     readForm();
-    // These change what the step shows (packages, prices, address fields).
-    if (['puja', 'samagri', 'mode', 'panditDecides', 'city', 'package', 'country'].includes(e.target.name)) {
-      if (errors[e.target.name]) delete errors[e.target.name];
+    if (['puja', 'samagri', 'panditDecides', 'city', 'country'].includes(n)) {
+      delete errors[n === 'panditDecides' ? 'date' : n];
       render();
-    } else if (e.target.name === 'agree' && errors.agree && e.target.checked) {
+    } else if (n === 'agree' && errors.agree && e.target.checked) {
       delete errors.agree;
       render();
     }
   });
 
-  root.addEventListener('click', async (e) => {
-    const t = e.target.closest('[data-act], [data-goto]');
-    if (!t) return;
-    if (t.dataset.goto != null) {
-      readForm();
-      errors = {};
-      set({ step: Number(t.dataset.goto) });
-      render();
-      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
+  host.addEventListener('input', (e) => {
+    if (e.target.name !== 'otp') return;
+    const code = e.target.value.replace(/\D/g, '');
+    if (code.length === 6) verifyOtp(code);
+  });
+
+  host.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.name === 'phone') { e.preventDefault(); sendOtp(); }
+  });
+
+  host.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-act], [data-goto], [data-mode]');
+    if (!t || t.disabled) return;
+    if (t.dataset.goto != null) { goto(Number(t.dataset.goto)); return; }
+    if (t.dataset.mode) { readForm(); set({ mode: t.dataset.mode }); render(); return; }
     const act = t.dataset.act;
-    if (act === 'signin') {
-      const ok = await requireSignIn({ reason: T('Sign in so our team can call you back about your puja.') });
-      if (ok) {
-        if (!d.name) set({ name: (getUser() || {}).name || '' });
-        render();
-      }
-    } else if (act === 'back') {
-      readForm();
-      errors = {};
-      set({ step: d.step - 1 });
-      render();
-    } else if (act === 'next') {
+    if (act === 'close') shut();
+    else if (act === 'send-otp') sendOtp();
+    else if (act === 'resend') { otp.phase = 'phone'; sendOtp(); }
+    else if (act === 'change-phone') { otp = { ...otp, phase: 'phone', error: '' }; clearInterval(timer); render(); focusFirst('input[name="phone"]'); }
+    else if (act === 'back') goto(d.step - 1);
+    else if (act === 'next') {
       if (busy) return;
       readForm();
       errors = validate(d.step);
       if (Object.keys(errors).length) {
+        if (errors.phone) otp.error = errors.phone;
         render();
-        root.querySelector('.has-err')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        host.querySelector('.has-err')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
-      if (d.step === 3) { submit(); return; }
-      set({ step: d.step + 1 });
-      render();
-      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (d.step === 2) { submit(); return; }
+      goto(d.step + 1);
     }
   });
 
-  onAuthChange(({ token }) => {
-    if (!token && d.step > 0) { set({ step: 0 }); toast(T('You were signed out. Please sign in again.')); }
-    render();
-  });
-
+  // A draft saved past step 1 by someone who has since signed out starts again
+  // at step 1, which is where the number is verified.
+  if (d.step > 0 && !isSignedIn()) set({ step: 0 });
   render();
+  if (d.step === 0 && !isSignedIn()) focusFirst('input[name="phone"]');
 }
+

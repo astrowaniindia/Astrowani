@@ -7,8 +7,8 @@
 -- MODEL (owner's decision 2026-12-11, after studying 99pandit.com): a row is a
 -- REQUEST, not a sale. Nothing is paid online. Our team calls the customer,
 -- assigns a pandit, agrees the final price, and the customer pays the pandit
--- after the puja. `quoted_from` records the "starting from" price shown at the
--- time of the request so a later price change cannot rewrite what was promised.
+-- after the puja. No price is shown or stored at request time (owner,
+-- 2026-12-12: there are no packages); `final_price` is what was agreed.
 --
 -- Written only by the backend with the service-role client; customer_id comes
 -- from the verified JWT, never the body. RLS on, no policies, no grants: anon
@@ -25,9 +25,7 @@ CREATE TABLE IF NOT EXISTS public.puja_bookings (
 
   puja_slug       text NOT NULL,                         -- aw/puja-content.js slug, or 'other'
   other_puja      text,
-  package         text CHECK (package IN ('basic', 'standard', 'premium')),
   samagri         boolean NOT NULL DEFAULT false,
-  quoted_from     integer,                               -- rupees, "starting from" at request time
   mode            text NOT NULL CHECK (mode IN ('home', 'online')),
   language        text,
   preferred_date  date,
