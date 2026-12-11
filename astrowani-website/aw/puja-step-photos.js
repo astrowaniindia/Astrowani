@@ -11,12 +11,12 @@ module.exports = {
     "source": "https://commons.wikimedia.org/wiki/File:Hindu_pooja_thali.jpg"
   },
   "2": {
-    "alt": "A woman on a phone call",
-    "file": "A young girl stands talking on a mobile phone, coconut trees in the background. (10664783893).jpg",
-    "author": "Irene Scott/AusAID",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:A_young_girl_stands_talking_on_a_mobile_phone,_coconut_trees_in_the_background._(10664783893).jpg"
+    "alt": "A woman at home talking on a phone",
+    "file": "Tamil rural woman with a mobile phone facility.jpg",
+    "author": "Ammalu",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tamil_rural_woman_with_a_mobile_phone_facility.jpg"
   },
   "3": {
     "alt": "A pandit performing a puja at a family home",
