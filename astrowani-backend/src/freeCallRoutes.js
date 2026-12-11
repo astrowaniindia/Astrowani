@@ -2347,20 +2347,35 @@ module.exports = function registerFreeCallRoutes(app) {
 
   /* ── Admin: free-call invites ─────────────────────────────────────────────
    * Offer the free call to customers by push, whether or not the public offer is
-   * switched on. Who can be invited: anyone without a live (non-cancelled)
-   * free-call booking — that is also the only rule the invite applies at booking
-   * time, so a customer who is sent one can always use it until it expires.
+   * switched on. One admin card does both jobs:
    *
-   * audience: 'all_not_booked' (every such customer) | 'customers' (targetIds).
-   * Customers who already have a booking are skipped and counted, not errored.
+   *   audience 'all_not_booked' — everyone without a live (non-cancelled) booking.
+   *     People who already used their free call are SKIPPED, on purpose: one click
+   *     here must never hand a second free call to everybody who already had one.
+   *   audience 'customers' (targetIds) — the admin named these people, so anyone
+   *     who already USED their free call (booking 'completed' or 'missed') gets it
+   *     back: that booking is cancelled (history kept) and the invite is written,
+   *     exactly what /regrant does for one customer. Someone whose booking is still
+   *     'booked' (an upcoming slot, or a call under way) is skipped — they already
+   *     have a free call coming and cancelling it would take an astrologer's slot.
+   *
+   * The invite is also what lets a re-granted customer past the "new customers
+   * only" rule (see isNewCustomer / usedByEarlierAccount).
    */
+  const REGRANTABLE_STATUSES = ['completed', 'missed'];
+
   async function inviteRecipients(audience, targetIds) {
     const { rows: booked } = await pagedSelect(() => db
       .from('free_call_bookings')
-      .select('customer_id')
+      .select('customer_id, status')
       .neq('status', 'cancelled')
       .order('id'));
-    const bookedIds = new Set(booked.map((r) => r.customer_id));
+    // customer -> statuses of their live bookings (normally exactly one).
+    const liveByCustomer = new Map();
+    booked.forEach((r) => {
+      if (!liveByCustomer.has(r.customer_id)) liveByCustomer.set(r.customer_id, []);
+      liveByCustomer.get(r.customer_id).push(r.status);
+    });
 
     let candidates;
     if (audience === 'customers') {
@@ -2382,8 +2397,23 @@ module.exports = function registerFreeCallRoutes(app) {
     }
     // Soft-deleted accounts carry a 'deleted:' phone tag and must never be contacted.
     candidates = candidates.filter((c) => !String(c.mobile || '').startsWith('deleted:'));
-    const recipients = candidates.filter((c) => !bookedIds.has(c.id));
-    return { recipients, skippedBooked: candidates.length - recipients.length };
+
+    const recipients = [];
+    const regrantIds = [];
+    let skippedBooked = 0;     // all_not_booked: already has any live booking
+    let skippedUpcoming = 0;   // customers: a free call is still coming / under way
+    for (const c of candidates) {
+      const statuses = liveByCustomer.get(c.id);
+      if (!statuses) { recipients.push(c); continue; }
+      if (audience !== 'customers') { skippedBooked += 1; continue; }
+      if (statuses.every((st) => REGRANTABLE_STATUSES.includes(st))) {
+        recipients.push(c);
+        regrantIds.push(c.id);
+      } else {
+        skippedUpcoming += 1;
+      }
+    }
+    return { recipients, regrantIds, skippedBooked, skippedUpcoming };
   }
 
   const INVITE_AUDIENCES = ['all_not_booked', 'customers'];
@@ -2396,12 +2426,14 @@ module.exports = function registerFreeCallRoutes(app) {
     if (audience === 'customers' && (!Array.isArray(targetIds) || !targetIds.length)) {
       return res.status(400).json({ success: false, message: 'Pick at least one customer' });
     }
-    const { recipients, skippedBooked } = await inviteRecipients(audience, targetIds);
+    const { recipients, regrantIds, skippedBooked, skippedUpcoming } = await inviteRecipients(audience, targetIds);
     return res.json({
       success: true,
       recipientCount: recipients.length,
       withPushToken: recipients.filter((r) => r.fcm_token).length,
+      regrantCount: regrantIds.length,
       skippedBooked,
+      skippedUpcoming,
     });
   }));
 
@@ -2421,17 +2453,36 @@ module.exports = function registerFreeCallRoutes(app) {
       return res.status(400).json({ success: false, message: 'Title (max 120) and message (max 500) are required' });
     }
 
-    const { recipients, skippedBooked } = await inviteRecipients(audience, targetIds);
+    const { recipients, regrantIds, skippedBooked, skippedUpcoming } = await inviteRecipients(audience, targetIds);
     if (!recipients.length) {
       return res.status(404).json({
         success: false,
-        message: skippedBooked ? 'Everyone selected already has a free call booked.' : 'No matching customers found.',
+        message: (skippedBooked || skippedUpcoming)
+          ? 'Everyone selected already has a free call booked or coming up.'
+          : 'No matching customers found.',
         skippedBooked,
+        skippedUpcoming,
       });
     }
 
     const expiresAt = new Date(Date.now() + validDays * 86400000).toISOString();
     const invitedBy = req.admin?.email || req.admin?.id || 'admin';
+
+    // 0. Release the used free call of anyone being re-granted, BEFORE the invite,
+    // so the moment the invite exists the offer actually opens for them. Only the
+    // statuses inviteRecipients classed as re-grantable are touched, so a booking
+    // that turned 'booked' in the meantime is left alone. Cancelling keeps history.
+    let releasedBookings = 0;
+    for (const ids of chunkIds(regrantIds)) {
+      const { data: released, error } = await db
+        .from('free_call_bookings')
+        .update({ status: 'cancelled' })
+        .in('customer_id', ids)
+        .in('status', REGRANTABLE_STATUSES)
+        .select('id');
+      if (error && !isMissingTable(error)) throw error;
+      releasedBookings += (released || []).length;
+    }
 
     // 1. The invite rows first: a push that lands before its invite exists would
     // open an offer the server then refuses.
@@ -2483,7 +2534,10 @@ module.exports = function registerFreeCallRoutes(app) {
     return res.json({
       success: true,
       recipientCount: recipients.length,
+      regrantCount: regrantIds.length,
+      releasedBookings,
       skippedBooked,
+      skippedUpcoming,
       pushSuccess,
       pushFailure,
       noPushToken: recipients.length - tokens.length,
