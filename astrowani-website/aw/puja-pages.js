@@ -85,28 +85,42 @@ const photoTitle = (ph) => `Photo: ${ph.author}, ${ph.license}, via Wikimedia Co
 // instead. The screens are plain HTML, so they read as text, cost no image bytes, and stay
 // in the site's colours. Default CSS is each screen's FINISHED state; the animation only
 // plays from a hidden start, so with reduced motion everything is simply shown.
+// Image spots inside the phone screens (owner, 2026-12-12: the owner supplies every photo).
+// A spot shows only once its file exists in assets/puja-story/<name>.webp; until then the
+// screen is drawn without it, so the live site never shows an empty frame. Run with
+// PJ_SHOW_SLOTS=1 to draw a labelled box in each empty spot instead (preview only, never
+// commit pages built that way).
+const SHOW_SLOTS = process.env.PJ_SHOW_SLOTS === '1';
+function storySlot(name, cls) {
+  const rel = `assets/puja-story/${name}.webp`;
+  if (fs.existsSync(path.join(ROOT, rel))) return `<img class="${cls}" src="${versioned(rel)}" alt="" loading="lazy" decoding="async">`;
+  return SHOW_SLOTS ? `<span class="${cls} pj-slot">${name}</span>` : '';
+}
+
 function phoneScreen(n) {
   const a = (d, html, cls = '') => `<div class="pj-a${cls ? ' ' + cls : ''}" style="--d:${d}">${html}</div>`;
   const screens = {
     1: `<div class="pj-scr-head">Book a Pandit</div>
       ${a(0, 'Search a puja', 'pj-scr-search')}
-      ${a(1, 'Satyanarayan Puja', 'pj-scr-row')}
-      ${a(2, 'Griha Pravesh Puja<span class="pj-scr-pickmark">Selected</span>', 'pj-scr-row pj-scr-pick')}
-      ${a(3, 'Rudrabhishek', 'pj-scr-row')}
+      ${a(1, `${storySlot('satyanarayan', 'pj-scr-thumb')}<span>Satyanarayan Puja</span>`, 'pj-scr-row')}
+      ${a(2, `${storySlot('griha-pravesh', 'pj-scr-thumb')}<span>Griha Pravesh Puja</span><span class="pj-scr-pickmark">Selected</span>`, 'pj-scr-row pj-scr-pick')}
+      ${a(3, `${storySlot('rudrabhishek', 'pj-scr-thumb')}<span>Rudrabhishek</span>`, 'pj-scr-row')}
       ${a(5, '<span>Basic</span><span class="on">Standard</span><span>Premium</span>', 'pj-scr-chips')}
       ${a(6, 'Continue', 'pj-scr-btn')}`,
     2: `<div class="pj-scr-head">Your puja details</div>
+      ${storySlot('home', 'pj-scr-banner')}
       ${a(0, '<small>Date</small><b>Pandit Ji picks the muhurat</b>', 'pj-scr-field')}
       ${a(1, '<small>Language</small><b>Hindi</b>', 'pj-scr-field')}
       ${a(2, '<small>Address</small><b class="pj-scr-type">House 12, Sector 18, Noida</b>', 'pj-scr-field')}
       <div class="pj-scr-btn pj-scr-swap"><span class="pj-scr-swap-a">Send request</span><span class="pj-scr-swap-b">Request sent</span></div>`,
-    3: `${a(0, '<b>Astrowani team</b><small>Calling to confirm your puja</small>', 'pj-scr-call')}
+    3: `${a(0, `${storySlot('team', 'pj-scr-avatar')}<span><b>Astrowani team</b><small>Calling to confirm your puja</small></span>`, 'pj-scr-call')}
       <div class="pj-scr-head">Your booking</div>
       ${a(2, 'Request received', 'pj-scr-tl')}
-      ${a(3, 'Pandit Ji assigned', 'pj-scr-tl')}
+      ${a(3, `<span>Pandit Ji assigned</span>${storySlot('pandit', 'pj-scr-avatar')}`, 'pj-scr-tl')}
       ${a(4, 'Date and time confirmed', 'pj-scr-tl')}
       ${a(5, 'Pandit Ji arrives at your home', 'pj-scr-tl pj-scr-tl-now')}`,
-    4: `${a(0, 'Puja complete', 'pj-scr-done')}
+    4: `${storySlot('puja-done', 'pj-scr-banner')}
+      ${a(0, 'Puja complete', 'pj-scr-done')}
       ${a(1, 'Paid online<b>₹0</b>', 'pj-scr-sum')}
       ${a(2, 'Pay Pandit Ji<b>Cash or UPI</b>', 'pj-scr-sum')}
       ${a(3, 'No advance. You pay only after the puja is done.', 'pj-scr-note')}`,
