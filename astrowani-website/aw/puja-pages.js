@@ -90,7 +90,11 @@ function howItWorks() {
   <div class="block" style="max-width:1040px; text-align:center;">
     <div class="eyebrow">How it works</div>
     <h2 class="serif section-title" style="margin-bottom:30px;">Book a pandit in 4 steps</h2>
-    <div class="pj-steps">
+${STEP_PHOTOS[1] ? `    <ol class="pj-walk" aria-hidden="true">
+      <li class="pj-walk-line"><span class="pj-walk-fill"></span></li>
+${['Choose', 'Request', 'Puja', 'Pay'].map((w) => `      <li class="pj-walk-step"><span class="pj-walk-dot"></span><span class="pj-walk-text">${w}</span></li>`).join('\n')}
+    </ol>
+` : ''}    <div class="pj-steps">
 ${steps.map(([ic, t, d], i) => {
   const ph = STEP_PHOTOS[i + 1];
   // Photo cards (owner, 2026-12-12: no icons, no visible credit list). The credit the
