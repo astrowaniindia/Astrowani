@@ -529,7 +529,9 @@ if (require.main === module) {
     const top = chromeTop.replace(/<!-- SEO:START[\s\S]*?<!-- SEO:END -->\r?\n?/, '')
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${fitTitle(pg.title).replace(/&(?!amp;)/g, '&amp;')}</title>`);
     let html = top + pg.main + eol + eol + chromeBottom;
-    html = html.replace('<body>', `<body>\n${MARK}`);
+    // data-section="puja": pujas are run as a separate business from astrology, so the
+    // astrology free-call promo (script.js awPromoAllowedHere) stays off these pages.
+    html = html.replace('<body>', `<body data-section="puja">\n${MARK}`);
     html = html.split('\r\n').join('\n').split('\n').join(eol).split(eol + eol + eol).join(eol + eol);
     const out = path.join(ROOT, pg.file);
     if (fs.existsSync(out) && !fs.readFileSync(out, 'utf8').includes(MARK)) {

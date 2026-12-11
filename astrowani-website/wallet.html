@@ -31,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=79">
-<link rel="stylesheet" href="aw/aw.css?v=79">
+<link rel="stylesheet" href="style.css?v=80">
+<link rel="stylesheet" href="aw/aw.css?v=80">
 </head>
 <body>
 
@@ -54,6 +54,9 @@
     </div>
   </div>
 </nav>
+<!-- SIDE-TOGGLE:START -->
+<div class="side-toggle-bar"><nav class="side-toggle" aria-label="Choose a service"><a href="index.html" data-side="astro">Astrology</a><a href="book-pandit.html" data-side="puja">Pujas</a></nav></div>
+<!-- SIDE-TOGGLE:END -->
 
 <main id="content">
 <div class="page-header">
@@ -120,11 +123,11 @@
   </div>
 </footer>
 
-<script src="astrologers-data.js?v=79"></script>
-<script src="script.js?v=79"></script>
+<script src="astrologers-data.js?v=80"></script>
+<script src="script.js?v=80"></script>
 <script type="module">
-  import { initWalletPage } from './aw/wallet-page.js?v=79';
-  import { bootScreen } from './aw/boot.js?v=79';
+  import { initWalletPage } from './aw/wallet-page.js?v=80';
+  import { bootScreen } from './aw/boot.js?v=80';
   bootScreen().then(initWalletPage);
 </script>
 </body>

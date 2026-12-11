@@ -190,3 +190,15 @@ img { max-width: 100%; height: auto; display: block; }
 }
 /* from aw/aw.css */
 [data-aw-action] { cursor: pointer; font: inherit; }
+
+/* "Astrology | Pujas" switch (aw/apply-side-toggle.js). Pujas and astrology are run as two
+   separate businesses; this lets a visitor move between them. Same pill shape as the
+   "With samagri / Without samagri" toggle on the puja pages. The lit side comes from
+   <body data-section="puja"> (puja pages); every other page is the astrology side. */
+.side-toggle-bar { display: flex; justify-content: center; padding: 10px 16px; background: var(--maroon); }
+.side-toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--cream) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cream) 18%, transparent); position: relative; z-index: 1; }
+.side-toggle a { font-weight: 800; font-size: 14px; line-height: 1; padding: 9px 22px; border-radius: 999px; color: var(--cream); text-decoration: none; transition: background .2s, color .2s; }
+.side-toggle a:hover { color: var(--gold); }
+body:not([data-section="puja"]) .side-toggle a[data-side="astro"],
+body[data-section="puja"] .side-toggle a[data-side="puja"] { background: var(--gold); color: var(--maroon); pointer-events: none; }
+.ch-hero .side-toggle-bar { background: transparent; padding: 0 0 22px; }

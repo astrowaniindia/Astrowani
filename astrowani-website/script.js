@@ -1362,6 +1362,8 @@ function awPromoIsIos() {
   return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
 function awPromoAllowedHere() {
+  // Puja pages (aw/puja-pages.js) are a separate business from astrology: no free-call promo there.
+  if (document.body && document.body.getAttribute('data-section') === 'puja') return false;
   const robots = document.querySelector('meta[name="robots"]');
   if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
   const p = (location.pathname || '/').toLowerCase();
