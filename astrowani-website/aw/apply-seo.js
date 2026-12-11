@@ -202,6 +202,13 @@ for (const cp of require('./calculator-pages-content.js').PAGES) {
   PAGES[rp.FILE] = { title: rp.TITLE[0], desc: rp.DESC, noindex: !rp.APPROVED };
 }
 
+// Book a Pandit (aw/puja-pages.js): the hub, puja, city, puja-in-city and
+// country pages, plus the two booking screens. A city or country page is
+// noindex until that city is switched live in aw/puja-content.js.
+for (const pp of require('./puja-pages.js').PAGES) {
+  PAGES[pp.file] = { title: pp.title, desc: pp.desc, noindex: !!pp.noindex };
+}
+
 // The twelve sign horoscope pages: aw/horoscope-pages-content.js.
 for (const hp of require('./horoscope-pages-content.js').SIGNS) {
   PAGES[hp.file] = { title: hp.title, desc: hp.desc };

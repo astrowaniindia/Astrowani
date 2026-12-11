@@ -57,7 +57,7 @@ a.ch-cta { position: relative; z-index: 1; display: inline-block; background: va
 .ch-phone-side { display: none; }
 }
 .m-nav-toggle { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
 .nav-links, .ch-nav-links, .nav-right, .ch-nav-auth, .nav-util-group, .ch-nav-wrap .nav-util-group { display: none !important; }
 .nav-inner, .ch-nav-pill { justify-content: space-between; gap: 10px; }
 .m-nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 0px 11px; flex: 0 0 auto; background: transparent; border: 0px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -106,7 +106,7 @@ img { max-width: 100%; height: auto; display: block; }
 @media (prefers-reduced-motion: reduce) {
 #site-nav-floating { transition: none; }
 }
-@media (min-width: 960.02px) and (max-width: 1199px) {
+@media (min-width: 1000.02px) and (max-width: 1199px) {
 #site-nav .nav-inner, #site-nav-floating .nav-inner { gap: 12px; padding-left: 16px; padding-right: 16px; }
 .nav-links { gap: 10px; font-size: 12.5px; }
 .nav-right { gap: 8px; }
@@ -116,7 +116,7 @@ img { max-width: 100%; height: auto; display: block; }
 .ch-nav-brand > span { display: none; }
 .nav-right .btn-gold, .ch-nav-auth .btn-gold { padding: 9px 16px !important; font-size: 13px !important; }
 }
-@media (min-width: 960.02px) and (max-width: 1040px) {
+@media (min-width: 1000.02px) and (max-width: 1040px) {
 .nav-links, .ch-nav-links { gap: 7px; font-size: 12px; }
 #site-nav .nav-inner, #site-nav-floating .nav-inner { gap: 10px; padding-left: 12px; padding-right: 12px; }
 .ch-nav-pill { gap: 8px; padding-left: 12px; padding-right: 12px; }

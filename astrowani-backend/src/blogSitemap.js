@@ -140,6 +140,22 @@ try {
   for (const f of pairFiles) STATIC_PAGES.push([f, '0.6', 'monthly']);
 } catch (_) { /* fails closed */ }
 
+// Book a Pandit (astrowani-website/aw/puja-pages.js). The hub and one page per
+// puja are always listed; a city's pages and a country's page only once that
+// city/country is switched live in aw/puja-content.js, because until then they
+// carry noindex, and a sitemap must never submit a page that says noindex.
+// pujaCatalog.json is written by that same generator, so the two cannot disagree.
+try {
+  const cat = require('./pujaCatalog.json');
+  STATIC_PAGES.push(['book-pandit.html', '0.9', 'weekly']);
+  for (const p of cat.pujas) STATIC_PAGES.push([`${p.slug}.html`, '0.8', 'monthly']);
+  for (const c of cat.cities.filter((x) => x.live)) {
+    STATIC_PAGES.push([`pandit-in-${c.slug}.html`, '0.7', 'monthly']);
+    for (const p of cat.pujas) STATIC_PAGES.push([`${p.slug}-in-${c.slug}.html`, '0.6', 'monthly']);
+  }
+  for (const k of cat.countries.filter((x) => x.live)) STATIC_PAGES.push([`online-puja-in-${k.slug}.html`, '0.6', 'monthly']);
+} catch (_) { /* fails closed: no puja pages listed, everything else unchanged */ }
+
 
 function xmlEscape(s) {
   return String(s == null ? '' : s)

@@ -204,19 +204,21 @@ a.ch-cta {
 
    The desktop bar is six dropdowns plus Blog, Wani Shop, the theme/language
    buttons and the account area. That cannot shrink gracefully: on a phone it
-   simply overflowed off the right edge. Below 960px the bar keeps only the
+   simply overflowed off the right edge. Below 1000px the bar keeps only the
    Astrowani mark and a hamburger, and the full menu opens as a panel.
 
    960, not 900 (changed 2026-11-16): the full bar needs ~1160px at its normal
    spacing, so between 900 and ~1160 the Login/Sign-up end was cut off. The two
    steps below tighten it to fit down to 961px; under that, with a desktop
    scrollbar taking ~15px, no honest amount of squeezing fits, so the drawer
-   takes over. script.js closes the drawer above this same width: keep the two
+   takes over. 1000, not 960 (2026-12-12): the "Book a Pandit" menu made the
+   bar ~30px wider, and Sign up spilled off the edge between 961 and ~990px.
+   script.js closes the drawer above this same width: keep the two
    numbers equal.
    ============================================================ */
 .m-nav-toggle { display: none; }
 
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
   /* Hide the desktop menu rows and the account area on BOTH nav variants:
      the floating homepage pill and the ordinary sticky nav. */
   /* .ch-nav-auth is the homepage pill's Login/Sign-up group. It carried an inline
@@ -411,7 +413,7 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 /* Desktop bar between 961 and 1199px: see the MOBILE NAV block for why. These
    must stay AFTER the base #site-nav / .nav-links rules above: same specificity,
    so whichever comes later in the file wins. */
-@media (min-width: 960.02px) and (max-width: 1199px) {
+@media (min-width: 1000.02px) and (max-width: 1199px) {
   #site-nav .nav-inner, #site-nav-floating .nav-inner { gap: 12px; padding-left: 16px; padding-right: 16px; }
   .nav-links { gap: 10px; font-size: 12.5px; }
   .nav-right { gap: 8px; }
@@ -425,7 +427,7 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
   /* !important: both Sign-up buttons carry inline padding. */
   .nav-right .btn-gold, .ch-nav-auth .btn-gold { padding: 9px 16px !important; font-size: 13px !important; }
 }
-@media (min-width: 960.02px) and (max-width: 1040px) {
+@media (min-width: 1000.02px) and (max-width: 1040px) {
   .nav-links, .ch-nav-links { gap: 7px; font-size: 12px; }
   #site-nav .nav-inner, #site-nav-floating .nav-inner { gap: 10px; padding-left: 12px; padding-right: 12px; }
   .ch-nav-pill { gap: 8px; padding-left: 12px; padding-right: 12px; }

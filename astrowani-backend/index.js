@@ -1256,6 +1256,7 @@ require('./src/videoRoutes').register(app, supabase);
 // order history and cancellation. Owns /api/addresses/* and all of /api/orders/*,
 // including the GET /api/orders/mine that used to live in this file.
 require('./src/orderRoutes')(app);
+require('./src/pujaBookingRoutes')(app); // Book a Pandit: doorstep puja requests (sql/puja_bookings.sql)
 // Razorpay -> us, for payments whose app died before verify-payment landed.
 require('./src/razorpayWebhookRoutes')(app);
 const paymentFailureAlerts = require('./src/paymentFailureAlerts');

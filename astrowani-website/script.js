@@ -155,6 +155,19 @@ const ASTROWANI_NAV_MENUS = [
       ['Video Call with Astrologer', 'consult.html?mode=video'],
     ],
   },
+  // BOOK A PANDIT (aw/puja-pages.js): the doorstep puja booking, added 2026-12-12.
+  {
+    label: 'Book a Pandit', wide: '', cols: 1,
+    items: [
+      ['All Pujas', 'book-pandit.html'],
+      ['Griha Pravesh Puja', 'griha-pravesh-puja.html'],
+      ['Satyanarayan Puja', 'satyanarayan-puja.html'],
+      ['Rudrabhishek Puja', 'rudrabhishek-puja.html'],
+      ['Book a Pandit in Jaipur', 'pandit-in-jaipur.html'],
+      ['Online Puja from Abroad', 'online-puja-in-usa.html'],
+      ['My Puja Bookings', 'my-pujas.html'],
+    ],
+  },
   // SERVICES: real pages, one per intent.
   //
   // This menu previously offered 44 destinations that resolved to FIVE
@@ -323,6 +336,7 @@ function injectNavDropdowns() {
 // this covers the nav, the homepage hero, and the new tool pages' headers; it is a real,
 // working start, not full-site coverage yet.
 const ASTROWANI_I18N_DICT = {
+  'Book a Pandit': 'पंडित बुक करें', 'All Pujas': 'सभी पूजाएं', 'My Puja Bookings': 'मेरी पूजा बुकिंग',
   'Consultations': 'परामर्श', 'Horoscope': 'राशिफल', 'Free Services': 'मुफ़्त सेवाएं',
   'Calculators': 'कैलकुलेटर', 'Panchang': 'पंचांग', 'Blog': 'ब्लॉग', 'Wani Shop': 'वणी शॉप',
   'Astrologers': 'ज्योतिषी', 'Marriage': 'विवाह', 'Services': 'सेवाएं',
@@ -542,7 +556,7 @@ function injectMobileNav() {
   // Rotating back to a wide screen must not leave a drawer covering the page.
   window.addEventListener('resize', () => {
     // Same width as the phone-menu switch in style.css (MOBILE NAV block).
-    if (window.innerWidth > 960 && panel.classList.contains('is-open')) close();
+    if (window.innerWidth > 1000 && panel.classList.contains('is-open')) close();
   });
 }
 

@@ -121,6 +121,7 @@ const ALL_GROUPS = [
       { to: '/offer-guard', label: 'Offer Abuse Guard' },
       { to: '/recharge-offers', label: 'Recharge Offers' },
       { to: '/live-aarti', label: 'Live Aarti & Pooja' },
+      { to: '/puja-bookings', label: 'Puja Bookings (Book a Pandit)' },
       { to: '/missed', label: 'Missed Calls' },
       { to: '/free-bot-chat', label: '5 Minute Free Chat' },
       { to: '/guide-avatar', label: 'Guide Avatar AI' },
