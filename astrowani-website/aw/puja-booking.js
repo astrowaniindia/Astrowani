@@ -1,10 +1,10 @@
-import { api, ApiError } from './api.js?v=89';
-import { requireSignIn } from './auth.js?v=89';
-import { isSignedIn, getUser, onAuthChange } from './session.js?v=89';
-import { toast, esc } from './ui.js?v=89';
-import { track } from './analytics.js?v=89';
-import { CATALOG } from './puja-catalog.js?v=89';
-import { T, fmtDate } from './puja-i18n.js?v=89';
+import { api, ApiError } from './api.js?v=90';
+import { requireSignIn } from './auth.js?v=90';
+import { isSignedIn, getUser, onAuthChange } from './session.js?v=90';
+import { toast, esc } from './ui.js?v=90';
+import { track } from './analytics.js?v=90';
+import { CATALOG } from './puja-catalog.js?v=90';
+import { T, fmtDate } from './i18n.js?v=90';
 
 /**
  * book-puja.html: the doorstep booking, as a real page with four steps.

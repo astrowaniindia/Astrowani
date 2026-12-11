@@ -1,6 +1,6 @@
 /**
- * Hindi for the text the puja booking scripts draw at runtime
- * (aw/puja-booking.js, aw/my-pujas.js).
+ * Hindi for text that scripts draw at runtime: the sign-in popup (aw/auth.js)
+ * and the puja booking scripts (aw/puja-booking.js, aw/my-pujas.js).
  *
  * aw/make-hindi-pages.js translates static markup only. Text a script builds
  * after load reaches a /hi/ page in English, and script.js's runtime pass can
@@ -8,8 +8,8 @@
  * ("Standard package", "from ₹5,100") never matches anything.
  *
  * So these scripts ask T() for every string, with values as {placeholders}.
- * The Hindi lives in aw/puja-hindi-strings.json like the rest of the puja copy,
- * and reaches the page through hi/_strings.js (window.ASTROWANI_HI_STRINGS),
+ * The Hindi lives in aw/ui-hindi-strings.json (the popup) and
+ * aw/puja-hindi-strings.json (puja copy), and reaches the page through hi/_strings.js (window.ASTROWANI_HI_STRINGS),
  * which make-hindi-pages.js writes from the same dictionary. On an English page
  * that table is absent, so T() returns the English unchanged.
  */

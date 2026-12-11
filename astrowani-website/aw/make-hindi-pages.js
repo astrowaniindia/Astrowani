@@ -258,6 +258,11 @@ function buildPage(html, dict) {
 // ── run ─────────────────────────────────────────────────────────────────────
 
 const dict = fs.existsSync(STRINGS) ? JSON.parse(fs.readFileSync(STRINGS, 'utf8')) : {};
+// Text the shared scripts draw at runtime (the sign-in popup) has its own
+// dictionary, aw/ui-hindi-strings.json; it only fills gaps, like the puja one.
+for (const [en, hi] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'ui-hindi-strings.json'), 'utf8')))) {
+  if (en !== '_README' && !dict[en]) dict[en] = hi;
+}
 // Puja copy has its own dictionary (aw/puja-hindi-strings.json) so it can change
 // without touching this one. It only fills gaps: the main dictionary wins a clash.
 // Keys that came from the puja dictionary, for the runtime filter below.
