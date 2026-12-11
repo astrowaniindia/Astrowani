@@ -1,8 +1,9 @@
-import { api, ApiError } from './api.js?v=88';
-import { requireSignIn } from './auth.js?v=88';
-import { isSignedIn, onAuthChange } from './session.js?v=88';
-import { toast, esc, confirmDialog } from './ui.js?v=88';
-import { CATALOG } from './puja-catalog.js?v=88';
+import { api, ApiError } from './api.js?v=89';
+import { requireSignIn } from './auth.js?v=89';
+import { isSignedIn, onAuthChange } from './session.js?v=89';
+import { toast, esc, confirmDialog } from './ui.js?v=89';
+import { CATALOG } from './puja-catalog.js?v=89';
+import { T, fmtDate } from './puja-i18n.js?v=89';
 
 /**
  * my-pujas.html: every puja the signed-in customer has requested, newest first,
@@ -20,29 +21,30 @@ const STATUS = {
 const ORDER = ['requested', 'assigned', 'confirmed', 'completed'];
 
 function pujaName(b) {
-  return CATALOG.pujas.find((p) => p.slug === b.puja_slug)?.name || b.other_puja || 'Puja';
+  const p = CATALOG.pujas.find((x) => x.slug === b.puja_slug);
+  return p ? T(p.name) : (b.other_puja || T('Puja'));
 }
 
 function card(b) {
-  const [label, hint, cls] = STATUS[b.status] || STATUS.requested;
+  const [label, hint, cls] = (STATUS[b.status] || STATUS.requested).map((s, i) => (i < 2 && s ? T(s) : s));
   const when = b.pandit_decides
-    ? 'Muhurat to be suggested by Pandit Ji'
-    : new Date(b.preferred_date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-  const where = b.mode === 'online' ? `Online · ${b.city_name || ''}` : [b.locality, b.city_name].filter(Boolean).join(', ');
+    ? T('Muhurat to be suggested by Pandit Ji')
+    : fmtDate(b.preferred_date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const where = b.mode === 'online' ? `${T('Online')} · ${b.city_name || ''}` : [b.locality, b.city_name && T(b.city_name)].filter(Boolean).join(', ');
   const idx = ORDER.indexOf(b.status);
-  const track = b.status === 'cancelled' ? '' : `<ol class="pj-track">${ORDER.map((s, i) => `<li class="${i <= idx ? 'is-done' : ''}">${STATUS[s][0]}</li>`).join('')}</ol>`;
-  const pandit = b.pandit_name ? `<div class="pj-mine-row"><span>Pandit</span><b>${esc(b.pandit_name)}</b></div>` : '';
+  const track = b.status === 'cancelled' ? '' : `<ol class="pj-track">${ORDER.map((s, i) => `<li class="${i <= idx ? 'is-done' : ''}">${T(STATUS[s][0])}</li>`).join('')}</ol>`;
+  const pandit = b.pandit_name ? `<div class="pj-mine-row"><span>${T('Pandit')}</span><b>${esc(b.pandit_name)}</b></div>` : '';
   return `<article class="aw-card pj-mine">
     <div class="pj-mine-head">
-      <div><div class="pj-mine-title">${esc(pujaName(b))}</div><div class="pj-mine-ref">Booking ${esc(b.reference)}</div></div>
+      <div><div class="pj-mine-title">${esc(pujaName(b))}</div><div class="pj-mine-ref">${T('Booking {ref}', { ref: esc(b.reference) })}</div></div>
       <span class="pj-status ${cls}">${label}</span>
     </div>
     ${track}
-    <div class="pj-mine-row"><span>When</span><b>${esc(when)}</b></div>
-    <div class="pj-mine-row"><span>Where</span><b>${esc(where)}</b></div>
+    <div class="pj-mine-row"><span>${T('When')}</span><b>${esc(when)}</b></div>
+    <div class="pj-mine-row"><span>${T('Where')}</span><b>${esc(where)}</b></div>
     ${pandit}
     ${hint ? `<p class="pj-mine-hint">${esc(hint)}</p>` : ''}
-    ${b.status === 'requested' ? `<button type="button" class="aw-btn aw-btn-ghost" data-cancel="${esc(b.id)}">Cancel request</button>` : ''}
+    ${b.status === 'requested' ? `<button type="button" class="aw-btn aw-btn-ghost" data-cancel="${esc(b.id)}">${T('Cancel request')}</button>` : ''}
   </article>`;
 }
 
@@ -52,9 +54,9 @@ export function initMyPujas(root) {
   async function load() {
     if (!isSignedIn()) {
       root.innerHTML = `<div class="aw-card" style="max-width:520px; margin:0 auto; text-align:center;">
-        <h2 class="aw-card-title">Sign in to see your bookings</h2>
-        <p class="aw-card-text">Your puja bookings are kept with your mobile number.</p>
-        <button type="button" class="aw-btn aw-btn-gold aw-btn-block" data-act="signin">Sign in</button>
+        <h2 class="aw-card-title">${T('Sign in to see your bookings')}</h2>
+        <p class="aw-card-text">${T('Your puja bookings are kept with your mobile number.')}</p>
+        <button type="button" class="aw-btn aw-btn-gold aw-btn-block" data-act="signin">${T('Sign in')}</button>
       </div>`;
       return;
     }
@@ -62,34 +64,34 @@ export function initMyPujas(root) {
       const res = await api.get('/api/puja/bookings');
       const list = res.bookings || [];
       root.innerHTML = list.length
-        ? `<div class="pj-mine-top"><a class="aw-btn aw-btn-gold" href="book-pandit.html">Book another puja</a></div>${list.map(card).join('')}`
+        ? `<div class="pj-mine-top"><a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book another puja')}</a></div>${list.map(card).join('')}`
         : `<div class="aw-card" style="text-align:center;">
-            <h2 class="aw-card-title">No bookings yet</h2>
-            <p class="aw-card-text">When you request a pandit, the booking appears here.</p>
-            <a class="aw-btn aw-btn-gold" href="book-pandit.html">Book a pandit</a>
+            <h2 class="aw-card-title">${T('No bookings yet')}</h2>
+            <p class="aw-card-text">${T('When you request a pandit, the booking appears here.')}</p>
+            <a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book a pandit')}</a>
           </div>`;
     } catch (e) {
-      root.innerHTML = `<p class="aw-error">${esc(e instanceof ApiError ? e.message : 'Could not load your bookings.')}</p>`;
+      root.innerHTML = `<p class="aw-error">${esc(e instanceof ApiError ? e.message : T('Could not load your bookings.'))}</p>`;
     }
   }
 
   root.addEventListener('click', async (e) => {
     if (e.target.closest('[data-act="signin"]')) {
-      if (await requireSignIn({ reason: 'Sign in to see your puja bookings.' })) load();
+      if (await requireSignIn({ reason: T('Sign in to see your puja bookings.') })) load();
       return;
     }
     const btn = e.target.closest('[data-cancel]');
     if (!btn) return;
-    const ok = await confirmDialog({ title: 'Cancel this request?', message: 'Our team will not call you about this puja.', confirmLabel: 'Cancel request', cancelLabel: 'Keep it' });
+    const ok = await confirmDialog({ title: T('Cancel this request?'), message: T('Our team will not call you about this puja.'), confirmLabel: T('Cancel request'), cancelLabel: T('Keep it') });
     if (!ok) return;
     btn.disabled = true;
     try {
       await api.post(`/api/puja/bookings/${encodeURIComponent(btn.dataset.cancel)}/cancel`, {});
-      toast('Request cancelled.');
+      toast(T('Request cancelled.'));
       load();
     } catch (err) {
       btn.disabled = false;
-      toast(err instanceof ApiError ? err.message : 'Could not cancel. Please try again.', { kind: 'error' });
+      toast(err instanceof ApiError ? err.message : T('Could not cancel. Please try again.'), { kind: 'error' });
     }
   });
 
