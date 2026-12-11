@@ -776,37 +776,95 @@ body.aw-imgedit-open { overflow: hidden; }
   background: var(--gold); color: var(--maroon); font-size: 12px; font-weight: 800; line-height: 24px; }
 .pj-step-title { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 19px; color: var(--maroon); }
 .pj-step-desc { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-top: 6px; }
-/* "How it works" photo cards (aw/puja-pages.js howItWorks; photos in aw/puja-step-photos.js) */
-.pj-step-card { display: flex; flex-direction: column; text-align: left; background: color-mix(in srgb, var(--cream) 55%, #fff 45%);
-  border-radius: 20px; overflow: hidden; border: 1px solid var(--border-softer);
-  box-shadow: 0 18px 36px -24px var(--shadow-color); transition: transform .25s, box-shadow .25s; }
-.pj-step-card:hover { transform: translateY(-4px); box-shadow: 0 26px 44px -24px var(--shadow-color); }
-.pj-step-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--band-tint); }
-.pj-step-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.pj-step-card:hover .pj-step-photo img { transform: scale(1.05); }
-.pj-step-body { padding: 18px 20px 22px; }
-.pj-step-label { font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
-.pj-step-card .pj-step-title { font-size: 20px; line-height: 1.25; }
-.pj-step-card .pj-step-desc { margin-top: 8px; }
-/* "How it works" walkthrough (aw/puja-ui.js wireStepWalkthrough): a gold line runs along the
-   track and the matching card lights up. Without the script (or with reduced motion) the
-   track sits still on step 1 and every card looks the same. */
-.pj-walk { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0 0 26px; padding: 0; }
-.pj-walk-line { position: absolute; top: 9px; left: 12.5%; right: 12.5%; height: 3px; border-radius: 3px; background: var(--border-soft); }
-.pj-walk-fill { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--gold-deep); transition: width .9s cubic-bezier(.16,.84,.44,1); }
-.pj-walk-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.pj-walk-dot { width: 21px; height: 21px; border-radius: 50%; background: var(--page-bg); border: 3px solid var(--border-soft); box-sizing: border-box;
-  transition: background .4s, border-color .4s, transform .4s, box-shadow .4s; }
-.pj-walk-text { font-size: 13px; font-weight: 800; letter-spacing: .3px; color: var(--ink-faint); transition: color .4s; }
-.pj-walk-step.is-done .pj-walk-dot { background: var(--gold); border-color: var(--gold-deep); }
-.pj-walk-step.is-done .pj-walk-text { color: var(--maroon); }
-.pj-walk-step.is-current .pj-walk-dot { transform: scale(1.25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 35%, transparent); }
-.pj-steps.is-animated .pj-step-card { transition: opacity .5s, transform .5s, box-shadow .5s, border-color .5s; }
-.pj-step-card.is-active { border-color: color-mix(in srgb, var(--gold-deep) 55%, transparent); transform: translateY(-6px);
-  box-shadow: 0 28px 46px -24px var(--shadow-color); }
-.pj-step-card.is-active .pj-step-photo img { transform: scale(1.06); }
-@media (min-width: 561px) {
-  .pj-steps.is-animated .pj-step-card:not(.is-active) { opacity: .62; transform: scale(.97); }
+
+/* "How it works" scroll story (aw/puja-pages.js howItWorks, aw/puja-ui.js wireStory).
+   Default styles are each screen's FINISHED state; animations play from a hidden start
+   only while a screen is on, so reduced motion simply shows the finished screens. */
+.pj-story { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; text-align: left; }
+.pj-story-step { min-height: 64vh; display: flex; flex-direction: column; justify-content: center; padding: 28px 0;
+  opacity: .38; transition: opacity .45s; }
+.pj-story-step.is-active { opacity: 1; }
+.pj-story-photo { max-width: 460px; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; margin-bottom: 18px;
+  box-shadow: 0 18px 36px -24px var(--shadow-color); background: var(--band-tint); }
+.pj-story-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pj-step-label { font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
+.pj-story-step .pj-step-title { font-size: 28px; line-height: 1.2; }
+.pj-story-step .pj-step-desc { font-size: 16px; max-width: 460px; margin-top: 10px; }
+.pj-story-phone { position: sticky; top: max(90px, calc(50vh - 290px)); padding: 28px 0; }
+.pj-phone, .pj-mini { position: relative; margin: 0 auto; background: var(--maroon); border-radius: 40px; padding: 11px;
+  box-shadow: 0 30px 60px -28px var(--shadow-color), inset 0 0 0 2px color-mix(in srgb, var(--cream) 22%, transparent); }
+.pj-phone { width: 270px; height: 550px; }
+.pj-phone-screen { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: color-mix(in srgb, var(--cream) 45%, #fff 55%); }
+.pj-phone-screen::before { content: ""; position: absolute; top: 9px; left: 50%; width: 64px; height: 7px; margin-left: -32px; border-radius: 9px; background: var(--maroon); z-index: 2; }
+.pj-phone-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.pj-phone-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border-soft); transition: background .3s, width .3s; }
+.pj-phone-dots span.on { width: 22px; border-radius: 6px; background: var(--gold-deep); }
+.pj-mini { display: none; }
+
+.pj-screen { position: absolute; inset: 0; padding: 34px 16px 16px; display: flex; flex-direction: column; gap: 9px;
+  opacity: 0; transition: opacity .45s; font-size: 13px; color: var(--maroon); }
+.pj-screen.is-on { opacity: 1; }
+.pj-scr-head { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 19px; margin: 4px 0 4px; }
+.pj-scr-search { padding: 10px 12px; border-radius: 12px; background: #fff; color: var(--ink-faint); border: 1px solid var(--border-soft); }
+.pj-scr-row { position: relative; padding: 12px; border-radius: 12px; background: #fff; border: 1.5px solid var(--border-softer); font-weight: 700; overflow: hidden; }
+.pj-scr-pick { border-color: var(--gold-deep); background: color-mix(in srgb, var(--gold) 18%, #fff); }
+.pj-scr-pickmark { float: right; font-size: 10.5px; font-weight: 800; color: var(--maroon); background: var(--gold); padding: 2px 8px; border-radius: 99px; }
+.pj-scr-chips { display: flex; gap: 6px; }
+.pj-scr-chips span { flex: 1; text-align: center; padding: 7px 0; border-radius: 99px; background: #fff; border: 1px solid var(--border-soft); font-size: 11.5px; font-weight: 800; }
+.pj-scr-chips span.on { background: var(--maroon); color: var(--cream); border-color: var(--maroon); }
+.pj-scr-btn { position: relative; margin-top: auto; padding: 13px; border-radius: 14px; background: var(--gold); text-align: center; font-weight: 800; }
+.pj-scr-field { padding: 9px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--border-soft); }
+.pj-scr-field small { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-faint); }
+.pj-scr-field b { font-size: 13.5px; }
+.pj-scr-type { display: inline-block; white-space: nowrap; }
+.pj-scr-swap { min-height: 44px; }
+.pj-scr-swap span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; }
+.pj-scr-swap-a { opacity: 0; }
+.pj-scr-swap-b { background: var(--maroon); color: var(--gold); }
+.pj-scr-call { padding: 12px 14px; border-radius: 16px; background: var(--maroon); color: var(--cream); box-shadow: 0 12px 24px -14px rgba(0,0,0,.5); }
+.pj-scr-call b { display: block; font-size: 14px; color: var(--gold); }
+.pj-scr-call small { font-size: 11.5px; }
+.pj-scr-tl { position: relative; padding: 4px 0 4px 26px; font-weight: 700; }
+.pj-scr-tl::before { content: ""; position: absolute; left: 4px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
+.pj-scr-tl::after { content: ""; position: absolute; left: 9px; top: 22px; width: 2px; height: 18px; background: color-mix(in srgb, var(--gold-deep) 50%, transparent); }
+.pj-scr-tl-now::after { display: none; }
+.pj-scr-tl-now { color: var(--gold-deep); }
+.pj-scr-done { margin: 22px auto 10px; width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gold) 55%, #fff) 0%, var(--gold) 70%); font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 21px; line-height: 1.15; padding: 20px;
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--gold) 22%, transparent); }
+.pj-scr-sum { display: flex; justify-content: space-between; padding: 11px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--border-soft); font-weight: 700; }
+.pj-scr-note { margin-top: auto; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+
+/* the animations: only while a screen is on (big phone) or its step is active (small phone) */
+@keyframes pjIn { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pjPick { from { background: #fff; border-color: var(--border-softer); } }
+@keyframes pjPickMark { from { opacity: 0; transform: scale(.5); } }
+@keyframes pjType { from { clip-path: inset(0 100% 0 0); } }
+@keyframes pjSwapA { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pjSwapB { from { opacity: 0; transform: scale(.92); } }
+@keyframes pjCall { from { opacity: 0; transform: translateY(-40px); } }
+@keyframes pjPop { 0% { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.06); } }
+.pj-phone .pj-screen.is-on .pj-a, .pj-story-step.is-active .pj-mini .pj-a { animation: pjIn .5s cubic-bezier(.16,.84,.44,1) both; animation-delay: calc(var(--d, 0) * 170ms + 150ms); }
+.pj-phone .pj-screen.is-on .pj-scr-pick, .pj-story-step.is-active .pj-mini .pj-scr-pick { animation: pjIn .5s 490ms both, pjPick .4s 1.5s both; }
+.pj-phone .pj-screen.is-on .pj-scr-pickmark, .pj-story-step.is-active .pj-mini .pj-scr-pickmark { animation: pjPickMark .35s 1.6s both; }
+.pj-phone .pj-screen.is-on .pj-scr-type, .pj-story-step.is-active .pj-mini .pj-scr-type { animation: pjType 1.2s steps(26) .8s both; }
+.pj-phone .pj-screen.is-on .pj-scr-swap-a, .pj-story-step.is-active .pj-mini .pj-scr-swap-a { animation: pjSwapA 2.6s both; }
+.pj-phone .pj-screen.is-on .pj-scr-swap-b, .pj-story-step.is-active .pj-mini .pj-scr-swap-b { animation: pjSwapB .35s 2.5s both; }
+.pj-phone .pj-screen.is-on .pj-scr-call, .pj-story-step.is-active .pj-mini .pj-scr-call { animation: pjCall .55s cubic-bezier(.16,.84,.44,1) .15s both; }
+.pj-phone .pj-screen.is-on .pj-scr-done, .pj-story-step.is-active .pj-mini .pj-scr-done { animation: pjPop .6s .15s both; }
+
+@media (max-width: 900px) {
+  .pj-story { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pj-story-phone, .pj-story-photo { display: none; }
+  .pj-story-step { min-height: 0; padding: 26px 0 30px; opacity: 1; align-items: center; text-align: center; }
+  .pj-mini { display: block; width: 236px; height: 470px; margin-bottom: 20px; border-radius: 36px; padding: 10px; }
+  .pj-mini .pj-phone-screen { border-radius: 27px; }
+  .pj-mini .pj-screen { text-align: left; font-size: 12px; padding: 32px 13px 14px; }
+  .pj-mini .pj-scr-field b { font-size: 12.5px; }
+  .pj-story-step .pj-step-title { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-screen *, .pj-screen { animation: none !important; transition: none !important; }
 }
 
 .pj-trust { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }

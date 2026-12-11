@@ -3,7 +3,7 @@
  *   - the "Without / With samagri" toggle, which swaps every package price and
  *     carries the choice into each Book link;
  *   - the hub's search box and category filter;
- *   - the "How it works" walkthrough, which lights the four steps up in turn.
+ *   - the "How it works" scroll story, which switches the phone screen step by step.
  * Everything works without it: prices default to "without samagri" and every
  * card is a plain link.
  */
@@ -61,58 +61,36 @@ function wireHubFilter() {
   }));
 }
 
-// "How it works" walkthrough: a gold line runs along the track and lights each step's card
-// in turn (choose, request, puja, pay), looping while the section is on screen. Hovering
-// or focusing a card shows that step. With reduced motion asked for, nothing moves and
-// every card stays as it is.
-function wireStepWalkthrough() {
-  const wrap = document.querySelector('.pj-steps');
-  const track = document.querySelector('.pj-walk');
-  const cards = wrap ? [...wrap.querySelectorAll('.pj-step-card')] : [];
-  if (!track || cards.length < 2) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const dots = [...track.querySelectorAll('.pj-walk-step')];
-  const fill = track.querySelector('.pj-walk-fill');
-  const STEP_MS = 2600;
-  let i = 0;
-  let timer = null;
-  let visible = false;
-  let held = false;
+// "How it works" scroll story: as each step reaches the middle of the screen, it becomes
+// the active one and the sticky phone switches to that step's screen (whose animation then
+// plays from the start). On narrow screens each step has its own small phone, which plays
+// when its step becomes active. Without this script the first step and screen are shown.
+function wireStory() {
+  const steps = [...document.querySelectorAll('.pj-story-step')];
+  if (!steps.length || !('IntersectionObserver' in window)) return;
+  const screens = [...document.querySelectorAll('.pj-phone .pj-screen')];
+  const dots = [...document.querySelectorAll('.pj-phone-dots span')];
   const show = (n) => {
-    i = n;
-    cards.forEach((c, k) => c.classList.toggle('is-active', k === n));
-    dots.forEach((d, k) => {
-      d.classList.toggle('is-done', k <= n);
-      d.classList.toggle('is-current', k === n);
+    steps.forEach((s, k) => s.classList.toggle('is-active', k === n));
+    screens.forEach((s, k) => s.classList.toggle('is-on', k === n));
+    dots.forEach((d, k) => d.classList.toggle('on', k === n));
+  };
+  // Restart a small phone's animation each time its step comes back into the middle.
+  const replay = (step) => {
+    step.classList.remove('is-active');
+    void step.offsetWidth;
+    step.classList.add('is-active');
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      if (e.target.classList.contains('is-active')) replay(e.target);
+      show(steps.indexOf(e.target));
     });
-    if (fill) fill.style.width = `${(n / (cards.length - 1)) * 100}%`;
-  };
-  const stop = () => { clearInterval(timer); timer = null; };
-  const start = () => {
-    if (timer || held || !visible) return;
-    timer = setInterval(() => show((i + 1) % cards.length), STEP_MS);
-  };
-  wrap.classList.add('is-animated');
-  show(0);
-  cards.forEach((c, k) => {
-    const hold = () => { held = true; stop(); show(k); };
-    const release = () => { held = false; start(); };
-    c.addEventListener('mouseenter', hold);
-    c.addEventListener('mouseleave', release);
-    c.addEventListener('focusin', hold);
-    c.addEventListener('focusout', release);
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      visible = entries.some((e) => e.isIntersecting);
-      if (visible) { show(0); start(); } else stop();
-    }, { threshold: 0.35 }).observe(wrap);
-  } else {
-    visible = true;
-    start();
-  }
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
 }
 
 wireSamagri();
 wireHubFilter();
-wireStepWalkthrough();
+wireStory();

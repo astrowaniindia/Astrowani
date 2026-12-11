@@ -79,6 +79,41 @@ function header(crumbs, h1, lead, extra = '') {
 // not a visible list (owner, 2026-12-12). ph: {author, license}.
 const photoTitle = (ph) => `Photo: ${ph.author}, ${ph.license}, via Wikimedia Commons`;
 
+// "How it works" as a scroll story (owner, 2026-12-12): the steps scroll on the left and a
+// sticky phone on the right shows what happens on screen at each one (aw/puja-ui.js
+// wireStory switches the screen). On narrow screens each step carries its own small phone
+// instead. The screens are plain HTML, so they read as text, cost no image bytes, and stay
+// in the site's colours. Default CSS is each screen's FINISHED state; the animation only
+// plays from a hidden start, so with reduced motion everything is simply shown.
+function phoneScreen(n) {
+  const a = (d, html, cls = '') => `<div class="pj-a${cls ? ' ' + cls : ''}" style="--d:${d}">${html}</div>`;
+  const screens = {
+    1: `<div class="pj-scr-head">Book a Pandit</div>
+      ${a(0, 'Search a puja', 'pj-scr-search')}
+      ${a(1, 'Satyanarayan Puja', 'pj-scr-row')}
+      ${a(2, 'Griha Pravesh Puja<span class="pj-scr-pickmark">Selected</span>', 'pj-scr-row pj-scr-pick')}
+      ${a(3, 'Rudrabhishek', 'pj-scr-row')}
+      ${a(5, '<span>Basic</span><span class="on">Standard</span><span>Premium</span>', 'pj-scr-chips')}
+      ${a(6, 'Continue', 'pj-scr-btn')}`,
+    2: `<div class="pj-scr-head">Your puja details</div>
+      ${a(0, '<small>Date</small><b>Pandit Ji picks the muhurat</b>', 'pj-scr-field')}
+      ${a(1, '<small>Language</small><b>Hindi</b>', 'pj-scr-field')}
+      ${a(2, '<small>Address</small><b class="pj-scr-type">House 12, Sector 18, Noida</b>', 'pj-scr-field')}
+      <div class="pj-scr-btn pj-scr-swap"><span class="pj-scr-swap-a">Send request</span><span class="pj-scr-swap-b">Request sent</span></div>`,
+    3: `${a(0, '<b>Astrowani team</b><small>Calling to confirm your puja</small>', 'pj-scr-call')}
+      <div class="pj-scr-head">Your booking</div>
+      ${a(2, 'Request received', 'pj-scr-tl')}
+      ${a(3, 'Pandit Ji assigned', 'pj-scr-tl')}
+      ${a(4, 'Date and time confirmed', 'pj-scr-tl')}
+      ${a(5, 'Pandit Ji arrives at your home', 'pj-scr-tl pj-scr-tl-now')}`,
+    4: `${a(0, 'Puja complete', 'pj-scr-done')}
+      ${a(1, 'Paid online<b>₹0</b>', 'pj-scr-sum')}
+      ${a(2, 'Pay Pandit Ji<b>Cash or UPI</b>', 'pj-scr-sum')}
+      ${a(3, 'No advance. You pay only after the puja is done.', 'pj-scr-note')}`,
+  };
+  return `<div class="pj-screen" data-screen="${n}">${screens[n]}</div>`;
+}
+
 function howItWorks() {
   const steps = [
     [ICON.pick, 'Choose your puja', 'Pick the puja and a package. Prices are shown up front as a starting point.'],
@@ -86,35 +121,31 @@ function howItWorks() {
     [ICON.flame, 'Pandit Ji performs it', 'Our team calls to confirm, and a verified pandit performs the full vidhi at your home.'],
     [ICON.bless, 'Pay after the puja', 'Nothing is paid online. You pay the pandit once the puja is complete.'],
   ];
+  const photo = (i) => {
+    const ph = STEP_PHOTOS[i + 1];
+    // The credit the CC BY / BY-SA licence asks for rides on the hover title (photoTitle).
+    return ph ? `<div class="pj-story-photo"><img src="${versioned(`assets/puja-steps/step-${i + 1}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.alt)}" title="${esc(photoTitle(ph))}"></div>` : '';
+  };
   return `<div class="band">
-  <div class="block" style="max-width:1040px; text-align:center;">
-    <div class="eyebrow">How it works</div>
-    <h2 class="serif section-title" style="margin-bottom:30px;">Book a pandit in 4 steps</h2>
-${STEP_PHOTOS[1] ? `    <ol class="pj-walk" aria-hidden="true">
-      <li class="pj-walk-line"><span class="pj-walk-fill"></span></li>
-${['Choose', 'Request', 'Puja', 'Pay'].map((w) => `      <li class="pj-walk-step"><span class="pj-walk-dot"></span><span class="pj-walk-text">${w}</span></li>`).join('\n')}
-    </ol>
-` : ''}    <div class="pj-steps">
-${steps.map(([ic, t, d], i) => {
-  const ph = STEP_PHOTOS[i + 1];
-  // Photo cards (owner, 2026-12-12: no icons, no visible credit list). The credit the
-  // licence asks for rides on the image's hover title (photoTitle).
-  if (ph) {
-    return `      <div class="pj-step-card">
-        <div class="pj-step-photo"><img src="${versioned(`assets/puja-steps/step-${i + 1}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.alt)}" title="${esc(photoTitle(ph))}"></div>
-        <div class="pj-step-body">
+  <div class="block" style="max-width:1100px;">
+    <div style="text-align:center;"><div class="eyebrow">How it works</div>
+    <h2 class="serif section-title" style="margin-bottom:10px;">Book a pandit in 4 steps</h2></div>
+    <div class="pj-story">
+      <div class="pj-story-steps">
+${steps.map(([, t, d], i) => `        <div class="pj-story-step${i === 0 ? ' is-active' : ''}" data-step="${i + 1}">
+          ${photo(i)}
+          <div class="pj-mini" aria-hidden="true"><div class="pj-phone-screen">${phoneScreen(i + 1).replace('class="pj-screen"', 'class="pj-screen is-on"')}</div></div>
           <div class="pj-step-label">Step ${i + 1}</div>
           <div class="pj-step-title">${t}</div>
           <div class="pj-step-desc">${d}</div>
-        </div>
-      </div>`;
-  }
-  return `      <div class="pj-step">
-        <div class="pj-step-icon">${svg(ic)}<span class="pj-step-num">${i + 1}</span></div>
-        <div class="pj-step-title">${t}</div>
-        <div class="pj-step-desc">${d}</div>
-      </div>`;
-}).join('\n')}
+        </div>`).join('\n')}
+      </div>
+      <div class="pj-story-phone" aria-hidden="true">
+        <div class="pj-phone"><div class="pj-phone-screen">
+${[1, 2, 3, 4].map((n) => '          ' + (n === 1 ? phoneScreen(n).replace('class="pj-screen"', 'class="pj-screen is-on"') : phoneScreen(n))).join('\n')}
+        </div></div>
+        <div class="pj-phone-dots">${[1, 2, 3, 4].map((n) => `<span${n === 1 ? ' class="on"' : ''}></span>`).join('')}</div>
+      </div>
     </div>
   </div>
 </div>`;
