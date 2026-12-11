@@ -1,6 +1,6 @@
-import { api, ApiError } from './api.js?v=91';
-import { RING_TIMEOUT_MS, REQUEST_POLL_MS } from './config.js?v=91';
-import { getSocket, joinPersonalRoom } from './socket.js?v=91';
+import { api, ApiError } from './api.js?v=92';
+import { RING_TIMEOUT_MS, REQUEST_POLL_MS } from './config.js?v=92';
+import { getSocket, joinPersonalRoom } from './socket.js?v=92';
 
 /**
  * Ask an astrologer for a consultation and wait for them to pick up.
@@ -57,15 +57,18 @@ export function requestConsultation({ kind, astrologer, callType, onStatus = () 
       try {
         socket?.emit('cancel_call', { astrologer_id: astrologer.id, requestId, roomId: sessionId });
       } catch (_) {}
-      try { postCancel('cancelled'); } catch (_) {}
+      try { postCancel('cancelled', { keepalive: true }).catch(() => {}); } catch (_) {}
     }
 
     // The free call is cancelled through its own endpoint: it also closes the
     // ring in the free-call stats and keeps the customer's free call unspent.
-    function postCancel(status) {
+    // keepalive on the page-leave path: a back button or a closed tab otherwise
+    // kills this request mid-flight, the ring stays `pending`, and the astrologer
+    // shows BUSY to every customer for minutes (seen 2026-12-11).
+    function postCancel(status, opts = {}) {
       return free
-        ? api.post('/api/free-call/instant/give-up', { requestId, status })
-        : api.post(`/api/requests/${kind}/${requestId}/status`, { status: 'cancelled' });
+        ? api.post('/api/free-call/instant/give-up', { requestId, status }, opts)
+        : api.post(`/api/requests/${kind}/${requestId}/status`, { status: 'cancelled' }, opts);
     }
 
     function cleanup() {

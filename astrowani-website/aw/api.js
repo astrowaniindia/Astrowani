@@ -1,5 +1,5 @@
-import { BACKEND_URL } from './config.js?v=91';
-import { getToken, signOut } from './session.js?v=91';
+import { BACKEND_URL } from './config.js?v=92';
+import { getToken, signOut } from './session.js?v=92';
 
 /**
  * One fetch wrapper for every backend call.
@@ -20,7 +20,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function request(path, { method = 'GET', body, auth = true, timeoutMs = 20000 } = {}) {
+export async function request(path, { method = 'GET', body, auth = true, timeoutMs = 20000, keepalive = false } = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
@@ -38,7 +38,10 @@ export async function request(path, { method = 'GET', body, auth = true, timeout
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: controller.signal,
+      // keepalive lets a request finish after the page is gone (back button,
+      // tab closed). Without it the browser kills it on navigation.
+      keepalive,
+      signal: keepalive ? undefined : controller.signal,
     });
   } catch (err) {
     clearTimeout(timer);

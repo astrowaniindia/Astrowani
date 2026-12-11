@@ -20,7 +20,7 @@
  * Google. No name, number or account id is sent with any event. Only the live
  * site reports, never a developer machine.
  */
-import { scrubUrl } from './analytics-scrub.js?v=91';
+import { scrubUrl } from './analytics-scrub.js?v=92';
 
 export const GOOGLE_TAG_ID = 'AW-18456813756';
 

@@ -1650,6 +1650,32 @@ module.exports = function registerFreeCallRoutes(app) {
       });
     }
 
+    // A NEW TAP RETIRES THIS CUSTOMER'S OLD RING. A customer rings one astrologer at a
+    // time, so a free ring of theirs still `pending` was abandoned: the website's back
+    // button, a closed tab, a phone that slept mid-ring. Left alone it keeps that
+    // astrologer BUSY for every customer and refuses this tap as SELF_BUSY, until a
+    // sweep minutes later (seen 2026-12-11). Only their own, only free, only pending;
+    // the astrologer's popup is dismissed exactly as /instant/give-up does it.
+    try {
+      const { data: stale } = await db
+        .from('call_requests')
+        .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+        .eq('customer_id', customer.id)
+        .eq('status', 'pending')
+        .eq('is_free', true)
+        .select('id, astrologer_id, customer_id, room_id, session_id');
+      for (const row of stale || []) {
+        if (app.locals.io) {
+          app.locals.io.to(String(row.astrologer_id)).emit('call_cancelled', {
+            requestId: row.id, roomId: row.room_id, callerId: row.customer_id, sessionId: row.session_id,
+          });
+        }
+        freeCallAttempts.closeRing(row.id, 'cancelled');
+      }
+    } catch (e) {
+      console.warn('[FreeCall] could not retire an old pending ring:', e.message);
+    }
+
     // Don't ring on top of something the customer is already in.
     const customerBusy = await checkCustomerBusy(db, customer.id);
     if (customerBusy.busy) {

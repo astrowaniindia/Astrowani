@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=91';
-import { esc } from './ui.js?v=91';
-import { isSignedIn, onAuthChange } from './session.js?v=91';
-import { requireSignIn } from './auth.js?v=91';
-import { track } from './analytics.js?v=91';
+import { api, ApiError } from './api.js?v=92';
+import { esc } from './ui.js?v=92';
+import { isSignedIn, onAuthChange } from './session.js?v=92';
+import { requireSignIn } from './auth.js?v=92';
+import { track } from './analytics.js?v=92';
 
 /**
  * free-call.html: the free intro call, on the website.
@@ -39,6 +39,9 @@ export async function initFreeCallPage() {
   // Busy flags change minute to minute; keep the list honest while it is open.
   refreshTimer = setInterval(() => { if (document.visibilityState === 'visible') load({ quiet: true }); }, REFRESH_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load({ quiet: true }); });
+  // Back from the call screen restores this page from the browser's cache, with
+  // the busy flags it had then. Re-ask the server.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) load({ quiet: true }); });
 }
 
 async function load({ quiet = false } = {}) {
