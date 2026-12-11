@@ -105,7 +105,6 @@ function phoneScreen(n) {
       ${a(1, `${storySlot('satyanarayan', 'pj-scr-thumb')}<span>Satyanarayan Puja</span>`, 'pj-scr-row')}
       ${a(2, `${storySlot('griha-pravesh', 'pj-scr-thumb')}<span>Griha Pravesh Puja</span><span class="pj-scr-pickmark">Selected</span>`, 'pj-scr-row pj-scr-pick')}
       ${a(3, `${storySlot('rudrabhishek', 'pj-scr-thumb')}<span>Rudrabhishek</span>`, 'pj-scr-row')}
-      ${a(5, '<span>Basic</span><span class="on">Standard</span><span>Premium</span>', 'pj-scr-chips')}
       ${a(6, 'Continue', 'pj-scr-btn')}`,
     2: `<div class="pj-scr-head">Your puja details</div>
       ${storySlot('home', 'pj-scr-banner')}
