@@ -241,6 +241,31 @@ function pujaInfo(p, cityName) {
 </div>`;
 }
 
+const PHOTOS = require('./puja-city-photos.js');
+const { versioned } = require('./version-images.js');
+
+// City lists as photo cards (owner, 2026-12-12). items: [city, href]. The photos are free
+// licence (aw/puja-city-photos.js) and CC BY / BY-SA need a visible credit, so each grid
+// carries its own "Photo credits" fold; a city with no photo falls back to a plain card.
+function cityCards(title, items) {
+  const cards = items.map(([c, href]) => {
+    const ph = PHOTOS[c.slug];
+    const img = ph
+      ? `<img src="${versioned(`assets/cities/${c.slug}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.place)}, ${esc(c.name)}">`
+      : '<span class="pj-city-card-om" aria-hidden="true">ॐ</span>';
+    return `<a class="pj-city-card" href="${href}">${img}<span class="pj-city-card-name">${esc(c.name)}</span></a>`;
+  }).join('');
+  const credits = items.map(([c]) => PHOTOS[c.slug] && [c, PHOTOS[c.slug]]).filter(Boolean)
+    .map(([c, ph]) => `<li>${esc(c.name)}: <a href="${ph.source}" target="_blank" rel="noopener nofollow">${esc(ph.place)}</a>, by ${esc(ph.author)}, ${ph.licenseUrl ? `<a href="${ph.licenseUrl}" target="_blank" rel="noopener nofollow">${esc(ph.license)}</a>` : esc(ph.license)}, cropped</li>`).join('');
+  return `<div class="band band-tint">
+  <div class="block" style="max-width:1100px; text-align:center;">
+    <h2 class="serif section-title" style="margin-bottom:22px;">${esc(title)}</h2>
+    <div class="pj-city-cards">${cards}</div>
+    ${credits ? `<details class="pj-photo-credits"><summary>Photo credits</summary><ul>${credits}</ul><p>Photos from Wikimedia Commons.</p></details>` : ''}
+  </div>
+</div>`;
+}
+
 function chipLinks(title, items) {
   return `<div class="band band-tint">
   <div class="block" style="max-width:1040px; text-align:center;">
@@ -279,7 +304,7 @@ ${C.PUJAS.map((p) => pujaCard(p).replace('<a class="pj-card"', `<a class="pj-car
 </div>
 
 ${howItWorks()}
-${chipLinks('Book a pandit in your city', C.CITIES.map((c) => [c.name, cityFile(c)]))}
+${cityCards('Book a pandit in your city', C.CITIES.map((c) => [c, cityFile(c)]))}
 ${trustBand()}
 ${compareTable()}
 ${chipLinks('Living outside India? Book an online puja', C.COUNTRIES.map((c) => [c.name, countryFile(c)]))}
@@ -303,7 +328,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [p.name
 ${packageCards(p)}
 ${pujaInfo(p)}
 ${howItWorks()}
-${chipLinks(`${p.name} in your city`, C.CITIES.map((c) => [c.name, pujaCityFile(p, c)]))}
+${cityCards(`${p.name} in your city`, C.CITIES.map((c) => [c, pujaCityFile(p, c)]))}
 ${trustBand()}
 ${faqBand(`${p.name} questions`, p.faqs)}
 ${ctaBand(`Book your ${p.name}`, 'Send a request in two minutes. Our team will call you to confirm the pandit, date and price.', bookHref({ puja: p.slug, package: 'standard' }), 'Book a pandit')}
@@ -380,7 +405,7 @@ ${C.PUJAS.map((p) => pujaCard(p, c)).join('\n')}
 </div>
 ${howItWorks()}
 ${trustBand()}
-${chipLinks('Other cities', C.CITIES.filter((x) => x.slug !== c.slug).map((x) => [x.name, cityFile(x)]))}
+${cityCards('Other cities', C.CITIES.filter((x) => x.slug !== c.slug).map((x) => [x, cityFile(x)]))}
 ${faqBand(`Booking a pandit in ${c.name}`, [
     [`Which areas of ${c.name} do you cover?`, `Including ${c.localities.slice(0, 5).join(', ')} and nearby areas. Enter your full address when booking and our team confirms on the call.`],
     ['Do I pay online?', 'No. You pay the pandit after the puja. The final price is confirmed on the call before anything is fixed.'],

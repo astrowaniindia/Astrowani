@@ -798,6 +798,24 @@ body.aw-imgedit-open { overflow: hidden; }
 .pj-city-chips a { padding: 10px 18px; border-radius: 999px; background: var(--paper); color: var(--maroon);
   border: 1px solid var(--border-soft); font-weight: 700; font-size: 14px; text-decoration: none; }
 .pj-city-chips a:hover { background: var(--gold); }
+/* city photo cards (aw/puja-pages.js cityCards; photos credited in aw/puja-city-photos.js) */
+.pj-city-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; text-align: left; }
+.pj-city-card { position: relative; display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--maroon);
+  box-shadow: 0 12px 24px -16px var(--shadow-color); transition: transform .2s, box-shadow .2s; }
+.pj-city-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.pj-city-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,12,6,.82) 0%, rgba(30,12,6,.15) 55%, transparent 100%); }
+.pj-city-card-name { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; color: #fff; font-weight: 800; font-size: 15px; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.pj-city-card-om { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 42px; color: var(--gold); }
+.pj-city-card:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -16px var(--shadow-color); }
+.pj-city-card:hover img { transform: scale(1.05); }
+.pj-city-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 560px) { .pj-city-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; } .pj-city-card-name { font-size: 14px; } }
+.pj-photo-credits { margin-top: 18px; font-size: 12px; color: var(--ink-soft); text-align: left; }
+.pj-photo-credits summary { cursor: pointer; text-align: center; font-weight: 700; }
+.pj-photo-credits ul { columns: 2 280px; margin: 10px 0 4px; padding-left: 18px; }
+.pj-photo-credits li { margin-bottom: 4px; break-inside: avoid; }
+.pj-photo-credits a { text-decoration: underline; }
+.pj-photo-credits p { margin: 6px 0 0; }
 
 .pj-sub { text-align: center; color: var(--ink-soft); margin: 0 0 18px; font-size: 15px; }
 .pj-toggle { display: inline-flex; padding: 5px; border-radius: 999px; background: var(--band-tint); margin-bottom: 28px; }
