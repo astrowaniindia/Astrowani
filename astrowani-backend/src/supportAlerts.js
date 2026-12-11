@@ -303,7 +303,7 @@ async function runQueueCheck({ now = Date.now(), force = false } = {}) {
 /** Counts for the admin sidebar badge. */
 async function queueSummary(now = Date.now()) {
   const { data, error } = await db.from('support_conversations')
-    .select('id, priority, first_response_due_at, first_human_response_at, awaiting_reply_since')
+    .select('id, app, priority, first_response_due_at, first_human_response_at, awaiting_reply_since')
     .not('awaiting_reply_since', 'is', null)
     .limit(1000);
   if (error) throw error;
@@ -316,6 +316,9 @@ async function queueSummary(now = Date.now()) {
   const newest = rows.reduce((m, r) => (r.awaiting_reply_since > m ? r.awaiting_reply_since : m), '');
   return {
     waiting: rows.length,
+    // Per side, for the inbox's Customers / Astrologers buttons.
+    waitingCustomers: rows.filter((r) => r.app !== 'vendor').length,
+    waitingAstrologers: rows.filter((r) => r.app === 'vendor').length,
     urgent: rows.filter((r) => r.priority === 'urgent').length,
     high: rows.filter((r) => r.priority === 'high').length,
     overdue,
