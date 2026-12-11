@@ -776,10 +776,18 @@ body.aw-imgedit-open { overflow: hidden; }
   background: var(--gold); color: var(--maroon); font-size: 12px; font-weight: 800; line-height: 24px; }
 .pj-step-title { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 19px; color: var(--maroon); }
 .pj-step-desc { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-top: 6px; }
-/* step photos (aw/puja-step-photos.js): the icon circle sits over the bottom edge of the photo */
-.pj-step-photo { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--band-tint); box-shadow: 0 12px 24px -16px var(--shadow-color); }
-.pj-step-photo img { width: 100%; height: 100%; object-fit: cover; }
-.pj-step.has-photo .pj-step-icon { margin-top: -34px; border: 4px solid var(--page-bg); box-sizing: content-box; }
+/* "How it works" photo cards (aw/puja-pages.js howItWorks; photos in aw/puja-step-photos.js) */
+.pj-step-card { display: flex; flex-direction: column; text-align: left; background: color-mix(in srgb, var(--cream) 55%, #fff 45%);
+  border-radius: 20px; overflow: hidden; border: 1px solid var(--border-softer);
+  box-shadow: 0 18px 36px -24px var(--shadow-color); transition: transform .25s, box-shadow .25s; }
+.pj-step-card:hover { transform: translateY(-4px); box-shadow: 0 26px 44px -24px var(--shadow-color); }
+.pj-step-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--band-tint); }
+.pj-step-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.pj-step-card:hover .pj-step-photo img { transform: scale(1.05); }
+.pj-step-body { padding: 18px 20px 22px; }
+.pj-step-label { font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
+.pj-step-card .pj-step-title { font-size: 20px; line-height: 1.25; }
+.pj-step-card .pj-step-desc { margin-top: 8px; }
 
 .pj-trust { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
 .pj-trust-item { display: flex; gap: 14px; align-items: flex-start; background: var(--paper);
@@ -814,12 +822,6 @@ body.aw-imgedit-open { overflow: hidden; }
 .pj-city-card:hover img { transform: scale(1.05); }
 .pj-city-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 560px) { .pj-city-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; } .pj-city-card-name { font-size: 14px; } }
-.pj-photo-credits { margin-top: 18px; font-size: 12px; color: var(--ink-soft); text-align: left; }
-.pj-photo-credits summary { cursor: pointer; text-align: center; font-weight: 700; }
-.pj-photo-credits ul { columns: 2 280px; margin: 10px 0 4px; padding-left: 18px; }
-.pj-photo-credits li { margin-bottom: 4px; break-inside: avoid; }
-.pj-photo-credits a { text-decoration: underline; }
-.pj-photo-credits p { margin: 6px 0 0; }
 
 .pj-sub { text-align: center; color: var(--ink-soft); margin: 0 0 18px; font-size: 15px; }
 .pj-toggle { display: inline-flex; padding: 5px; border-radius: 999px; background: var(--band-tint); margin-bottom: 28px; }

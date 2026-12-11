@@ -75,12 +75,9 @@ function header(crumbs, h1, lead, extra = '') {
 </div>`;
 }
 
-// The "Photo credits" fold that CC BY / BY-SA photos need. rows: [label, {source, author, license, licenseUrl}].
-function photoCredits(rows) {
-  if (!rows.length) return '';
-  const li = rows.map(([label, ph]) => `<li><a href="${ph.source}" target="_blank" rel="noopener nofollow">${esc(label)}</a>, by ${esc(ph.author)}, ${ph.licenseUrl ? `<a href="${ph.licenseUrl}" target="_blank" rel="noopener nofollow">${esc(ph.license)}</a>` : esc(ph.license)}, cropped</li>`).join('');
-  return `<details class="pj-photo-credits"><summary>Photo credits</summary><ul>${li}</ul><p>Photos from Wikimedia Commons.</p></details>`;
-}
+// Free-licence photos (CC BY / BY-SA) need a credit; it rides on the image's hover title,
+// not a visible list (owner, 2026-12-12). ph: {author, license}.
+const photoTitle = (ph) => `Photo: ${ph.author}, ${ph.license}, via Wikimedia Commons`;
 
 function howItWorks() {
   const steps = [
@@ -96,15 +93,25 @@ function howItWorks() {
     <div class="pj-steps">
 ${steps.map(([ic, t, d], i) => {
   const ph = STEP_PHOTOS[i + 1];
-  const photo = ph ? `\n        <div class="pj-step-photo"><img src="${versioned(`assets/puja-steps/step-${i + 1}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.alt)}"></div>` : '';
-  return `      <div class="pj-step${ph ? ' has-photo' : ''}">${photo}
+  // Photo cards (owner, 2026-12-12: no icons, no visible credit list). The credit the
+  // licence asks for rides on the image's hover title (photoTitle).
+  if (ph) {
+    return `      <div class="pj-step-card">
+        <div class="pj-step-photo"><img src="${versioned(`assets/puja-steps/step-${i + 1}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.alt)}" title="${esc(photoTitle(ph))}"></div>
+        <div class="pj-step-body">
+          <div class="pj-step-label">Step ${i + 1}</div>
+          <div class="pj-step-title">${t}</div>
+          <div class="pj-step-desc">${d}</div>
+        </div>
+      </div>`;
+  }
+  return `      <div class="pj-step">
         <div class="pj-step-icon">${svg(ic)}<span class="pj-step-num">${i + 1}</span></div>
         <div class="pj-step-title">${t}</div>
         <div class="pj-step-desc">${d}</div>
       </div>`;
 }).join('\n')}
     </div>
-    ${photoCredits(Object.values(STEP_PHOTOS).map((ph) => [ph.alt, ph]))}
   </div>
 </div>`;
 }
@@ -259,21 +266,19 @@ const { versioned } = require('./version-images.js');
 
 // City lists as photo cards (owner, 2026-12-12). items: [city, href]. The photos are free
 // licence (aw/puja-city-photos.js) and CC BY / BY-SA need a visible credit, so each grid
-// carries its own "Photo credits" fold; a city with no photo falls back to a plain card.
+// carries the credit as its hover title; a city with no photo falls back to a plain card.
 function cityCards(title, items) {
   const cards = items.map(([c, href]) => {
     const ph = PHOTOS[c.slug];
     const img = ph
-      ? `<img src="${versioned(`assets/cities/${c.slug}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.place)}, ${esc(c.name)}">`
+      ? `<img src="${versioned(`assets/cities/${c.slug}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.place)}, ${esc(c.name)}" title="${esc(photoTitle(ph))}">`
       : '<span class="pj-city-card-om" aria-hidden="true">ॐ</span>';
     return `<a class="pj-city-card" href="${href}">${img}<span class="pj-city-card-name">${esc(c.name)}</span></a>`;
   }).join('');
-  const credits = photoCredits(items.map(([c]) => PHOTOS[c.slug] && [`${c.name}: ${PHOTOS[c.slug].place}`, PHOTOS[c.slug]]).filter(Boolean));
   return `<div class="band band-tint">
   <div class="block" style="max-width:1100px; text-align:center;">
     <h2 class="serif section-title" style="margin-bottom:22px;">${esc(title)}</h2>
     <div class="pj-city-cards">${cards}</div>
-    ${credits}
   </div>
 </div>`;
 }
