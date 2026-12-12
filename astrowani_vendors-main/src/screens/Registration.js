@@ -240,6 +240,23 @@ const Registration = ({ navigation }) => {
     { label: 'Telugu', value: 'Telugu' },
     { label: 'Kannada', value: 'Kannada' },
     { label: 'Malayalam', value: 'Malayalam' },
+    // More Indian languages (owner, 2026-12-12). Spelled the way the customer app's
+    // free-call language popup reads them, so keep these spellings.
+    { label: 'Bengali', value: 'Bengali' },
+    { label: 'Marathi', value: 'Marathi' },
+    { label: 'Gujarati', value: 'Gujarati' },
+    { label: 'Punjabi', value: 'Punjabi' },
+    { label: 'Odia', value: 'Odia' },
+    { label: 'Assamese', value: 'Assamese' },
+    { label: 'Urdu', value: 'Urdu' },
+    { label: 'Bhojpuri', value: 'Bhojpuri' },
+    { label: 'Rajasthani', value: 'Rajasthani' },
+    { label: 'Haryanvi', value: 'Haryanvi' },
+    { label: 'Maithili', value: 'Maithili' },
+    { label: 'Sindhi', value: 'Sindhi' },
+    { label: 'Konkani', value: 'Konkani' },
+    { label: 'Nepali', value: 'Nepali' },
+    { label: 'Sanskrit', value: 'Sanskrit' },
   ];
 
   const mobileOptions = [
