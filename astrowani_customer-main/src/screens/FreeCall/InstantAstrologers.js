@@ -55,8 +55,48 @@ const BUSY = '#E67E22';
 // against white text (5.3:1).
 const FREE_GREEN = '#137A43';
 
+// Astrologers who speak one of these get a "speaks X, call only if you can talk in
+// it" popup before the free call rings. Read from each astrologer's own language list,
+// so a new astrologer is covered the moment they list the language.
+const SOUTH_LANGUAGES = new Set(['tamil', 'malayalam', 'kannada', 'telugu']);
+// Each language's name as written in each app language, in the order of
+// NAME_COLUMNS. A language not listed here is shown by its English name.
+const NAME_COLUMNS = ['English', 'Hindi', 'Tamil', 'Telugu', 'Kannada', 'Malayalam'];
+const LANGUAGE_NAMES = {
+  tamil: ['Tamil', 'तमिल', 'தமிழ்', 'తమిళం', 'ತಮಿಳು', 'തമിഴ്'],
+  malayalam: ['Malayalam', 'मलयालम', 'மலையாளம்', 'మలయాళం', 'ಮಲಯಾಳಂ', 'മലയാളം'],
+  kannada: ['Kannada', 'कन्नड़', 'கன்னடம்', 'కన్నడ', 'ಕನ್ನಡ', 'കന്നഡ'],
+  telugu: ['Telugu', 'तेलुगु', 'தெலுங்கு', 'తెలుగు', 'ತೆಲುಗು', 'തെലുങ്ക്'],
+  english: ['English', 'अंग्रेज़ी', 'ஆங்கிலம்', 'ఇంగ్లీష్', 'ಇಂಗ್ಲಿಷ್', 'ഇംഗ്ലീഷ്'],
+  hindi: ['Hindi', 'हिंदी', 'இந்தி', 'హిందీ', 'ಹಿಂದಿ', 'ഹിന്ദി'],
+};
+
+/**
+ * The astrologer's languages as clean lowercase words, in order, no repeats.
+ * Entries are messy in the database ("Hindi English", "English-Punjabi"), so each
+ * entry is split on anything that is not a letter.
+ */
+function spokenLanguages(raw) {
+  const list = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+  const out = [];
+  list.forEach((entry) => {
+    String(entry || '').toLowerCase().split(/[^a-zऀ-ॿ]+/).forEach((w) => {
+      const word = w === 'gujurati' ? 'gujarati' : w;
+      if (word && !out.includes(word)) out.push(word);
+    });
+  });
+  return out;
+}
+
+function languageName(word, appLanguage) {
+  const known = LANGUAGE_NAMES[word];
+  const col = Math.max(0, NAME_COLUMNS.indexOf(appLanguage));
+  if (known) return known[col];
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
 export default function InstantAstrologers({ navigation, route }) {
-  const { t } = useContext(LanguageContext);
+  const { t, language } = useContext(LanguageContext);
   const insets = useSafeAreaInsets();
 
   const [loading, setLoading] = useState(true);
@@ -221,8 +261,45 @@ export default function InstantAstrologers({ navigation, route }) {
   }, []);
 
   /* The customer tapped an idle astrologer. */
-  const onCall = useCallback(async (astro) => {
+  const onCall = useCallback(async (astro, opts = {}) => {
     if (busyRef.current || ringRef.current) return;
+
+    // A south Indian language astrologer: say which languages they speak BEFORE the
+    // free call is spent. North Indian customers were ringing Tamil astrologers and
+    // neither side could talk, which burned the customer's one free call (owner,
+    // 2026-12-12). Asked before the mic prompt, so "choose another" costs nothing.
+    if (!opts.languageOk) {
+      const langs = spokenLanguages(astro.languages);
+      if (langs.some((l) => SOUTH_LANGUAGES.has(l))) {
+        const names = langs.map((l) => languageName(l, language));
+        const joinWith = (word) => (names.length > 1
+          ? `${names.slice(0, -1).join(', ')} ${word} ${names[names.length - 1]}`
+          : names[0]);
+        const and = joinWith(t('freeCallInstant.langAnd'));
+        const or = joinWith(t('freeCallInstant.langOr'));
+        captureEvent('free_call_language_warning_shown', {
+          astrologer_id: astro.id,
+          languages: langs.join(','),
+          variant: variantRef.current,
+        });
+        showStatusPopup({
+          variant: 'info',
+          title: t('freeCallInstant.langTitle', { langs: and }),
+          message: t('freeCallInstant.langBody', { name: astro.name || '', langs: and, langsOr: or }),
+          confirmText: t('freeCallInstant.langConfirm'),
+          cancelText: t('freeCallInstant.langCancel'),
+          onConfirm: () => {
+            captureEvent('free_call_language_warning_accepted', { astrologer_id: astro.id });
+            onCall(astro, { languageOk: true });
+          },
+          onCancel: () => {
+            captureEvent('free_call_language_warning_declined', { astrologer_id: astro.id });
+          },
+        });
+        return;
+      }
+    }
+
     busyRef.current = true;
     try {
       // The microphone is settled BEFORE the astrologer's phone rings. The call screen used
@@ -370,7 +447,7 @@ export default function InstantAstrologers({ navigation, route }) {
       }
       showStatusPopup({ variant: 'error', title: t('freeCallInstant.failedTitle'), message: err.message });
     }
-  }, [load, stopRinging, t, navigation]);
+  }, [load, stopRinging, t, language, navigation]);
 
   /* The customer tapped a busy astrologer's pill. */
   const onNotifyMe = useCallback(async (astro) => {
