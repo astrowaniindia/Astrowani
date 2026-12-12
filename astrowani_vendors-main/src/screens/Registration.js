@@ -234,29 +234,29 @@ const Registration = ({ navigation }) => {
   // Indian languages were added with the 2026-12 South India expansion; the value is
   // the English name, matching what EditProfile's free-text field already stores.
   const languageOptions = [
-    { label: 'Hindi', value: 'Hindi' },
+    { label: 'Hindi (हिन्दी)', value: 'Hindi' },
     { label: 'English', value: 'English' },
-    { label: 'Tamil', value: 'Tamil' },
-    { label: 'Telugu', value: 'Telugu' },
-    { label: 'Kannada', value: 'Kannada' },
-    { label: 'Malayalam', value: 'Malayalam' },
+    { label: 'Tamil (தமிழ்)', value: 'Tamil' },
+    { label: 'Telugu (తెలుగు)', value: 'Telugu' },
+    { label: 'Kannada (ಕನ್ನಡ)', value: 'Kannada' },
+    { label: 'Malayalam (മലയാളം)', value: 'Malayalam' },
     // More Indian languages (owner, 2026-12-12). Spelled the way the customer app's
     // free-call language popup reads them, so keep these spellings.
-    { label: 'Bengali', value: 'Bengali' },
-    { label: 'Marathi', value: 'Marathi' },
-    { label: 'Gujarati', value: 'Gujarati' },
-    { label: 'Punjabi', value: 'Punjabi' },
-    { label: 'Odia', value: 'Odia' },
-    { label: 'Assamese', value: 'Assamese' },
-    { label: 'Urdu', value: 'Urdu' },
-    { label: 'Bhojpuri', value: 'Bhojpuri' },
-    { label: 'Rajasthani', value: 'Rajasthani' },
-    { label: 'Haryanvi', value: 'Haryanvi' },
-    { label: 'Maithili', value: 'Maithili' },
-    { label: 'Sindhi', value: 'Sindhi' },
-    { label: 'Konkani', value: 'Konkani' },
-    { label: 'Nepali', value: 'Nepali' },
-    { label: 'Sanskrit', value: 'Sanskrit' },
+    { label: 'Bengali (বাংলা)', value: 'Bengali' },
+    { label: 'Marathi (मराठी)', value: 'Marathi' },
+    { label: 'Gujarati (ગુજરાતી)', value: 'Gujarati' },
+    { label: 'Punjabi (ਪੰਜਾਬੀ)', value: 'Punjabi' },
+    { label: 'Odia (ଓଡ଼ିଆ)', value: 'Odia' },
+    { label: 'Assamese (অসমীয়া)', value: 'Assamese' },
+    { label: 'Urdu (اردو)', value: 'Urdu' },
+    { label: 'Bhojpuri (भोजपुरी)', value: 'Bhojpuri' },
+    { label: 'Rajasthani (राजस्थानी)', value: 'Rajasthani' },
+    { label: 'Haryanvi (हरियाणवी)', value: 'Haryanvi' },
+    { label: 'Maithili (मैथिली)', value: 'Maithili' },
+    { label: 'Sindhi (سنڌي)', value: 'Sindhi' },
+    { label: 'Konkani (कोंकणी)', value: 'Konkani' },
+    { label: 'Nepali (नेपाली)', value: 'Nepali' },
+    { label: 'Sanskrit (संस्कृतम्)', value: 'Sanskrit' },
   ];
 
   const mobileOptions = [
@@ -578,7 +578,8 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: moderateScale(14),
-    fontFamily: 'Lato-Regular',
+    // No custom fontFamily: Lato has no Indian-script glyphs, and the language
+    // labels carry their own script (same reason as LanguagePickerModal).
     color: '#000', // Black color for dropdown items
   },
   selectedItemText: {
