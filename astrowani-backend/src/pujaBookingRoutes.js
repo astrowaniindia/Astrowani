@@ -2,8 +2,11 @@
 //
 //   POST /api/puja/bookings              customer: send a request
 //   GET  /api/puja/bookings              customer: own requests, newest first
+//   GET  /api/puja/referrals/me          customer: own share code, link and referrals
 //   GET  /api/admin/puja-bookings        admin: list, filter by status/city
 //   PATCH /api/admin/puja-bookings/:id   admin: assign pandit, change status, notes
+//   GET  /api/admin/puja-referrals       admin: referral gifts (who earned one, address)
+//   PATCH /api/admin/puja-referrals/:id  admin: mark a gift sent
 //
 // A booking is a REQUEST, not a sale: nothing is charged. Our team calls the
 // customer back, assigns a pandit and agrees the price; the customer pays the
@@ -34,6 +37,7 @@ const { requireAdmin } = require('./adminRoutes');
 const { isUuid } = require('./pgrstFilter');
 const CATALOG = require('./pujaCatalog.json');
 const pujaAlerts = require('./pujaAlerts');
+const pujaReferrals = require('./pujaReferrals');
 
 const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
@@ -181,6 +185,11 @@ module.exports = function registerPujaBookingRoutes(app) {
     // The team is emailed straight away (src/pujaAlerts.js). After the response,
     // and never awaited: the booking is already safe, an email must not slow it.
     pujaAlerts.newBooking({ ...insert, ...data });
+    // A friend's share link (?ref=CODE, carried by the website): recorded only for a
+    // NEW customer's first booking, and earns nothing until the puja is completed.
+    if (req.body && req.body.referralCode) {
+      pujaReferrals.recordOnBooking({ customerId, booking: data, code: req.body.referralCode });
+    }
   }));
 
   app.get('/api/puja/bookings', h(async (req, res) => {
@@ -232,6 +241,27 @@ module.exports = function registerPujaBookingRoutes(app) {
     // Pandit assigned / confirmed / completed / cancelled: a push to the customer's
     // phones and a row in the app's notification list (src/pujaAlerts.js).
     pujaAlerts.statusChanged(before, data);
+    // Completed earns the sharer's gift; cancelled voids it (src/pujaReferrals.js).
+    pujaReferrals.onBookingStatus(before, data);
+  }));
+
+  app.get('/api/puja/referrals/me', h(async (req, res) => {
+    const customerId = await customerFromReq(req);
+    if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in.' });
+    res.json({ success: true, ...(await pujaReferrals.mine(customerId)) });
+  }));
+
+  app.get('/api/admin/puja-referrals', requireAdmin, h(async (req, res) => {
+    const status = ['pending', 'earned', 'gift_sent', 'void'].includes(req.query.status) ? req.query.status : null;
+    res.json({ success: true, referrals: await pujaReferrals.adminList(status) });
+  }));
+
+  app.patch('/api/admin/puja-referrals/:id', requireAdmin, h(async (req, res) => {
+    if (!isUuid(req.params.id)) return res.status(400).json({ success: false, message: 'Unknown referral.' });
+    if ((req.body || {}).status !== 'gift_sent') return res.status(400).json({ success: false, message: 'Only marking a gift sent is supported.' });
+    const r = await pujaReferrals.markSent(req.params.id, req.body.giftNote);
+    if (!r) return res.status(409).json({ success: false, message: 'This gift is not due (already sent, or the puja is not completed yet).' });
+    res.json({ success: true, referral: r });
   }));
 };
 

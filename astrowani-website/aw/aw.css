@@ -1114,6 +1114,18 @@ textarea.pjb-input { resize: vertical; min-height: 64px; }
 .pj-st-go, .pj-st-ok { background: color-mix(in srgb, #2e7d32 15%, transparent); color: #1b5e20; }
 .pj-st-done { background: var(--maroon); color: var(--cream); }
 .pj-st-off { background: var(--band-tint); color: var(--ink-faint); }
+/* puja referral card (My puja bookings) */
+.pj-ref { box-shadow: none; margin-bottom: 22px; }
+.pj-ref-title { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 22px; color: var(--maroon); margin: 0 0 6px; }
+.pj-ref-text { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 14px; line-height: 1.55; }
+.pj-ref-code { display: inline-flex; align-items: baseline; gap: 10px; padding: 10px 16px; border: 1px dashed var(--maroon); border-radius: 10px; margin-bottom: 14px; }
+.pj-ref-code span { font-size: 12.5px; color: var(--ink-faint); }
+.pj-ref-code b { font-size: 20px; letter-spacing: 3px; color: var(--maroon); }
+.pj-ref-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pj-ref-sub { font-size: 14px; font-weight: 800; color: var(--maroon); margin: 18px 0 8px; }
+.pj-ref-list { list-style: none; margin: 0; padding: 0; }
+.pj-ref-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--band-tint); font-size: 14.5px; }
+@media (max-width: 560px) { .pj-ref-actions .aw-btn { flex: 1 1 100%; } .pj-ref-item { flex-wrap: wrap; } }
 .pj-track { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .pj-track li { font-size: 11px; font-weight: 800; color: var(--ink-faint); padding-top: 8px; border-top: 4px solid var(--band-tint); }
 .pj-track li.is-done { color: var(--maroon); border-top-color: var(--gold-deep); }

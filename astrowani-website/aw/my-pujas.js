@@ -1,9 +1,9 @@
-import { api, ApiError } from './api.js?v=92';
-import { requireSignIn } from './auth.js?v=92';
-import { isSignedIn, onAuthChange } from './session.js?v=92';
-import { esc } from './ui.js?v=92';
-import { CATALOG } from './puja-catalog.js?v=92';
-import { T, fmtDate } from './i18n.js?v=92';
+import { api, ApiError } from './api.js?v=94';
+import { requireSignIn } from './auth.js?v=94';
+import { isSignedIn, onAuthChange } from './session.js?v=94';
+import { esc, toast } from './ui.js?v=94';
+import { CATALOG } from './puja-catalog.js?v=94';
+import { T, fmtDate } from './i18n.js?v=94';
 
 /**
  * my-pujas.html: every puja the signed-in customer has requested, newest first,
@@ -47,6 +47,40 @@ function card(b) {
   </article>`;
 }
 
+// Puja referrals (backend src/pujaReferrals.js): the customer's own code and link,
+// and the friends who booked with it. Owner's rules: a physical gift from the team,
+// earned only when a NEW customer's puja is COMPLETED.
+const REF_STATUS = {
+  pending: ['Booked, puja not done yet', 'pj-st-wait'],
+  earned: ['Puja done, your gift is being prepared', 'pj-st-go'],
+  gift_sent: ['Gift sent', 'pj-st-ok'],
+  void: ['Booking cancelled', 'pj-st-off'],
+};
+
+function shareText(link) {
+  return T('I book pujas with verified pandits on Astrowani: nothing to pay online, you pay Pandit Ji after the puja. Book yours here: {link}', { link });
+}
+
+function referCard(r) {
+  if (!r || !r.code) return '';
+  const list = (r.referrals || []).map((x) => {
+    const [label, cls] = REF_STATUS[x.status] || REF_STATUS.pending;
+    return `<li class="pj-ref-item"><span>${esc(x.friend || T('A friend'))}</span><span class="pj-status ${cls}">${T(label)}</span></li>`;
+  }).join('');
+  const wa = 'https://wa.me/?text=' + encodeURIComponent(shareText(r.link));
+  return `<section class="aw-card pj-ref">
+    <h2 class="pj-ref-title">${T('Share Astrowani, get a gift')}</h2>
+    <p class="pj-ref-text">${T('When a friend who is new to Astrowani books a puja with your link and the puja is completed, we send you a gift from Astrowani.')}</p>
+    <div class="pj-ref-code"><span>${T('Your code')}</span><b>${esc(r.code)}</b></div>
+    <div class="pj-ref-actions">
+      <a class="aw-btn aw-btn-gold" href="${esc(wa)}" target="_blank" rel="noopener">${T('Share on WhatsApp')}</a>
+      <button type="button" class="aw-btn aw-btn-ghost" data-ref="copy" data-link="${esc(r.link)}">${T('Copy link')}</button>
+      ${typeof navigator !== 'undefined' && navigator.share ? `<button type="button" class="aw-btn aw-btn-ghost" data-ref="share" data-link="${esc(r.link)}">${T('Share')}</button>` : ''}
+    </div>
+    ${list ? `<h3 class="pj-ref-sub">${T('Friends who booked with your link')}</h3><ul class="pj-ref-list">${list}</ul>` : ''}
+  </section>`;
+}
+
 export function initMyPujas(root) {
   if (!root) return;
 
@@ -60,15 +94,19 @@ export function initMyPujas(root) {
       return;
     }
     try {
-      const res = await api.get('/api/puja/bookings');
+      // The referral card must never take the bookings down with it.
+      const [res, refer] = await Promise.all([
+        api.get('/api/puja/bookings'),
+        api.get('/api/puja/referrals/me').catch(() => null),
+      ]);
       const list = res.bookings || [];
-      root.innerHTML = list.length
+      root.innerHTML = referCard(refer) + (list.length
         ? `<div class="pj-mine-top"><a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book another puja')}</a></div>${list.map(card).join('')}`
         : `<div class="aw-card" style="text-align:center;">
             <h2 class="aw-card-title">${T('No bookings yet')}</h2>
             <p class="aw-card-text">${T('When you request a pandit, the booking appears here.')}</p>
             <a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book a pandit')}</a>
-          </div>`;
+          </div>`);
     } catch (e) {
       root.innerHTML = `<p class="aw-error">${esc(e instanceof ApiError ? e.message : T('Could not load your bookings.'))}</p>`;
     }
@@ -78,6 +116,19 @@ export function initMyPujas(root) {
     if (e.target.closest('[data-act="signin"]')) {
       if (await requireSignIn({ reason: T('Sign in to see your puja bookings.') })) load();
       return;
+    }
+    const ref = e.target.closest('[data-ref]');
+    if (!ref) return;
+    const link = ref.dataset.link;
+    if (ref.dataset.ref === 'share') {
+      try { await navigator.share({ title: 'Astrowani', text: shareText(link) }); } catch (_) { /* closed */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      toast(T('Link copied'));
+    } catch (_) {
+      window.prompt(T('Copy your link'), link);
     }
   });
 

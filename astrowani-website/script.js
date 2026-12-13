@@ -1,3 +1,14 @@
+// Puja referral links (astrowani.com/book-pandit.html?ref=CODE, shared from My puja
+// bookings). The code is remembered for 30 days so a friend who looks around before
+// booking still counts; aw/puja-booking.js sends it with their booking, and the server
+// decides whether it qualifies (backend src/pujaReferrals.js). The newest link wins.
+(function rememberReferral() {
+  try {
+    var m = /[?&]ref=([A-Za-z2-9]{7})(?:&|$)/.exec(location.search);
+    if (m) localStorage.setItem('aw_ref', JSON.stringify({ code: m[1].toUpperCase(), at: Date.now() }));
+  } catch (_) { /* private mode: no referral, nothing else affected */ }
+})();
+
 // On a /hi/ page, a bare page link resolves inside /hi/: which is right only
 // where that Hindi page exists. The list is EMITTED INTO THE PAGE by
 // aw/make-hindi-pages.js, never written here: a hardcoded copy goes stale the

@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=92';
-import { signIn, isSignedIn, getUser, getToken } from './session.js?v=92';
-import { createOverlay, toast, esc } from './ui.js?v=92';
-import { track } from './analytics.js?v=92';
-import { T } from './i18n.js?v=92';
+import { api, ApiError } from './api.js?v=94';
+import { signIn, isSignedIn, getUser, getToken } from './session.js?v=94';
+import { createOverlay, toast, esc } from './ui.js?v=94';
+import { track } from './analytics.js?v=94';
+import { T } from './i18n.js?v=94';
 
 /**
  * Sign-in / sign-up in one popup: phone -> OTP -> (name, only for a brand new

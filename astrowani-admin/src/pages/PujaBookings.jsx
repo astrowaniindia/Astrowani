@@ -45,7 +45,86 @@ function Editor({ b, onSaved }) {
   );
 }
 
+// Referral gifts (backend src/pujaReferrals.js). A customer shares their link; when a
+// NEW customer books with it and that puja is marked Completed, the sharer has earned
+// a physical gift from Astrowani. The team sends it to the address shown here and
+// marks it sent, which tells the customer. Nothing is paid or credited automatically.
+const REF_STATUS = [
+  ['earned', 'Gift due', '#b7791f'],
+  ['gift_sent', 'Gift sent', '#2f855a'],
+  ['pending', 'Friend booked, puja not done', '#2b6cb0'],
+  ['void', 'Booking cancelled', '#a0aec0'],
+];
+const REF_LABEL = Object.fromEntries(REF_STATUS.map(([k, l, c]) => [k, { l, c }]));
+
+function ReferralGifts() {
+  const [rows, setRows] = useState(null);
+  const [status, setStatus] = useState('earned');
+  const [error, setError] = useState('');
+  const [notes, setNotes] = useState({});
+  const [busy, setBusy] = useState('');
+
+  const load = useCallback(() => {
+    setError(''); setRows(null);
+    client.get('/api/admin/puja-referrals', { params: status ? { status } : {} })
+      .then((r) => setRows(r.data.referrals))
+      .catch((e) => setError(e.response?.data?.message || e.message || 'Failed to load.'));
+  }, [status]);
+  useEffect(() => { load(); }, [load]);
+
+  const markSent = async (r) => {
+    if (!window.confirm(`Mark the gift for ${r.referrer.name || 'this customer'} as sent? They will be notified.`)) return;
+    setBusy(r.id);
+    try {
+      await client.patch(`/api/admin/puja-referrals/${r.id}`, { status: 'gift_sent', giftNote: notes[r.id] || '' });
+      load();
+    } catch (e) { window.alert(e.response?.data?.message || 'Could not save'); }
+    setBusy('');
+  };
+
+  return (
+    <div>
+      <p className="muted" style={{ marginTop: 0, marginBottom: 14 }}>
+        A customer earns a gift when a new customer books with their link and that puja is marked Completed.
+        Send the gift to the address below, then mark it sent; the customer is told.
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
+        {REF_STATUS.map(([k, l]) => <button key={k} className={`btn ${status === k ? '' : 'secondary'}`} onClick={() => setStatus(k)}>{l}</button>)}
+        <button className={`btn ${status === '' ? '' : 'secondary'}`} onClick={() => setStatus('')}>All</button>
+      </div>
+      {error && <div className="card" style={{ color: '#c0392b' }}>{error}</div>}
+      {!error && !rows && <div className="muted">Loading…</div>}
+      {rows && rows.length === 0 && <div className="card muted">Nothing here.</div>}
+      {rows && rows.map((r) => (
+        <div key={r.id} className="card" style={{ marginBottom: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+            <div>
+              <div style={{ fontSize: 17, fontWeight: 700 }}>{r.referrer.name || 'Customer'} <span className="muted" style={{ fontWeight: 400 }}>· code {r.code}</span></div>
+              <div className="muted">Referred {r.friend.name || 'a new customer'}{r.booking ? ` · ${r.booking.puja} · ${r.booking.reference}` : ''}</div>
+            </div>
+            <span style={{ background: REF_LABEL[r.status]?.c, color: '#fff', borderRadius: 999, padding: '4px 12px', fontSize: 12, fontWeight: 700, alignSelf: 'flex-start' }}>{REF_LABEL[r.status]?.l}</span>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8, marginTop: 10, fontSize: 14 }}>
+            <div>Phone<br /><a href={`tel:${r.referrer.mobile || ''}`}>{r.referrer.mobile || '—'}</a></div>
+            <div>Send the gift to<br /><span className="muted">{r.address || 'No saved address: call them for it'}</span></div>
+            <div>{r.earned_at ? `Earned ${new Date(r.earned_at).toLocaleDateString()}` : `Booked ${new Date(r.created_at).toLocaleDateString()}`}
+              {r.gift_sent_at && <><br /><span className="muted">Sent {new Date(r.gift_sent_at).toLocaleDateString()}{r.gift_note ? `: ${r.gift_note}` : ''}</span></>}</div>
+          </div>
+          {r.status === 'earned' && (
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 8 }}>
+              <input placeholder="What was sent (e.g. rudraksha mala, courier ref)" style={{ width: 320 }}
+                value={notes[r.id] || ''} onChange={(e) => setNotes({ ...notes, [r.id]: e.target.value })} />
+              <button className="btn" disabled={busy === r.id} onClick={() => markSent(r)}>{busy === r.id ? 'Saving…' : 'Mark gift sent'}</button>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function PujaBookings() {
+  const [view, setView] = useState('bookings');
   const [rows, setRows] = useState(null);
   const [pujas, setPujas] = useState({});
   const [status, setStatus] = useState('requested');
@@ -70,6 +149,11 @@ export default function PujaBookings() {
         Doorstep pandit requests from the website. Call the customer, assign a pandit, agree the price,
         and move the booking along. Customers pay the pandit after the puja; nothing is collected online.
       </p>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 18, borderBottom: '1px solid #e2e8f0', paddingBottom: 12 }}>
+        <button className={`btn ${view === 'bookings' ? '' : 'secondary'}`} onClick={() => setView('bookings')}>Bookings</button>
+        <button className={`btn ${view === 'referrals' ? '' : 'secondary'}`} onClick={() => setView('referrals')}>Referral gifts</button>
+      </div>
+      {view === 'referrals' ? <ReferralGifts /> : <>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <button className={`btn ${status === '' ? '' : 'secondary'}`} onClick={() => setStatus('')}>All</button>
         {STATUS.map(([k, l]) => <button key={k} className={`btn ${status === k ? '' : 'secondary'}`} onClick={() => setStatus(k)}>{l}</button>)}
@@ -96,9 +180,11 @@ export default function PujaBookings() {
             <div>Agreed price<br /><span className="muted">{b.final_price ? inr(b.final_price) : 'Not agreed yet'}</span></div>
           </div>
           {b.notes && <div className="muted" style={{ marginTop: 8 }}>Customer note: {b.notes}</div>}
+          {b.referral_code && <div className="muted" style={{ marginTop: 4 }}>Came through referral code {b.referral_code}</div>}
           <Editor b={b} onSaved={replace} />
         </div>
       ))}
+      </>}
     </div>
   );
 }

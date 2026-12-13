@@ -1,9 +1,9 @@
-import { api, ApiError } from './api.js?v=92';
-import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=92';
-import { createOverlay, esc } from './ui.js?v=92';
-import { track } from './analytics.js?v=92';
-import { CATALOG } from './puja-catalog.js?v=92';
-import { T, fmtDate } from './i18n.js?v=92';
+import { api, ApiError } from './api.js?v=94';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=94';
+import { createOverlay, esc } from './ui.js?v=94';
+import { track } from './analytics.js?v=94';
+import { CATALOG } from './puja-catalog.js?v=94';
+import { T, fmtDate } from './i18n.js?v=94';
 
 /**
  * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page
@@ -454,9 +454,19 @@ function mount(host, { intent, close }) {
     return e;
   }
 
+  // A friend's share link, remembered by script.js for 30 days. The server checks
+  // whether it qualifies (a NEW customer's first booking); nothing is shown here.
+  function referralCode() {
+    try {
+      const r = JSON.parse(localStorage.getItem('aw_ref') || 'null');
+      return r && r.code && Date.now() - r.at < 30 * 86400000 ? r.code : null;
+    } catch (_) { return null; }
+  }
+
   function payload() {
     const c = cityBySlug(d.city);
     return {
+      referralCode: referralCode(),
       pujaSlug: d.puja,
       otherPuja: d.puja === 'other' ? d.otherPuja : null,
       samagri: d.samagri === 'with',

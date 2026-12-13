@@ -154,39 +154,45 @@ const STATUS_COPY = {
   },
 };
 
-/** The team moved a booking along: tell the customer. `before` is the row before the save. */
-async function statusChanged(before, after) {
+/**
+ * A push to every phone the customer is signed in on (notifications allowed), the
+ * account's own token as the fallback, plus a row in the app's notification list
+ * whether or not a push went out. `copy` is { en: [title, body], hi: [title, body] };
+ * the Hindi is used when their phone is set to Hindi. Never throws.
+ */
+async function notifyCustomer(customerId, copy, data) {
   try {
-    if (!after || !after.customer_id || !before || before.status === after.status) return { skipped: 'no_change' };
-    const copy = STATUS_COPY[after.status];
-    if (!copy) return { skipped: 'no_copy' };
-
-    // The phones the customer is signed in on with notifications allowed; the
-    // account's own token as the fallback, as order updates do.
+    if (!customerId || !copy) return { skipped: 'nothing' };
     let tokens = [];
     let locale = null;
     try {
       const { liveDevicesFor } = require('./notifications/devices');
-      const entry = (await liveDevicesFor([after.customer_id])).get(String(after.customer_id));
+      const entry = (await liveDevicesFor([customerId])).get(String(customerId));
       if (entry) { tokens = entry.tokens; locale = entry.locale; }
     } catch (_) { /* fall back below */ }
     if (!tokens.length) {
-      const { data: c } = await db.from('customers').select('fcm_token').eq('id', after.customer_id).maybeSingle();
+      const { data: c } = await db.from('customers').select('fcm_token').eq('id', customerId).maybeSingle();
       if (c && c.fcm_token) tokens = [c.fcm_token];
     }
-
     const lang = String(locale || '').toLowerCase().startsWith('hi') ? 'hi' : 'en';
-    const [title, body] = copy[lang](after);
-    const data = { type: 'puja_update', bookingId: after.id, reference: after.reference, status: after.status };
+    const [title, body] = copy[lang];
     let push = { successCount: 0, failureCount: 0 };
     if (tokens.length) push = await sendPush(tokens, { title, body, data });
-    // Written whether or not a push went out: the in-app list is the durable record.
-    recordInAppAsync({ type: 'puja_update', customerId: after.customer_id, title, body, data });
+    recordInAppAsync({ type: data.type, customerId, title, body, data });
     return { tokens: tokens.length, sent: push.successCount || 0, lang };
   } catch (e) {
     console.error('[pujaAlerts] customer notification failed:', e.message);
     return { error: e.message };
   }
+}
+
+/** The team moved a booking along: tell the customer. `before` is the row before the save. */
+async function statusChanged(before, after) {
+  if (!after || !after.customer_id || !before || before.status === after.status) return { skipped: 'no_change' };
+  const copy = STATUS_COPY[after.status];
+  if (!copy) return { skipped: 'no_copy' };
+  return notifyCustomer(after.customer_id, { en: copy.en(after), hi: copy.hi(after) },
+    { type: 'puja_update', bookingId: after.id, reference: after.reference, status: after.status });
 }
 
 let timer = null;
@@ -198,4 +204,4 @@ function start() {
   return true;
 }
 
-module.exports = { newBooking, sweepOverdue, statusChanged, callDueAt, start, STATUS_COPY };
+module.exports = { newBooking, sweepOverdue, statusChanged, notifyCustomer, bookingHtml, pujaName, callDueAt, start, STATUS_COPY };
