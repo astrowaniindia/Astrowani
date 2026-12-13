@@ -1,4 +1,14 @@
 // Small shared pieces for the puja screens.
+//
+// Every visible word of a puja (its name, category, description, vidhi, FAQs) comes in
+// all six app languages from pujaDetails.js, generated from the website's catalogue plus
+// scripts/puja-content-i18n/*.json. Anything missing falls back to English.
+import { localeFor } from '../../context/LanguageContext';
+import PUJA_DETAILS, { CATEGORY_NAMES } from './pujaDetails';
+
+// The website's colours: maroon (COLORS.AstroMaroon), gold and cream.
+export const GOLD = '#f2c46d';
+export const CREAM = '#fdf6ec';
 
 // One icon per catalogue category (MaterialCommunityIcons names).
 export const CATEGORY_ICON = {
@@ -12,10 +22,40 @@ export const CATEGORY_ICON = {
 
 export const isHindi = (language) => language === 'Hindi';
 
-/** The puja's name in the app's language (Hindi has its own; others use English). */
+/** A { en, hi, ta, te, kn, ml } text in the app's language, else English. */
+export function pick(texts, language) {
+  if (!texts) return '';
+  return texts[localeFor(language)] || texts.en || '';
+}
+
+/** The puja's name in the app's language. */
 export function pujaName(puja, language) {
   if (!puja) return '';
+  const names = PUJA_DETAILS[puja.slug]?.name;
+  if (names) return pick(names, language);
   return isHindi(language) && puja.hi ? puja.hi : puja.name;
+}
+
+/**
+ * The second name under the title, as on the website's cards: the Sanskrit/Hindi
+ * name for an English reader, the English name for everybody else.
+ */
+export function pujaAltName(puja, language) {
+  if (!puja) return '';
+  const alt = localeFor(language) === 'en' ? puja.hi : puja.name;
+  return alt && alt !== pujaName(puja, language) ? alt : '';
+}
+
+/** The one-line description of a puja. */
+export const pujaShort = (slug, language) => pick(PUJA_DETAILS[slug]?.short, language);
+
+export const categoryName = (key, language) => pick(CATEGORY_NAMES[key], language);
+
+/** Everything a search box should match for a puja, in every language. */
+export function searchText(puja) {
+  const d = PUJA_DETAILS[puja.slug] || {};
+  return [puja.name, puja.hi, ...Object.values(d.name || {}), d.short?.en, ...Object.values(CATEGORY_NAMES[puja.category] || {})]
+    .filter(Boolean).join(' ').toLowerCase();
 }
 
 /** "2 to 4 hours" from [2, 4]. */
@@ -39,13 +79,25 @@ export function isoDate(d) {
   return `${y}-${m}-${day}`;
 }
 
+const dateLocale = (language) => `${localeFor(language)}-IN`;
+
 export function prettyDate(iso, language) {
   if (!iso) return '';
   const d = new Date(`${iso}T00:00:00`);
   if (Number.isNaN(d.getTime())) return iso;
   try {
-    return d.toLocaleDateString(isHindi(language) ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString(dateLocale(language), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   } catch (_) {
     return iso;
+  }
+}
+
+export function monthYear(iso, language) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  try {
+    return d.toLocaleDateString(dateLocale(language), { month: 'short', year: 'numeric' });
+  } catch (_) {
+    return '';
   }
 }

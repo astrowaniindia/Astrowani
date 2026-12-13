@@ -102,6 +102,7 @@ import ReferAndEarnScreen from '../screens/drawerScreens/ReferAndEarnScreen';
 import MyOrdersScreen from '../screens/drawerScreens/MyOrdersScreen';
 import PujaBooking from '../screens/Puja/PujaBooking';
 import MyPujas from '../screens/Puja/MyPujas';
+import PujaDetail from '../screens/Puja/PujaDetail';
 // "What's coming to Astrowani" — the browsable tour of features being built. These are
 // informational screens, not live mechanics; see components/gamification/gamificationFeatures.js.
 import GamificationHub from '../screens/Gamification/GamificationHub';
@@ -417,6 +418,16 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
         <Stack.Screen
           name="PujaBooking"
           component={PujaBooking}
+          options={{
+            title: navTitle('Book a Pandit', t),
+            headerStyle: { backgroundColor: COLORS.AstroMaroon },
+            headerTintColor: '#fff',
+            headerTitleStyle: { fontSize: moderateScale(18) },
+          }}
+        />
+        <Stack.Screen
+          name="PujaDetail"
+          component={PujaDetail}
           options={{
             title: navTitle('Book a Pandit', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
@@ -1161,7 +1172,7 @@ function HomeStack({ navigation }) {
         name="HomeScreen"
         component={Home}
         options={{
-          header: () => <CustomHeader title="Astrowani" showLanguage={true} />,
+          header: () => <CustomHeader title="Astrowani" showLanguage={true} sideToggle />,
         }}
       />
       <Stack.Screen

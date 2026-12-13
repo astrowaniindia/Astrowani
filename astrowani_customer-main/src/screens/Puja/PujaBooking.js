@@ -92,21 +92,27 @@ const PujaBooking = ({ navigation, route }) => {
   const [d, setD] = useState({
     puja: route?.params?.pujaSlug || '',
     otherPuja: '',
-    mode: 'home',
+    // The puja home's city and country cards open booking with the place already chosen.
+    mode: route?.params?.mode === 'online' ? 'online' : 'home',
     samagri: 'without',
     date: '',
     panditDecides: false,
     slot: 'any',
-    language: 'Hindi',
+    // Pandit Ji's language starts as the app's own when a pandit can speak it (Tamil,
+    // Telugu, Kannada, English...), else Hindi. The customer can change it.
+    language: (FALLBACK.languages || []).includes(language) ? language : 'Hindi',
     notes: '',
     name: '',
-    city: '',
+    city: route?.params?.citySlug || '',
     house: '',
     locality: '',
     landmark: '',
     pincode: '',
-    country: 'india',
+    country: route?.params?.countrySlug || 'india',
     abroadCity: '',
+    // A friend's share code (Share Astrowani, get a gift). Optional. The server decides
+    // whether it counts (a NEW customer's first booking); nothing is promised here.
+    friendCode: route?.params?.referralCode || '',
     agree: false,
   });
   const set = (patch) => {
@@ -196,6 +202,7 @@ const PujaBooking = ({ navigation, route }) => {
         timeSlot: d.slot,
         notes: d.notes.trim() || undefined,
         customerName: d.name.trim(),
+        referralCode: d.friendCode.trim().toUpperCase() || undefined,
       };
       if (d.mode === 'home') {
         Object.assign(body, {
@@ -420,6 +427,9 @@ const PujaBooking = ({ navigation, route }) => {
 
         {open === true ? (
           <>
+            <Field label={t('puja.friendCode')}>
+              {input('friendCode', { placeholder: t('puja.friendCodePlaceholder'), maxLength: 16, autoCapitalize: 'characters', autoCorrect: false })}
+            </Field>
             {summary()}
             <TouchableOpacity activeOpacity={0.85} style={styles.check} onPress={() => set({ agree: !d.agree })}>
               <Icon name={d.agree ? 'check-box' : 'check-box-outline-blank'} size={moderateScale(20)} color={errors.agree ? '#c62828' : COLORS.AstroMaroon} />

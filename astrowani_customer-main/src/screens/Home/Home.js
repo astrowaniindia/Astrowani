@@ -103,7 +103,7 @@ import { DIGITAL_PURCHASES_ENABLED } from '../../utils/payments';
 import { REQUEST_RING_TIMEOUT_MS } from '../../utils/requestTimeouts';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
-import HomeModeToggle, { loadHomeMode, saveHomeMode } from '../../components/HomeModeToggle';
+import { useHomeMode } from '../../utils/homeMode';
 import PujaHome from '../Puja/PujaHome';
 
 // The Om that sits either side of the thought of the day on the dark header. One
@@ -1472,18 +1472,13 @@ const Home = ({navigation}) => {
   // one backend fanout via hooks/useBlogListSync.js.
   useBlogListSync(() => { fetchBlogs(); });
 
-  // The switch at the top of Home: astrologers (everything below) or Book a Pandit.
-  const [homeMode, setHomeMode] = useState('astrologers');
+  // "Astrology | Pujas": the switch in the top bar (components/SideToggle.js, read
+  // through utils/homeMode.js). Switching sides starts the new side from the top.
+  const homeMode = useHomeMode();
+  const homeScrollRef = useRef(null);
   useEffect(() => {
-    let alive = true;
-    loadHomeMode().then((m) => { if (alive) setHomeMode(m); });
-    return () => { alive = false; };
-  }, []);
-  const changeHomeMode = useCallback((m) => {
-    setHomeMode(m);
-    saveHomeMode(m);
-    captureEvent('home_mode_switch', { mode: m });
-  }, []);
+    try { homeScrollRef.current?.scrollTo?.({ y: 0, animated: false }); } catch (_) { /* not mounted yet */ }
+  }, [homeMode]);
 
   const [refreshing, setRefreshing] = useState(false);
   const onRefresh = () => {
@@ -1774,6 +1769,7 @@ const Home = ({navigation}) => {
   return (
     <View style={{flex: 1, backgroundColor: COLORS.AstroMaroon}}>
       <Animated.ScrollView
+        ref={homeScrollRef}
         style={{flex: 1}}
         // flexGrow: 1 is load-bearing, not cosmetic. The cream section below has
         // flex: 1, and inside a content container of auto height that resolves to
@@ -1797,7 +1793,6 @@ const Home = ({navigation}) => {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[COLORS.AstroMaroon]} />
         }
       >
-        <HomeModeToggle mode={homeMode} onChange={changeHomeMode} />
         {homeMode === 'puja' ? (
           <PujaHome navigation={navigation} />
         ) : (

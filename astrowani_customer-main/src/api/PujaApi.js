@@ -71,3 +71,42 @@ export async function joinPujaWaitlist({ kind, place, placeName, puja }) {
     throw errorFrom(err, 'Could not save that');
   }
 }
+
+/**
+ * Real ratings for one puja (only completed bookings can be rated, and the team can
+ * hide one). Returns { count, average, reviews } or null. Never throws: a puja page
+ * simply shows no reviews block when this fails.
+ */
+export async function getPujaReviews(slug) {
+  try {
+    const res = await Instance.get('/api/puja/reviews', { params: { puja: slug } });
+    return res?.data?.success ? res.data : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/** Rate one of the customer's own COMPLETED pujas. Rating again updates it. */
+export async function ratePujaBooking(bookingId, { rating, comment }) {
+  try {
+    const res = await Instance.post(`/api/puja/bookings/${encodeURIComponent(bookingId)}/review`, { rating, comment }, await authHeader());
+    if (!res?.data?.success) throw new Error(res?.data?.message || 'Could not save that');
+    return res.data.review;
+  } catch (err) {
+    if (err?.response) throw errorFrom(err, 'Could not save that');
+    throw err;
+  }
+}
+
+/**
+ * The customer's share-and-get-a-gift card: { code, link, referrals }, or null.
+ * Never throws: the bookings list must never fail because of the referral card.
+ */
+export async function getMyPujaReferrals() {
+  try {
+    const res = await Instance.get('/api/puja/referrals/me', await authHeader());
+    return res?.data?.success ? res.data : null;
+  } catch (_) {
+    return null;
+  }
+}
