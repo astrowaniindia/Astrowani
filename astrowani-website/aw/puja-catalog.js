@@ -148,7 +148,7 @@ export const CATALOG = {
       "slug": "jaipur",
       "name": "Jaipur",
       "state": "Rajasthan",
-      "live": false
+      "live": true
     },
     {
       "slug": "new-delhi",

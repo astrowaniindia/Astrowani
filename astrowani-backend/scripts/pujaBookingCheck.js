@@ -14,7 +14,7 @@ process.env.SUPABASE_URL = process.env.SUPABASE_URL || 'http://localhost';
 process.env.SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || 'x';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'x'.repeat(40);
 
-const { validateBooking, newReference } = require('../src/pujaBookingRoutes');
+const { validateBooking, validateWaitlist, newReference } = require('../src/pujaBookingRoutes');
 const CATALOG = require('../src/pujaCatalog.json');
 
 let pass = 0, fail = 0;
@@ -38,8 +38,11 @@ ok(v({ ...home, samagri: false }).row.samagri === false, 'without samagri is rec
 ok(v({ ...home, samagri: 'yes' }).row.samagri === false, 'only a real true means with samagri');
 ok(v({ ...home, preferredDate: null, panditDecides: true }).row.pandit_decides === true, '"Pandit Ji decides" needs no date');
 ok(v({ ...home, preferredDate: TODAY }).row, 'today is an allowed date');
-ok(v({ ...home, citySlug: null, cityName: 'Kota', state: 'Rajasthan' }).row.city_name === 'Kota', 'an unlisted city is accepted with a state');
 const online = { ...home, mode: 'online', countrySlug: 'usa', cityName: 'New Jersey', citySlug: null, addressLine: null, locality: null, pincode: null };
+// Online checks run as if the USA were open, then it is closed again for the live-place checks below.
+const usa = CATALOG.countries.find((c) => c.slug === 'usa');
+const usaWasLive = usa.live;
+usa.live = true;
 r = v(online);
 ok(r.row && r.row.country_slug === 'usa' && r.row.address_line === undefined, 'an online booking needs no address');
 ok(v({ ...home, pujaSlug: 'other', otherPuja: 'Durga Saptashati Path' }).row.puja_slug === 'other', '"Other puja" is accepted when named');
@@ -58,11 +61,33 @@ ok(v({ ...home, pincode: '012345' }).error?.field === 'pincode', 'a pincode star
 ok(v({ ...home, pincode: '30201' }).error?.field === 'pincode', 'a 5-digit pincode is refused');
 ok(v({ ...home, locality: '' }).error?.field === 'locality', 'a missing locality is refused');
 ok(v({ ...home, addressLine: '' }).error?.field === 'house', 'a missing house number is refused');
-ok(v({ ...home, citySlug: null, cityName: 'Kota', state: '' }).error?.field === 'state', 'an unlisted city without a state is refused');
 ok(v({ ...online, countrySlug: 'atlantis' }).error?.field === 'country', 'an unknown country is refused');
 ok(v({ ...online, cityName: '' }).error?.field === 'abroadCity', 'online without a city is refused');
+usa.live = usaWasLive;
 ok(v({ ...home, pujaSlug: 'other', otherPuja: 'ab' }).error?.field === 'otherPuja', '"Other puja" without a name is refused');
 ok(v(null).error, 'an empty body is refused');
+
+// Only live places take bookings (owner, 2026-12-13). Jaipur is accepted above.
+ok(CATALOG.cities.find((c) => c.slug === 'jaipur').live === true, 'Jaipur is live');
+const closedCity = CATALOG.cities.find((c) => !c.live);
+ok(closedCity && v({ ...home, citySlug: closedCity.slug }).error?.code === 'NOT_IN_CITY', `a city that is not open (${closedCity && closedCity.name}) is refused`);
+ok(v({ ...home, citySlug: null, cityName: 'Kota', state: 'Rajasthan' }).error?.code === 'NOT_IN_CITY', 'an unlisted city is refused as coming soon');
+if (!usaWasLive) ok(v(online).error?.code === 'NOT_IN_CITY', 'online puja is refused while no country is open');
+ok(v({ ...online, countrySlug: 'india' }).error?.code === 'NOT_IN_CITY', 'online puja from India is refused while it is not open');
+
+// "Notify me" for a place not open yet
+const w = (b) => validateWaitlist(b);
+ok(w({ kind: 'city', place: closedCity.slug }).row?.place_name === closedCity.name, 'a closed city can be waited for');
+ok(w({ kind: 'city', place: closedCity.slug, puja: 'griha-pravesh-puja' }).row?.puja_slug === 'griha-pravesh-puja', 'the puja they wanted is kept');
+ok(w({ kind: 'city', place: closedCity.slug, puja: 'made-up' }).row?.puja_slug === null, 'an unknown puja is dropped, not refused');
+ok(w({ kind: 'country', place: 'uae' }).row?.place_kind === 'country', 'a country can be waited for');
+ok(w({ kind: 'city', place: 'other', placeName: 'Kota' }).row?.place_name === 'Kota', 'an unlisted city is kept by name');
+ok(w({ kind: 'country', place: 'india' }).row?.place_name === 'India (online)', 'online from India can be waited for');
+ok(w({ kind: 'city', place: 'jaipur' }).error, 'an open city is refused (book it instead)');
+ok(w({ kind: 'city', place: 'other', placeName: '' }).error, 'an unlisted city needs a name');
+ok(w({ kind: 'city', place: 'atlantis' }).error, 'an unknown place is refused');
+ok(w({ kind: 'planet', place: 'mars' }).error, 'an unknown kind is refused');
+ok(w(null).error, 'an empty body is refused');
 
 // Reference
 const refs = new Set(Array.from({ length: 2000 }, newReference));

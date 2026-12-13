@@ -147,7 +147,7 @@
       "slug": "jaipur",
       "name": "Jaipur",
       "state": "Rajasthan",
-      "live": false
+      "live": true
     },
     {
       "slug": "new-delhi",

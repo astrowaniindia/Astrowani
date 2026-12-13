@@ -1,9 +1,10 @@
-import { api, ApiError } from './api.js?v=94';
-import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=94';
-import { createOverlay, esc } from './ui.js?v=94';
-import { track } from './analytics.js?v=94';
-import { CATALOG } from './puja-catalog.js?v=94';
-import { T, fmtDate } from './i18n.js?v=94';
+import { api, ApiError } from './api.js?v=95';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=95';
+import { createOverlay, esc } from './ui.js?v=95';
+import { track } from './analytics.js?v=95';
+import { CATALOG } from './puja-catalog.js?v=95';
+import { T, fmtDate } from './i18n.js?v=95';
+import { notifyMe } from './puja-notify.js?v=95';
 
 /**
  * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page
@@ -40,6 +41,11 @@ const pujaBySlug = (s) => CATALOG.pujas.find((p) => p.slug === s);
 const cityBySlug = (s) => CATALOG.cities.find((c) => c.slug === s);
 const countryBySlug = (s) => CATALOG.countries.find((c) => c.slug === s);
 const RESEND_SECONDS = 30;
+// Only places marked live take bookings (owner, 2026-12-13: Jaipur only for now). Anywhere
+// else the address step shows "coming soon" and a Notify me button instead of Confirm; the
+// server refuses the booking too (pujaBookingRoutes validateBooking).
+const LIVE_CITIES = CATALOG.cities.filter((c) => c.live);
+const ONLINE_OPEN = CATALOG.countries.some((c) => c.live);
 
 function todayIso() {
   const d = new Date();
@@ -115,6 +121,7 @@ function mount(host, { intent, close }) {
   let errors = {};
   let busy = false;
   let done = null; // the booking, once sent
+  const notified = new Set(); // places this visitor tapped "Notify me" for, in this form
   // OTP state for step 1, when not signed in.
   let otp = { phase: 'phone', phone: '', resendAt: 0, error: '' };
   let timer = null;
@@ -199,8 +206,50 @@ function mount(host, { intent, close }) {
   }
 
   function modeTabs() {
+    const open = d.mode === 'online'
+      ? (ONLINE_OPEN ? '' : T('Online puja is coming soon. You can still tell us you want it, on the last step.'))
+      : (LIVE_CITIES.length ? T('Pandit at home is open in {cities}. Other cities are coming soon.', { cities: LIVE_CITIES.map((c) => T(c.name)).join(', ') }) : '');
     return `<div class="pjb-tabs" role="tablist">
       ${[['home', T('Pandit at home')], ['online', T('Online puja')]].map(([v, t]) => `<button type="button" role="tab" class="pjb-tab ${d.mode === v ? 'is-on' : ''}" aria-selected="${d.mode === v}" data-mode="${v}">${t}</button>`).join('')}
+    </div>${open ? `<p class="pjb-open-note">${open}</p>` : ''}`;
+  }
+
+  // Is the chosen place one that takes bookings? null while no city is chosen yet.
+  function placeOpen() {
+    if (d.mode === 'online') {
+      const k = countryBySlug(d.country);
+      return !!(k && k.live);
+    }
+    if (!d.city) return null;
+    const c = cityBySlug(d.city);
+    return !!(c && c.live);
+  }
+
+  // Where the visitor is, as the waitlist wants it.
+  function soonPlace() {
+    if (d.mode === 'online') {
+      const k = countryBySlug(d.country);
+      return { kind: 'country', place: k ? k.slug : (d.country === 'india' ? 'india' : 'other'), placeName: k ? k.name : (d.country === 'india' ? 'India (online)' : (d.abroadCity || '')) };
+    }
+    const c = cityBySlug(d.city);
+    return { kind: 'city', place: c ? c.slug : 'other', placeName: c ? c.name : (d.otherCity || '') };
+  }
+
+  function soonBox() {
+    const p = soonPlace();
+    const name = p.place === 'other' ? (p.placeName || T('your city')) : T(p.placeName);
+    const key = `${p.kind}:${p.place}:${p.placeName}`;
+    const title = d.mode === 'online' ? T('Online puja is coming soon') : T('Coming soon to {city}', { city: name });
+    const open = LIVE_CITIES.map((c) => T(c.name)).join(', ');
+    return `<div class="pjb-soon">
+      <span class="pjb-soon-badge">${T('Coming soon')}</span>
+      <h3>${esc(title)}</h3>
+      <p>${d.mode === 'online' ? T('We are preparing live online pujas with pandits in India. Tap below and we will tell you the day it opens.') : T('We are bringing verified pandits to {city}. Tap below and we will tell you the day bookings open there.', { city: esc(name) })}</p>
+      ${open && d.mode !== 'online' ? `<p class="pjb-soon-small">${T('Pandit at home is open in {cities} today.', { cities: esc(open) })}</p>` : ''}
+      ${notified.has(key)
+        ? `<p class="pjb-soon-done">${T('Done. We will tell you as soon as it opens.')}</p>`
+        : `<button type="button" class="pjb-btn pjb-btn-gold" data-act="notify">${T('Notify me when it opens')}</button>`}
+      ${errors.notify ? `<p class="pjb-err">${esc(errors.notify)}</p>` : ''}
     </div>`;
   }
 
@@ -281,13 +330,20 @@ function mount(host, { intent, close }) {
   }
 
   function stepAddress() {
+    if (placeOpen() === false) {
+      const chooser = d.mode === 'online'
+        ? `${field(T('Country'), select('country', [['india', T('India')], ...CATALOG.countries.map((c) => [c.slug, T(c.name)]), ['other', T('Other country')]]), 'country')}`
+        : `${savedAddresses()}${showAddressFields() ? `${field(T('City'), select('city', [['', T('Choose your city')], ...CATALOG.cities.map((c) => [c.slug, `${T(c.name)}, ${T(c.state)}${c.live ? '' : ` (${T('coming soon')})`}`]), ['other', T('Other city')]]), 'city')}
+        ${d.city === 'other' ? field(T('City name'), input('otherCity', 'maxlength="60"'), 'otherCity') : ''}` : ''}`;
+      return `${chooser}${soonBox()}`;
+    }
     const place = d.mode === 'online'
       ? `<p class="pjb-note">${T('For an online puja the pandit joins a video call. We only need to know your country and city to schedule it in your time.')}</p>
         <div class="pjb-two">
           ${field(T('Country'), select('country', [['india', T('India')], ...CATALOG.countries.map((c) => [c.slug, T(c.name)]), ['other', T('Other country')]]), 'country')}
           ${field(T('City'), input('abroadCity', `placeholder="${T('e.g. New Jersey')}" maxlength="80"`), 'abroadCity')}
         </div>`
-      : `${savedAddresses()}${showAddressFields() ? `${field(T('City'), select('city', [['', T('Choose your city')], ...CATALOG.cities.map((c) => [c.slug, `${T(c.name)}, ${T(c.state)}`]), ['other', T('Other city')]]), 'city')}
+      : `${savedAddresses()}${showAddressFields() ? `${field(T('City'), select('city', [['', T('Choose your city')], ...CATALOG.cities.map((c) => [c.slug, `${T(c.name)}, ${T(c.state)}${c.live ? '' : ` (${T('coming soon')})`}`]), ['other', T('Other city')]]), 'city')}
         ${d.city === 'other' ? `<div class="pjb-two">${field(T('City name'), input('otherCity', 'maxlength="60"'), 'otherCity')}${field(T('State'), input('state', 'maxlength="60"'), 'state')}</div>` : ''}
         ${field(T('House / flat no., floor, building'), input('house', `autocomplete="address-line1" maxlength="120" placeholder="${T('e.g. Flat 204, Tower B, Shanti Residency')}"`), 'house')}
         <div class="pjb-two">
@@ -340,7 +396,7 @@ function mount(host, { intent, close }) {
       <div class="pjb-body">${body}</div>
       <footer class="pjb-foot">
         ${d.step > 0 ? `<button type="button" class="pjb-btn pjb-btn-ghost" data-act="back">${T('Back')}</button>` : '<span></span>'}
-        <button type="button" class="pjb-btn pjb-btn-gold" data-act="next" ${busy ? 'disabled' : ''}>${next}</button>
+        ${d.step === 2 && placeOpen() === false ? '<span></span>' : `<button type="button" class="pjb-btn pjb-btn-gold" data-act="next" ${busy ? 'disabled' : ''}>${next}</button>`}
       </footer>
       ${trust()}
     </div>`;
@@ -565,6 +621,17 @@ function mount(host, { intent, close }) {
     else if (act === 'resend') { otp.phase = 'phone'; sendOtp(); }
     else if (act === 'change-phone') { otp = { ...otp, phase: 'phone', error: '' }; clearInterval(timer); render(); focusFirst('input[name="phone"]'); }
     else if (act === 'back') goto(d.step - 1);
+    else if (act === 'notify') {
+      readForm();
+      const p = soonPlace();
+      if (p.place === 'other' && (!p.placeName || p.placeName.length < 2)) { errors.notify = T('Please tell us your city.'); render(); return; }
+      delete errors.notify;
+      t.disabled = true;
+      notifyMe({ ...p, puja: d.puja && d.puja !== 'other' ? d.puja : null }).then((ok) => {
+        if (ok) { notified.add(`${p.kind}:${p.place}:${p.placeName}`); track('puja_booking_waitlist', { place: p.place, mode: d.mode }); }
+        render();
+      });
+    }
     else if (act === 'next') {
       if (busy) return;
       readForm();

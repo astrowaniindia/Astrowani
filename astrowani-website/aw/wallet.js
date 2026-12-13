@@ -1,7 +1,7 @@
-import { api, ApiError } from './api.js?v=94';
-import { getUser, isSignedIn, onAuthChange } from './session.js?v=94';
-import { loadScript } from './ui.js?v=94';
-import { track } from './analytics.js?v=94';
+import { api, ApiError } from './api.js?v=95';
+import { getUser, isSignedIn, onAuthChange } from './session.js?v=95';
+import { loadScript } from './ui.js?v=95';
+import { track } from './analytics.js?v=95';
 
 /**
  * The wallet. Deliberately thin: it reads and tops up the SAME balance the app

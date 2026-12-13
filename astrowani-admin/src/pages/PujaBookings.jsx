@@ -57,6 +57,49 @@ const REF_STATUS = [
 ];
 const REF_LABEL = Object.fromEntries(REF_STATUS.map(([k, l, c]) => [k, { l, c }]));
 
+// Waitlist (backend GET /api/admin/puja-waitlist): only Jaipur takes bookings for now
+// (owner, 2026-12-13). Everywhere else has a coming-soon page with a "Notify me" button,
+// and this counts who tapped it, per place, so the team can see which city to open next.
+function Waitlist() {
+  const [rows, setRows] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    client.get('/api/admin/puja-waitlist')
+      .then((r) => setRows(r.data.places))
+      .catch((e) => setError(e.response?.data?.message || e.message || 'Failed to load.'));
+  }, []);
+  return (
+    <div>
+      <p className="muted" style={{ marginTop: 0, marginBottom: 14 }}>
+        People who asked to be told when pandit booking opens in their city or country. The busiest places are at the top.
+        To open a city, set it live in astrowani-website/aw/puja-content.js and rebuild the pages.
+      </p>
+      {error && <div className="card" style={{ color: '#c0392b' }}>{error}</div>}
+      {!error && !rows && <div className="muted">Loading…</div>}
+      {rows && rows.length === 0 && <div className="card muted">Nobody has asked yet.</div>}
+      {rows && rows.length > 0 && (
+        <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
+          <table>
+            <thead><tr><th>Place</th><th>Type</th><th>Waiting</th><th>Already told</th><th>Pujas asked for</th><th>Latest</th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={`${r.kind}:${r.slug}:${r.name}`}>
+                  <td><b>{r.name}</b>{r.slug === 'other' && <span className="muted"> (not on our list)</span>}</td>
+                  <td>{r.kind === 'country' ? 'Online, abroad' : 'City'}</td>
+                  <td><b>{r.waiting}</b></td>
+                  <td>{r.notified}</td>
+                  <td className="muted">{Object.entries(r.pujas).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${k.replace(/-/g, ' ')} (${n})`).join(', ') || '-'}</td>
+                  <td className="muted">{r.latest ? new Date(r.latest).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ReferralGifts() {
   const [rows, setRows] = useState(null);
   const [status, setStatus] = useState('earned');
@@ -152,8 +195,9 @@ export default function PujaBookings() {
       <div style={{ display: 'flex', gap: 8, marginBottom: 18, borderBottom: '1px solid #e2e8f0', paddingBottom: 12 }}>
         <button className={`btn ${view === 'bookings' ? '' : 'secondary'}`} onClick={() => setView('bookings')}>Bookings</button>
         <button className={`btn ${view === 'referrals' ? '' : 'secondary'}`} onClick={() => setView('referrals')}>Referral gifts</button>
+        <button className={`btn ${view === 'waitlist' ? '' : 'secondary'}`} onClick={() => setView('waitlist')}>Waitlist</button>
       </div>
-      {view === 'referrals' ? <ReferralGifts /> : <>
+      {view === 'waitlist' ? <Waitlist /> : view === 'referrals' ? <ReferralGifts /> : <>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <button className={`btn ${status === '' ? '' : 'secondary'}`} onClick={() => setStatus('')}>All</button>
         {STATUS.map(([k, l]) => <button key={k} className={`btn ${status === k ? '' : 'secondary'}`} onClick={() => setStatus(k)}>{l}</button>)}

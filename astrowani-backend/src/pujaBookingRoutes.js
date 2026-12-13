@@ -7,6 +7,14 @@
 //   PATCH /api/admin/puja-bookings/:id   admin: assign pandit, change status, notes
 //   GET  /api/admin/puja-referrals       admin: referral gifts (who earned one, address)
 //   PATCH /api/admin/puja-referrals/:id  admin: mark a gift sent
+//   POST /api/puja/waitlist              customer: "notify me" for a place not open yet
+//   GET  /api/puja/waitlist/me           customer: the places they asked about
+//   GET  /api/admin/puja-waitlist        admin: how many people wait, per place
+//
+// ONLY LIVE PLACES TAKE BOOKINGS (owner, 2026-12-13: "we are present in Jaipur right
+// now"). A home booking needs a city marked live in aw/puja-content.js, an online one
+// a country marked live; every other place has a coming-soon page with a "Notify me"
+// button (sql/puja_waitlist.sql). Opening a city is one `live: true` and a rebuild.
 //
 // A booking is a REQUEST, not a sale: nothing is charged. Our team calls the
 // customer back, assigns a pandit and agrees the price; the customer pays the
@@ -54,7 +62,7 @@ const h = (fn) => (req, res) => fn(req, res).catch((err) => {
 
 function isMissingTable(err) {
   const code = err && (err.code || (err.cause && err.cause.code));
-  return code === 'PGRST205' || code === '42P01' || /puja_bookings/.test(String(err && err.message)) && /does not exist|schema cache/.test(String(err && err.message));
+  return code === 'PGRST205' || code === '42P01' || /puja_(bookings|waitlist)/.test(String(err && err.message)) && /does not exist|schema cache/.test(String(err && err.message));
 }
 
 const str = (v, max) => {
@@ -73,7 +81,7 @@ function todayIst() {
  */
 function validateBooking(body, { today = todayIst() } = {}) {
   const b = body || {};
-  const fail = (message, field) => ({ error: { message, field } });
+  const fail = (message, field, code) => ({ error: { message, field, ...(code ? { code } : {}) } });
 
   const pujaSlug = str(b.pujaSlug, 60);
   const puja = CATALOG.pujas.find((p) => p.slug === pujaSlug);
@@ -118,6 +126,7 @@ function validateBooking(body, { today = todayIst() } = {}) {
 
   if (mode === 'home') {
     const city = CATALOG.cities.find((c) => c.slug === b.citySlug);
+    if (!city || !city.live) return fail(`We do not take puja bookings in ${city ? city.name : 'that city'} yet. It is coming soon.`, 'city', 'NOT_IN_CITY');
     row.city_slug = city ? city.slug : null;
     row.city_name = city ? city.name : str(b.cityName, 60);
     row.state = city ? city.state : str(b.state, 60);
@@ -136,11 +145,39 @@ function validateBooking(body, { today = todayIst() } = {}) {
       ? b.countrySlug
       : (CATALOG.countries.find((c) => c.slug === b.countrySlug) || {}).slug;
     if (!country) return fail('Please choose your country.', 'country');
+    const live = (CATALOG.countries.find((c) => c.slug === country) || {}).live;
+    if (!live) return fail('Online puja is coming soon. We will open it as soon as we can.', 'country', 'NOT_IN_CITY');
     row.country_slug = country;
     row.city_name = str(b.cityName, 80);
     if (!row.city_name) return fail('Please enter your city.', 'abroadCity');
   }
   return { row };
+}
+
+/**
+ * A "Notify me" tap: { kind: 'city'|'country', place, placeName?, puja? }. Only a place
+ * that is NOT live yet can be waited for ('other' is any city not in the catalogue, with
+ * its name). Pure, tested offline. Returns { row } or { error }.
+ */
+function validateWaitlist(body) {
+  const b = body || {};
+  const kind = b.kind === 'country' ? 'country' : b.kind === 'city' ? 'city' : null;
+  if (!kind) return { error: 'Unknown place.' };
+  const list = kind === 'city' ? CATALOG.cities : CATALOG.countries;
+  const slug = str(b.place, 40);
+  const known = list.find((x) => x.slug === slug);
+  let placeName = null;
+  if (known) {
+    if (known.live) return { error: `${known.name} is already open: you can book now.` };
+    placeName = known.name;
+  } else if (slug === 'other' || (kind === 'country' && slug === 'india')) {
+    placeName = slug === 'india' ? 'India (online)' : str(b.placeName, 80);
+    if (!placeName || placeName.length < 2) return { error: 'Please tell us your city.' };
+  } else {
+    return { error: 'Unknown place.' };
+  }
+  const puja = CATALOG.pujas.find((p) => p.slug === b.puja);
+  return { row: { place_kind: kind, place_slug: slug, place_name: placeName, puja_slug: puja ? puja.slug : null } };
 }
 
 function newReference() {
@@ -245,6 +282,51 @@ module.exports = function registerPujaBookingRoutes(app) {
     pujaReferrals.onBookingStatus(before, data);
   }));
 
+  app.post('/api/puja/waitlist', h(async (req, res) => {
+    const customerId = await customerFromReq(req);
+    if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in.' });
+    const { row, error } = validateWaitlist(req.body);
+    if (error) return res.status(400).json({ success: false, message: error });
+    // One row per customer per place: a second tap is a success, not a duplicate.
+    const { error: e } = await db.from('puja_waitlist')
+      .upsert([{ ...row, customer_id: customerId }], { onConflict: 'customer_id,place_kind,place_slug', ignoreDuplicates: true });
+    if (e) throw e;
+    res.json({ success: true, place: row.place_name });
+  }));
+
+  app.get('/api/puja/waitlist/me', h(async (req, res) => {
+    const customerId = await customerFromReq(req);
+    if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in.' });
+    const { data, error } = await db.from('puja_waitlist').select('place_kind, place_slug, place_name, created_at')
+      .eq('customer_id', customerId).limit(100);
+    if (error) throw error;
+    res.json({ success: true, places: data || [] });
+  }));
+
+  app.get('/api/admin/puja-waitlist', requireAdmin, h(async (req, res) => {
+    // Paged: PostgREST returns at most 1000 rows per request on this project.
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from('puja_waitlist')
+        .select('place_kind, place_slug, place_name, puja_slug, created_at, notified_at')
+        .order('created_at', { ascending: true }).range(from, from + 999);
+      if (error) throw error;
+      rows.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    const by = new Map();
+    for (const r of rows) {
+      // 'other' cities are counted by the name people typed, not as one bucket.
+      const key = `${r.place_kind}:${r.place_slug === 'other' ? 'other:' + String(r.place_name || '').toLowerCase() : r.place_slug}`;
+      const g = by.get(key) || { kind: r.place_kind, slug: r.place_slug, name: r.place_name, waiting: 0, notified: 0, latest: null, pujas: {} };
+      if (r.notified_at) g.notified++; else g.waiting++;
+      g.latest = r.created_at;
+      if (r.puja_slug) g.pujas[r.puja_slug] = (g.pujas[r.puja_slug] || 0) + 1;
+      by.set(key, g);
+    }
+    res.json({ success: true, places: [...by.values()].sort((a, b) => b.waiting - a.waiting) });
+  }));
+
   app.get('/api/puja/referrals/me', h(async (req, res) => {
     const customerId = await customerFromReq(req);
     if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in.' });
@@ -266,4 +348,5 @@ module.exports = function registerPujaBookingRoutes(app) {
 };
 
 module.exports.validateBooking = validateBooking;
+module.exports.validateWaitlist = validateWaitlist;
 module.exports.newReference = newReference;

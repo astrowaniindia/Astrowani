@@ -335,7 +335,8 @@ function cityCards(title, items) {
     const img = ph
       ? `<img src="${versioned(`assets/cities/${c.slug}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.place)}, ${esc(c.name)}" title="${esc(photoTitle(ph))}">`
       : '<span class="pj-city-card-om" aria-hidden="true">ॐ</span>';
-    return `<a class="pj-city-card" href="${href}">${img}<span class="pj-city-card-name">${esc(c.name)}</span></a>`;
+    const badge = c.live ? '<span class="pj-cs-badge pj-cs-badge-open pj-city-card-badge">Open now</span>' : '<span class="pj-cs-badge pj-city-card-badge">Coming soon</span>';
+    return `<a class="pj-city-card${c.live ? ' is-live' : ''}" href="${href}">${img}${badge}<span class="pj-city-card-name">${esc(c.name)}</span></a>`;
   }).join('');
   return `<div class="band band-tint">
   <div class="block" style="max-width:1100px; text-align:center;">
@@ -354,13 +355,13 @@ function abroadBand() {
   const cards = C.COUNTRIES.map((k) => {
     const ph = COUNTRY_PHOTOS[k.slug];
     const img = ph ? `<img src="${versioned(`assets/countries/${k.slug}.webp`)}" width="480" height="600" loading="lazy" decoding="async" alt="${esc(ph.place)}" title="${esc(photoTitle(ph))}">` : '';
-    return `<a class="pj-abroad-card" href="${countryFile(k)}">${img}<span class="pj-abroad-card-body"><span class="pj-abroad-card-name">${esc(k.name)}</span><span class="pj-abroad-card-place">${esc(ph ? ph.place : '')}</span><span class="pj-abroad-card-go">Book online puja &rarr;</span></span></a>`;
+    return `<a class="pj-abroad-card" href="${countryFile(k)}">${img}<span class="pj-abroad-card-body"><span class="pj-abroad-card-name">${esc(k.name)}</span><span class="pj-abroad-card-place">${esc(ph ? ph.place : '')}</span><span class="pj-abroad-card-go">${k.live ? 'Book online puja &rarr;' : 'Coming soon'}</span></span></a>`;
   }).join('');
   return `<div class="band pj-abroad">
   <div class="block" style="max-width:1160px;">
     <div class="pj-abroad-head">
       <div class="eyebrow">For Indian families abroad</div>
-      <h2 class="serif section-title">Living outside India? Book an online puja</h2>
+      <h2 class="serif section-title">${C.COUNTRIES.some((k) => k.live) ? 'Living outside India? Book an online puja' : 'Living outside India? Online puja is coming soon'}</h2>
       <p class="pj-abroad-lead">Stay connected to your traditions wherever you live. A verified pandit in India performs your puja live, and your family joins from home.</p>
       <ul class="pj-abroad-points">${points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     </div>
@@ -376,6 +377,106 @@ function chipLinks(title, items) {
     <div class="pj-city-chips">${items.map(([t, href]) => `<a href="${href}">${esc(t)}</a>`).join('')}</div>
   </div>
 </div>`;
+}
+
+
+// ── coming soon (owner, 2026-12-13) ─────────────────────────────────────────
+// Only places marked `live` in aw/puja-content.js take bookings (Jaipur today). Every other
+// city page, puja-in-city page and country page is THIS page instead: the place's photo,
+// "coming soon", one "Notify me" button (aw/puja-notify.js, which saves the customer in
+// puja_waitlist so the team can tell them on opening day and see which city to open next),
+// and what they can do meanwhile. Kept noindex: a page that cannot deliver should not
+// rank (puja-content.js). Plain styling, no glow or animation (owner's standing rule).
+const LIVE_CITIES = C.CITIES.filter((c) => c.live);
+
+function liveNowBand() {
+  if (!LIVE_CITIES.length) return '';
+  const cards = LIVE_CITIES.map((c) => {
+    const ph = PHOTOS[c.slug];
+    const img = ph ? `<img src="${versioned(`assets/cities/${c.slug}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.place)}, ${esc(c.name)}" title="${esc(photoTitle(ph))}">` : '';
+    return `<a class="pj-cs-live" href="${cityFile(c)}">${img}<span class="pj-cs-live-body"><span class="pj-cs-badge pj-cs-badge-open">Open now</span><b>${esc(c.name)}</b><span>Book a pandit at your home in ${esc(c.name)}</span><span class="pj-cs-live-go">See pujas in ${esc(c.name)} &rarr;</span></span></a>`;
+  }).join('');
+  return `<div class="band">
+  <div class="block" style="max-width:900px;">
+    <div style="text-align:center;"><div class="eyebrow">Where you can book today</div>
+    <h2 class="serif section-title" style="margin-bottom:22px;">Open now</h2></div>
+    <div class="pj-cs-lives">${cards}</div>
+  </div>
+</div>`;
+}
+
+function meanwhileBand() {
+  const items = [
+    ['consult.html', ICON.user, 'Talk to an astrologer', 'Chat or call a verified astrologer now, from anywhere.'],
+    ['kundli-reading.html', ICON.pick, 'Ask which puja you need', 'An astrologer can read your kundli and suggest the right puja.'],
+    ['calculators.html', ICON.bless, 'Free astrology tools', 'Rashi, nakshatra, numerology and more, free.'],
+  ];
+  return `<div class="band band-tint">
+  <div class="block" style="max-width:1040px;">
+    <div style="text-align:center;"><div class="eyebrow">Meanwhile</div>
+    <h2 class="serif section-title" style="margin-bottom:22px;">Astrowani is already here for you</h2></div>
+    <div class="pj-cs-more">${items.map(([href, ic, t, d]) => `<a class="pj-cs-more-card aw-card" href="${href}"><span class="pj-cs-more-ic">${svg(ic)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>
+  </div>
+</div>`;
+}
+
+/**
+ * place: { kind: 'city'|'country', slug, name, the? }. puja: optional, for a puja-in-city page.
+ */
+function comingSoonMain(place, puja) {
+  const isCountry = place.kind === 'country';
+  const ph = isCountry ? COUNTRY_PHOTOS[place.slug] : PHOTOS[place.slug];
+  const photo = ph ? `assets/${isCountry ? 'countries' : 'cities'}/${place.slug}.webp` : null;
+  const crumbs = [['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html']];
+  if (puja) crumbs.push([place.name, isCountry ? countryFile(place) : cityFile(place)], [puja.name]);
+  else crumbs.push([place.name]);
+  const what = puja ? puja.name : isCountry ? 'Online puja' : 'Pandit booking';
+  const h1 = `${what} in ${isCountry ? place.the : place.name} is coming soon`;
+  const lead = isCountry
+    ? `We are preparing live online pujas for families in ${place.the}: a pandit in India performing the full vidhi over video, in your time zone. Tap below and we will tell you the day it opens.`
+    : `We are bringing verified pandits to ${place.name}. Tap below and we will tell you the day bookings open in your city.`;
+  const trail = crumbs.map(([t, href]) => (href ? `<a href="${href}" style="color:var(--gold);">${esc(t)}</a>` : esc(t))).join(' · ');
+  const hero = `<div class="page-header pj-header pj-cs-hero"${photo ? ` style="background-image:linear-gradient(180deg,rgba(38,15,7,.62) 0%,rgba(38,15,7,.78) 55%,rgba(38,15,7,.93) 100%),url('${versioned(photo)}')"` : ''}>
+  <div class="crumb">${trail}</div>
+  <span class="pj-cs-badge">Coming soon</span>
+  <h1 class="serif">${esc(h1)}</h1>
+  <p>${esc(lead)}</p>
+  <div class="pj-cs-actions">
+    <button type="button" class="btn-gold" data-pj-notify data-kind="${place.kind}" data-place="${place.slug}" data-place-name="${esc(place.name)}"${puja ? ` data-puja="${puja.slug}"` : ''}>Notify me when it opens</button>
+    <a class="pj-cs-secondary" href="consult.html">Talk to an astrologer now</a>
+  </div>
+  <p class="pj-cs-done" data-pj-notify-done hidden>Done. We will tell you as soon as ${esc(what.toLowerCase() === 'online puja' ? 'online puja' : 'bookings')} open in ${esc(place.name)}.</p>${ph ? `
+  <p class="pj-cs-credit" title="${esc(photoTitle(ph))}">${esc(ph.place)}</p>` : ''}
+</div>`;
+  const pujaList = (isCountry ? C.PUJAS.filter((p) => p.category !== 'sanskar') : C.PUJAS);
+  const coming = `<div class="band">
+  <div class="block" style="max-width:1040px; text-align:center;">
+    <div class="eyebrow">What is coming to ${esc(place.name)}</div>
+    <h2 class="serif section-title" style="margin-bottom:12px;">${pujaList.length} pujas, ${isCountry ? 'live over video' : 'at your home'}</h2>
+    <p class="pj-p" style="max-width:640px; margin:0 auto 22px;">${isCountry ? 'Each one performed by a verified pandit in India with your sankalp taken by name and gotra, scheduled in your local time. You pay after the puja.' : 'Each one performed at your home by a verified pandit, in your language, on the muhurat you choose. You pay after the puja.'}</p>
+    <div class="pj-city-chips">${pujaList.map((p) => `<a href="${pujaFile(p)}">${esc(p.name)}</a>`).join('')}</div>
+  </div>
+</div>`;
+  const faqs = isCountry ? [
+    [`When will online puja open for ${place.the}?`, 'As soon as our pandits and team are ready to run it properly. We would rather open a little later than promise a date we cannot keep. Tap Notify me and we will tell you the day it opens.'],
+    ['How will I be told?', 'By a notification in the Astrowani app and on your account, on the phone number you signed in with. Nothing else is sent.'],
+    ['Can my family in India book a pandit at home?', `Yes, if they are in ${LIVE_CITIES.map((c) => c.name).join(', ') || 'a city we have opened'}. More cities are coming.`],
+  ] : [
+    [`When will pandit booking open in ${place.name}?`, `As soon as verified pandits in ${place.name} have joined us. We would rather open a little later than send you someone we have not checked. Tap Notify me and we will tell you the day it opens.`],
+    ['How will I be told?', 'By a notification in the Astrowani app and on your account, on the phone number you signed in with. Nothing else is sent.'],
+    ['Where can I book today?', `Pandit booking is open in ${LIVE_CITIES.map((c) => c.name).join(', ') || 'our first city soon'}. Astrologer chat and calls work everywhere, right now.`],
+  ];
+  const others = [...C.CITIES.filter((c) => !c.live && !(place.kind === 'city' && c.slug === place.slug))];
+  return `<main id="content">
+${hero}
+${liveNowBand()}
+${coming}
+${meanwhileBand()}
+${faqBand('Coming soon: your questions', faqs)}
+${cityCards('Other cities coming soon', others.map((c) => [c, cityFile(c)]))}
+</main>
+<script type="module" src="aw/puja-notify.js?v=${V}"></script>
+${helpFloat()}`;
 }
 
 // ── pages ───────────────────────────────────────────────────────────────────
@@ -407,7 +508,7 @@ ${C.PUJAS.map((p) => pujaCard(p).replace('<a class="pj-card"', `<a class="pj-car
 </div>
 
 ${howItWorks()}
-${cityCards('Book a pandit in your city', C.CITIES.map((c) => [c, cityFile(c)]))}
+${cityCards('Book a pandit in your city', [...C.CITIES].sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).map((c) => [c, cityFile(c)]))}
 ${trustBand()}
 ${compareTable()}
 ${abroadBand()}
@@ -441,6 +542,9 @@ ${helpFloat()}`;
 }
 
 function pujaCityPage(p, c) {
+  if (!c.live) {
+    return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking for ${p.name} in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'city', ...c }, p), noindex: true };
+  }
   const others = C.PUJAS.filter((x) => x.slug !== p.slug).slice(0, 8);
   const local = `<div class="band band-tint">
   <div class="block pj-info">
@@ -477,6 +581,9 @@ ${helpFloat()}`;
 }
 
 function cityPage(c) {
+  if (!c.live) {
+    return { file: cityFile(c), title: `Book a Pandit in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens. Meanwhile, talk to an astrologer now.`, main: comingSoonMain({ kind: 'city', ...c }), noindex: true };
+  }
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name]], `Book a pandit in ${c.name}`, `Verified pandits for every puja at your home in ${c.name}, ${c.state}. Choose your language, pick a muhurat, pay after the puja.`,
     `<div class="pj-hero-actions"><a class="btn-gold magnetic" href="${bookHref({ city: c.slug })}">Book a pandit in ${esc(c.name)}</a></div>`)}
@@ -521,6 +628,9 @@ ${helpFloat()}`;
 }
 
 function countryPage(k) {
+  if (!k.live) {
+    return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Coming Soon | Astrowani`, desc: `Live online puja for families in ${k.the} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'country', ...k }), noindex: true };
+  }
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [k.name]], `Online puja for families in ${k.name}`, `A pandit in India performs the puja live over a video call, with you and your family taking part from ${k.the}.`,
     `<div class="pj-hero-actions"><a class="btn-gold magnetic" href="${bookHref({ country: k.slug, mode: 'online' })}">Book an online puja</a></div>`)}
@@ -678,11 +788,12 @@ if (require.main === module) {
     // switch, heading and search read as one block centred on the first screen (owner,
     // 2026-12-13). The template carries it as its own bar under the menu; move it in.
     let top2 = top, main = pg.main;
-    const hero = '<div class="page-header pj-header">';
+    const heroRe = /<div class="page-header pj-header[^"]*"[^>]*>/;
     const tog = top.match(/[ \t]*<!-- SIDE-TOGGLE:START -->[\s\S]*?<!-- SIDE-TOGGLE:END -->\r?\n?/);
-    if (tog && main.includes(hero)) {
+    const heroTag = main.match(heroRe);
+    if (tog && heroTag) {
       top2 = top.replace(tog[0], '');
-      main = main.replace(hero, `${hero}\n  ${tog[0].trim()}`);
+      main = main.replace(heroTag[0], `${heroTag[0]}\n  ${tog[0].trim()}`);
     }
     let html = top2 + main + eol + eol + chromeBottom;
     // data-section="puja": pujas are run as a separate business from astrology, so the

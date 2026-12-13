@@ -1,8 +1,8 @@
-import { isSignedIn, getUser, onAuthChange } from './session.js?v=94';
-import { requireSignIn } from './auth.js?v=94';
-import { fetchBalance, cachedBalance, onWalletChange } from './wallet.js?v=94';
-import { esc } from './ui.js?v=94';
-import { T } from './i18n.js?v=94';
+import { isSignedIn, getUser, onAuthChange } from './session.js?v=95';
+import { requireSignIn } from './auth.js?v=95';
+import { fetchBalance, cachedBalance, onWalletChange } from './wallet.js?v=95';
+import { esc } from './ui.js?v=95';
+import { T } from './i18n.js?v=95';
 
 /**
  * The nav. "Login / Sign up" becomes the live wallet balance and an account
