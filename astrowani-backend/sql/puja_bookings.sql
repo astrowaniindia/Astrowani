@@ -1,8 +1,8 @@
 -- Book a Pandit: doorstep puja booking requests (website first, app later).
 --
--- NOT APPLIED. Written 2026-12-12. Apply in the Supabase SQL editor when the
--- owner decides to launch; until then POST /api/puja/bookings answers 503
--- (src/pujaBookingRoutes.js detects the missing table).
+-- APPLIED to production 2026-12-13 (owner's go-ahead). Verified after: RLS on,
+-- zero anon/authenticated grants, and a real book / list / cancel through
+-- src/pujaBookingRoutes.js against the live table (test row deleted).
 --
 -- MODEL (owner's decision 2026-12-11, after studying 99pandit.com): a row is a
 -- REQUEST, not a sale. Nothing is paid online. Our team calls the customer,
