@@ -25,6 +25,11 @@ import { T, fmtDate } from './i18n.js?v=92';
  * is paid here: POST /api/puja/bookings stores a request, our team calls back to
  * agree the price, and the customer pays after the puja.
  *
+ * ONE ACCOUNT (owner, 2026-12-13): verifying the number signs into the same Astrowani
+ * customer account as the app. A signed-in customer picks from the address book that
+ * account already has (GET /api/addresses, the one Wani Shop uses), and a new address
+ * typed here is saved to it once the booking is sent, so nobody types it twice.
+ *
  * Every visible string goes through T() (aw/i18n.js), so on a /hi/ page the whole
  * flow is Hindi; the Hindi is in aw/puja-hindi-strings.json.
  */
@@ -61,7 +66,7 @@ function initialDraft(intent) {
   // person already typed about themselves and their address.
   const hasIntent = Object.keys(intent).length > 0;
   const keep = hasIntent
-    ? Object.fromEntries(['name', 'language', 'city', 'house', 'locality', 'landmark', 'pincode', 'state', 'otherCity', 'country', 'abroadCity'].filter((k) => saved[k]).map((k) => [k, saved[k]]))
+    ? Object.fromEntries(['name', 'language', 'addrId', 'city', 'house', 'locality', 'landmark', 'pincode', 'state', 'otherCity', 'country', 'abroadCity'].filter((k) => saved[k]).map((k) => [k, saved[k]]))
     : saved;
   const user = getUser() || {};
   return {
@@ -113,10 +118,51 @@ function mount(host, { intent, close }) {
   // OTP state for step 1, when not signed in.
   let otp = { phase: 'phone', phone: '', resendAt: 0, error: '' };
   let timer = null;
+  // The account's saved addresses: null until loaded (or when signed out).
+  let addresses = null;
 
   const save = () => { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (_) {} };
   const set = (patch) => { d = { ...d, ...patch }; save(); };
-  const unsubscribe = onAuthChange(() => { if (!busy) render(); });
+  const unsubscribe = onAuthChange(() => { loadAddresses(); if (!busy) render(); });
+
+  // A saved address fills the form's fields, so validation and the request are
+  // exactly the same as for a typed one. Its city is matched to the catalogue by
+  // name; anything else becomes "Other city".
+  function applyAddress(a) {
+    const c = CATALOG.cities.find((x) => x.name.toLowerCase() === String(a.city || '').trim().toLowerCase());
+    set({
+      addrId: a.id, city: c ? c.slug : 'other', otherCity: c ? '' : (a.city || ''), state: c ? c.state : (a.state || ''),
+      house: a.house_flat || '', locality: a.street_area || '', landmark: a.landmark || '', pincode: a.pincode || '',
+    });
+  }
+
+  async function loadAddresses() {
+    if (!isSignedIn()) { addresses = null; return; }
+    try { addresses = (await api.get('/api/addresses')).data || []; } catch (_) { addresses = []; }
+    // First time on this booking: start from the default address, unless something
+    // was already typed (a draft carried over from before).
+    if (d.addrId == null && addresses.length && !d.house) applyAddress(addresses.find((a) => a.is_default) || addresses[0]);
+    if (!busy && !done) render();
+  }
+
+  // After a successful booking: keep a newly typed home address on the account.
+  // Best effort, never blocks the booking. Skipped when it is one of the saved
+  // ones already, or the same house and pincode as one.
+  async function rememberAddress() {
+    if (d.mode !== 'home' || !isSignedIn()) return;
+    const list = addresses || [];
+    if (list.some((a) => a.id === d.addrId)) return;
+    const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (list.some((a) => norm(a.house_flat) === norm(d.house) && String(a.pincode) === d.pincode)) return;
+    const c = cityBySlug(d.city);
+    try {
+      await api.post('/api/addresses', {
+        label: 'home', full_name: d.name, phone: (getUser() || {}).phoneNumber || '',
+        house_flat: d.house, street_area: d.locality, landmark: d.landmark || null,
+        city: c ? c.name : d.otherCity, state: c ? c.state : d.state, pincode: d.pincode,
+      });
+    } catch (_) { /* the booking already went through */ }
+  }
   const onKey = (e) => { if (e.key === 'Escape') shut(); };
   if (popup) document.addEventListener('keydown', onKey);
 
@@ -220,6 +266,20 @@ function mount(host, { intent, close }) {
     return `<dl class="pjb-summary">${rows.map(([k, v, step]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><button type="button" class="pjb-link" data-goto="${step}">${T('Edit')}</button></div>`).join('')}</dl>`;
   }
 
+  const ADDRESS_FIELDS = ['city', 'otherCity', 'state', 'house', 'locality', 'pincode'];
+  const savedPicked = () => !!(addresses && addresses.some((a) => a.id === d.addrId));
+  // The typed fields show for a new address, and also when a saved one is missing
+  // something the booking needs, so the customer can see and fill the gap.
+  const showAddressFields = () => !savedPicked() || ADDRESS_FIELDS.some((k) => errors[k]);
+
+  function savedAddresses() {
+    if (!addresses || !addresses.length) return '';
+    const opt = (id, title, sub) => `<label class="pjb-addr ${d.addrId === id ? 'is-on' : ''}"><input type="radio" name="addrId" value="${esc(id)}" ${d.addrId === id ? 'checked' : ''}><span><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span></label>`;
+    return `<div class="pjb-field"><span class="pjb-label">${T('Where should Pandit Ji come?')}</span>
+      <div class="pjb-addrs">${addresses.map((a) => opt(a.id, esc(a.house_flat || ''), esc([a.street_area, a.city, a.pincode].filter(Boolean).join(', ')))).join('')}
+      ${opt('new', T('Add a new address'), T('It will be saved to your account'))}</div></div>`;
+  }
+
   function stepAddress() {
     const place = d.mode === 'online'
       ? `<p class="pjb-note">${T('For an online puja the pandit joins a video call. We only need to know your country and city to schedule it in your time.')}</p>
@@ -227,14 +287,14 @@ function mount(host, { intent, close }) {
           ${field(T('Country'), select('country', [['india', T('India')], ...CATALOG.countries.map((c) => [c.slug, T(c.name)]), ['other', T('Other country')]]), 'country')}
           ${field(T('City'), input('abroadCity', `placeholder="${T('e.g. New Jersey')}" maxlength="80"`), 'abroadCity')}
         </div>`
-      : `${field(T('City'), select('city', [['', T('Choose your city')], ...CATALOG.cities.map((c) => [c.slug, `${T(c.name)}, ${T(c.state)}`]), ['other', T('Other city')]]), 'city')}
+      : `${savedAddresses()}${showAddressFields() ? `${field(T('City'), select('city', [['', T('Choose your city')], ...CATALOG.cities.map((c) => [c.slug, `${T(c.name)}, ${T(c.state)}`]), ['other', T('Other city')]]), 'city')}
         ${d.city === 'other' ? `<div class="pjb-two">${field(T('City name'), input('otherCity', 'maxlength="60"'), 'otherCity')}${field(T('State'), input('state', 'maxlength="60"'), 'state')}</div>` : ''}
         ${field(T('House / flat no., floor, building'), input('house', `autocomplete="address-line1" maxlength="120" placeholder="${T('e.g. Flat 204, Tower B, Shanti Residency')}"`), 'house')}
         <div class="pjb-two">
           ${field(T('Area / locality'), input('locality', `autocomplete="address-line2" maxlength="120" placeholder="${T('e.g. Malviya Nagar')}"`), 'locality')}
           ${field(T('Pincode'), input('pincode', `inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="${T('6 digits')}"`), 'pincode')}
         </div>
-        ${field(T('Landmark (optional)'), input('landmark', `maxlength="120" placeholder="${T('e.g. near the Shiv temple')}"`), 'landmark')}`;
+        ${field(T('Landmark (optional)'), input('landmark', `maxlength="120" placeholder="${T('e.g. near the Shiv temple')}"`), 'landmark')}` : ''}`;
     return `${place}
       ${summary()}
       <label class="pjb-check ${errors.agree ? 'has-err' : ''}"><input type="checkbox" name="agree" ${d.agree ? 'checked' : ''}><span>${T('I agree that Astrowani may call me on my number about this booking, and to the {terms}.', { terms: `<a href="https://astrowani.com/term_conditions/" target="_blank" rel="noopener">${T('Terms')}</a>` })}</span></label>
@@ -431,6 +491,7 @@ function mount(host, { intent, close }) {
     try {
       await saveNameIfNew();
       const res = await api.post('/api/puja/bookings', payload());
+      await rememberAddress();
       track('puja_booking_requested', { puja: d.puja, samagri: d.samagri, mode: d.mode, city: d.city || d.country, surface: popup ? 'popup' : 'page' });
       try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
       busy = false;
@@ -456,6 +517,14 @@ function mount(host, { intent, close }) {
     const n = e.target.name;
     if (!n || n === 'phone' || n === 'otp') return;
     readForm();
+    if (n === 'addrId') {
+      const a = (addresses || []).find((x) => x.id === e.target.value);
+      if (a) applyAddress(a);
+      else set({ addrId: 'new', city: '', otherCity: '', state: '', house: '', locality: '', landmark: '', pincode: '' });
+      ADDRESS_FIELDS.forEach((k) => delete errors[k]);
+      render();
+      return;
+    }
     if (['puja', 'samagri', 'panditDecides', 'city', 'country'].includes(n)) {
       delete errors[n === 'panditDecides' ? 'date' : n];
       render();
@@ -505,6 +574,7 @@ function mount(host, { intent, close }) {
   // at step 1, which is where the number is verified.
   if (d.step > 0 && !isSignedIn()) set({ step: 0 });
   render();
+  loadAddresses();
   if (d.step === 0 && !isSignedIn()) focusFirst('input[name="phone"]');
 }
 

@@ -599,8 +599,27 @@ ${header([['Home', 'index.html'], ['My puja bookings']], 'My puja bookings', 'Ev
   return { file: 'my-pujas.html', title: 'My Puja Bookings | Astrowani', desc: 'Your puja bookings.', main, noindex: true };
 }
 
+// The customer's account (owner, 2026-12-13): profile, saved addresses and shortcuts
+// to bookings and the wallet. Built here because it shares this page frame with
+// my-pujas.html; aw/account-page.js fills it in. The same account as the app.
+function accountPage() {
+  const main = `<main id="content">
+${header([['Home', 'index.html'], ['My account']], 'My account', 'Your profile, saved addresses and bookings, the same as in the Astrowani app.')}
+<div class="band">
+  <div class="block acc" id="aw-account">
+    <p class="pj-p" data-pj-loading>Loading…</p>
+  </div>
+</div>
+</main>
+<script type="module">
+  import { initAccount } from './aw/account-page.js?v=${V}';
+  initAccount(document.getElementById('aw-account'));
+</script>`;
+  return { file: 'account.html', title: 'My Account | Astrowani', desc: 'Your Astrowani account.', main, noindex: true };
+}
+
 function allPages() {
-  const out = [hubPage(), bookPage(), myPujasPage()];
+  const out = [hubPage(), bookPage(), myPujasPage(), accountPage()];
   for (const p of C.PUJAS) out.push(pujaPage(p));
   for (const c of C.CITIES) {
     out.push(cityPage(c));

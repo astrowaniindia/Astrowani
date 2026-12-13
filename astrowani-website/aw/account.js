@@ -2,6 +2,7 @@ import { isSignedIn, getUser, onAuthChange } from './session.js?v=92';
 import { requireSignIn } from './auth.js?v=92';
 import { fetchBalance, cachedBalance, onWalletChange } from './wallet.js?v=92';
 import { esc } from './ui.js?v=92';
+import { T } from './i18n.js?v=92';
 
 /**
  * The nav. "Login / Sign up" becomes the live wallet balance and an account
@@ -20,7 +21,9 @@ function navTargets() {
   // REWRITES: so it is tagged on first sight and matched by that tag forever
   // after. Without the tag the second paint finds nothing and the button stays
   // reading "Sign up" for an already signed-in visitor.
-  document.querySelectorAll('.btn-gold.magnetic[href*="play.google.com"]').forEach((el) => {
+  // The phone menu's Sign up (.m-nav-cta) is matched too, so it also becomes the
+  // account link once signed in.
+  document.querySelectorAll('.btn-gold.magnetic[href*="play.google.com"], .m-nav-cta[href*="play.google.com"]').forEach((el) => {
     el.dataset.awNavSignup = '1';
   });
   return {
@@ -37,7 +40,7 @@ function paintNav() {
 
   logins.forEach((el) => {
     if (!signed) {
-      el.textContent = 'Login';
+      el.textContent = T('Login');
       el.setAttribute('href', '#');
       el.dataset.awAction = 'signin';
       return;
@@ -49,15 +52,17 @@ function paintNav() {
 
   signups.forEach((el) => {
     if (!signed) {
-      el.textContent = 'Sign up';
+      el.textContent = T('Sign up');
       el.setAttribute('href', '#');
       el.dataset.awAction = 'signin';
       return;
     }
     delete el.dataset.awAction;
-    el.setAttribute('href', 'wallet.html');
+    // The name opens the account page (profile, addresses, bookings); the balance
+    // beside it still opens the wallet.
+    el.setAttribute('href', 'account.html');
     const name = (user?.name || '').trim();
-    el.textContent = name ? name.split(' ')[0] : 'My account';
+    el.textContent = name && name !== 'User' ? name.split(' ')[0] : T('My account');
   });
 }
 
