@@ -8,7 +8,6 @@
 // the operational email in src/mailer.js (Brevo, ALERT_EMAIL_TO on the VPS).
 //
 //   newBooking()       an email NOW, with everything needed to make the call.
-//   customerCancelled() an email, so nobody calls about a booking that was withdrawn.
 //   sweepOverdue()     once per booking, a "still waiting" email when the promised
 //                      40 minutes pass with nobody having touched it. The clock only
 //                      runs 8 am to 9 pm IST (the hours the screen promises), so a
@@ -98,19 +97,6 @@ async function newBooking(b) {
     });
   } catch (e) {
     console.error('[pujaAlerts] new booking email failed:', e.message);
-    return { sent: false, error: e.message };
-  }
-}
-
-/** The customer withdrew a booking: tell the team so nobody calls about it. */
-async function customerCancelled(b) {
-  try {
-    return await mailer.sendAlertEmail({
-      subject: `Puja booking ${b.reference} cancelled by the customer`,
-      html: bookingHtml(b, 'The customer cancelled this request. <b>No call is needed.</b>'),
-    });
-  } catch (e) {
-    console.error('[pujaAlerts] cancel email failed:', e.message);
     return { sent: false, error: e.message };
   }
 }
@@ -212,4 +198,4 @@ function start() {
   return true;
 }
 
-module.exports = { newBooking, customerCancelled, sweepOverdue, statusChanged, callDueAt, start, STATUS_COPY };
+module.exports = { newBooking, sweepOverdue, statusChanged, callDueAt, start, STATUS_COPY };

@@ -1,14 +1,14 @@
 import { api, ApiError } from './api.js?v=92';
 import { requireSignIn } from './auth.js?v=92';
 import { isSignedIn, onAuthChange } from './session.js?v=92';
-import { toast, esc, confirmDialog } from './ui.js?v=92';
+import { esc } from './ui.js?v=92';
 import { CATALOG } from './puja-catalog.js?v=92';
 import { T, fmtDate } from './i18n.js?v=92';
 
 /**
  * my-pujas.html: every puja the signed-in customer has requested, newest first,
- * with where each one stands. A request still waiting for our team's call can
- * be cancelled here; after that the customer talks to the team or the pandit.
+ * with where each one stands. Read-only: a customer CANNOT cancel a puja here
+ * (owner's rule, 2026-12-13). Only our team changes a booking, from the admin.
  */
 
 const STATUS = {
@@ -44,7 +44,6 @@ function card(b) {
     <div class="pj-mine-row"><span>${T('Where')}</span><b>${esc(where)}</b></div>
     ${pandit}
     ${hint ? `<p class="pj-mine-hint">${esc(hint)}</p>` : ''}
-    ${b.status === 'requested' ? `<button type="button" class="aw-btn aw-btn-ghost" data-cancel="${esc(b.id)}">${T('Cancel request')}</button>` : ''}
   </article>`;
 }
 
@@ -79,19 +78,6 @@ export function initMyPujas(root) {
     if (e.target.closest('[data-act="signin"]')) {
       if (await requireSignIn({ reason: T('Sign in to see your puja bookings.') })) load();
       return;
-    }
-    const btn = e.target.closest('[data-cancel]');
-    if (!btn) return;
-    const ok = await confirmDialog({ title: T('Cancel this request?'), message: T('Our team will not call you about this puja.'), confirmLabel: T('Cancel request'), cancelLabel: T('Keep it') });
-    if (!ok) return;
-    btn.disabled = true;
-    try {
-      await api.post(`/api/puja/bookings/${encodeURIComponent(btn.dataset.cancel)}/cancel`, {});
-      toast(T('Request cancelled.'));
-      load();
-    } catch (err) {
-      btn.disabled = false;
-      toast(err instanceof ApiError ? err.message : T('Could not cancel. Please try again.'), { kind: 'error' });
     }
   });
 

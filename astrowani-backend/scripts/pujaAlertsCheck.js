@@ -60,7 +60,9 @@ async function live() {
   const base = 'http://127.0.0.1:' + srv.address().port;
   const call = async (m, u, body, t) => {
     const r = await fetch(base + u, { method: m, headers: { 'content-type': 'application/json', ...(t ? { authorization: 'Bearer ' + t } : {}) }, body: body && JSON.stringify(body) });
-    return [r.status, await r.json()];
+    const text = await r.text();
+    let out = null; try { out = JSON.parse(text); } catch (_) { out = text; }
+    return [r.status, out];
   };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const ids = [];
@@ -126,12 +128,11 @@ async function live() {
     await wait(500);
     ok(pushes.length === n2, 'saving the same status again sends nothing');
 
-    console.log('customer cancels: the team is told');
-    const e0 = emails.length;
+    console.log('a customer cannot cancel');
     const [sC] = await call('POST', `/api/puja/bookings/${r2.booking.id}/cancel`, {}, custTok);
-    await wait(500);
-    ok(sC === 200, 'cancel accepted');
-    ok(emails.slice(e0).some((e) => e.subject.includes(r2.booking.reference) && /cancelled by the customer/.test(e.subject)), 'team emailed that no call is needed');
+    ok(sC === 404, 'there is no customer cancel route', sC);
+    const { data: still } = await db.from('puja_bookings').select('status').eq('id', r2.booking.id).maybeSingle();
+    ok(still && still.status === 'requested', 'the booking is untouched', still && still.status);
   } finally {
     srv.close();
     if (ids.length) await db.from('puja_bookings').delete().in('id', ids);

@@ -2,13 +2,15 @@
 //
 //   POST /api/puja/bookings              customer: send a request
 //   GET  /api/puja/bookings              customer: own requests, newest first
-//   POST /api/puja/bookings/:id/cancel   customer: cancel while still 'requested'
 //   GET  /api/admin/puja-bookings        admin: list, filter by status/city
 //   PATCH /api/admin/puja-bookings/:id   admin: assign pandit, change status, notes
 //
 // A booking is a REQUEST, not a sale: nothing is charged. Our team calls the
 // customer back, assigns a pandit and agrees the price; the customer pays the
 // pandit after the puja (owner's decision 2026-12-11). See sql/puja_bookings.sql.
+//
+// A CUSTOMER CANNOT CANCEL (owner's rule, 2026-12-13). There is deliberately no
+// customer cancel route; only the team changes a booking, through the admin PATCH.
 //
 // The customer id ALWAYS comes from the verified JWT (customerFromReq, which
 // refuses an astrologer token), never from the body or the path.
@@ -188,22 +190,6 @@ module.exports = function registerPujaBookingRoutes(app) {
       .eq('customer_id', customerId).order('created_at', { ascending: false }).limit(50);
     if (error) throw error;
     res.json({ success: true, bookings: data || [] });
-  }));
-
-  app.post('/api/puja/bookings/:id/cancel', h(async (req, res) => {
-    const customerId = await customerFromReq(req);
-    if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in.' });
-    if (!isUuid(req.params.id)) return res.status(400).json({ success: false, message: 'Unknown booking.' });
-    // One conditional update: only this customer's row, only while still
-    // 'requested'. A booking our team has already acted on is not cancelled here.
-    const { data, error } = await db.from('puja_bookings')
-      .update({ status: 'cancelled', cancelled_by: 'customer', updated_at: new Date().toISOString() })
-      .eq('id', req.params.id).eq('customer_id', customerId).eq('status', 'requested')
-      .select('*').maybeSingle();
-    if (error) throw error;
-    if (!data) return res.status(409).json({ success: false, code: 'NOT_CANCELLABLE', message: 'This booking can no longer be cancelled here. Please contact our team.' });
-    res.json({ success: true });
-    pujaAlerts.customerCancelled(data);
   }));
 
   app.get('/api/admin/puja-bookings', requireAdmin, h(async (req, res) => {
