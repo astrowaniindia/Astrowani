@@ -19,6 +19,9 @@
 // can be booked. No price is taken or stored at request time: the price is
 // agreed on the call and recorded by the team as final_price.
 //
+// The team is emailed about every new booking and chased if nobody calls in time,
+// and the customer is notified as the booking moves along: src/pujaAlerts.js.
+//
 // Until sql/puja_bookings.sql is applied, every route answers 503 NOT_LIVE
 // rather than 500, so the website shows "not available yet" instead of an error.
 
@@ -28,6 +31,7 @@ const { customerFromReq } = require('./moderationRoutes');
 const { requireAdmin } = require('./adminRoutes');
 const { isUuid } = require('./pgrstFilter');
 const CATALOG = require('./pujaCatalog.json');
+const pujaAlerts = require('./pujaAlerts');
 
 const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
@@ -143,6 +147,9 @@ function newReference() {
 const PUBLIC_COLUMNS = 'id, reference, puja_slug, other_puja, samagri, mode, language, preferred_date, pandit_decides, time_slot, city_name, locality, status, pandit_name, final_price, created_at';
 
 module.exports = function registerPujaBookingRoutes(app) {
+  // The "nobody has called yet" reminder (only on the production process).
+  pujaAlerts.start();
+
   app.post('/api/puja/bookings', h(async (req, res) => {
     const customerId = await customerFromReq(req);
     if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in to book.' });
@@ -169,6 +176,9 @@ module.exports = function registerPujaBookingRoutes(app) {
     }
     if (iErr) throw iErr;
     res.json({ success: true, booking: data });
+    // The team is emailed straight away (src/pujaAlerts.js). After the response,
+    // and never awaited: the booking is already safe, an email must not slow it.
+    pujaAlerts.newBooking({ ...insert, ...data });
   }));
 
   app.get('/api/puja/bookings', h(async (req, res) => {
@@ -189,10 +199,11 @@ module.exports = function registerPujaBookingRoutes(app) {
     const { data, error } = await db.from('puja_bookings')
       .update({ status: 'cancelled', cancelled_by: 'customer', updated_at: new Date().toISOString() })
       .eq('id', req.params.id).eq('customer_id', customerId).eq('status', 'requested')
-      .select('id').maybeSingle();
+      .select('*').maybeSingle();
     if (error) throw error;
     if (!data) return res.status(409).json({ success: false, code: 'NOT_CANCELLABLE', message: 'This booking can no longer be cancelled here. Please contact our team.' });
     res.json({ success: true });
+    pujaAlerts.customerCancelled(data);
   }));
 
   app.get('/api/admin/puja-bookings', requireAdmin, h(async (req, res) => {
@@ -221,10 +232,20 @@ module.exports = function registerPujaBookingRoutes(app) {
       if (n !== null && !(n >= 0 && n <= 1000000)) return res.status(400).json({ success: false, message: 'Price looks wrong.' });
       patch.final_price = n;
     }
+    // The row as it was, so the customer is told only when the status really moved.
+    const { data: before } = await db.from('puja_bookings').select('status, team_reminded_at').eq('id', req.params.id).maybeSingle();
+    // Any admin save means somebody has the booking in hand, so the "still waiting"
+    // email (src/pujaAlerts.js sweepOverdue) must not go out for it. Marked here rather
+    // than inferred from updated_at: that is this server's clock against created_at
+    // from the database's, and a few seconds of skew made the comparison unreliable.
+    if (before && !before.team_reminded_at) patch.team_reminded_at = new Date().toISOString();
     const { data, error } = await db.from('puja_bookings').update(patch).eq('id', req.params.id).select('*').maybeSingle();
     if (error) throw error;
     if (!data) return res.status(404).json({ success: false, message: 'Booking not found.' });
     res.json({ success: true, booking: data });
+    // Pandit assigned / confirmed / completed / cancelled: a push to the customer's
+    // phones and a row in the app's notification list (src/pujaAlerts.js).
+    pujaAlerts.statusChanged(before, data);
   }));
 };
 

@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS public.puja_bookings (
   admin_notes     text,
   cancelled_by    text CHECK (cancelled_by IN ('customer', 'admin')),
   source          text NOT NULL DEFAULT 'website',
+  team_reminded_at timestamptz,                          -- the "still waiting" email went out, or an admin saved it (src/pujaAlerts.js)
 
   created_at      timestamptz NOT NULL DEFAULT now(),
   updated_at      timestamptz NOT NULL DEFAULT now(),
@@ -57,6 +58,9 @@ CREATE TABLE IF NOT EXISTS public.puja_bookings (
   CONSTRAINT puja_bookings_date_or_pandit CHECK (pandit_decides OR preferred_date IS NOT NULL),
   CONSTRAINT puja_bookings_other_named CHECK (puja_slug <> 'other' OR other_puja IS NOT NULL)
 );
+
+-- Added 2026-12-13 after the table was first applied (CREATE ... IF NOT EXISTS skips it there).
+ALTER TABLE public.puja_bookings ADD COLUMN IF NOT EXISTS team_reminded_at timestamptz;
 
 CREATE INDEX IF NOT EXISTS idx_puja_bookings_customer ON public.puja_bookings (customer_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_puja_bookings_status   ON public.puja_bookings (status, created_at DESC);

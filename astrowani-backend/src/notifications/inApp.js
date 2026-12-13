@@ -53,6 +53,9 @@ const TYPES = {
   referral_reward: { audience: 'customer', category: 'transactional', deepLink: 'ReferFriend' },
   report_delivered: { audience: 'customer', category: 'transactional', deepLink: 'MyOrders' },
   order_update: { audience: 'customer', category: 'transactional', deepLink: 'MyOrders' },
+  // Book a Pandit progress (src/pujaAlerts.js). No app screen for puja bookings yet, so
+  // no deep link: the row sits in the notification list and the website's My puja bookings.
+  puja_update: { audience: 'customer', category: 'transactional', deepLink: null },
   recharge_paid: { audience: 'customer', category: 'transactional', deepLink: 'Wallet' },
   // Sent to BOTH sides with the same type, hence the explicit audience on the call
   // rather than a lookup here — see recordInApp's `audience` override.
