@@ -165,19 +165,24 @@ ${[1, 2, 3, 4].map((n) => '          ' + (n === 1 ? phoneScreen(n).replace('clas
 </div>`;
 }
 
+// Why book with Astrowani (owner, 2026-12-13: "looks cheap"). Each card answers one
+// worry a family has before booking a stranger for a puja, in a few words: who is the
+// pandit, do I pay first, will he speak my language, will anyone actually call. A dark
+// band with gold, four across on desktop and two by two on phones, short enough to be
+// read at a glance. No numbers or ratings: none are real yet.
 function trustBand() {
   const items = [
-    [ICON.shield, 'Checked pandits', 'Every pandit\'s identity and experience is checked by the Astrowani team before we assign them.'],
-    [ICON.wallet, 'Zero upfront payment', 'Book without paying anything. You pay the pandit after the puja.'],
-    [ICON.lang, 'Pandit in your language', 'Hindi, Sanskrit, Marathi, Bengali, Tamil and more, following your family\'s tradition.'],
-    [ICON.user, 'Same Astrowani account', 'Sign in with the mobile number you use in the Astrowani app. Your bookings are kept in one place.'],
+    [ICON.shield, 'Verified pandits', 'Identity and experience checked by our team'],
+    [ICON.wallet, 'Pay after the puja', 'Nothing to pay when you book'],
+    [ICON.lang, 'Your language', 'Hindi, Sanskrit, Marathi, Bengali, Tamil and more'],
+    [ICON.phone, 'A person calls you', 'Our team confirms every detail with you'],
   ];
-  return `<div class="band band-tint">
+  return `<div class="band pj-trust-band">
   <div class="block" style="max-width:1100px;">
     <div style="text-align:center;"><div class="eyebrow">Why book with Astrowani</div>
-    <h2 class="serif section-title" style="margin-bottom:28px;">Booked with care, performed with the full vidhi</h2></div>
+    <h2 class="serif section-title" style="margin-bottom:30px;">Booked with care, performed with the full vidhi</h2></div>
     <div class="pj-trust">
-${items.map(([ic, t, d]) => `      <div class="pj-trust-item"><div class="pj-trust-icon">${svg(ic)}</div><div><div class="pj-trust-title">${t}</div><div class="pj-trust-desc">${d}</div></div></div>`).join('\n')}
+${items.map(([ic, t, d]) => `      <div class="pj-trust-item"><div class="pj-trust-icon">${svg(ic)}</div><div class="pj-trust-title">${t}</div><div class="pj-trust-desc">${d}</div></div>`).join('\n')}
     </div>
   </div>
 </div>`;
@@ -262,8 +267,7 @@ function bookBox(q, label) {
       <button type="button" class="pj-toggle-btn is-on" data-pj-samagri="without" role="radio" aria-checked="true">Without samagri</button>
     </div>
     <a class="btn-gold magnetic" data-pj-book href="${bookHref({ ...q, samagri: 'without' })}">${esc(label)}</a>
-  </div>
-  <p class="pj-hero-note">No advance payment. The price is agreed on the call, and you pay after the puja.</p>`;
+  </div>`;
 }
 
 // What 99pandit.com's puja pages answer with a cost section: how the price is decided.
@@ -318,6 +322,7 @@ function pujaInfo(p, cityName) {
 }
 
 const PHOTOS = require('./puja-city-photos.js');
+const COUNTRY_PHOTOS = require('./puja-country-photos.js');
 const STEP_PHOTOS = require('./puja-step-photos.js');
 const { versioned } = require('./version-images.js');
 
@@ -336,6 +341,30 @@ function cityCards(title, items) {
   <div class="block" style="max-width:1100px; text-align:center;">
     <h2 class="serif section-title" style="margin-bottom:22px;">${esc(title)}</h2>
     <div class="pj-city-cards">${cards}</div>
+  </div>
+</div>`;
+}
+
+// "Living outside India?" (owner, 2026-12-13: make it stand apart from the rest of the
+// page, with photos of the places). A dark band of its own with a short promise, then one
+// tall postcard per country, its landmark photo behind the name. Photos credited on their
+// hover titles (aw/puja-country-photos.js). Scrolls sideways on phones.
+function abroadBand() {
+  const points = ['Live on a video call', 'Scheduled in your time zone', 'Full vidhi by a pandit in India'];
+  const cards = C.COUNTRIES.map((k) => {
+    const ph = COUNTRY_PHOTOS[k.slug];
+    const img = ph ? `<img src="${versioned(`assets/countries/${k.slug}.webp`)}" width="480" height="600" loading="lazy" decoding="async" alt="${esc(ph.place)}" title="${esc(photoTitle(ph))}">` : '';
+    return `<a class="pj-abroad-card" href="${countryFile(k)}">${img}<span class="pj-abroad-card-body"><span class="pj-abroad-card-name">${esc(k.name)}</span><span class="pj-abroad-card-place">${esc(ph ? ph.place : '')}</span><span class="pj-abroad-card-go">Book online puja &rarr;</span></span></a>`;
+  }).join('');
+  return `<div class="band pj-abroad">
+  <div class="block" style="max-width:1160px;">
+    <div class="pj-abroad-head">
+      <div class="eyebrow">For Indian families abroad</div>
+      <h2 class="serif section-title">Living outside India? Book an online puja</h2>
+      <p class="pj-abroad-lead">Stay connected to your traditions wherever you live. A verified pandit in India performs your puja live, and your family joins from home.</p>
+      <ul class="pj-abroad-points">${points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    </div>
+    <div class="pj-abroad-cards">${cards}</div>
   </div>
 </div>`;
 }
@@ -381,7 +410,7 @@ ${howItWorks()}
 ${cityCards('Book a pandit in your city', C.CITIES.map((c) => [c, cityFile(c)]))}
 ${trustBand()}
 ${compareTable()}
-${chipLinks('Living outside India? Book an online puja', C.COUNTRIES.map((c) => [c.name, countryFile(c)]))}
+${abroadBand()}
 ${faqBand('Booking a pandit: your questions', [
     ['Do I have to pay online to book?', 'No. Booking is free. Our team calls you to confirm the pandit and the final price, and you pay the pandit after the puja is complete.'],
     ['How soon will someone call me?', 'Our team calls you after you send a request, usually within 30 to 40 minutes between 8 am and 9 pm.'],
@@ -626,7 +655,17 @@ if (require.main === module) {
   for (const pg of allPages()) {
     const top = chromeTop.replace(/<!-- SEO:START[\s\S]*?<!-- SEO:END -->\r?\n?/, '')
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${fitTitle(pg.title).replace(/&(?!amp;)/g, '&amp;')}</title>`);
-    let html = top + pg.main + eol + eol + chromeBottom;
+    // The "Astrology | Pujas" switch sits inside the brown hero, above the breadcrumb, so the
+    // switch, heading and search read as one block centred on the first screen (owner,
+    // 2026-12-13). The template carries it as its own bar under the menu; move it in.
+    let top2 = top, main = pg.main;
+    const hero = '<div class="page-header pj-header">';
+    const tog = top.match(/[ \t]*<!-- SIDE-TOGGLE:START -->[\s\S]*?<!-- SIDE-TOGGLE:END -->\r?\n?/);
+    if (tog && main.includes(hero)) {
+      top2 = top.replace(tog[0], '');
+      main = main.replace(hero, `${hero}\n  ${tog[0].trim()}`);
+    }
+    let html = top2 + main + eol + eol + chromeBottom;
     // data-section="puja": pujas are run as a separate business from astrology, so the
     // astrology free-call promo (script.js awPromoAllowedHere) stays off these pages.
     html = html.replace('<body>', `<body data-section="puja">\n${MARK}`);

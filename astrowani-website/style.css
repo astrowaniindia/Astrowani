@@ -303,26 +303,35 @@ a.ch-cta {
 }
 .m-nav-account .m-nav-cta { font-weight: 800; }
 
-.m-nav-body { flex: 1 1 auto; overflow-y: auto; padding: 4px 0 18px; overscroll-behavior: contain; }
+/* Phone menu (owner, 2026-12-13: redone after research). An accordion, the pattern
+   NN/g and Smashing recommend for a two-level menu: each main row is a full-width tap
+   target with a line under it; an opened row turns gold and its links hang under it on
+   a thin guide line, not inside a separate box. Thin scrollbar in the menu's colours. */
+.m-nav-body { flex: 1 1 auto; overflow-y: auto; padding: 4px 0 18px; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--cream) 22%, transparent) transparent; }
+.m-nav-body::-webkit-scrollbar { width: 4px; }
+.m-nav-body::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--cream) 22%, transparent); border-radius: 4px; }
+.m-nav-body::-webkit-scrollbar-track { background: transparent; }
+.m-nav-sec { border-bottom: 1px solid color-mix(in srgb, var(--cream) 10%, transparent); }
 .m-nav-sec-head {
   width: 100%; display: flex; align-items: center; justify-content: space-between;
-  min-height: 52px; padding: 0 18px; border: 0; background: transparent; cursor: pointer;
-  color: var(--cream); font: inherit; font-size: 16px; font-weight: 700; text-align: left;
+  min-height: 56px; padding: 0 22px; border: 0; background: transparent; cursor: pointer;
+  color: var(--cream); font: inherit; font-size: 17px; font-weight: 700; text-align: left;
 }
-.m-nav-sec-head svg { width: 18px; height: 18px; transition: transform .2s ease; flex: 0 0 auto; }
-.m-nav-sec.is-open .m-nav-sec-head svg { transform: rotate(180deg); }
-.m-nav-sec-head:hover { background: color-mix(in srgb, var(--cream) 8%, transparent); }
-.m-nav-sec-body { display: none; padding: 2px 0 10px; background: color-mix(in srgb, var(--cream) 6%, transparent); }
+.m-nav-sec-head svg { width: 18px; height: 18px; opacity: .7; transition: transform .2s ease; flex: 0 0 auto; }
+.m-nav-sec.is-open .m-nav-sec-head { color: var(--gold); }
+.m-nav-sec.is-open .m-nav-sec-head svg { transform: rotate(180deg); opacity: 1; }
+.m-nav-sec-body { display: none; margin: 0 22px 14px; padding-left: 14px; border-left: 1px solid color-mix(in srgb, var(--cream) 18%, transparent); }
 .m-nav-sec.is-open .m-nav-sec-body { display: block; }
 .m-nav-sub {
-  display: flex; align-items: center; min-height: 46px; padding: 0 18px 0 32px;
-  color: var(--cream-muted); font-size: 14.5px; font-weight: 600;
+  display: flex; align-items: center; min-height: 44px; padding: 0 4px;
+  color: var(--cream-muted); font-size: 15px; font-weight: 500;
 }
-.m-nav-sub:hover { color: var(--gold); }
+.m-nav-sub:hover, .m-nav-sub:active { color: var(--gold); }
 .m-nav-link {
-  display: flex; align-items: center; min-height: 52px; padding: 0 18px;
-  color: var(--cream); font-size: 16px; font-weight: 700;
-  border-top: 1px solid color-mix(in srgb, var(--cream) 10%, transparent);
+  display: flex; align-items: center; min-height: 56px; padding: 0 22px;
+  color: var(--cream); font-size: 17px; font-weight: 700;
+  border-bottom: 1px solid color-mix(in srgb, var(--cream) 10%, transparent);
 }
 .m-nav-link:hover { color: var(--gold); }
 
@@ -388,7 +397,7 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 #site-nav.nav-scrolled { box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--maroon) 85%, transparent); }
 #site-nav.nav-scrolled .nav-inner { padding-top: 8px; padding-bottom: 8px; }
 #site-nav.nav-scrolled .logo-mark { width: 32px; height: 32px; }
-.nav-links { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--cream); flex-wrap: nowrap; white-space: nowrap; }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 600; color: var(--cream); flex-wrap: nowrap; white-space: nowrap; }
 .nav-links .nav-item-drop:hover .nav-drop-trigger, .nav-links .nav-item-drop.nav-drop-open .nav-drop-trigger { color: var(--gold); }
 .nav-right { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .nav-login { font-size: 14px; font-weight: 700; color: var(--cream); padding: 10px 6px; white-space: nowrap; }
@@ -478,6 +487,20 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 .nav-dropdown a.nav-dropdown-item:hover { background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--maroon); }
 .nav-dropdown a.nav-dropdown-item svg { flex: 0 0 auto; opacity: .55; }
 .nav-dropdown a.nav-dropdown-item:hover svg { opacity: 1; }
+/* Grouped dropdowns (script.js ASTROWANI_NAV_MENUS `groups`): headed columns, like the
+   mega menus the navigation guides point to: a small label over each group, nothing more. */
+.nav-dropdown-groups { display: flex; gap: 8px; }
+.nav-dropdown-group + .nav-dropdown-group { border-left: 1px solid var(--border-soft); padding-left: 8px; }
+.nav-dropdown-head { padding: 8px 14px 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.nav-dropdown-cols-n { display: grid; grid-template-columns: minmax(0,1fr); gap: 2px; }
+.nav-dropdown-group-2 .nav-dropdown-cols-n { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 6px; }
+/* The two big panels (Consult, Free Tools) are true mega menus: centred under the whole bar
+   rather than under their own label, so they never run off either edge. */
+#site-nav .nav-inner, #site-nav-floating .nav-inner, .ch-nav-pill { position: relative; }
+.nav-item-drop:has(> .nav-dropdown-xwide), .nav-item-drop:has(> .nav-dropdown-xxwide) { position: static; }
+.nav-dropdown.nav-dropdown-xwide .nav-dropdown-panel, .nav-dropdown.nav-dropdown-xxwide .nav-dropdown-panel { min-width: 0; width: max-content; max-width: calc(100vw - 32px); }
+.m-nav-subhead { padding: 12px 4px 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--cream) 50%, transparent); }
+.m-nav-subhead:first-child { padding-top: 2px; }
 @media (max-width: 1020px) {
   .nav-dropdown.nav-dropdown-wide .nav-dropdown-panel { min-width: 380px; }
   .nav-dropdown.nav-dropdown-xwide .nav-dropdown-panel { min-width: 460px; }

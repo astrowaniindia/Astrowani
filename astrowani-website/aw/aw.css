@@ -730,10 +730,26 @@ body.aw-imgedit-open { overflow: hidden; }
    Book a Pandit (aw/puja-pages.js, aw/puja-booking.js, aw/my-pujas.js)
    =================================================================== */
 .pj-header .crumb { margin-bottom: 10px; }
-.pj-search { max-width: 620px; margin: 26px auto 0; }
-.pj-search input { width: 100%; box-sizing: border-box; padding: 16px 22px; border-radius: 999px;
-  border: 0; font: inherit; font-size: 16px; color: var(--maroon); background: var(--cream);
+/* The brown hero fills the rest of the first screen (owner, 2026-12-13), content centred.
+   --pj-hero-top is where it starts, set by aw/puja-ui.js; 120px is the desktop value. */
+.pj-header { min-height: calc(100vh - var(--pj-hero-top, 120px)); min-height: calc(100svh - var(--pj-hero-top, 120px));
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+/* A little more room below than above, so the block sits at the optical centre, not low. */
+.pj-header { padding-top: 36px; padding-bottom: 76px; }
+.pj-header .side-toggle-bar { background: transparent; padding: 0 0 30px; }
+.pj-search { position: relative; max-width: 760px; width: 100%; margin: 32px auto 0; }
+.pj-search input { width: 100%; box-sizing: border-box; padding: 22px 30px 22px 62px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--gold) 55%, transparent); font: inherit; font-size: 19px; color: var(--maroon); background: var(--cream);
   box-shadow: 0 14px 30px -14px rgba(0,0,0,.5); outline: none; }
+/* The placeholder types out puja names (aw/puja-ui.js), so it is read, not skimmed: darker than the default grey. */
+.pj-search input::placeholder { color: var(--maroon); opacity: .82; font-weight: 600; }
+/* Once tapped, the animation stops and the plain hint shows, light, so it reads as a hint and not as text already typed. */
+.pj-search input:focus::placeholder { opacity: .45; font-weight: 400; }
+/* Magnifier inside the bigger box; drawn in CSS so the generated markup is unchanged. */
+.pj-search::before { content: ''; position: absolute; left: 26px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); pointer-events: none; opacity: .75;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23592A19' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E"); }
+.pj-search input:focus { border-color: var(--gold); box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 28%, transparent), 0 14px 30px -14px rgba(0,0,0,.5); }
+@media (max-width: 560px) { .pj-search input { padding: 17px 20px 17px 50px; font-size: 16px; } .pj-search::before { left: 20px; width: 19px; height: 19px; } }
 .pj-hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
 .pj-hero-badges span { font-size: 12.5px; font-weight: 800; color: var(--cream);
   border: 1px solid color-mix(in srgb, var(--cream) 35%, transparent); border-radius: 999px; padding: 6px 14px; }
@@ -874,13 +890,32 @@ body.aw-imgedit-open { overflow: hidden; }
   .pj-screen *, .pj-screen { animation: none !important; transition: none !important; }
 }
 
-.pj-trust { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-.pj-trust-item { display: flex; gap: 14px; align-items: flex-start; background: var(--paper);
-  border-radius: 18px; padding: 18px; border: 1px solid var(--border-soft); }
-.pj-trust-icon { flex: 0 0 46px; height: 46px; border-radius: 14px; background: var(--gold); color: var(--maroon);
-  display: flex; align-items: center; justify-content: center; }
-.pj-trust-title { font-weight: 800; color: var(--maroon); }
-.pj-trust-desc { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin-top: 3px; }
+/* "Why book with Astrowani" (aw/puja-pages.js trustBand): a dark band so it reads as a
+   promise, not one more cream list. */
+.pj-trust-band { background: var(--maroon); color: var(--cream); position: relative; overflow: hidden; }
+.pj-trust-band::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%); }
+.pj-trust-band .block { position: relative; }
+.pj-trust-band .eyebrow { color: var(--gold); }
+.pj-trust-band .section-title { color: var(--cream); }
+.pj-trust { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+.pj-trust-item { text-align: center; padding: 26px 18px 24px; border-radius: 20px;
+  background: color-mix(in srgb, var(--cream) 7%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.pj-trust-item:hover { transform: translateY(-4px); border-color: var(--gold); background: color-mix(in srgb, var(--cream) 11%, transparent); }
+.pj-trust-icon { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 0 6px color-mix(in srgb, var(--gold) 7%, transparent); }
+.pj-trust-icon svg { width: 26px; height: 26px; }
+.pj-trust-title { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 20px; line-height: 1.25; color: var(--cream); }
+.pj-trust-desc { font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--cream) 78%, transparent); margin-top: 6px; }
+@media (max-width: 900px) { .pj-trust { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; } }
+@media (max-width: 560px) {
+  .pj-trust-item { padding: 20px 12px 18px; border-radius: 16px; }
+  .pj-trust-icon { width: 50px; height: 50px; margin-bottom: 10px; }
+  .pj-trust-icon svg { width: 22px; height: 22px; }
+  .pj-trust-title { font-size: 17px; }
+  .pj-trust-desc { font-size: 12.5px; }
+}
 
 .pj-compare-wrap { overflow-x: auto; }
 .pj-compare { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 18px; overflow: hidden; font-size: 14.5px; }
@@ -1049,7 +1084,6 @@ textarea.pjb-input { resize: vertical; min-height: 64px; }
 .pj-toggle-hero .pj-toggle-btn { color: color-mix(in srgb, var(--cream) 85%, transparent); }
 .pj-toggle-hero .pj-toggle-btn.is-on { background: var(--gold); color: var(--maroon); }
 .pj-bookbox .btn-gold { padding: 14px 34px; border-radius: 999px; font-size: 16px; text-decoration: none; }
-.pj-hero-note { margin: 12px 0 0; font-size: 13.5px; opacity: .85; }
 /* "How much does it cost?" (aw/puja-pages.js costBand) */
 .pj-cost { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: start; }
 .pj-cost-list { margin: 0; padding-left: 20px; }
@@ -1083,9 +1117,51 @@ textarea.pjb-input { resize: vertical; min-height: 64px; }
 
 @media (max-width: 900px) {
   .pj-steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .pj-trust, .pj-info, .pj-cost { grid-template-columns: minmax(0, 1fr); }
+  .pj-info, .pj-cost { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .pj-steps { grid-template-columns: minmax(0, 1fr); }
   .pj-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* "Living outside India?" (aw/puja-pages.js abroadBand): its own deep night-blue-maroon band
+   and tall postcards, so it reads as a different offer from the home pujas around it. */
+.pj-abroad { position: relative; overflow: hidden; color: var(--cream);
+  background: linear-gradient(160deg, #1f1033 0%, #3a1a26 55%, var(--maroon) 100%); }
+.pj-abroad::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 14%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 8%, #fff9 50%, transparent 51%), radial-gradient(1px 1px at 90% 40%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 28% 46%, #fff5 50%, transparent 51%), radial-gradient(1px 1px at 62% 30%, #fff8 50%, transparent 51%); }
+.pj-abroad .block { position: relative; }
+.pj-abroad-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+.pj-abroad .eyebrow { color: var(--gold); }
+.pj-abroad .section-title { color: var(--cream); margin-bottom: 14px; }
+.pj-abroad-lead { font-size: 16px; line-height: 1.7; color: color-mix(in srgb, var(--cream) 82%, transparent); margin: 0 0 18px; }
+.pj-abroad-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+.pj-abroad-points li { font-size: 13px; font-weight: 800; padding: 7px 14px; border-radius: 999px; color: var(--cream);
+  background: color-mix(in srgb, var(--cream) 9%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+.pj-abroad-points li::before { content: '\2713  '; color: var(--gold); }
+.pj-abroad-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.pj-abroad-card { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; text-decoration: none;
+  background: #2a1520; box-shadow: 0 24px 40px -22px rgba(0,0,0,.7); border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.pj-abroad-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.pj-abroad-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(20,8,14,.88) 100%); }
+.pj-abroad-card-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 16px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.pj-abroad-card-name { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 26px; line-height: 1.1; color: #fff; }
+.pj-abroad-card-place { font-size: 12.5px; color: rgba(255,255,255,.78); }
+.pj-abroad-card-go { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--gold); }
+.pj-abroad-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 30px 50px -24px rgba(0,0,0,.8); }
+.pj-abroad-card:hover img { transform: scale(1.06); }
+.pj-abroad-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .pj-abroad-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 4px 14px; margin: 0 -4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pj-abroad-cards::-webkit-scrollbar { display: none; }
+  .pj-abroad-card { flex: 0 0 62%; max-width: 260px; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .pj-abroad-card, .pj-abroad-card img { transition: none; } }
+
+/* The account pages (my bookings, the booking page) are tools, not landing pages: a
+   normal-height header so the content is on the first screen. */
+body:has(#pj-mine, #pj-book) .pj-header { min-height: 0; padding-top: 28px; padding-bottom: 40px; }

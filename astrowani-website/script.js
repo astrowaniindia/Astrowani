@@ -147,12 +147,31 @@ const ASTROWANI_NAV_ARROW = '<svg width="13" height="13" viewBox="0 0 24 24" fil
 const ASTROWANI_NAV_CARET = '<svg class="nav-caret" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 
 const ASTROWANI_NAV_MENUS = [
+  // SIX TOP-LEVEL ITEMS (owner, 2026-12-13): the bar had nine, and navigation guidance
+  // converges on five to seven, so related menus were merged rather than squeezed:
+  // Consultations + Services became Consult, Free Services + Calculators (+ Blog) became
+  // Free Tools. Every page that was linked before is still linked. A menu with `groups`
+  // renders headed columns; `items` stays the flat list. The phone drawer reads the same data.
   {
-    label: 'Consultations', wide: '', cols: 1,
-    items: [
-      ['Chat with Astrologer', 'consult.html?mode=chat'],
-      ['Call with Astrologer', 'consult.html?mode=call'],
-      ['Video Call with Astrologer', 'consult.html?mode=video'],
+    label: 'Consult', wide: 'xwide',
+    groups: [
+      { title: 'Talk to an astrologer', cols: 1, items: [
+        ['Chat with Astrologer', 'consult.html?mode=chat'],
+        ['Call with Astrologer', 'consult.html?mode=call'],
+        ['Video Call with Astrologer', 'consult.html?mode=video'],
+      ] },
+      // SERVICES: real pages, one per intent (see the note kept below the array).
+      { title: 'Consultation for', cols: 2, items: [
+        ['Kundli Reading', 'kundli-reading.html'],
+        ['Kundli Matching for Marriage', 'marriage.html'],
+        ['Tarot Card Reading', 'tarot-reading.html'],
+        ['Numerology Consultation', 'numerology.html'],
+        ['Career & Business Astrology', 'career-astrology.html'],
+        ['Vastu Consultation', 'vastu.html'],
+        ['Lal Kitab Consultation', 'lal-kitab.html'],
+        ['Palm Reading', 'palmistry.html'],
+        ['Muhurat & Panchang', 'panchang.html'],
+      ] },
     ],
   },
   // BOOK A PANDIT (aw/puja-pages.js): the doorstep puja booking, added 2026-12-12.
@@ -168,32 +187,6 @@ const ASTROWANI_NAV_MENUS = [
       ['My Puja Bookings', 'my-pujas.html'],
     ],
   },
-  // SERVICES: real pages, one per intent.
-  //
-  // This menu previously offered 44 destinations that resolved to FIVE
-  // indexable URLs, because 35 of them were hash fragments (calculators.html
-  // #numerology and so on) and Google strips a fragment entirely: it is not a
-  // URL and never was. "Numerology consultation" had nowhere to rank.
-  //
-  // Every entry below is its own page with its own title, H1 and content, and
-  // every one is backed by astrologers who actually offer it (counts checked
-  // against the live categories table, 2026-10-29). Kundli matching stays on
-  // marriage.html and muhurat on panchang.html rather than being duplicated:
-  // two pages chasing one phrase compete and both lose.
-  {
-    label: 'Services', wide: 'wide', cols: 2,
-    items: [
-      ['Kundli Reading', 'kundli-reading.html'],
-      ['Kundli Matching for Marriage', 'marriage.html'],
-      ['Tarot Card Reading', 'tarot-reading.html'],
-      ['Numerology Consultation', 'numerology.html'],
-      ['Career & Business Astrology', 'career-astrology.html'],
-      ['Vastu Consultation', 'vastu.html'],
-      ['Lal Kitab Consultation', 'lal-kitab.html'],
-      ['Palm Reading', 'palmistry.html'],
-      ['Muhurat & Panchang', 'panchang.html'],
-    ],
-  },
   {
     label: 'Horoscope', wide: '', cols: 1,
     items: [
@@ -204,45 +197,6 @@ const ASTROWANI_NAV_MENUS = [
       ['Monthly Horoscope', 'horoscope.html?period=monthly'],
       ['Yearly Horoscope', 'horoscope.html?period=yearly'],
       ['Zodiac Compatibility', 'compatibility.html'],
-    ],
-  },
-  {
-    label: 'Free Services', wide: '', cols: 1,
-    items: [
-      ['Free Kundli', 'free-services.html#kundli'],
-      ['Free Horoscope Matching', 'free-services.html#matching'],
-      ['Free Daily Horoscope', 'free-services.html#daily'],
-      ['Free Numerology Report', 'free-services.html#numerology'],
-      ['Free Palmistry Reading', 'free-services.html#palmistry'],
-    ],
-  },
-  // CALCULATORS: the twelve that compute something in the browser each have a
-  // page of their own (aw/calculator-pages.js). The eight that need a full
-  // birth chart stay as anchors on calculators.html, where their tiles explain
-  // why: a page that only says "ask an astrologer" is thin content.
-  {
-    label: 'Calculators', wide: 'xwide', cols: 2,
-    items: [
-      ['Love Calculator', 'love-calculator.html'],
-      ['Numerology Calculator', 'numerology-calculator.html'],
-      ['Rising Sign Calculator', 'rising-sign-calculator.html'],
-      ['Dasha Calculator', 'calculators.html#dasha'],
-      ['Mangal Dosha Calculator', 'calculators.html#mangal-dosha'],
-      ['Moon Phase Calculator', 'moon-phase-calculator.html'],
-      ['Flames Calculator', 'flames-calculator.html'],
-      ['Friendship Calculator', 'friendship-calculator.html'],
-      ['Ishta Devata Calculator', 'calculators.html#ishta-devata'],
-      ['Transit Chart Calculator', 'calculators.html#transit-chart'],
-      ['Atmakaraka & Darakaraka Calculator', 'calculators.html#atmakaraka'],
-      ['Sun Sign Calculator', 'sun-sign-calculator.html'],
-      ['Rashi Calculator', 'rashi-calculator.html'],
-      ['Nakshatra Calculator', 'nakshatra-calculator.html'],
-      ['Shani Sade Sati Calculator', 'calculators.html#sade-sati'],
-      ['Birth/Natal Chart Calculator', 'calculators.html#natal-chart'],
-      ['Lucky Vehicle Number Calculator', 'lucky-vehicle-number-calculator.html'],
-      ['Kaal Sarp Dosh Calculator', 'calculators.html#kaal-sarp'],
-      ['Lo Shu Grid Calculator', 'lo-shu-grid-calculator.html'],
-      ['Name Compatibility Calculator', 'name-compatibility-calculator.html'],
     ],
   },
   {
@@ -260,7 +214,49 @@ const ASTROWANI_NAV_MENUS = [
       ['Numerology', 'panchang.html#numerology'],
     ],
   },
+  // CALCULATORS: the twelve that compute something in the browser each have a page of
+  // their own (aw/calculator-pages.js); the eight that need a full birth chart stay as
+  // anchors on calculators.html, where their tiles explain why.
+  {
+    label: 'Free Tools', wide: 'xxwide',
+    groups: [
+      { title: 'Free reports', cols: 1, items: [
+        ['Free Kundli', 'free-services.html#kundli'],
+        ['Free Horoscope Matching', 'free-services.html#matching'],
+        ['Free Daily Horoscope', 'free-services.html#daily'],
+        ['Free Numerology Report', 'free-services.html#numerology'],
+        ['Free Palmistry Reading', 'free-services.html#palmistry'],
+        ['Astrology Blog', 'blog.html'],
+      ] },
+      { title: 'Calculators', cols: 2, items: [
+        ['Love Calculator', 'love-calculator.html'],
+        ['Numerology Calculator', 'numerology-calculator.html'],
+        ['Rising Sign Calculator', 'rising-sign-calculator.html'],
+        ['Dasha Calculator', 'calculators.html#dasha'],
+        ['Mangal Dosha Calculator', 'calculators.html#mangal-dosha'],
+        ['Moon Phase Calculator', 'moon-phase-calculator.html'],
+        ['Flames Calculator', 'flames-calculator.html'],
+        ['Friendship Calculator', 'friendship-calculator.html'],
+        ['Ishta Devata Calculator', 'calculators.html#ishta-devata'],
+        ['Transit Chart Calculator', 'calculators.html#transit-chart'],
+        ['Atmakaraka & Darakaraka Calculator', 'calculators.html#atmakaraka'],
+        ['Sun Sign Calculator', 'sun-sign-calculator.html'],
+        ['Rashi Calculator', 'rashi-calculator.html'],
+        ['Nakshatra Calculator', 'nakshatra-calculator.html'],
+        ['Shani Sade Sati Calculator', 'calculators.html#sade-sati'],
+        ['Birth/Natal Chart Calculator', 'calculators.html#natal-chart'],
+        ['Lucky Vehicle Number Calculator', 'lucky-vehicle-number-calculator.html'],
+        ['Kaal Sarp Dosh Calculator', 'calculators.html#kaal-sarp'],
+        ['Lo Shu Grid Calculator', 'lo-shu-grid-calculator.html'],
+        ['Name Compatibility Calculator', 'name-compatibility-calculator.html'],
+      ] },
+    ],
+  },
 ];
+// About the Consult menu's services: this menu once offered 44 destinations that resolved
+// to FIVE indexable URLs (35 were hash fragments, which Google strips). Every service entry
+// is its own page, backed by astrologers who offer it (checked 2026-10-29); kundli matching
+// stays on marriage.html and muhurat on panchang.html rather than being duplicated.
 
 function injectNavDropdowns() {
   // index.html now carries two nav bars (the hero's .ch-nav-links pill, plus the fixed
@@ -277,12 +273,18 @@ function injectNavDropdowns() {
     const html = ASTROWANI_NAV_MENUS.map((menu) => {
       const wideClass = menu.wide ? ` nav-dropdown-${menu.wide}` : '';
       const colsClass = menu.cols >= 3 ? ' nav-dropdown-cols-3' : '';
-      const itemsHtml = menu.items.map(([label, href]) =>
+      const itemsHtml = (menu.items || []).map(([label, href]) =>
         `<a class="nav-dropdown-item" href="${href}"><span class="i18n-t">${label}</span>${ASTROWANI_NAV_ARROW}</a>`
       ).join('');
-      const itemsWrap = menu.cols > 1
-        ? `<div class="nav-dropdown-cols${colsClass}">${itemsHtml}</div>`
-        : itemsHtml;
+      const link = ([label, href]) =>
+        `<a class="nav-dropdown-item" href="${href}"><span class="i18n-t">${label}</span>${ASTROWANI_NAV_ARROW}</a>`;
+      const itemsWrap = menu.groups
+        ? `<div class="nav-dropdown-groups">${menu.groups.map((g) =>
+            `<div class="nav-dropdown-group nav-dropdown-group-${g.cols || 1}"><div class="nav-dropdown-head i18n-t">${g.title}</div>` +
+            `<div class="nav-dropdown-cols nav-dropdown-cols-n">${g.items.map(link).join('')}</div></div>`).join('')}</div>`
+        : menu.cols > 1
+          ? `<div class="nav-dropdown-cols${colsClass}">${itemsHtml}</div>`
+          : itemsHtml;
       return `<div class="nav-item-drop">
         <span class="nav-drop-trigger ${linkClass}"><span class="i18n-t">${menu.label}</span>${ASTROWANI_NAV_CARET}</span>
         <div class="nav-dropdown${wideClass}"><div class="nav-dropdown-panel">${itemsWrap}</div></div>
@@ -473,8 +475,9 @@ function injectMobileNav() {
              stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="m-nav-sec-body">
-        ${menu.items.map(([label, href]) =>
-          `<a href="${href}" class="m-nav-sub i18n-t">${label}</a>`).join('')}
+        ${(menu.groups || [{ items: menu.items }]).map((g) =>
+          (g.title ? `<div class="m-nav-subhead i18n-t">${g.title}</div>` : '') +
+          g.items.map(([label, href]) => `<a href="${href}" class="m-nav-sub i18n-t">${label}</a>`).join('')).join('')}
       </div>
     </div>`).join('');
 

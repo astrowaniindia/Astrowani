@@ -89,6 +89,41 @@ function wireStory() {
   steps.forEach((s) => io.observe(s));
 }
 
+// The hub's search box types out the most-booked pujas in its placeholder, one after
+// another, then backspaces and moves on (owner, 2026-12-13). Five that pandit-booking
+// sites list most often, all of them pages here. It pauses while the box is focused or
+// has text, and with reduced motion the original placeholder simply stays.
+const TYPED_PUJAS = {
+  en: { prefix: 'Search ', names: ['Satyanarayan Puja', 'Griha Pravesh Puja', 'Rudrabhishek Puja', 'Lakshmi Puja', 'Vastu Shanti Puja'] },
+  hi: { prefix: 'खोजें: ', names: ['सत्यनारायण पूजा', 'गृह प्रवेश पूजा', 'रुद्राभिषेक पूजा', 'लक्ष्मी पूजा', 'वास्तु शांति पूजा'] },
+};
+
+function wireTypingPlaceholder() {
+  const input = document.querySelector('[data-pj-q]');
+  if (!input || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const { prefix, names } = TYPED_PUJAS[document.documentElement.lang === 'hi' ? 'hi' : 'en'];
+  const original = input.getAttribute('placeholder');
+  // Split by grapheme so a Devanagari letter and its vowel sign appear together.
+  const chars = (t) => (window.Intl?.Segmenter ? [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(t)].map((x) => x.segment) : [...t]);
+  let word = 0, shown = 0, deleting = false, timer = null;
+  const paused = () => document.activeElement === input || input.value !== '';
+  const tick = () => {
+    if (paused()) { input.setAttribute('placeholder', original); timer = null; return; }
+    const letters = chars(names[word]);
+    shown += deleting ? -1 : 1;
+    input.setAttribute('placeholder', prefix + letters.slice(0, shown).join('') + '|');
+    let wait = deleting ? 45 : 95;
+    if (!deleting && shown >= letters.length) { deleting = true; wait = 1600; }
+    else if (deleting && shown <= 0) { deleting = false; word = (word + 1) % names.length; wait = 400; }
+    timer = setTimeout(tick, wait);
+  };
+  const start = () => { if (!timer && !paused()) timer = setTimeout(tick, 300); };
+  input.addEventListener('focus', () => { clearTimeout(timer); timer = null; input.setAttribute('placeholder', original); });
+  input.addEventListener('blur', start);
+  input.addEventListener('input', () => { if (!input.value) start(); });
+  start();
+}
+
 // Any link to book-puja.html opens the popup with the choices that link carries.
 // The booking code (and its Hindi) loads on the first tap, not with the page.
 function wireBookPopup() {
@@ -105,7 +140,19 @@ function wireBookPopup() {
   });
 }
 
+// The hero fills the rest of the first screen (aw.css .pj-header); how far down it starts
+// depends on the menu bar's height on this screen, so measure it rather than guess.
+function fitHero() {
+  const hero = document.querySelector('.pj-header');
+  if (!hero) return;
+  const set = () => hero.style.setProperty('--pj-hero-top', `${Math.round(hero.getBoundingClientRect().top + window.scrollY)}px`);
+  set();
+  window.addEventListener('resize', set, { passive: true });
+}
+
+fitHero();
 wireSamagri();
 wireBookPopup();
 wireHubFilter();
+wireTypingPlaceholder();
 wireStory();

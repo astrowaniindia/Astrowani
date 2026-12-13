@@ -1,9 +1,9 @@
-import { api, ApiError } from './api.js?v=91';
-import { requireSignIn } from './auth.js?v=91';
-import { isSignedIn, onAuthChange } from './session.js?v=91';
-import { toast, esc, confirmDialog } from './ui.js?v=91';
-import { CATALOG } from './puja-catalog.js?v=91';
-import { T, fmtDate } from './i18n.js?v=91';
+import { api, ApiError } from './api.js?v=92';
+import { requireSignIn } from './auth.js?v=92';
+import { isSignedIn, onAuthChange } from './session.js?v=92';
+import { toast, esc, confirmDialog } from './ui.js?v=92';
+import { CATALOG } from './puja-catalog.js?v=92';
+import { T, fmtDate } from './i18n.js?v=92';
 
 /**
  * my-pujas.html: every puja the signed-in customer has requested, newest first,
