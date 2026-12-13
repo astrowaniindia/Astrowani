@@ -1,5 +1,6 @@
 // Book a Pandit: doorstep puja booking requests.
 //
+//   GET  /api/puja/catalog               public: pujas, cities, countries, slots (the app reads this)
 //   POST /api/puja/bookings              customer: send a request
 //   GET  /api/puja/bookings              customer: own requests, newest first
 //   GET  /api/puja/referrals/me          customer: own share code, link and referrals
@@ -193,6 +194,13 @@ module.exports = function registerPujaBookingRoutes(app) {
   // The "nobody has called yet" reminder (only on the production process).
   pujaAlerts.start();
 
+  // The same catalogue the server validates against, so the app can never offer a
+  // puja or a city the server would refuse. Public: it holds nothing personal.
+  app.get('/api/puja/catalog', (req, res) => {
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json({ success: true, catalog: CATALOG });
+  });
+
   app.post('/api/puja/bookings', h(async (req, res) => {
     const customerId = await customerFromReq(req);
     if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in to book.' });
@@ -209,7 +217,9 @@ module.exports = function registerPujaBookingRoutes(app) {
     }
 
     const { data: cust } = await db.from('customers').select('mobile').eq('id', customerId).maybeSingle();
-    const insert = { ...row, customer_id: customerId, customer_phone: cust ? cust.mobile : null, reference: newReference(), source: 'website' };
+    // The app sends source 'app'; anything else (the website, an old page) is 'website'.
+    const source = req.body && req.body.source === 'app' ? 'app' : 'website';
+    const insert = { ...row, customer_id: customerId, customer_phone: cust ? cust.mobile : null, reference: newReference(), source };
 
     let { data, error: iErr } = await db.from('puja_bookings').insert([insert]).select(PUBLIC_COLUMNS).single();
     // A reference collision is ~1 in 10^9; retry once with a fresh one.

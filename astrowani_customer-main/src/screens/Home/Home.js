@@ -103,6 +103,8 @@ import { DIGITAL_PURCHASES_ENABLED } from '../../utils/payments';
 import { REQUEST_RING_TIMEOUT_MS } from '../../utils/requestTimeouts';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
+import HomeModeToggle, { loadHomeMode, saveHomeMode } from '../../components/HomeModeToggle';
+import PujaHome from '../Puja/PujaHome';
 
 // The Om that sits either side of the thought of the day on the dark header. One
 // source, rendered twice — the pair is symmetrical, so there is nothing to keep in step.
@@ -1470,6 +1472,19 @@ const Home = ({navigation}) => {
   // one backend fanout via hooks/useBlogListSync.js.
   useBlogListSync(() => { fetchBlogs(); });
 
+  // The switch at the top of Home: astrologers (everything below) or Book a Pandit.
+  const [homeMode, setHomeMode] = useState('astrologers');
+  useEffect(() => {
+    let alive = true;
+    loadHomeMode().then((m) => { if (alive) setHomeMode(m); });
+    return () => { alive = false; };
+  }, []);
+  const changeHomeMode = useCallback((m) => {
+    setHomeMode(m);
+    saveHomeMode(m);
+    captureEvent('home_mode_switch', { mode: m });
+  }, []);
+
   const [refreshing, setRefreshing] = useState(false);
   const onRefresh = () => {
     setRefreshing(true);
@@ -1782,6 +1797,11 @@ const Home = ({navigation}) => {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[COLORS.AstroMaroon]} />
         }
       >
+        <HomeModeToggle mode={homeMode} onChange={changeHomeMode} />
+        {homeMode === 'puja' ? (
+          <PujaHome navigation={navigation} />
+        ) : (
+        <>
         <View style={styles.searchBtnView}>
           <TouchableOpacity onPress={handleSearch} style={styles.searchBtn}>
             <MaterialIcons name="search" size={24} color="#592a19" />
@@ -2258,6 +2278,8 @@ const Home = ({navigation}) => {
           </Modal>
         )}
         </View>
+        </>
+        )}
       </Animated.ScrollView>
       {/* Guide mascot's first-visit tip. Floats above the tab bar; box-none keeps the
           empty space around it from blocking the page. */}
@@ -2285,14 +2307,15 @@ const Home = ({navigation}) => {
         </View>
       )}
 
-      {/* Slides in and out with the scroll position (see ConsultBar). */}
-      <ConsultBar
+      {/* Slides in and out with the scroll position (see ConsultBar). Not on the
+          Book a Pandit side: chat and call are the astrologer side's actions. */}
+      {homeMode !== 'puja' && <ConsultBar
         ref={consultBarRef}
         scrollY={homeScrollY}
         onChat={openChatFromBar}
         onCall={openCallFromBar}
         t={t}
-      />
+      />}
 
       <Modal transparent={true} visible={isWaiting} animationType="fade" onRequestClose={() => cancelCall()}>
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', alignItems: 'center' }}>
