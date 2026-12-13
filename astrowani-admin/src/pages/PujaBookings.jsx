@@ -45,6 +45,152 @@ function Editor({ b, onSaved }) {
   );
 }
 
+// Photos and videos of the puja (backend src/pujaFeedback.js). The team uploads them
+// straight from this browser into the PRIVATE puja-proof bucket through a signed upload
+// URL, then presses "Share with customer", which shows them in the customer's My Pujas
+// and sends a notification. Nothing is visible to the customer before that press.
+function Proof({ b }) {
+  const [open, setOpen] = useState(false);
+  const [items, setItems] = useState(null);
+  const [sharedAt, setSharedAt] = useState(b.proof_shared_at || null);
+  const [busy, setBusy] = useState('');
+  const [msg, setMsg] = useState('');
+  const load = useCallback(() => {
+    client.get(`/api/admin/puja-bookings/${b.id}/proof`)
+      .then((r) => { setItems(r.data.items || []); setSharedAt(r.data.sharedAt || null); })
+      .catch((e) => setMsg(e.response?.data?.message || 'Could not load the files.'));
+  }, [b.id]);
+  useEffect(() => { if (open) load(); }, [open, load]);
+
+  const upload = async (files) => {
+    setMsg('');
+    for (const file of Array.from(files || [])) {
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const kind = file.type.startsWith('video/') ? 'video' : 'photo';
+      setBusy(`Uploading ${file.name}…`);
+      try {
+        const u = await client.post(`/api/admin/puja-bookings/${b.id}/proof/upload-url`, { kind, ext });
+        const fd = new FormData();
+        fd.append('cacheControl', '3600');
+        fd.append('', file, file.name);
+        const put = await fetch(u.data.signedUrl, { method: 'PUT', body: fd });
+        if (!put.ok) throw new Error(`Upload failed (${put.status})`);
+        await client.post(`/api/admin/puja-bookings/${b.id}/proof`, { path: u.data.path, kind });
+      } catch (e) {
+        setMsg(`${file.name}: ${e.response?.data?.message || e.message || 'could not upload'}`);
+        break;
+      }
+    }
+    setBusy('');
+    load();
+  };
+  const remove = async (id) => {
+    if (!window.confirm('Delete this file? It cannot be undone.')) return;
+    setBusy('Deleting…');
+    try { await client.delete(`/api/admin/puja-proof/${id}`); } catch (e) { setMsg(e.response?.data?.message || 'Could not delete'); }
+    setBusy(''); load();
+  };
+  const share = async () => {
+    if (!window.confirm('Share these with the customer? They will be notified.')) return;
+    setBusy('Sharing…');
+    try { const r = await client.post(`/api/admin/puja-bookings/${b.id}/proof/share`); setSharedAt(r.data.sharedAt); setMsg('Shared with the customer'); }
+    catch (e) { setMsg(e.response?.data?.message || 'Could not share'); }
+    setBusy('');
+  };
+
+  if (!open) {
+    return (
+      <div style={{ marginTop: 8 }}>
+        <button className="btn secondary" onClick={() => setOpen(true)}>Photos and videos{sharedAt ? ' (shared)' : ''}</button>
+      </div>
+    );
+  }
+  return (
+    <div style={{ marginTop: 10, padding: 12, border: '1px dashed #cbd5e0', borderRadius: 8 }}>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <b>Photos and videos of the puja</b>
+        <span className="muted">{sharedAt ? `Shared with the customer on ${new Date(sharedAt).toLocaleString()}` : 'Not shared with the customer yet'}</span>
+        <button className="btn secondary" onClick={() => setOpen(false)}>Close</button>
+      </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 10 }}>
+        <label className="btn secondary" style={{ cursor: busy ? 'default' : 'pointer' }}>
+          Add photos or videos
+          <input type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" style={{ display: 'none' }}
+            disabled={!!busy} onChange={(e) => { upload(e.target.files); e.target.value = ''; }} />
+        </label>
+        {items && items.length > 0 && <button className="btn" disabled={!!busy} onClick={share}>{sharedAt ? 'Share again' : 'Share with customer'}</button>}
+        {busy && <span className="muted">{busy}</span>}
+        {msg && <span className="muted">{msg}</span>}
+      </div>
+      {!items && <div className="muted" style={{ marginTop: 8 }}>Loading…</div>}
+      {items && items.length === 0 && <div className="muted" style={{ marginTop: 8 }}>No files yet. Photos: jpg, png, webp. Videos: mp4, mov. Up to 30 per booking.</div>}
+      {items && items.length > 0 && (
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+          {items.map((it) => (
+            <div key={it.id} style={{ width: 140 }}>
+              {it.kind === 'video'
+                ? <video src={it.url} controls style={{ width: 140, height: 105, objectFit: 'cover', background: '#000', borderRadius: 6 }} />
+                : <a href={it.url} target="_blank" rel="noreferrer"><img src={it.url} alt="" style={{ width: 140, height: 105, objectFit: 'cover', borderRadius: 6 }} /></a>}
+              <button className="btn secondary" style={{ marginTop: 4, width: '100%' }} disabled={!!busy} onClick={() => remove(it.id)}>Delete</button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Customer ratings of completed pujas (backend GET/PATCH /api/admin/puja-reviews). They
+// show on the website's puja pages and in the app. Hide one that holds abuse, a phone
+// number or a complaint that belongs with support; hidden reviews are never served.
+function Reviews({ pujas }) {
+  const [rows, setRows] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState('');
+  const load = useCallback(() => {
+    client.get('/api/admin/puja-reviews')
+      .then((r) => setRows(r.data.reviews || []))
+      .catch((e) => setError(e.response?.data?.message || e.message || 'Failed to load.'));
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  const toggle = async (r) => {
+    setBusy(r.id);
+    try { await client.patch(`/api/admin/puja-reviews/${r.id}`, { hidden: !r.hidden }); load(); }
+    catch (e) { window.alert(e.response?.data?.message || 'Could not save'); }
+    setBusy('');
+  };
+  return (
+    <div>
+      <p className="muted" style={{ marginTop: 0, marginBottom: 14 }}>
+        Ratings customers left after a completed puja. They appear on the puja pages on the website and in the app.
+        Hide one that contains abuse or belongs with support.
+      </p>
+      {error && <div className="card" style={{ color: '#c0392b' }}>{error}</div>}
+      {!error && !rows && <div className="muted">Loading…</div>}
+      {rows && rows.length === 0 && <div className="card muted">No reviews yet.</div>}
+      {rows && rows.length > 0 && (
+        <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
+          <table>
+            <thead><tr><th>Puja</th><th>Rating</th><th>Comment</th><th>Name shown</th><th>Date</th><th></th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id} style={{ opacity: r.hidden ? 0.5 : 1 }}>
+                  <td><b>{pujas[r.puja_slug] || r.puja_slug}</b>{r.city_name ? <span className="muted"> · {r.city_name}</span> : null}</td>
+                  <td>{'★'.repeat(r.rating)}<span className="muted">{'★'.repeat(5 - r.rating)}</span></td>
+                  <td style={{ maxWidth: 360 }}>{r.comment || <span className="muted">No comment</span>}</td>
+                  <td className="muted">{r.reviewer_name || '-'}</td>
+                  <td className="muted">{new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</td>
+                  <td><button className="btn secondary" disabled={busy === r.id} onClick={() => toggle(r)}>{r.hidden ? 'Show again' : 'Hide'}</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Referral gifts (backend src/pujaReferrals.js). A customer shares their link; when a
 // NEW customer books with it and that puja is marked Completed, the sharer has earned
 // a physical gift from Astrowani. The team sends it to the address shown here and
@@ -195,9 +341,10 @@ export default function PujaBookings() {
       <div style={{ display: 'flex', gap: 8, marginBottom: 18, borderBottom: '1px solid #e2e8f0', paddingBottom: 12 }}>
         <button className={`btn ${view === 'bookings' ? '' : 'secondary'}`} onClick={() => setView('bookings')}>Bookings</button>
         <button className={`btn ${view === 'referrals' ? '' : 'secondary'}`} onClick={() => setView('referrals')}>Referral gifts</button>
+        <button className={`btn ${view === 'reviews' ? '' : 'secondary'}`} onClick={() => setView('reviews')}>Reviews</button>
         <button className={`btn ${view === 'waitlist' ? '' : 'secondary'}`} onClick={() => setView('waitlist')}>Waitlist</button>
       </div>
-      {view === 'waitlist' ? <Waitlist /> : view === 'referrals' ? <ReferralGifts /> : <>
+      {view === 'reviews' ? <Reviews pujas={pujas} /> : view === 'waitlist' ? <Waitlist /> : view === 'referrals' ? <ReferralGifts /> : <>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <button className={`btn ${status === '' ? '' : 'secondary'}`} onClick={() => setStatus('')}>All</button>
         {STATUS.map(([k, l]) => <button key={k} className={`btn ${status === k ? '' : 'secondary'}`} onClick={() => setStatus(k)}>{l}</button>)}
@@ -226,6 +373,7 @@ export default function PujaBookings() {
           {b.notes && <div className="muted" style={{ marginTop: 8 }}>Customer note: {b.notes}</div>}
           {b.referral_code && <div className="muted" style={{ marginTop: 4 }}>Came through referral code {b.referral_code}</div>}
           <Editor b={b} onSaved={replace} />
+          {(b.status === 'completed' || b.proof_shared_at) && <Proof b={b} />}
         </div>
       ))}
       </>}

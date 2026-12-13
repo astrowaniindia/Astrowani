@@ -47,6 +47,7 @@ const { isUuid } = require('./pgrstFilter');
 const CATALOG = require('./pujaCatalog.json');
 const pujaAlerts = require('./pujaAlerts');
 const pujaReferrals = require('./pujaReferrals');
+const pujaFeedback = require('./pujaFeedback');
 
 const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
@@ -63,7 +64,7 @@ const h = (fn) => (req, res) => fn(req, res).catch((err) => {
 
 function isMissingTable(err) {
   const code = err && (err.code || (err.cause && err.cause.code));
-  return code === 'PGRST205' || code === '42P01' || /puja_(bookings|waitlist)/.test(String(err && err.message)) && /does not exist|schema cache/.test(String(err && err.message));
+  return code === 'PGRST205' || code === '42P01' || /puja_(bookings|waitlist|reviews|proof)/.test(String(err && err.message)) && /does not exist|schema cache/.test(String(err && err.message));
 }
 
 const str = (v, max) => {
@@ -193,6 +194,8 @@ const PUBLIC_COLUMNS = 'id, reference, puja_slug, other_puja, samagri, mode, lan
 module.exports = function registerPujaBookingRoutes(app) {
   // The "nobody has called yet" reminder (only on the production process).
   pujaAlerts.start();
+  // Ratings and proof of the puja (src/pujaFeedback.js).
+  pujaFeedback(app, { h, customerFromReq, requireAdmin });
 
   // The same catalogue the server validates against, so the app can never offer a
   // puja or a city the server would refuse. Public: it holds nothing personal.
@@ -245,7 +248,8 @@ module.exports = function registerPujaBookingRoutes(app) {
     const { data, error } = await db.from('puja_bookings').select(PUBLIC_COLUMNS)
       .eq('customer_id', customerId).order('created_at', { ascending: false }).limit(50);
     if (error) throw error;
-    res.json({ success: true, bookings: data || [] });
+    // The customer's own rating, and the photos/video once the team shares them.
+    res.json({ success: true, bookings: await pujaFeedback.attachToBookings(data || []) });
   }));
 
   app.get('/api/admin/puja-bookings', requireAdmin, h(async (req, res) => {

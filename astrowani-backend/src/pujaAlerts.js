@@ -145,8 +145,8 @@ const STATUS_COPY = {
     hi: (b) => [`आपकी ${pujaName(b)} पक्की हो गई`, `${b.pandit_decides ? 'पंडित जी आपको मुहूर्त बताएँगे।' : `तारीख: ${b.preferred_date}।`} भुगतान पूजा के बाद पंडित जी को करें।`],
   },
   completed: {
-    en: (b) => ['Puja completed', `We hope your ${pujaName(b)} went well. Thank you for booking with Astrowani.`],
-    hi: (b) => ['पूजा संपन्न हुई', `आशा है आपकी ${pujaName(b)} अच्छी रही। Astrowani से बुकिंग के लिए धन्यवाद।`],
+    en: (b) => ['Puja completed', `We hope your ${pujaName(b)} went well. Tell us how it was: rate it in My puja bookings.`],
+    hi: (b) => ['पूजा संपन्न हुई', `आशा है आपकी ${pujaName(b)} अच्छी रही। कैसी रही, बताइए: मेरी पूजा बुकिंग में रेटिंग दें।`],
   },
   cancelled: {
     en: (b) => [`Your ${pujaName(b)} booking was cancelled`, `Booking ${b.reference} was cancelled by our team. Book again any time, or contact us if you still need a pandit.`],

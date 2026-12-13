@@ -188,6 +188,38 @@ ${items.map(([ic, t, d]) => `      <div class="pj-trust-item"><div class="pj-tru
 </div>`;
 }
 
+
+// Services that are planned but not launched (owner, 2026-12-13): shown as "coming soon"
+// so customers know they are on the way. No dates and no prices: nothing is finalised.
+// Each needs its own launch before it moves out of this band.
+const SOON = [
+  [ICON.wallet, 'Samagri kit delivered home', 'Everything the puja needs, packed and delivered before the day from Wani Shop. Until then, choose "with samagri" and Pandit Ji brings it.'],
+  [ICON.flame, 'Group pujas on festivals', 'One grand puja on Maha Shivratri, Navratri and other festivals, with your family\'s name taken in the sankalp.'],
+];
+function soonBand() {
+  return `<div class="band">
+  <div class="block" style="max-width:960px;">
+    <div style="text-align:center;"><div class="eyebrow">On the way</div>
+    <h2 class="serif section-title" style="margin-bottom:22px;">Coming soon</h2></div>
+    <div class="pj-soon-grid">${SOON.map(([ic, t, d]) => `<div class="pj-soon-card aw-card"><span class="pj-cs-badge">Coming soon</span><span class="pj-cs-more-ic">${svg(ic)}</span><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
+  </div>
+</div>`;
+}
+
+// Ratings from real, completed bookings (backend src/pujaFeedback.js). The block ships
+// hidden and empty; aw/puja-ui.js fills it from GET /api/puja/reviews and shows it only when
+// at least one review exists, so a puja with no reviews shows nothing rather than "0 reviews".
+function reviewsSlot(p) {
+  return `<div class="band pj-reviews-band" data-pj-reviews="${p.slug}" hidden>
+  <div class="block" style="max-width:1040px;">
+    <div style="text-align:center;"><div class="eyebrow">From families who booked</div>
+    <h2 class="serif section-title" style="margin-bottom:10px;">${esc(p.name)} reviews</h2>
+    <p class="pj-reviews-sum" data-pj-reviews-sum></p></div>
+    <div class="pj-reviews" data-pj-reviews-list></div>
+  </div>
+</div>`;
+}
+
 function compareTable() {
   const rows = [
     ['Finding a pandit', 'Asking around, often at the last minute', 'Request online, our team calls you back'],
@@ -511,6 +543,7 @@ ${howItWorks()}
 ${cityCards('Book a pandit in your city', [...C.CITIES].sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).map((c) => [c, cityFile(c)]))}
 ${trustBand()}
 ${compareTable()}
+${soonBand()}
 ${abroadBand()}
 ${faqBand('Booking a pandit: your questions', [
     ['Do I have to pay online to book?', 'No. Booking is free. Our team calls you to confirm the pandit and the final price, and you pay the pandit after the puja is complete.'],
@@ -530,10 +563,12 @@ function pujaPage(p) {
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [p.name]], `${p.name}: book a pandit`, `${p.short} Performed with the full vidhi at your home by a verified pandit.`,
     bookBox({ puja: p.slug }, 'Book now'))}
 ${pujaInfo(p)}
+${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug })}
 ${howItWorks()}
 ${cityCards(`${p.name} in your city`, C.CITIES.map((c) => [c, pujaCityFile(p, c)]))}
 ${trustBand()}
+${soonBand()}
 ${faqBand(`${p.name} questions`, p.faqs)}
 ${ctaBand(`Book your ${p.name}`, 'Send a request in two minutes. Our team will call you to confirm the pandit, date and price.', bookHref({ puja: p.slug }), 'Book a pandit')}
 </main>
@@ -566,6 +601,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name
     bookBox({ puja: p.slug, city: c.slug }, `Book in ${c.name}`))}
 ${local}
 ${pujaInfo(p, c.name)}
+${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug, city: c.slug })}
 ${howItWorks()}
 ${chipLinks(`Other pujas in ${c.name}`, others.map((x) => [x.name, pujaCityFile(x, c)]))}

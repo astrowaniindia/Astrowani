@@ -150,7 +150,32 @@ function fitHero() {
   window.addEventListener('resize', set, { passive: true });
 }
 
+// Ratings on a puja page: real reviews from completed bookings only (backend
+// src/pujaFeedback.js). The block stays hidden when there are none, or if the request fails.
+function wireReviews() {
+  const box = document.querySelector('[data-pj-reviews]');
+  if (!box) return;
+  const v = new URL(import.meta.url).search;
+  const hi = document.documentElement.lang === 'hi';
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const stars = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  import(`./config.js${v}`).then(({ BACKEND_URL }) => fetch(`${BACKEND_URL}/api/puja/reviews?puja=${encodeURIComponent(box.dataset.pjReviews)}`))
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || !d.count) return;
+      box.querySelector('[data-pj-reviews-sum]').innerHTML = `<span class="pj-stars">${stars(Math.round(d.average))}</span> <b>${d.average.toFixed(1)}</b> ${hi ? `· ${d.count} समीक्षाएँ` : `· ${d.count} review${d.count === 1 ? '' : 's'}`}`;
+      box.querySelector('[data-pj-reviews-list]').innerHTML = d.reviews.map((r) => `<figure class="pj-review aw-card">
+        <div class="pj-stars" aria-label="${r.rating} / 5">${stars(r.rating)}</div>
+        ${r.comment ? `<blockquote>${esc(r.comment)}</blockquote>` : ''}
+        <figcaption>${esc(r.name || (hi ? 'एक ग्राहक' : 'A customer'))}${r.city ? `, ${esc(r.city)}` : ''} · ${new Date(r.date).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { month: 'short', year: 'numeric' })}</figcaption>
+      </figure>`).join('');
+      box.hidden = false;
+    })
+    .catch(() => {});
+}
+
 fitHero();
+wireReviews();
 wireSamagri();
 wireBookPopup();
 wireHubFilter();

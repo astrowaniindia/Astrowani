@@ -44,8 +44,47 @@ function card(b) {
     <div class="pj-mine-row"><span>${T('Where')}</span><b>${esc(where)}</b></div>
     ${pandit}
     ${hint ? `<p class="pj-mine-hint">${esc(hint)}</p>` : ''}
+    ${proofBlock(b)}
+    ${b.status === 'completed' ? rateBlock(b) : ''}
   </article>`;
 }
+
+// Photos and video of the puja, once our team shares them (backend src/pujaFeedback.js).
+// The links are signed and expire in an hour; reloading the page gets fresh ones.
+function proofBlock(b) {
+  const items = b.proof || [];
+  if (!items.length) return '';
+  return `<div class="pj-proof">
+    <h3 class="pj-proof-title">${T('Photos of your puja')}</h3>
+    <div class="pj-proof-grid">${items.map((x) => (x.kind === 'video'
+      ? `<video class="pj-proof-item" src="${esc(x.url)}" controls preload="metadata" playsinline></video>`
+      : `<a class="pj-proof-item" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${T('Photo of your puja')}" loading="lazy"></a>`)).join('')}</div>
+  </div>`;
+}
+
+const stars = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+
+// Rate a completed puja (1 to 5 stars and a few words). Real reviews only: the server
+// accepts one only for the customer's own completed booking. Rating again updates it.
+function rateBlock(b) {
+  const r = b.review;
+  if (r && !editing.has(b.id)) {
+    return `<div class="pj-rate pj-rate-done">
+      <div><span class="pj-rate-label">${T('Your rating')}</span> <span class="pj-stars" aria-label="${r.rating} / 5">${stars(r.rating)}</span></div>
+      ${r.comment ? `<p class="pj-rate-comment">${esc(r.comment)}</p>` : ''}
+      <button type="button" class="pjb-link" data-rate-edit="${esc(b.id)}">${T('Change')}</button>
+    </div>`;
+  }
+  const cur = picked.get(b.id) || (r ? r.rating : 0);
+  return `<form class="pj-rate" data-rate="${esc(b.id)}">
+    <span class="pj-rate-label">${T('How was your puja?')}</span>
+    <div class="pj-star-pick" role="radiogroup" aria-label="${T('Rating')}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === cur}" aria-label="${n}" class="${n <= cur ? 'is-on' : ''}" data-star="${n}">★</button>`).join('')}</div>
+    <textarea name="comment" maxlength="600" rows="2" placeholder="${T('A few words about the puja and Pandit Ji (optional)')}">${esc(r && r.comment ? r.comment : '')}</textarea>
+    <button type="submit" class="aw-btn aw-btn-gold">${T('Submit rating')}</button>
+  </form>`;
+}
+const picked = new Map();
+const editing = new Set();
 
 // Puja referrals (backend src/pujaReferrals.js): the customer's own code and link,
 // and the friends who booked with it. Owner's rules: a physical gift from the team,
@@ -100,6 +139,7 @@ export function initMyPujas(root) {
         api.get('/api/puja/referrals/me').catch(() => null),
       ]);
       const list = res.bookings || [];
+      lastList = list;
       root.innerHTML = referCard(refer) + (list.length
         ? `<div class="pj-mine-top"><a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book another puja')}</a></div>${list.map(card).join('')}`
         : `<div class="aw-card" style="text-align:center;">
@@ -112,7 +152,43 @@ export function initMyPujas(root) {
     }
   }
 
+  let lastList = [];
+  const rerender = () => { root.querySelectorAll('article.pj-mine').forEach((el, i) => { if (lastList[i]) el.outerHTML = card(lastList[i]); }); };
+
+  root.addEventListener('submit', async (e) => {
+    const form = e.target.closest('form[data-rate]');
+    if (!form) return;
+    e.preventDefault();
+    const id = form.dataset.rate;
+    const rating = picked.get(id) || (lastList.find((b) => b.id === id)?.review?.rating) || 0;
+    if (!rating) { toast(T('Please choose 1 to 5 stars.'), { kind: 'error' }); return; }
+    const btn = form.querySelector('[type="submit"]');
+    btn.disabled = true;
+    try {
+      const res = await api.post(`/api/puja/bookings/${id}/review`, { rating, comment: form.comment.value });
+      const b = lastList.find((x) => x.id === id);
+      if (b) b.review = res.review;
+      editing.delete(id);
+      picked.delete(id);
+      toast(T('Thank you for rating your puja.'));
+      rerender();
+    } catch (err) {
+      btn.disabled = false;
+      toast(err instanceof ApiError ? err.message : T('Could not save that. Please try again.'), { kind: 'error' });
+    }
+  });
+
   root.addEventListener('click', async (e) => {
+    const star = e.target.closest('[data-star]');
+    if (star) {
+      const form = star.closest('form[data-rate]');
+      const n = Number(star.dataset.star);
+      picked.set(form.dataset.rate, n);
+      form.querySelectorAll('[data-star]').forEach((x) => { const on = Number(x.dataset.star) <= n; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(Number(x.dataset.star) === n)); });
+      return;
+    }
+    const edit = e.target.closest('[data-rate-edit]');
+    if (edit) { editing.add(edit.dataset.rateEdit); rerender(); return; }
     if (e.target.closest('[data-act="signin"]')) {
       if (await requireSignIn({ reason: T('Sign in to see your puja bookings.') })) load();
       return;
