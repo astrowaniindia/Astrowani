@@ -262,10 +262,13 @@ const PujaHome = ({ navigation }) => {
 };
 
 // "Coming soon to <place>" with a Notify me button, for a city or country not open yet.
+// A photo card of the place (owner, 2026-12-14: "make the coming soon beautiful"):
+// the city's own picture on top, a gold "Coming soon" tag, then a short line and the button.
 const NotifySheet = ({ target, onClose, t }) => {
   const [state, setState] = useState('idle'); // idle | busy | done | error
   useEffect(() => { if (target) setState('idle'); }, [target]);
   if (!target) return null;
+  const photo = (target.kind === 'country' ? COUNTRY_PHOTOS : CITY_PHOTOS)[target.slug];
   const send = async () => {
     setState('busy');
     try {
@@ -277,19 +280,49 @@ const NotifySheet = ({ target, onClose, t }) => {
     }
   };
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <TouchableOpacity style={styles.sheetBack} activeOpacity={1} onPress={onClose}>
         <TouchableOpacity style={styles.sheet} activeOpacity={1}>
-          <Text style={styles.sheetTitle}>{t('puja.soonIn', { place: target.name })}</Text>
-          <Text style={styles.sheetTxt}>{state === 'done' ? t('puja.notifyDone', { place: target.name }) : t('puja.soonBody', { place: target.name })}</Text>
-          {state === 'error' ? <Text style={styles.sheetErr}>{t('puja.errGeneric')}</Text> : null}
-          {state === 'done' ? (
-            <TouchableOpacity style={styles.ctaBtn} onPress={onClose}><Text style={styles.ctaBtnTxt}>{t('puja.close')}</Text></TouchableOpacity>
-          ) : (
-            <TouchableOpacity style={styles.ctaBtn} disabled={state === 'busy'} onPress={send}>
-              {state === 'busy' ? <ActivityIndicator color={COLORS.AstroMaroon} /> : <Text style={styles.ctaBtnTxt}>{t('puja.notifyMe')}</Text>}
+          <View style={styles.sheetHero}>
+            {photo ? <Image source={photo.image} style={styles.sheetImg} resizeMode="cover" /> : <View style={[styles.sheetImg, styles.imgBlank]} />}
+            <View style={styles.sheetShade} />
+            <TouchableOpacity style={styles.sheetClose} onPress={onClose} hitSlop={10} accessibilityLabel={t('puja.close')}>
+              <Icon name="close" size={moderateScale(20)} color="#fff" />
             </TouchableOpacity>
-          )}
+            <View style={styles.sheetHeroBody}>
+              <View style={styles.sheetTag}>
+                <MCIcon name="clock-outline" size={moderateScale(13)} color={MAROON} />
+                <Text style={styles.sheetTagTxt}>{t('puja.comingSoonBadge')}</Text>
+              </View>
+              <Text style={styles.sheetTitle}>{t('puja.soonIn', { place: target.name })}</Text>
+              {photo && photo.place ? <Text style={styles.sheetPlace}>{photo.place}</Text> : null}
+            </View>
+          </View>
+          <View style={styles.sheetBody}>
+            {state === 'done' ? (
+              <View style={styles.sheetDone}>
+                <Icon name="check-circle" size={moderateScale(22)} color="#2e7d32" />
+                <Text style={styles.sheetDoneTxt}>{t('puja.notifyDone', { place: target.name })}</Text>
+              </View>
+            ) : (
+              <Text style={styles.sheetTxt}>{t('puja.soonBody', { place: target.name })}</Text>
+            )}
+            {state === 'error' ? <Text style={styles.sheetErr}>{t('puja.errGeneric')}</Text> : null}
+            {state === 'done' ? (
+              <TouchableOpacity style={styles.sheetBtn} onPress={onClose} activeOpacity={0.85}>
+                <Text style={styles.sheetBtnTxt}>{t('puja.close')}</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity style={styles.sheetBtn} disabled={state === 'busy'} onPress={send} activeOpacity={0.85}>
+                {state === 'busy' ? <ActivityIndicator color="#fff4e6" /> : (
+                  <>
+                    <MCIcon name="bell-ring-outline" size={moderateScale(19)} color={GOLD} />
+                    <Text style={[styles.sheetBtnTxt, styles.sheetBtnGap]}>{t('puja.notifyMe')}</Text>
+                  </>
+                )}
+              </TouchableOpacity>
+            )}
+          </View>
         </TouchableOpacity>
       </TouchableOpacity>
     </Modal>
@@ -437,14 +470,34 @@ const styles = StyleSheet.create({
   creditsBtnTxt: { color: SOFT, fontFamily: 'Lato-Regular', fontSize: moderateScale(11.5), textDecorationLine: 'underline' },
   credits: { marginHorizontal: scale(16), color: SOFT, fontFamily: 'Lato-Regular', fontSize: moderateScale(10.5), lineHeight: moderateScale(15), textAlign: 'center' },
 
-  sheetBack: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
-  sheet: {
-    backgroundColor: MAROON, borderTopLeftRadius: moderateScale(22), borderTopRightRadius: moderateScale(22),
-    padding: scale(20), paddingBottom: verticalScale(30),
+  sheetBack: { flex: 1, backgroundColor: 'rgba(20,8,4,0.55)', justifyContent: 'flex-end' },
+  sheet: { backgroundColor: CREAM, borderTopLeftRadius: moderateScale(26), borderTopRightRadius: moderateScale(26), overflow: 'hidden' },
+  sheetHero: { height: verticalScale(230) },
+  sheetImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  sheetShade: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(40,12,4,0.45)' },
+  sheetClose: {
+    position: 'absolute', top: scale(14), right: scale(14), width: moderateScale(34), height: moderateScale(34), borderRadius: moderateScale(17),
+    backgroundColor: 'rgba(0,0,0,0.35)', alignItems: 'center', justifyContent: 'center',
   },
-  sheetTitle: { color: '#fff4e6', fontFamily: 'Lato-Bold', fontSize: moderateScale(18) },
-  sheetTxt: { marginTop: verticalScale(6), color: 'rgba(255,244,230,0.85)', fontFamily: 'Lato-Regular', fontSize: moderateScale(14), lineHeight: moderateScale(20) },
-  sheetErr: { marginTop: verticalScale(8), color: '#ffb4a8', fontFamily: 'Lato-Bold', fontSize: moderateScale(13) },
+  sheetHeroBody: { position: 'absolute', left: scale(20), right: scale(20), bottom: verticalScale(18) },
+  sheetTag: {
+    flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', backgroundColor: GOLD,
+    borderRadius: moderateScale(12), paddingHorizontal: scale(9), paddingVertical: verticalScale(3),
+  },
+  sheetTagTxt: { marginLeft: scale(4), color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(11.5) },
+  sheetTitle: { marginTop: verticalScale(10), color: '#fff', fontFamily: 'Lato-Bold', fontSize: moderateScale(23), lineHeight: moderateScale(29) },
+  sheetPlace: { marginTop: verticalScale(3), color: 'rgba(255,244,230,0.85)', fontFamily: 'Lato-Regular', fontSize: moderateScale(12.5) },
+  sheetBody: { paddingHorizontal: scale(22), paddingTop: verticalScale(20), paddingBottom: verticalScale(30) },
+  sheetTxt: { color: '#4a3429', fontFamily: 'Lato-Regular', fontSize: moderateScale(14.5), lineHeight: moderateScale(21) },
+  sheetDone: { flexDirection: 'row', alignItems: 'center' },
+  sheetDoneTxt: { flex: 1, marginLeft: scale(10), color: INK, fontFamily: 'Lato-Bold', fontSize: moderateScale(14.5), lineHeight: moderateScale(21) },
+  sheetErr: { marginTop: verticalScale(8), color: '#c62828', fontFamily: 'Lato-Bold', fontSize: moderateScale(13) },
+  sheetBtn: {
+    flexDirection: 'row', marginTop: verticalScale(20), backgroundColor: MAROON, borderRadius: moderateScale(26),
+    paddingVertical: verticalScale(14), alignItems: 'center', justifyContent: 'center',
+  },
+  sheetBtnTxt: { color: '#fff4e6', fontFamily: 'Lato-Bold', fontSize: moderateScale(15.5) },
+  sheetBtnGap: { marginLeft: scale(8) },
 });
 
 export default PujaHome;

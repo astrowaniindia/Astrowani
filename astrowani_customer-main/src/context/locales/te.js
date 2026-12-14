@@ -2015,6 +2015,9 @@ const te = {
   // Puja page photo arrows.
   'puja.prevPhoto': 'మునుపటి ఫోటో',
   'puja.nextPhoto': 'తదుపరి ఫోటో',
+  // Puja booking section titles.
+  'puja.addressTitle': 'పూజ చిరునామా',
+  'puja.summaryTitle': 'మీ బుకింగ్',
 };
 
 export default te;

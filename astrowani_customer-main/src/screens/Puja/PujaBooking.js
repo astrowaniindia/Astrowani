@@ -13,6 +13,11 @@
 //
 // A booking is a request: nothing is charged and there is no cancel button here.
 // Only the team can cancel a puja booking (owner's rule).
+//
+// Look (owner, 2026-12-14: "make it like the puja profiles"): photo tiles for the
+// pujas, white section cards with an icon each, option cards instead of plain chips,
+// city photo cards, and a photo card for "coming soon". As on the puja home, the
+// city cards carry no open/soon label: choosing the city is what tells you.
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import {
   View,
@@ -25,9 +30,12 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  Image,
+  useWindowDimensions,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS } from '../../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../../utils/Scaling';
 import { LanguageContext } from '../../context/LanguageContext';
@@ -35,7 +43,15 @@ import DateTimePicker from '../../components/ThemedDateTimePicker';
 import { captureEvent } from '../../utils/Analytics';
 import { getPujaCatalog, createPujaBooking, joinPujaWaitlist } from '../../api/PujaApi';
 import FALLBACK from './pujaCatalogFallback';
-import { pujaName, todayIst, isoDate, prettyDate } from './pujaHelpers';
+import PUJA_IMAGES from './pujaImages';
+import { CITY_PHOTOS, COUNTRY_PHOTOS } from './pujaPhotos';
+import { pujaName, pujaAltName, hoursText, todayIst, isoDate, prettyDate, CATEGORY_ICON, GOLD, CREAM } from './pujaHelpers';
+
+const MAROON = COLORS.AstroMaroon;
+const INK = '#3a2318';
+const SOFT = '#7a6a62';
+const TINT = '#fbeee0';
+const SLOT_ICON = { morning: 'weather-sunset-up', afternoon: 'white-balance-sunny', evening: 'weather-sunset', any: 'clock-outline' };
 
 // Which step each server field lives on, so an error from the server opens the
 // step that can fix it.
@@ -51,23 +67,53 @@ const STEPS = ['puja.stepPuja', 'puja.stepWhen', 'puja.stepWhere'];
 // every render, which remounts each TextInput and closes the keyboard per keystroke.
 const Err = ({ msg }) => (msg ? <Text style={styles.err}>{msg}</Text> : null);
 
-const Chip = ({ on, label, sub, onPress, muted }) => (
+const Chip = ({ on, label, onPress }) => (
   <TouchableOpacity activeOpacity={0.85} onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
-    <Text style={[styles.chipTxt, on && styles.chipTxtOn, muted && !on && styles.chipMuted]}>{label}</Text>
-    {sub ? <Text style={[styles.chipSub, on && styles.chipTxtOn]}>{sub}</Text> : null}
+    <Text style={[styles.chipTxt, on && styles.chipTxtOn]}>{label}</Text>
   </TouchableOpacity>
 );
 
-const Segment = ({ value, options, onChange }) => (
-  <View style={styles.segment}>
-    {options.map(([key, label, sub]) => (
-      <TouchableOpacity key={key} activeOpacity={0.85} onPress={() => onChange(key)}
-        style={[styles.segItem, value === key && styles.segItemOn]}>
-        <Text style={[styles.segTxt, value === key && styles.segTxtOn]}>{label}</Text>
-        {sub ? <Text style={[styles.segSub, value === key && styles.segTxtOn]}>{sub}</Text> : null}
-      </TouchableOpacity>
-    ))}
+// A white card per question, with a small icon, so each choice reads as its own block.
+const Section = ({ icon, title, error, children }) => (
+  <View style={styles.section}>
+    {title ? (
+      <View style={styles.secHead}>
+        <View style={styles.secIcon}><MCIcon name={icon} size={moderateScale(17)} color={MAROON} /></View>
+        <Text style={styles.secTitle}>{title}</Text>
+      </View>
+    ) : null}
+    {children}
+    <Err msg={error} />
   </View>
+);
+
+// Side-by-side choice cards: an icon, a label, a short line, and a tick when chosen.
+const Options = ({ value, options, onChange }) => (
+  <View style={styles.optRow}>
+    {options.map(([key, icon, label, sub]) => {
+      const on = value === key;
+      return (
+        <TouchableOpacity key={key} activeOpacity={0.85} onPress={() => onChange(key)} style={[styles.opt, on && styles.optOn]}>
+          <View style={[styles.optIcon, on && styles.optIconOn]}>
+            <MCIcon name={icon} size={moderateScale(22)} color={on ? GOLD : MAROON} />
+          </View>
+          <Text style={styles.optTxt}>{label}</Text>
+          {sub ? <Text style={styles.optSub}>{sub}</Text> : null}
+          <View style={[styles.radio, on && styles.radioOn]}>{on ? <Icon name="check" size={moderateScale(13)} color="#fff" /> : null}</View>
+        </TouchableOpacity>
+      );
+    })}
+  </View>
+);
+
+// A photo card for a city or country. Chosen: a maroon ring and a tick.
+const PlaceCard = ({ name, photo, on, onPress }) => (
+  <TouchableOpacity activeOpacity={0.88} onPress={onPress} style={[styles.place, on && styles.placeOn]}>
+    {photo ? <Image source={photo} style={styles.placeImg} resizeMode="cover" /> : <View style={[styles.placeImg, styles.placeBlank]} />}
+    <View style={styles.placeShade} />
+    <Text style={styles.placeName} numberOfLines={1}>{name}</Text>
+    {on ? <View style={styles.placeTick}><Icon name="check" size={moderateScale(14)} color="#fff" /></View> : null}
+  </TouchableOpacity>
 );
 
 const Field = ({ label, error, children }) => (
@@ -88,6 +134,10 @@ const PujaBooking = ({ navigation, route }) => {
   const [showPicker, setShowPicker] = useState(false);
   const [notified, setNotified] = useState(false);
   const [phone, setPhone] = useState('');
+  // The puja grid starts folded when the customer came from a puja's own page.
+  const [picking, setPicking] = useState(!route?.params?.pujaSlug);
+  const { width } = useWindowDimensions();
+  const tileW = (width - scale(32) - scale(32) - scale(20)) / 3;
 
   const [d, setD] = useState({
     puja: route?.params?.pujaSlug || '',
@@ -262,65 +312,109 @@ const PujaBooking = ({ navigation, route }) => {
   // ── steps ─────────────────────────────────────────────────────────────────
   // Plain functions, not components: a component defined inside the screen would
   // remount every input on each keystroke and close the keyboard.
-  const stepPuja = () => (
-    <>
-      <Field label={t('puja.whichPuja')} error={errors.puja}>
-        <View style={styles.chips}>
-          {(catalog.pujas || []).map((p) => (
-            <Chip key={p.slug} on={d.puja === p.slug} label={pujaName(p, language)} onPress={() => set({ puja: p.slug })} />
-          ))}
-          <Chip on={d.puja === 'other'} label={t('puja.otherPuja')} onPress={() => set({ puja: 'other' })} />
+  const pujaTile = (slug, label, img, icon) => {
+    const on = d.puja === slug;
+    return (
+      <TouchableOpacity key={slug} activeOpacity={0.88} style={[styles.tile, { width: tileW }]}
+        onPress={() => { set({ puja: slug }); if (slug !== 'other') setPicking(false); }}>
+        <View style={[styles.tileImgWrap, { height: tileW }, on && styles.tileOn]}>
+          {img ? <Image source={img} style={styles.tileImg} resizeMode="cover" /> : (
+            <View style={[styles.tileImg, styles.tileBlank]}><MCIcon name={icon} size={moderateScale(28)} color={MAROON} /></View>
+          )}
+          {on ? <View style={styles.tileTick}><Icon name="check" size={moderateScale(14)} color="#fff" /></View> : null}
         </View>
-      </Field>
-      {d.puja === 'other' ? (
-        <Field label={t('puja.otherPujaName')} error={errors.otherPuja}>
-          {input('otherPuja', { placeholder: t('puja.otherPujaPlaceholder'), maxLength: 80 })}
-        </Field>
-      ) : null}
-      <Field label={t('puja.whereLabel')} error={errors.mode}>
-        <Segment value={d.mode} onChange={(v) => set({ mode: v })}
-          options={[['home', t('puja.modeHome'), t('puja.modeHomeSub')], ['online', t('puja.modeOnline'), t('puja.modeOnlineSub')]]} />
-      </Field>
-      <Field label={t('puja.samagriLabel')}>
-        <Segment value={d.samagri} onChange={(v) => set({ samagri: v })}
-          options={[['with', t('puja.samagriWith'), t('puja.samagriWithSub')], ['without', t('puja.samagriWithout'), t('puja.samagriWithoutSub')]]} />
-      </Field>
-    </>
-  );
+        <Text style={[styles.tileTxt, on && styles.tileTxtOn]} numberOfLines={2}>{label}</Text>
+      </TouchableOpacity>
+    );
+  };
+
+  const stepPuja = () => {
+    const chosen = pujaObj && !picking;
+    const alt = chosen ? pujaAltName(pujaObj, language) : '';
+    return (
+      <>
+        <Section icon="hands-pray" title={t('puja.whichPuja')} error={errors.puja}>
+          {chosen ? (
+            <View style={styles.picked}>
+              {PUJA_IMAGES[d.puja] ? <Image source={PUJA_IMAGES[d.puja].cover} style={styles.pickedImg} /> : <View style={[styles.pickedImg, styles.tileBlank]} />}
+              <View style={styles.pickedBody}>
+                <Text style={styles.pickedName} numberOfLines={2}>{pujaName(pujaObj, language)}</Text>
+                {alt ? <Text style={styles.pickedAlt} numberOfLines={1}>{alt}</Text> : null}
+                <View style={styles.pickedMeta}>
+                  <MCIcon name="clock-outline" size={moderateScale(13)} color={SOFT} />
+                  <Text style={styles.pickedHours}>{hoursText(pujaObj.hours, t)}</Text>
+                </View>
+              </View>
+              <TouchableOpacity onPress={() => setPicking(true)} hitSlop={10}>
+                <Text style={styles.link}>{t('puja.change')}</Text>
+              </TouchableOpacity>
+            </View>
+          ) : (
+            <View style={styles.grid}>
+              {(catalog.pujas || []).map((p) => pujaTile(p.slug, pujaName(p, language), PUJA_IMAGES[p.slug]?.cover, CATEGORY_ICON[p.category] || 'flower'))}
+              {pujaTile('other', t('puja.otherPuja'), null, 'plus')}
+            </View>
+          )}
+          {d.puja === 'other' ? (
+            <View style={styles.otherBox}>
+              <Field label={t('puja.otherPujaName')} error={errors.otherPuja}>
+                {input('otherPuja', { placeholder: t('puja.otherPujaPlaceholder'), maxLength: 80 })}
+              </Field>
+            </View>
+          ) : null}
+        </Section>
+        <Section icon="map-marker-outline" title={t('puja.whereLabel')} error={errors.mode}>
+          <Options value={d.mode} onChange={(v) => set({ mode: v })}
+            options={[['home', 'home-outline', t('puja.modeHome'), t('puja.modeHomeSub')], ['online', 'video-outline', t('puja.modeOnline'), t('puja.modeOnlineSub')]]} />
+        </Section>
+        <Section icon="basket-outline" title={t('puja.samagriLabel')}>
+          <Options value={d.samagri} onChange={(v) => set({ samagri: v })}
+            options={[['with', 'basket-outline', t('puja.samagriWith'), t('puja.samagriWithSub')], ['without', 'hand-heart-outline', t('puja.samagriWithout'), t('puja.samagriWithoutSub')]]} />
+        </Section>
+      </>
+    );
+  };
 
   const stepWhen = () => (
     <>
-      <Field label={t('puja.dateLabel')} error={errors.date}>
+      <Section icon="calendar-month-outline" title={t('puja.dateLabel')} error={errors.date}>
         <TouchableOpacity
           activeOpacity={0.85}
           disabled={d.panditDecides}
           onPress={() => setShowPicker(true)}
-          style={[styles.input, styles.dateBtn, errors.date && styles.inputErr, d.panditDecides && styles.disabled]}>
-          <Icon name="event" size={moderateScale(18)} color={COLORS.AstroMaroon} />
-          <Text style={styles.dateTxt}>{d.date ? prettyDate(d.date, language) : t('puja.chooseDate')}</Text>
+          style={[styles.dateCard, errors.date && styles.inputErr, d.panditDecides && styles.disabled]}>
+          <View style={styles.optIcon}><MCIcon name="calendar-month-outline" size={moderateScale(22)} color={MAROON} /></View>
+          <Text style={[styles.dateTxt, !d.date && styles.datePlaceholder]}>{d.date ? prettyDate(d.date, language) : t('puja.chooseDate')}</Text>
+          <Icon name="chevron-right" size={moderateScale(22)} color={SOFT} />
         </TouchableOpacity>
         <TouchableOpacity activeOpacity={0.85} style={styles.check} onPress={() => set({ panditDecides: !d.panditDecides, date: '' })}>
-          <Icon name={d.panditDecides ? 'check-box' : 'check-box-outline-blank'} size={moderateScale(20)} color={COLORS.AstroMaroon} />
+          <Icon name={d.panditDecides ? 'check-box' : 'check-box-outline-blank'} size={moderateScale(22)} color={MAROON} />
           <Text style={styles.checkTxt}>{t('puja.panditDecides')}</Text>
         </TouchableOpacity>
-      </Field>
-      <Field label={t('puja.timeLabel')}>
-        <View style={styles.chips}>
-          {(catalog.slots || []).map((s) => (
-            <Chip key={s.key} on={d.slot === s.key} label={t(`puja.slot_${s.key}`)} onPress={() => set({ slot: s.key })} />
-          ))}
+      </Section>
+      <Section icon="clock-outline" title={t('puja.timeLabel')}>
+        <View style={styles.slotGrid}>
+          {(catalog.slots || []).map((sl) => {
+            const on = d.slot === sl.key;
+            return (
+              <TouchableOpacity key={sl.key} activeOpacity={0.85} onPress={() => set({ slot: sl.key })} style={[styles.slot, on && styles.optOn]}>
+                <MCIcon name={SLOT_ICON[sl.key] || 'clock-outline'} size={moderateScale(22)} color={on ? MAROON : '#b07a2a'} />
+                <Text style={[styles.slotTxt, on && styles.slotTxtOn]}>{t(`puja.slot_${sl.key}`)}</Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
-      </Field>
-      <Field label={t('puja.languageLabel')}>
+      </Section>
+      <Section icon="translate" title={t('puja.languageLabel')}>
         <View style={styles.chips}>
           {(catalog.languages || []).map((l) => (
             <Chip key={l} on={d.language === l} label={t(`puja.lang_${l}`)} onPress={() => set({ language: l })} />
           ))}
         </View>
-      </Field>
-      <Field label={t('puja.notesLabel')}>
+      </Section>
+      <Section icon="note-text-outline" title={t('puja.notesLabel')}>
         {input('notes', { placeholder: t('puja.notesPlaceholder'), maxLength: 600, multiline: true })}
-      </Field>
+      </Section>
     </>
   );
 
@@ -333,6 +427,10 @@ const PujaBooking = ({ navigation, route }) => {
     ];
     return (
       <View style={styles.summary}>
+        <View style={styles.secHead}>
+          <View style={styles.secIcon}><MCIcon name="clipboard-check-outline" size={moderateScale(17)} color={MAROON} /></View>
+          <Text style={styles.secTitle}>{t('puja.summaryTitle')}</Text>
+        </View>
         {rows.map(([k, v, s]) => (
           <View key={k} style={styles.sumRow}>
             <View style={{ flex: 1 }}>
@@ -346,64 +444,72 @@ const PujaBooking = ({ navigation, route }) => {
     );
   };
 
-  const soonBox = () => (
-    <View style={styles.soon}>
-      <Icon name="schedule" size={moderateScale(20)} color={COLORS.AstroMaroon} />
-      <View style={{ flex: 1, marginLeft: scale(8) }}>
-        <Text style={styles.soonTitle}>
-          {d.mode === 'home' ? t('puja.cityNotOpen', { city: cityObj ? cityObj.name : '' }) : t('puja.onlineNotOpen')}
-        </Text>
-        <Text style={styles.soonSub}>{notified ? t('puja.notifyDone') : t('puja.notifySub')}</Text>
-        {!notified ? (
-          <TouchableOpacity style={styles.notifyBtn} onPress={notifyMe} disabled={busy}>
-            {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.notifyTxt}>{t('puja.notifyMe')}</Text>}
-          </TouchableOpacity>
-        ) : null}
+  const soonBox = () => {
+    const photo = d.mode === 'home' ? CITY_PHOTOS[d.city]?.image : COUNTRY_PHOTOS[d.country]?.image;
+    return (
+      <View style={styles.soon}>
+        {photo ? <Image source={photo} style={styles.soonImg} resizeMode="cover" /> : <View style={[styles.soonImg, styles.placeBlank]} />}
+        <View style={styles.soonShade} />
+        <View style={styles.soonBody}>
+          <View style={styles.soonBadge}>
+            <MCIcon name="clock-outline" size={moderateScale(13)} color={MAROON} />
+            <Text style={styles.soonBadgeTxt}>{t('puja.comingSoonBadge')}</Text>
+          </View>
+          <Text style={styles.soonTitle}>
+            {d.mode === 'home' ? t('puja.cityNotOpen', { city: cityObj ? cityObj.name : '' }) : t('puja.onlineNotOpen')}
+          </Text>
+          <Text style={styles.soonSub}>{notified ? t('puja.notifyDone') : t('puja.notifySub')}</Text>
+          {!notified ? (
+            <TouchableOpacity style={styles.notifyBtn} onPress={notifyMe} disabled={busy} activeOpacity={0.85}>
+              {busy ? <ActivityIndicator color={MAROON} /> : (
+                <>
+                  <MCIcon name="bell-ring-outline" size={moderateScale(17)} color={MAROON} />
+                  <Text style={styles.notifyTxt}>{t('puja.notifyMe')}</Text>
+                </>
+              )}
+            </TouchableOpacity>
+          ) : null}
+        </View>
       </View>
-    </View>
-  );
+    );
+  };
 
   const stepWhere = () => {
     const open = placeOpen();
     return (
       <>
-        <Field label={t('puja.yourName')} error={errors.name}>
+        <Section icon="account-outline" title={t('puja.yourName')} error={errors.name}>
           {input('name', { placeholder: t('puja.fullName'), maxLength: 80, autoComplete: 'name' })}
-        </Field>
-        {phone ? (
-          <View style={styles.field}>
-            <Text style={styles.label}>{t('puja.mobile')}</Text>
-            <Text style={styles.phone}>+91 {phone}  <Text style={styles.verified}>✓ {t('puja.verified')}</Text></Text>
-          </View>
-        ) : null}
-
-        {d.mode === 'home' ? (
-          <Field label={t('puja.cityLabel')} error={errors.city}>
-            <View style={styles.chips}>
-              {(catalog.cities || []).map((c) => (
-                <Chip key={c.slug} on={d.city === c.slug} muted={!c.live}
-                  label={c.name} sub={c.live ? t('puja.open') : t('puja.soon')}
-                  onPress={() => { set({ city: c.slug }); setNotified(false); }} />
-              ))}
+          {phone ? (
+            <View style={styles.phoneRow}>
+              <MCIcon name="phone-outline" size={moderateScale(16)} color={SOFT} />
+              <Text style={styles.phone}>+91 {phone}</Text>
+              <View style={styles.verifiedPill}>
+                <MCIcon name="check-decagram" size={moderateScale(13)} color="#2e7d32" />
+                <Text style={styles.verified}>{t('puja.verified')}</Text>
+              </View>
             </View>
-          </Field>
-        ) : (
-          <Field label={t('puja.countryLabel')} error={errors.country}>
-            <View style={styles.chips}>
-              {[{ slug: 'india', name: t('puja.india'), live: !!(catalog.countries || []).find((c) => c.slug === 'india' && c.live) },
-                ...(catalog.countries || [])].map((c) => (
-                <Chip key={c.slug} on={d.country === c.slug} muted={!c.live}
-                  label={c.name} sub={c.live ? t('puja.open') : t('puja.soon')}
+          ) : null}
+        </Section>
+
+        <Section icon="map-marker-outline" title={d.mode === 'home' ? t('puja.cityLabel') : t('puja.countryLabel')} error={d.mode === 'home' ? errors.city : errors.country}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.placeScroll} contentContainerStyle={styles.placeRow}>
+            {d.mode === 'home'
+              ? (catalog.cities || []).map((c) => (
+                <PlaceCard key={c.slug} name={c.name} photo={CITY_PHOTOS[c.slug]?.image} on={d.city === c.slug}
+                  onPress={() => { set({ city: c.slug }); setNotified(false); }} />
+              ))
+              : [{ slug: 'india', name: t('puja.india') }, ...(catalog.countries || [])].map((c) => (
+                <PlaceCard key={c.slug} name={c.name} photo={COUNTRY_PHOTOS[c.slug]?.image} on={d.country === c.slug}
                   onPress={() => { set({ country: c.slug }); setNotified(false); }} />
               ))}
-            </View>
-          </Field>
-        )}
+          </ScrollView>
+        </Section>
 
         {open === false ? soonBox() : null}
 
         {open === true && d.mode === 'home' ? (
-          <>
+          <Section icon="home-outline" title={t('puja.addressTitle')}>
             <Field label={t('puja.house')} error={errors.house}>
               {input('house', { placeholder: t('puja.housePlaceholder'), maxLength: 120 })}
             </Field>
@@ -416,23 +522,23 @@ const PujaBooking = ({ navigation, route }) => {
             <Field label={t('puja.landmark')}>
               {input('landmark', { placeholder: t('puja.landmarkPlaceholder'), maxLength: 120 })}
             </Field>
-          </>
+          </Section>
         ) : null}
 
         {open === true && d.mode === 'online' ? (
-          <Field label={t('puja.abroadCity')} error={errors.abroadCity}>
+          <Section icon="city-variant-outline" title={t('puja.abroadCity')} error={errors.abroadCity}>
             {input('abroadCity', { placeholder: t('puja.abroadCityPlaceholder'), maxLength: 80 })}
-          </Field>
+          </Section>
         ) : null}
 
         {open === true ? (
           <>
-            <Field label={t('puja.friendCode')}>
+            <Section icon="gift-outline" title={t('puja.friendCode')}>
               {input('friendCode', { placeholder: t('puja.friendCodePlaceholder'), maxLength: 16, autoCapitalize: 'characters', autoCorrect: false })}
-            </Field>
+            </Section>
             {summary()}
-            <TouchableOpacity activeOpacity={0.85} style={styles.check} onPress={() => set({ agree: !d.agree })}>
-              <Icon name={d.agree ? 'check-box' : 'check-box-outline-blank'} size={moderateScale(20)} color={errors.agree ? '#c62828' : COLORS.AstroMaroon} />
+            <TouchableOpacity activeOpacity={0.85} style={[styles.check, styles.agreeRow]} onPress={() => set({ agree: !d.agree })}>
+              <Icon name={d.agree ? 'check-box' : 'check-box-outline-blank'} size={moderateScale(22)} color={errors.agree ? '#c62828' : MAROON} />
               <Text style={styles.checkTxt}>{t('puja.agree')}</Text>
             </TouchableOpacity>
             <Err msg={errors.agree} />
@@ -490,11 +596,9 @@ const PujaBooking = ({ navigation, route }) => {
       <View style={styles.stepper}>
         {STEPS.map((k, i) => (
           <View key={k} style={styles.stepItem}>
-            <View style={[styles.dot, i < step && styles.dotDone, i === step && styles.dotOn]}>
-              <Text style={[styles.dotTxt, i <= step && styles.dotTxtOn]}>{i < step ? '✓' : i + 1}</Text>
-            </View>
+            <View style={[styles.stepBar, i <= step && styles.stepBarOn]} />
             <Text style={[styles.stepLabel, i === step && styles.stepLabelOn]} numberOfLines={1}>
-              {i === 2 && d.mode === 'online' ? t('puja.stepWhereOnline') : t(k)}
+              {i + 1}. {i === 2 && d.mode === 'online' ? t('puja.stepWhereOnline') : t(k)}
             </Text>
           </View>
         ))}
@@ -502,21 +606,27 @@ const PujaBooking = ({ navigation, route }) => {
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         {body}
         <View style={styles.trustRow}>
-          {['puja.trustNothingNow', 'puja.trustVerified', 'puja.trustPayAfter'].map((k) => (
-            <Text key={k} style={styles.trustTxt}>✓ {t(k)}</Text>
+          {[['wallet-outline', 'puja.trustNothingNow'], ['check-decagram', 'puja.trustVerified'], ['hand-coin-outline', 'puja.trustPayAfter']].map(([ic, k]) => (
+            <View key={k} style={styles.trustItem}>
+              <MCIcon name={ic} size={moderateScale(20)} color="#b07a2a" />
+              <Text style={styles.trustTxt}>{t(k)}</Text>
+            </View>
           ))}
         </View>
       </ScrollView>
       <View style={styles.foot}>
         {step > 0 ? (
-          <TouchableOpacity style={[styles.btn, styles.btnGhost]} onPress={() => { setErrors({}); setStep(step - 1); }}>
-            <Text style={styles.btnGhostTxt}>{t('puja.back')}</Text>
+          <TouchableOpacity style={styles.backBtn} onPress={() => { setErrors({}); setStep(step - 1); }} accessibilityLabel={t('puja.back')}>
+            <Icon name="arrow-back" size={moderateScale(22)} color={MAROON} />
           </TouchableOpacity>
-        ) : <View style={styles.btnSpacer} />}
-        {hideNext ? <View style={styles.btnSpacer} /> : (
-          <TouchableOpacity style={[styles.btn, styles.btnMain]} onPress={next} disabled={busy}>
+        ) : null}
+        {hideNext ? null : (
+          <TouchableOpacity style={[styles.btn, styles.btnMain]} onPress={next} disabled={busy} activeOpacity={0.85}>
             {busy ? <ActivityIndicator color="#fff" /> : (
-              <Text style={styles.btnMainTxt}>{step === 2 ? t('puja.confirm') : t('puja.continue')}</Text>
+              <>
+                <Text style={styles.btnMainTxt}>{step === 2 ? t('puja.confirm') : t('puja.continue')}</Text>
+                <Icon name="arrow-forward" size={moderateScale(20)} color="#fff4e6" style={styles.btnArrow} />
+              </>
             )}
           </TouchableOpacity>
         )}
@@ -537,112 +647,192 @@ const PujaBooking = ({ navigation, route }) => {
   );
 };
 
+const CARD_SHADOW = {
+  shadowColor: '#592a19', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1,
+};
+
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: COLORS.AstroSoftOrange },
+  page: { flex: 1, backgroundColor: CREAM },
   stepper: {
-    flexDirection: 'row', backgroundColor: '#fff', paddingVertical: verticalScale(10), paddingHorizontal: scale(10),
-    borderBottomWidth: 1, borderBottomColor: 'rgba(89,42,25,0.1)',
+    flexDirection: 'row', backgroundColor: CREAM, paddingTop: verticalScale(14), paddingBottom: verticalScale(10), paddingHorizontal: scale(12),
   },
-  stepItem: { flex: 1, alignItems: 'center' },
-  dot: {
-    width: moderateScale(26), height: moderateScale(26), borderRadius: moderateScale(13),
-    borderWidth: 1.5, borderColor: '#c9b5ab', alignItems: 'center', justifyContent: 'center',
+  stepItem: { flex: 1, marginHorizontal: scale(4) },
+  stepBar: { height: verticalScale(4), borderRadius: 2, backgroundColor: 'rgba(89,42,25,0.14)' },
+  stepBarOn: { backgroundColor: MAROON },
+  stepLabel: { marginTop: verticalScale(6), fontSize: moderateScale(12), fontFamily: 'Lato-Regular', color: SOFT },
+  stepLabelOn: { color: MAROON, fontFamily: 'Lato-Bold' },
+  body: { paddingHorizontal: scale(16), paddingTop: verticalScale(6), paddingBottom: verticalScale(30) },
+
+  section: { backgroundColor: '#fff', borderRadius: moderateScale(18), padding: scale(16), marginBottom: verticalScale(16), ...CARD_SHADOW },
+  secHead: { flexDirection: 'row', alignItems: 'center', marginBottom: verticalScale(14) },
+  secIcon: {
+    width: moderateScale(30), height: moderateScale(30), borderRadius: moderateScale(15), backgroundColor: TINT,
+    alignItems: 'center', justifyContent: 'center', marginRight: scale(10),
   },
-  dotOn: { backgroundColor: COLORS.AstroMaroon, borderColor: COLORS.AstroMaroon },
-  dotDone: { backgroundColor: '#2e7d32', borderColor: '#2e7d32' },
-  dotTxt: { fontFamily: 'Lato-Bold', fontSize: moderateScale(12), color: '#8a766c' },
-  dotTxtOn: { color: '#fff' },
-  stepLabel: { marginTop: verticalScale(4), fontSize: moderateScale(11.5), fontFamily: 'Lato-Regular', color: '#8a766c' },
-  stepLabelOn: { color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold' },
-  body: { padding: scale(15), paddingBottom: verticalScale(30) },
-  field: { marginBottom: verticalScale(14) },
-  label: { fontSize: moderateScale(13.5), fontFamily: 'Lato-Bold', color: '#3a2318', marginBottom: verticalScale(6) },
-  input: {
-    backgroundColor: '#fff', borderRadius: moderateScale(10), borderWidth: 1, borderColor: 'rgba(89,42,25,0.2)',
-    paddingHorizontal: scale(12), paddingVertical: verticalScale(Platform.OS === 'ios' ? 11 : 8),
-    fontSize: moderateScale(14), color: '#2a1810', fontFamily: 'Lato-Regular',
+  secTitle: { flex: 1, fontSize: moderateScale(16), fontFamily: 'Lato-Bold', color: INK },
+
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  tile: { marginBottom: verticalScale(14) },
+  tileImgWrap: { borderRadius: moderateScale(14), overflow: 'hidden', borderWidth: 2, borderColor: 'transparent' },
+  tileOn: { borderColor: MAROON },
+  tileImg: { width: '100%', height: '100%' },
+  tileBlank: { backgroundColor: TINT, alignItems: 'center', justifyContent: 'center' },
+  tileTick: {
+    position: 'absolute', top: scale(6), right: scale(6), width: moderateScale(22), height: moderateScale(22), borderRadius: moderateScale(11),
+    backgroundColor: MAROON, alignItems: 'center', justifyContent: 'center',
   },
-  inputMulti: { minHeight: verticalScale(70), textAlignVertical: 'top' },
-  inputErr: { borderColor: '#c62828' },
-  disabled: { opacity: 0.5 },
-  dateBtn: { flexDirection: 'row', alignItems: 'center' },
-  dateTxt: { marginLeft: scale(8), fontSize: moderateScale(14), color: '#2a1810', fontFamily: 'Lato-Regular' },
-  err: { marginTop: verticalScale(4), color: '#c62828', fontSize: moderateScale(12), fontFamily: 'Lato-Regular' },
-  formErr: { marginTop: verticalScale(8), fontSize: moderateScale(13) },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -scale(3) },
-  chip: {
-    margin: scale(3), paddingVertical: verticalScale(7), paddingHorizontal: scale(11), borderRadius: moderateScale(18),
-    borderWidth: 1, borderColor: 'rgba(89,42,25,0.25)', backgroundColor: '#fff',
+  tileTxt: { marginTop: verticalScale(6), fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular', color: INK, textAlign: 'center', lineHeight: moderateScale(16) },
+  tileTxtOn: { fontFamily: 'Lato-Bold', color: MAROON },
+  otherBox: { marginTop: verticalScale(4) },
+
+  picked: { flexDirection: 'row', alignItems: 'center' },
+  pickedImg: { width: moderateScale(76), height: moderateScale(76), borderRadius: moderateScale(14) },
+  pickedBody: { flex: 1, marginHorizontal: scale(12) },
+  pickedName: { fontSize: moderateScale(16), fontFamily: 'Lato-Bold', color: INK },
+  pickedAlt: { marginTop: verticalScale(2), fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular', color: SOFT },
+  pickedMeta: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(6) },
+  pickedHours: { marginLeft: scale(4), fontSize: moderateScale(12), fontFamily: 'Lato-Regular', color: SOFT },
+
+  optRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  opt: {
+    width: '48%', paddingVertical: verticalScale(14), paddingHorizontal: scale(12), borderRadius: moderateScale(14),
+    borderWidth: 1.5, borderColor: 'rgba(89,42,25,0.14)', backgroundColor: '#fff',
   },
-  chipOn: { backgroundColor: COLORS.AstroMaroon, borderColor: COLORS.AstroMaroon },
-  chipTxt: { fontSize: moderateScale(13), fontFamily: 'Lato-Bold', color: '#3a2318' },
-  chipTxtOn: { color: '#fff' },
-  chipMuted: { color: '#8a766c' },
-  chipSub: { fontSize: moderateScale(10.5), fontFamily: 'Lato-Regular', color: '#8a766c' },
-  segment: { flexDirection: 'row' },
-  segItem: {
-    flex: 1, marginHorizontal: scale(3), paddingVertical: verticalScale(9), paddingHorizontal: scale(8),
-    borderRadius: moderateScale(10), borderWidth: 1, borderColor: 'rgba(89,42,25,0.25)', backgroundColor: '#fff', alignItems: 'center',
-  },
-  segItemOn: { backgroundColor: COLORS.AstroMaroon, borderColor: COLORS.AstroMaroon },
-  segTxt: { fontSize: moderateScale(13.5), fontFamily: 'Lato-Bold', color: '#3a2318' },
-  segSub: { marginTop: verticalScale(2), fontSize: moderateScale(11), fontFamily: 'Lato-Regular', color: '#8a766c', textAlign: 'center' },
-  segTxtOn: { color: '#fff' },
-  check: { flexDirection: 'row', alignItems: 'flex-start', marginTop: verticalScale(8) },
-  checkTxt: { flex: 1, marginLeft: scale(6), fontSize: moderateScale(13), fontFamily: 'Lato-Regular', color: '#3a2318', lineHeight: moderateScale(18) },
-  phone: { fontSize: moderateScale(14), fontFamily: 'Lato-Bold', color: '#3a2318' },
-  verified: { color: '#2e7d32', fontSize: moderateScale(12) },
-  soon: {
-    flexDirection: 'row', backgroundColor: '#fff6ec', borderRadius: moderateScale(12), padding: scale(12),
-    borderWidth: 1, borderColor: 'rgba(89,42,25,0.2)', marginBottom: verticalScale(14),
-  },
-  soonTitle: { fontSize: moderateScale(14), fontFamily: 'Lato-Bold', color: COLORS.AstroMaroon },
-  soonSub: { marginTop: verticalScale(3), fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular', color: '#5b4a42' },
-  notifyBtn: {
-    marginTop: verticalScale(10), alignSelf: 'flex-start', backgroundColor: COLORS.AstroMaroon,
-    borderRadius: moderateScale(18), paddingVertical: verticalScale(7), paddingHorizontal: scale(16), minWidth: scale(110), alignItems: 'center',
-  },
-  notifyTxt: { color: '#fff', fontFamily: 'Lato-Bold', fontSize: moderateScale(13) },
-  summary: {
-    backgroundColor: '#fff', borderRadius: moderateScale(12), padding: scale(12),
-    borderWidth: 1, borderColor: 'rgba(89,42,25,0.12)', marginBottom: verticalScale(6),
-  },
-  sumRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: verticalScale(5) },
-  sumKey: { fontSize: moderateScale(11.5), fontFamily: 'Lato-Regular', color: '#8a766c' },
-  sumVal: { fontSize: moderateScale(13.5), fontFamily: 'Lato-Bold', color: '#3a2318' },
-  link: { color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold', fontSize: moderateScale(13), textDecorationLine: 'underline' },
-  trustRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: verticalScale(10) },
-  trustTxt: { marginHorizontal: scale(6), fontSize: moderateScale(11.5), fontFamily: 'Lato-Bold', color: '#2e4d2f' },
-  foot: {
-    flexDirection: 'row', padding: scale(12), backgroundColor: '#fff',
-    borderTopWidth: 1, borderTopColor: 'rgba(89,42,25,0.1)',
-  },
-  footRow: { flexDirection: 'row', marginTop: verticalScale(18) },
-  btn: {
-    flex: 1, marginHorizontal: scale(5), borderRadius: moderateScale(22), paddingVertical: verticalScale(11),
+  optOn: { borderColor: MAROON, backgroundColor: TINT },
+  optIcon: {
+    width: moderateScale(40), height: moderateScale(40), borderRadius: moderateScale(20), backgroundColor: TINT,
     alignItems: 'center', justifyContent: 'center',
   },
-  btnSpacer: { flex: 1, marginHorizontal: scale(5) },
-  btnMain: { backgroundColor: COLORS.AstroMaroon },
-  btnMainTxt: { color: '#fff', fontFamily: 'Lato-Bold', fontSize: moderateScale(14.5) },
-  btnGhost: { borderWidth: 1.5, borderColor: COLORS.AstroMaroon, backgroundColor: '#fff' },
-  btnGhostTxt: { color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold', fontSize: moderateScale(14.5) },
-  doneWrap: { padding: scale(20), alignItems: 'stretch' },
+  optIconOn: { backgroundColor: MAROON },
+  optTxt: { marginTop: verticalScale(10), fontSize: moderateScale(14.5), fontFamily: 'Lato-Bold', color: INK },
+  optSub: { marginTop: verticalScale(3), fontSize: moderateScale(12), fontFamily: 'Lato-Regular', color: SOFT, lineHeight: moderateScale(16) },
+  radio: {
+    position: 'absolute', top: scale(10), right: scale(10), width: moderateScale(20), height: moderateScale(20), borderRadius: moderateScale(10),
+    borderWidth: 1.5, borderColor: 'rgba(89,42,25,0.25)', alignItems: 'center', justifyContent: 'center',
+  },
+  radioOn: { backgroundColor: MAROON, borderColor: MAROON },
+
+  dateCard: {
+    flexDirection: 'row', alignItems: 'center', padding: scale(10), borderRadius: moderateScale(14),
+    borderWidth: 1.5, borderColor: 'rgba(89,42,25,0.14)',
+  },
+  dateTxt: { flex: 1, marginLeft: scale(12), fontSize: moderateScale(15), color: INK, fontFamily: 'Lato-Bold' },
+  datePlaceholder: { color: SOFT, fontFamily: 'Lato-Regular' },
+  slotGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  slot: {
+    width: '48%', marginBottom: verticalScale(10), paddingVertical: verticalScale(12), paddingHorizontal: scale(10),
+    borderRadius: moderateScale(14), borderWidth: 1.5, borderColor: 'rgba(89,42,25,0.14)', alignItems: 'center',
+  },
+  slotTxt: { marginTop: verticalScale(6), fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular', color: INK, textAlign: 'center', lineHeight: moderateScale(17) },
+  slotTxtOn: { fontFamily: 'Lato-Bold', color: MAROON },
+
+  field: { marginBottom: verticalScale(14) },
+  label: { fontSize: moderateScale(13), fontFamily: 'Lato-Bold', color: INK, marginBottom: verticalScale(7) },
+  input: {
+    backgroundColor: '#fffaf4', borderRadius: moderateScale(12), borderWidth: 1.5, borderColor: 'rgba(89,42,25,0.14)',
+    paddingHorizontal: scale(14), paddingVertical: verticalScale(Platform.OS === 'ios' ? 12 : 10),
+    fontSize: moderateScale(14.5), color: '#2a1810', fontFamily: 'Lato-Regular',
+  },
+  inputMulti: { minHeight: verticalScale(84), textAlignVertical: 'top' },
+  inputErr: { borderColor: '#c62828' },
+  disabled: { opacity: 0.45 },
+  err: { marginTop: verticalScale(6), color: '#c62828', fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular' },
+  formErr: { marginTop: verticalScale(8), fontSize: moderateScale(13), textAlign: 'center' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -scale(4) },
+  chip: {
+    margin: scale(4), paddingVertical: verticalScale(9), paddingHorizontal: scale(14), borderRadius: moderateScale(20),
+    borderWidth: 1.5, borderColor: 'rgba(89,42,25,0.14)', backgroundColor: '#fff',
+  },
+  chipOn: { backgroundColor: MAROON, borderColor: MAROON },
+  chipTxt: { fontSize: moderateScale(13), fontFamily: 'Lato-Bold', color: INK },
+  chipTxtOn: { color: '#fff4e6' },
+  check: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(14) },
+  agreeRow: { marginTop: verticalScale(4), paddingHorizontal: scale(4) },
+  checkTxt: { flex: 1, marginLeft: scale(8), fontSize: moderateScale(13.5), fontFamily: 'Lato-Regular', color: INK, lineHeight: moderateScale(19) },
+
+  phoneRow: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(12) },
+  phone: { marginLeft: scale(6), fontSize: moderateScale(14), fontFamily: 'Lato-Bold', color: INK },
+  verifiedPill: {
+    flexDirection: 'row', alignItems: 'center', marginLeft: scale(10), backgroundColor: '#eaf5ea',
+    borderRadius: moderateScale(12), paddingHorizontal: scale(8), paddingVertical: verticalScale(2),
+  },
+  verified: { marginLeft: scale(4), color: '#2e7d32', fontFamily: 'Lato-Bold', fontSize: moderateScale(11.5) },
+
+  placeScroll: { marginHorizontal: -scale(16) },
+  placeRow: { paddingHorizontal: scale(16) },
+  place: {
+    width: scale(118), height: verticalScale(90), marginRight: scale(10), borderRadius: moderateScale(14), overflow: 'hidden',
+    borderWidth: 2.5, borderColor: 'transparent',
+  },
+  placeOn: { borderColor: MAROON },
+  placeImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  placeBlank: { backgroundColor: '#8c5a46' },
+  placeShade: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(30,10,4,0.32)' },
+  placeName: { position: 'absolute', left: scale(9), right: scale(9), bottom: verticalScale(7), color: '#fff', fontFamily: 'Lato-Bold', fontSize: moderateScale(14) },
+  placeTick: {
+    position: 'absolute', top: scale(6), right: scale(6), width: moderateScale(22), height: moderateScale(22), borderRadius: moderateScale(11),
+    backgroundColor: MAROON, alignItems: 'center', justifyContent: 'center',
+  },
+
+  soon: { height: verticalScale(250), borderRadius: moderateScale(18), overflow: 'hidden', marginBottom: verticalScale(16) },
+  soonImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  soonShade: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(40,12,4,0.58)' },
+  soonBody: { flex: 1, justifyContent: 'flex-end', padding: scale(18) },
+  soonBadge: {
+    flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', backgroundColor: GOLD,
+    borderRadius: moderateScale(12), paddingHorizontal: scale(9), paddingVertical: verticalScale(3),
+  },
+  soonBadgeTxt: { marginLeft: scale(4), color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(11.5) },
+  soonTitle: { marginTop: verticalScale(10), fontSize: moderateScale(21), fontFamily: 'Lato-Bold', color: '#fff' },
+  soonSub: { marginTop: verticalScale(6), fontSize: moderateScale(13.5), fontFamily: 'Lato-Regular', color: 'rgba(255,244,230,0.9)', lineHeight: moderateScale(19) },
+  notifyBtn: {
+    flexDirection: 'row', marginTop: verticalScale(14), alignSelf: 'flex-start', backgroundColor: '#fff4e6',
+    borderRadius: moderateScale(22), paddingVertical: verticalScale(10), paddingHorizontal: scale(18), minWidth: scale(130),
+    alignItems: 'center', justifyContent: 'center',
+  },
+  notifyTxt: { marginLeft: scale(6), color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(14) },
+
+  summary: { backgroundColor: '#fff', borderRadius: moderateScale(18), padding: scale(16), marginBottom: verticalScale(12), ...CARD_SHADOW },
+  sumRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: verticalScale(9), borderTopWidth: 1, borderTopColor: 'rgba(89,42,25,0.07)' },
+  sumKey: { fontSize: moderateScale(12), fontFamily: 'Lato-Regular', color: SOFT },
+  sumVal: { marginTop: verticalScale(2), fontSize: moderateScale(14), fontFamily: 'Lato-Bold', color: INK },
+  link: { color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(13.5) },
+
+  trustRow: { flexDirection: 'row', marginTop: verticalScale(10), paddingHorizontal: scale(4) },
+  trustItem: { flex: 1, alignItems: 'center', paddingHorizontal: scale(4) },
+  trustTxt: { marginTop: verticalScale(5), fontSize: moderateScale(11.5), fontFamily: 'Lato-Bold', color: SOFT, textAlign: 'center' },
+
+  foot: {
+    flexDirection: 'row', alignItems: 'center', paddingHorizontal: scale(16), paddingVertical: verticalScale(12), backgroundColor: CREAM,
+    borderTopWidth: 1, borderTopColor: 'rgba(89,42,25,0.08)',
+  },
+  backBtn: {
+    width: moderateScale(50), height: moderateScale(50), borderRadius: moderateScale(25), borderWidth: 1.5, borderColor: MAROON,
+    alignItems: 'center', justifyContent: 'center', marginRight: scale(12), backgroundColor: '#fff',
+  },
+  footRow: { flexDirection: 'row', marginTop: verticalScale(22) },
+  btn: {
+    flex: 1, marginHorizontal: scale(5), borderRadius: moderateScale(26), paddingVertical: verticalScale(14),
+    alignItems: 'center', justifyContent: 'center', flexDirection: 'row',
+  },
+  btnMain: { backgroundColor: MAROON, marginHorizontal: 0 },
+  btnMainTxt: { color: '#fff4e6', fontFamily: 'Lato-Bold', fontSize: moderateScale(15.5) },
+  btnArrow: { marginLeft: scale(6) },
+  btnGhost: { borderWidth: 1.5, borderColor: MAROON, backgroundColor: '#fff' },
+  btnGhostTxt: { color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(14.5) },
+  doneWrap: { padding: scale(22), alignItems: 'stretch' },
   tick: {
-    alignSelf: 'center', width: moderateScale(64), height: moderateScale(64), borderRadius: moderateScale(32),
-    backgroundColor: '#2e7d32', alignItems: 'center', justifyContent: 'center', marginTop: verticalScale(10),
+    alignSelf: 'center', width: moderateScale(72), height: moderateScale(72), borderRadius: moderateScale(36),
+    backgroundColor: '#2e7d32', alignItems: 'center', justifyContent: 'center', marginTop: verticalScale(18),
   },
-  doneTitle: { marginTop: verticalScale(12), textAlign: 'center', fontSize: moderateScale(20), fontFamily: 'Lato-Bold', color: COLORS.AstroMaroon },
-  doneRef: { marginTop: verticalScale(4), textAlign: 'center', fontSize: moderateScale(13.5), fontFamily: 'Lato-Regular', color: '#5b4a42' },
-  doneRefB: { fontFamily: 'Lato-Bold', color: '#3a2318' },
-  timeline: {
-    marginTop: verticalScale(18), backgroundColor: '#fff', borderRadius: moderateScale(12), padding: scale(14),
-    borderWidth: 1, borderColor: 'rgba(89,42,25,0.12)',
-  },
-  tlRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: verticalScale(10) },
-  tlTitle: { fontSize: moderateScale(13.5), fontFamily: 'Lato-Bold', color: '#3a2318' },
-  tlSub: { fontSize: moderateScale(12), fontFamily: 'Lato-Regular', color: '#7a6a62' },
-  note: { marginTop: verticalScale(14), fontSize: moderateScale(13), fontFamily: 'Lato-Regular', color: '#5b4a42', textAlign: 'center', lineHeight: moderateScale(19) },
+  doneTitle: { marginTop: verticalScale(16), textAlign: 'center', fontSize: moderateScale(22), fontFamily: 'Lato-Bold', color: MAROON },
+  doneRef: { marginTop: verticalScale(6), textAlign: 'center', fontSize: moderateScale(14), fontFamily: 'Lato-Regular', color: SOFT },
+  doneRefB: { fontFamily: 'Lato-Bold', color: INK },
+  timeline: { marginTop: verticalScale(22), backgroundColor: '#fff', borderRadius: moderateScale(18), padding: scale(18), ...CARD_SHADOW },
+  tlRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: verticalScale(14) },
+  tlTitle: { fontSize: moderateScale(14), fontFamily: 'Lato-Bold', color: INK },
+  tlSub: { marginTop: verticalScale(2), fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular', color: SOFT, lineHeight: moderateScale(17) },
+  note: { marginTop: verticalScale(18), fontSize: moderateScale(13.5), fontFamily: 'Lato-Regular', color: SOFT, textAlign: 'center', lineHeight: moderateScale(20) },
 });
 
 export default PujaBooking;

@@ -2015,6 +2015,9 @@ const ml = {
   // Puja page photo arrows.
   'puja.prevPhoto': 'മുൻപത്തെ ഫോട്ടോ',
   'puja.nextPhoto': 'അടുത്ത ഫോട്ടോ',
+  // Puja booking section titles.
+  'puja.addressTitle': 'പൂജയുടെ വിലാസം',
+  'puja.summaryTitle': 'നിങ്ങളുടെ ബുക്കിംഗ്',
 };
 
 export default ml;

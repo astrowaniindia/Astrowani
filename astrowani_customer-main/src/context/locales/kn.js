@@ -2015,6 +2015,9 @@ const kn = {
   // Puja page photo arrows.
   'puja.prevPhoto': 'ಹಿಂದಿನ ಫೋಟೋ',
   'puja.nextPhoto': 'ಮುಂದಿನ ಫೋಟೋ',
+  // Puja booking section titles.
+  'puja.addressTitle': 'ಪೂಜೆಯ ವಿಳಾಸ',
+  'puja.summaryTitle': 'ನಿಮ್ಮ ಬುಕಿಂಗ್',
 };
 
 export default kn;

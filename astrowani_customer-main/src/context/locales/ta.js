@@ -2015,6 +2015,9 @@ const ta = {
   // Puja page photo arrows.
   'puja.prevPhoto': 'முந்தைய புகைப்படம்',
   'puja.nextPhoto': 'அடுத்த புகைப்படம்',
+  // Puja booking section titles.
+  'puja.addressTitle': 'பூஜை முகவரி',
+  'puja.summaryTitle': 'உங்கள் முன்பதிவு',
 };
 
 export default ta;
