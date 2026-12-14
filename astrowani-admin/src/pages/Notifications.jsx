@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import client from '../api/client';
+import NotificationHistory from '../components/NotificationHistory';
 
 const AUDIENCES = [
   { value: 'all_customers', label: 'All Customers' },
@@ -34,8 +35,6 @@ export default function Notifications() {
   const [selectedIds, setSelectedIds] = useState([]);
   const [personFilter, setPersonFilter] = useState('');
 
-  const [history, setHistory] = useState([]);
-  const [historyLoading, setHistoryLoading] = useState(true);
 
   const isPersonal = audience === 'customer' || audience === 'astrologer';
   // Only customers carry an acquisition source; astrologers never do.
@@ -60,16 +59,9 @@ export default function Notifications() {
   const isAstrologer = audience === 'astrologer';
   const people = isAstrologer ? astrologers : customers;
 
-  const loadHistory = async () => {
-    setHistoryLoading(true);
-    try {
-      const { data } = await client.get('/api/admin/notifications/history');
-      setHistory(data.data || []);
-    } catch (_) { /* leave history as-is */ }
-    setHistoryLoading(false);
-  };
-
-  useEffect(() => { loadHistory(); }, []);
+  // The list itself lives in NotificationHistory; bumping this refreshes it after a send.
+  const [historyTick, setHistoryTick] = useState(0);
+  const loadHistory = () => setHistoryTick((n) => n + 1);
 
   useEffect(() => {
     if (audience === 'customer' && customers.length === 0) {
@@ -129,7 +121,6 @@ export default function Notifications() {
     }
   };
 
-  const audienceLabel = (a) => AUDIENCES.find((x) => x.value === a)?.label || a;
 
   return (
     <div>
@@ -294,28 +285,8 @@ export default function Notifications() {
         </button>
       </div>
 
-      <h2 className="page-title" style={{ fontSize: 18 }}>History</h2>
-      <div className="table-wrap">
-        <table>
-          <thead><tr>
-            <th>Sent</th><th>Audience</th><th>Target</th><th>Title</th><th>Recipients</th><th>Push (ok/fail)</th>
-          </tr></thead>
-          <tbody>
-            {historyLoading && <tr><td colSpan={6} className="empty">Loading…</td></tr>}
-            {!historyLoading && history.length === 0 && <tr><td colSpan={6} className="empty">No notifications sent yet.</td></tr>}
-            {history.map((row) => (
-              <tr key={row.id}>
-                <td className="muted">{new Date(row.created_at).toLocaleString()}</td>
-                <td>{audienceLabel(row.audience)}</td>
-                <td className="muted">{row.target_name || '—'}</td>
-                <td>{row.title}</td>
-                <td className="muted">{row.recipient_count}</td>
-                <td className="muted">{row.push_success} / {row.push_failure}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h2 className="page-title" style={{ fontSize: 18 }}>Sent history</h2>
+      <NotificationHistory reload={historyTick} />
     </div>
   );
 }
