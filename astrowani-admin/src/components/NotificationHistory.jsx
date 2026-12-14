@@ -124,9 +124,13 @@ function Detail({ r }) {
   );
 }
 
-export default function NotificationHistory({ reload = 0, defaultDays = 30 }) {
+// Opens on ALL history, not a recent window: hiding older sends behind a date
+// filter read as "the history is missing". The earliest send is 2026-07-17.
+const HISTORY_START = '2026-06-01';
+
+export default function NotificationHistory({ reload = 0 }) {
   const today = new Date();
-  const [from, setFrom] = useState(isoDay(new Date(today.getTime() - defaultDays * 86400000)));
+  const [from, setFrom] = useState(HISTORY_START);
   const [to, setTo] = useState(isoDay(today));
   const [q, setQ] = useState('');
   const [source, setSource] = useState('all');
@@ -187,6 +191,7 @@ export default function NotificationHistory({ reload = 0, defaultDays = 30 }) {
           Search title, description or person
           <input type="search" value={q} placeholder="e.g. Diwali, offer, Ansh" onChange={(e) => setQ(e.target.value)} />
         </label>
+        <button type="button" className="btn secondary" onClick={() => { setFrom(HISTORY_START); setTo(isoDay(new Date())); }}>All time</button>
         <button type="button" className="btn secondary" onClick={load}>Refresh</button>
       </div>
 
