@@ -87,7 +87,10 @@ export default function App() {
         <Route path="call-recordings" element={<CallRecordings />} />
         <Route path="voice-notes" element={<VoiceNotes />} />
         <Route path="offer-guard" element={<OfferGuard />} />
-        <Route path="puja-bookings" element={<PujaBookings />} />
+        <Route path="puja-bookings" element={<PujaBookings key="bookings" view="bookings" />} />
+        <Route path="puja-referrals" element={<PujaBookings key="referrals" view="referrals" />} />
+        <Route path="puja-reviews" element={<PujaBookings key="reviews" view="reviews" />} />
+        <Route path="puja-waitlist" element={<PujaBookings key="waitlist" view="waitlist" />} />
         <Route path="recharge-offers" element={<RechargeOffers />} />
         <Route path="missed" element={<Missed />} />
         <Route path="notifications" element={<Notifications />} />

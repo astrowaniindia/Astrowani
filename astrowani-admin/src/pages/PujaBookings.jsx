@@ -312,8 +312,11 @@ function ReferralGifts() {
   );
 }
 
-export default function PujaBookings() {
-  const [view, setView] = useState('bookings');
+// One component, four screens: each has its own item in the sidebar's Astrowani Puja
+// Bookings section (App.jsx passes `view`), so there are no tabs on the page itself.
+const TITLES = { bookings: 'Puja Bookings', referrals: 'Referral Gifts', reviews: 'Puja Reviews', waitlist: 'City Waitlist' };
+
+export default function PujaBookings({ view = 'bookings' }) {
   const [rows, setRows] = useState(null);
   const [pujas, setPujas] = useState({});
   const [status, setStatus] = useState('requested');
@@ -333,17 +336,13 @@ export default function PujaBookings() {
 
   return (
     <div>
-      <h1 className="page-title">Puja Bookings</h1>
-      <p className="muted" style={{ marginTop: -8, marginBottom: 16 }}>
-        Doorstep pandit requests from the website. Call the customer, assign a pandit, agree the price,
-        and move the booking along. Customers pay the pandit after the puja; nothing is collected online.
-      </p>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 18, borderBottom: '1px solid #e2e8f0', paddingBottom: 12 }}>
-        <button className={`btn ${view === 'bookings' ? '' : 'secondary'}`} onClick={() => setView('bookings')}>Bookings</button>
-        <button className={`btn ${view === 'referrals' ? '' : 'secondary'}`} onClick={() => setView('referrals')}>Referral gifts</button>
-        <button className={`btn ${view === 'reviews' ? '' : 'secondary'}`} onClick={() => setView('reviews')}>Reviews</button>
-        <button className={`btn ${view === 'waitlist' ? '' : 'secondary'}`} onClick={() => setView('waitlist')}>Waitlist</button>
-      </div>
+      <h1 className="page-title">{TITLES[view] || TITLES.bookings}</h1>
+      {view === 'bookings' && (
+        <p className="muted" style={{ marginTop: -8, marginBottom: 16 }}>
+          Doorstep pandit requests from the website and the app. Call the customer, assign a pandit, agree the price,
+          and move the booking along. Customers pay the pandit after the puja; nothing is collected online.
+        </p>
+      )}
       {view === 'reviews' ? <Reviews pujas={pujas} /> : view === 'waitlist' ? <Waitlist /> : view === 'referrals' ? <ReferralGifts /> : <>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <button className={`btn ${status === '' ? '' : 'secondary'}`} onClick={() => setStatus('')}>All</button>

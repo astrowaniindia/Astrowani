@@ -121,7 +121,6 @@ const ALL_GROUPS = [
       { to: '/offer-guard', label: 'Offer Abuse Guard' },
       { to: '/recharge-offers', label: 'Recharge Offers' },
       { to: '/live-aarti', label: 'Live Aarti & Pooja' },
-      { to: '/puja-bookings', label: 'Puja Bookings (Book a Pandit)' },
       { to: '/missed', label: 'Missed Calls' },
       { to: '/free-bot-chat', label: '5 Minute Free Chat' },
       { to: '/guide-avatar', label: 'Guide Avatar AI' },
@@ -173,6 +172,22 @@ const ALL_GROUPS = [
       { to: '/support', label: 'Support Tickets' },
     ],
   },
+  {
+    // A mini admin of its own for the doorstep puja business (owner, 2026-12-15): every
+    // puja screen lives here and nowhere else, LAST in the sidebar and in its own saffron
+    // colour so it never blends in with the astrology tools. Shown in every workspace.
+    // A new puja admin screen goes in this list.
+    id: 'puja',
+    workspace: 'puja',
+    theme: 'puja',
+    title: 'Astrowani Puja Bookings',
+    items: [
+      { to: '/puja-bookings', label: 'Bookings', end: true },
+      { to: '/puja-referrals', label: 'Referral Gifts' },
+      { to: '/puja-reviews', label: 'Reviews' },
+      { to: '/puja-waitlist', label: 'City Waitlist' },
+    ],
+  },
 ];
 
 export default function Layout() {
@@ -199,7 +214,7 @@ export default function Layout() {
     }
 
     if (activeWorkspace !== 'all') {
-      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye' || g.id === 'payments');
+      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye' || g.id === 'payments' || g.id === 'puja');
     }
 
     return groups;
@@ -273,9 +288,10 @@ export default function Layout() {
             <div className="empty-nav">No matching tools found</div>
           ) : (
             filteredGroups.map((group) => (
-              <div key={group.id} className="nav-group">
+              <div key={group.id} className={`nav-group${group.theme ? ` nav-group-${group.theme}` : ''}`}>
                 <div className="nav-group-header" style={{ cursor: 'default' }}>
                   <div className="nav-group-title">
+                    {group.theme === 'puja' && <span className="nav-group-om" aria-hidden="true">ॐ</span>}
                     <span>{group.title}</span>
                   </div>
                 </div>
