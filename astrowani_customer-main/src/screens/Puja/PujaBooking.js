@@ -44,13 +44,17 @@ import { captureEvent } from '../../utils/Analytics';
 import { getPujaCatalog, createPujaBooking, joinPujaWaitlist } from '../../api/PujaApi';
 import FALLBACK from './pujaCatalogFallback';
 import PUJA_IMAGES from './pujaImages';
+import { searchPujas } from './pujaSearch';
 import { CITY_PHOTOS, COUNTRY_PHOTOS } from './pujaPhotos';
-import { pujaName, pujaAltName, hoursText, todayIst, isoDate, prettyDate, CATEGORY_ICON, GOLD, CREAM } from './pujaHelpers';
+import { pujaName, pujaAltName, hoursText, searchText, todayIst, isoDate, prettyDate, CATEGORY_ICON, GOLD, CREAM } from './pujaHelpers';
 
 const MAROON = COLORS.AstroMaroon;
 const INK = '#3a2318';
 const SOFT = '#7a6a62';
 const TINT = '#fbeee0';
+// Shown under the search box before anything is typed (owner, 2026-12-14: a search bar
+// and only the most common pujas, not all of them at once).
+const POPULAR = ['griha-pravesh-puja', 'satyanarayan-puja', 'rudrabhishek-puja'];
 const SLOT_ICON = { morning: 'weather-sunset-up', afternoon: 'white-balance-sunny', evening: 'weather-sunset', any: 'clock-outline' };
 
 // Which step each server field lives on, so an error from the server opens the
@@ -136,6 +140,7 @@ const PujaBooking = ({ navigation, route }) => {
   const [phone, setPhone] = useState('');
   // The puja grid starts folded when the customer came from a puja's own page.
   const [picking, setPicking] = useState(!route?.params?.pujaSlug);
+  const [q, setQ] = useState('');
   const { width } = useWindowDimensions();
   const tileW = (width - scale(32) - scale(32) - scale(20)) / 3;
 
@@ -316,7 +321,7 @@ const PujaBooking = ({ navigation, route }) => {
     const on = d.puja === slug;
     return (
       <TouchableOpacity key={slug} activeOpacity={0.88} style={[styles.tile, { width: tileW }]}
-        onPress={() => { set({ puja: slug }); if (slug !== 'other') setPicking(false); }}>
+        onPress={() => choose(slug)}>
         <View style={[styles.tileImgWrap, { height: tileW }, on && styles.tileOn]}>
           {img ? <Image source={img} style={styles.tileImg} resizeMode="cover" /> : (
             <View style={[styles.tileImg, styles.tileBlank]}><MCIcon name={icon} size={moderateScale(28)} color={MAROON} /></View>
@@ -325,6 +330,76 @@ const PujaBooking = ({ navigation, route }) => {
         </View>
         <Text style={[styles.tileTxt, on && styles.tileTxtOn]} numberOfLines={2}>{label}</Text>
       </TouchableOpacity>
+    );
+  };
+
+  const choose = (slug) => {
+    set({ puja: slug });
+    if (slug !== 'other') { setPicking(false); setQ(''); }
+  };
+
+  // The search box, then either the popular three (nothing typed) or the matches.
+  const pickList = () => {
+    const all = catalog.pujas || [];
+    const typed = q.trim();
+    const results = typed ? searchPujas(all, typed, searchText).slice(0, 6) : [];
+    return (
+      <>
+        <View style={styles.search}>
+          <Icon name="search" size={moderateScale(21)} color={MAROON} />
+          <TextInput
+            value={q}
+            onChangeText={setQ}
+            placeholder={t('puja.searchPlaceholder')}
+            placeholderTextColor="#a8978f"
+            style={styles.searchInput}
+            returnKeyType="search"
+            autoCorrect={false}
+            accessibilityLabel={t('puja.searchLabel')}
+          />
+          {q ? (
+            <TouchableOpacity onPress={() => setQ('')} hitSlop={8} accessibilityLabel={t('puja.clearSearch')}>
+              <Icon name="close" size={moderateScale(19)} color={SOFT} />
+            </TouchableOpacity>
+          ) : null}
+        </View>
+
+        {!typed ? (
+          <>
+            <Text style={styles.popularLabel}>{t('puja.popularPujas')}</Text>
+            <View style={styles.grid}>
+              {POPULAR.map((slug) => all.find((p) => p.slug === slug)).filter(Boolean)
+                .map((p) => pujaTile(p.slug, pujaName(p, language), PUJA_IMAGES[p.slug]?.cover, CATEGORY_ICON[p.category] || 'flower'))}
+            </View>
+          </>
+        ) : results.length ? (
+          <View style={styles.results}>
+            {results.map((p, i) => {
+              const alt = pujaAltName(p, language);
+              return (
+                <TouchableOpacity key={p.slug} activeOpacity={0.85} style={[styles.result, i ? styles.resultLine : null]} onPress={() => choose(p.slug)}>
+                  {PUJA_IMAGES[p.slug] ? <Image source={PUJA_IMAGES[p.slug].cover} style={styles.resultImg} /> : <View style={[styles.resultImg, styles.tileBlank]} />}
+                  <View style={styles.resultBody}>
+                    <Text style={styles.resultName} numberOfLines={1}>{pujaName(p, language)}</Text>
+                    {alt ? <Text style={styles.resultAlt} numberOfLines={1}>{alt}</Text> : null}
+                  </View>
+                  <Icon name="chevron-right" size={moderateScale(22)} color={SOFT} />
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        ) : (
+          <Text style={styles.noMatch}>{t('puja.noMatch')}</Text>
+        )}
+
+        {/* Anything not in the list: booked as "Other puja", with what they typed as its name. */}
+        <TouchableOpacity activeOpacity={0.85} style={[styles.otherRow, d.puja === 'other' && styles.optOn]}
+          onPress={() => set({ puja: 'other', otherPuja: typed && !results.length ? typed : d.otherPuja })}>
+          <View style={styles.otherPlus}><Icon name="add" size={moderateScale(20)} color={MAROON} /></View>
+          <Text style={styles.otherTxt}>{typed && !results.length ? t('puja.bookAsOther', { name: typed }) : t('puja.otherPuja')}</Text>
+          {d.puja === 'other' ? <Icon name="check-circle" size={moderateScale(20)} color={MAROON} /> : null}
+        </TouchableOpacity>
+      </>
     );
   };
 
@@ -350,10 +425,7 @@ const PujaBooking = ({ navigation, route }) => {
               </TouchableOpacity>
             </View>
           ) : (
-            <View style={styles.grid}>
-              {(catalog.pujas || []).map((p) => pujaTile(p.slug, pujaName(p, language), PUJA_IMAGES[p.slug]?.cover, CATEGORY_ICON[p.category] || 'flower'))}
-              {pujaTile('other', t('puja.otherPuja'), null, 'plus')}
-            </View>
+            pickList()
           )}
           {d.puja === 'other' ? (
             <View style={styles.otherBox}>
@@ -683,7 +755,30 @@ const styles = StyleSheet.create({
   },
   tileTxt: { marginTop: verticalScale(6), fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular', color: INK, textAlign: 'center', lineHeight: moderateScale(16) },
   tileTxtOn: { fontFamily: 'Lato-Bold', color: MAROON },
-  otherBox: { marginTop: verticalScale(4) },
+  otherBox: { marginTop: verticalScale(14) },
+  search: {
+    flexDirection: 'row', alignItems: 'center', backgroundColor: '#fffaf4', borderRadius: moderateScale(26),
+    borderWidth: 1.5, borderColor: 'rgba(89,42,25,0.14)', paddingHorizontal: scale(14),
+  },
+  searchInput: { flex: 1, marginLeft: scale(8), paddingVertical: verticalScale(11), fontSize: moderateScale(14.5), fontFamily: 'Lato-Regular', color: '#2a1810' },
+  popularLabel: { marginTop: verticalScale(18), marginBottom: verticalScale(10), fontSize: moderateScale(13), fontFamily: 'Lato-Bold', color: SOFT },
+  results: { marginTop: verticalScale(10) },
+  result: { flexDirection: 'row', alignItems: 'center', paddingVertical: verticalScale(10) },
+  resultLine: { borderTopWidth: 1, borderTopColor: 'rgba(89,42,25,0.07)' },
+  resultImg: { width: moderateScale(50), height: moderateScale(50), borderRadius: moderateScale(12) },
+  resultBody: { flex: 1, marginHorizontal: scale(12) },
+  resultName: { fontSize: moderateScale(15), fontFamily: 'Lato-Bold', color: INK },
+  resultAlt: { marginTop: verticalScale(2), fontSize: moderateScale(12.5), fontFamily: 'Lato-Regular', color: SOFT },
+  noMatch: { marginTop: verticalScale(16), fontSize: moderateScale(13.5), fontFamily: 'Lato-Regular', color: SOFT, textAlign: 'center' },
+  otherRow: {
+    flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(12), padding: scale(10), borderRadius: moderateScale(14),
+    borderWidth: 1.5, borderStyle: 'dashed', borderColor: 'rgba(89,42,25,0.25)',
+  },
+  otherPlus: {
+    width: moderateScale(34), height: moderateScale(34), borderRadius: moderateScale(17), backgroundColor: TINT,
+    alignItems: 'center', justifyContent: 'center', marginRight: scale(10),
+  },
+  otherTxt: { flex: 1, fontSize: moderateScale(14), fontFamily: 'Lato-Bold', color: MAROON },
 
   picked: { flexDirection: 'row', alignItems: 'center' },
   pickedImg: { width: moderateScale(76), height: moderateScale(76), borderRadius: moderateScale(14) },

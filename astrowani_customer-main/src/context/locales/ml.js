@@ -2018,6 +2018,9 @@ const ml = {
   // Puja booking section titles.
   'puja.addressTitle': 'പൂജയുടെ വിലാസം',
   'puja.summaryTitle': 'നിങ്ങളുടെ ബുക്കിംഗ്',
+  // Puja search in booking.
+  'puja.popularPujas': 'സാധാരണ പൂജകൾ',
+  'puja.bookAsOther': '"{{name}}" മറ്റൊരു പൂജയായി ബുക്ക് ചെയ്യൂ',
 };
 
 export default ml;

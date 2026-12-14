@@ -2018,6 +2018,9 @@ const ta = {
   // Puja booking section titles.
   'puja.addressTitle': 'பூஜை முகவரி',
   'puja.summaryTitle': 'உங்கள் முன்பதிவு',
+  // Puja search in booking.
+  'puja.popularPujas': 'பொதுவான பூஜைகள்',
+  'puja.bookAsOther': '"{{name}}" ஐ வேறு பூஜையாக முன்பதிவு செய்யுங்கள்',
 };
 
 export default ta;

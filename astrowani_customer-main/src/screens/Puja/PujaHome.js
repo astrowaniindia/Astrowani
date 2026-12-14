@@ -21,6 +21,7 @@ import { captureEvent } from '../../utils/Analytics';
 import FALLBACK from './pujaCatalogFallback';
 import { CITY_PHOTOS, COUNTRY_PHOTOS, STEP_PHOTOS } from './pujaPhotos';
 import PUJA_IMAGES from './pujaImages';
+import { searchPujas } from './pujaSearch';
 import { CATEGORY_ICON, pujaName, pujaAltName, categoryName, hoursText, searchText, GOLD, CREAM } from './pujaHelpers';
 
 const CATEGORIES = ['home', 'festival', 'shiva', 'hanuman', 'dosha', 'sanskar'];
@@ -43,9 +44,9 @@ const PujaHome = ({ navigation }) => {
   }, []);
 
   const pujas = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return (catalog.pujas || []).filter((p) => (!cat || p.category === cat)
-      && (!needle || searchText(p).includes(needle)));
+    // The forgiving search (pujaSearch.js): spelling mistakes, half words, Hinglish.
+    const inCat = (catalog.pujas || []).filter((p) => !cat || p.category === cat);
+    return searchPujas(inCat, q, searchText);
   }, [catalog, cat, q]);
 
   const openPuja = (slug) => {

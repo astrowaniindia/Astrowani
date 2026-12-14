@@ -2018,6 +2018,9 @@ const te = {
   // Puja booking section titles.
   'puja.addressTitle': 'పూజ చిరునామా',
   'puja.summaryTitle': 'మీ బుకింగ్',
+  // Puja search in booking.
+  'puja.popularPujas': 'సాధారణ పూజలు',
+  'puja.bookAsOther': '"{{name}}" ను వేరే పూజగా బుక్ చేయండి',
 };
 
 export default te;

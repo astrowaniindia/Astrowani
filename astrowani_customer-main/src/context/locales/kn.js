@@ -2018,6 +2018,9 @@ const kn = {
   // Puja booking section titles.
   'puja.addressTitle': 'ಪೂಜೆಯ ವಿಳಾಸ',
   'puja.summaryTitle': 'ನಿಮ್ಮ ಬುಕಿಂಗ್',
+  // Puja search in booking.
+  'puja.popularPujas': 'ಸಾಮಾನ್ಯ ಪೂಜೆಗಳು',
+  'puja.bookAsOther': '"{{name}}" ಅನ್ನು ಬೇರೆ ಪೂಜೆಯಾಗಿ ಬುಕ್ ಮಾಡಿ',
 };
 
 export default kn;
