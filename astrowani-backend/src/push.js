@@ -280,6 +280,14 @@ async function clearAppRemovedMark(customerId) {
 async function sendPush(tokens, {
   title, body, data = {}, iosAlert = null,
   imageUrl = null, collapseKey = null, ttlSeconds = null,
+  // A BROADCAST sends each token exactly once, so the burst-flakiness that the
+  // two-sightings rule guards against (many single-token pushes to one phone during a
+  // live chat) cannot happen in it. Without this, a broadcast could never confirm a
+  // dead token on its own: the second sighting only came from the NEXT broadcast,
+  // days later, and only if no deploy had wiped the in-memory map in between. So the
+  // same uninstalled phones were retried and reported as "Failed" on every send
+  // (2026-12-14: 333 of 1,228 on the 8 Dec Quick Push).
+  confirmDeadNow = false,
 } = {}) {
   const tokenList = (Array.isArray(tokens) ? tokens : [tokens]).filter(Boolean);
   if (!isReady || !tokenList.length) {
@@ -471,7 +479,13 @@ async function sendPush(tokens, {
     const dead = deadTokensFrom(tokenList, response);
     if (dead.length) {
       const succeeded = succeededTokensFrom(tokenList, response);
-      const confirmed = confirmDeadTokens(dead, succeeded);
+      let confirmed;
+      if (confirmDeadNow) {
+        for (const t of dead) pendingDeadSince.delete(t);
+        confirmed = dead;
+      } else {
+        confirmed = confirmDeadTokens(dead, succeeded);
+      }
       if (confirmed.length) {
         console.log(`[push] ${confirmed.length} token(s) confirmed unregistered — app removed on those devices`);
         recordDeadTokens(confirmed).catch(() => {});

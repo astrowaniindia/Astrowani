@@ -9,6 +9,19 @@ const AUDIENCES = [
   { value: 'astrologer', label: 'Specific Astrologer' },
 ];
 
+const fmtN = (n) => Number(n || 0).toLocaleString('en-IN');
+// Firebase's reasons, in words. Uninstalled phones are taken off the list the moment
+// they are refused, so the same ones are not tried again next time.
+const FAIL_LABEL = {
+  'registration-token-not-registered': 'app uninstalled (removed from list)',
+  'invalid-registration-token': 'broken token (removed from list)',
+  'invalid-argument': 'broken token',
+  'message-rate-exceeded': 'too many at once',
+  'internal-error': 'Firebase error',
+  'server-unavailable': 'Firebase busy',
+  unavailable: 'Firebase busy',
+};
+
 function personLabel(p, isAstrologer) {
   const name = isAstrologer
     ? `${p.first_name || ''} ${p.last_name || ''}`.trim() || 'Astrologer'
@@ -171,13 +184,22 @@ export default function Notifications() {
         )}
 
         {!isPersonal && reach && (
-          <div className="muted" style={{ fontSize: 13, marginBottom: 14 }}>
-            Will reach <strong>{reach.recipientCount}</strong>{' '}
-            {audience === 'all_astrologers' ? 'astrologers' : 'customers'}
-            {reach.withPushToken != null && <> &middot; {reach.withPushToken} can receive a push</>}
-            {reach.skippedSegment > 0 && <> &middot; {reach.skippedSegment} excluded by group</>}
-            {reach.skippedDeleted > 0 && <> &middot; {reach.skippedDeleted} deleted account{reach.skippedDeleted === 1 ? '' : 's'} skipped</>}
-            {reach.truncated && <> &middot; <strong>counts may under-report</strong></>}
+          <div className="muted" style={{ fontSize: 13, marginBottom: 14, lineHeight: 1.6 }}>
+            <div>
+              In-app bell list: <strong>{fmtN(reach.recipientCount)}</strong>{' '}
+              {audience === 'all_astrologers' ? 'astrologers' : 'customers'}
+              {reach.skippedSegment > 0 && <> &middot; {fmtN(reach.skippedSegment)} excluded by group</>}
+              {reach.skippedDeleted > 0 && <> &middot; {fmtN(reach.skippedDeleted)} deleted account{reach.skippedDeleted === 1 ? '' : 's'} skipped</>}
+            </div>
+            {reach.withPushToken != null && (
+              <div>
+                Pop-up on the phone: <strong style={{ color: '#16a34a' }}>{fmtN(reach.withPushToken)}</strong>
+                {reach.phones > reach.withPushToken && <> ({fmtN(reach.phones)} phones)</>}
+                {reach.uninstalled > 0 && <> &middot; {fmtN(reach.uninstalled)} have uninstalled the app</>}
+                {reach.noToken > 0 && <> &middot; {fmtN(reach.noToken)} never turned on notifications</>}
+              </div>
+            )}
+            {reach.truncated && <div><strong>Counts may under-report</strong></div>}
           </div>
         )}
 
@@ -268,16 +290,25 @@ export default function Notifications() {
 
         {error && <p style={{ color: '#dc2626', marginBottom: 12 }}>{error}</p>}
         {result && (
-          <p className="muted" style={{ marginBottom: 12 }}>
-            Sent to {result.recipientCount} recipient(s)
-            {result.targetNames?.length ? ` (${result.targetNames.join(', ')})` : ''} —
-            {' '}{result.pushSuccess} push delivered, {result.pushFailure} failed
-            {result.pushSuccess === 0 && result.pushFailure === 0
-              ? (result.pushReady
-                  ? ' (no recipients had a registered device token — in-app notification still sent).'
-                  : ' (push disabled until Firebase is configured — in-app notification still sent).')
-              : '.'}
-          </p>
+          <div className="muted" style={{ marginBottom: 12, lineHeight: 1.6 }}>
+            <div>
+              Sent to {fmtN(result.recipientCount)} recipient(s)
+              {result.targetNames?.length ? ` (${result.targetNames.join(', ')})` : ''} in the app's bell list.
+            </div>
+            {result.pushReady === false ? (
+              <div>Push is switched off on the server (Firebase not configured).</div>
+            ) : (
+              <div>
+                Pop-up: <strong style={{ color: '#16a34a' }}>{fmtN(result.pushSuccess)}</strong> phones accepted it
+                {result.pushFailure > 0 && <>, {fmtN(result.pushFailure)} refused</>}
+                {result.failureCodes && Object.keys(result.failureCodes).length > 0 && (
+                  <> ({Object.entries(result.failureCodes).map(([k, v]) => `${FAIL_LABEL[k] || k}: ${v}`).join(', ')})</>
+                )}
+                {result.uninstalled > 0 && <> &middot; {fmtN(result.uninstalled)} have uninstalled</>}
+                {result.noToken > 0 && <> &middot; {fmtN(result.noToken)} never turned on notifications</>}
+              </div>
+            )}
+          </div>
         )}
 
         <button className="btn" onClick={send} disabled={sending}>

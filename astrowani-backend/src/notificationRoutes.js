@@ -33,6 +33,69 @@ const h = (fn) => (req, res) => fn(req, res).catch((err) => {
 const { buildRecipients } = require('./recipients');
 
 const CHUNK_SIZE = 500; // FCM multicast limit per call
+const INSERT_CHUNK = 1000; // rows per `notifications` insert; 12k in one body is asking for a timeout
+
+const { pagedSelect } = require('./pagedSelect');
+
+/**
+ * Every push token a customer currently has, keyed by customer id.
+ *
+ * THE FIX FOR "QUICK PUSH ONLY USES ONE PHONE" (2026-12-14). This page used to read
+ * `customers.fcm_token` alone, one token per person: the phone they last logged in
+ * on. Since 2026-11-07 the app also reports each device to `customer_devices`, so a
+ * customer with two phones, or whose legacy column was cleared by an old phone dying
+ * while the new one kept working, was reachable there and not here.
+ *
+ * One paged read of the whole live-token set (a few thousand rows) rather than an
+ * .in() per 150 ids: a broadcast covers everyone anyway, and 80 sequential round trips
+ * for 12k customers is what made the preview slow on the Notification Center.
+ * Only devices that are not marked removed and whose permission is 'granted' count:
+ * an Android 13+ phone that never allowed notifications accepts the push and shows
+ * nothing, so counting it as "can receive" would be the number this page used to lie
+ * with. Fails soft to the legacy column alone.
+ */
+async function liveDeviceTokens() {
+  const out = new Map();
+  try {
+    const { rows } = await pagedSelect(() => db.from('customer_devices')
+      .select('id, customer_id, fcm_token')
+      .not('fcm_token', 'is', null)
+      .is('app_removed_at', null)
+      .eq('permission_status', 'granted')
+      .order('id'));
+    for (const r of rows) {
+      const k = String(r.customer_id);
+      if (!out.has(k)) out.set(k, new Set());
+      out.get(k).add(r.fcm_token);
+    }
+  } catch (err) {
+    console.warn('[notifications] customer_devices read failed, legacy tokens only:', err.message);
+  }
+  return out;
+}
+
+/** Tokens for one recipient: the legacy column plus every live device, de-duplicated. */
+function tokensFor(r, isCustomer, deviceMap) {
+  const set = new Set();
+  if (r.fcm_token) set.add(r.fcm_token);
+  if (isCustomer) for (const t of deviceMap.get(String(r.id)) || []) set.add(t);
+  return [...set];
+}
+
+/**
+ * Why each person in the audience can or cannot get a pop-up, so the admin sees the
+ * real reason instead of one small "can receive a push" number.
+ */
+function reachBreakdown(recipients, isCustomer, deviceMap) {
+  let canPush = 0; let uninstalled = 0; let noToken = 0; let tokens = 0;
+  for (const r of recipients) {
+    const t = tokensFor(r, isCustomer, deviceMap);
+    if (t.length) { canPush += 1; tokens += t.length; }
+    else if (r.app_removed_at) uninstalled += 1;
+    else noToken += 1;
+  }
+  return { canPush, uninstalled, noToken, tokens };
+}
 
 module.exports = function registerNotificationRoutes(app) {
   // ── Preview — how many people a broadcast would actually reach ────────────────
@@ -44,10 +107,16 @@ module.exports = function registerNotificationRoutes(app) {
     const recipientType = audience === 'astrologer' || audience === 'all_astrologers' ? 'astrologer' : 'customer';
     const table = recipientType === 'astrologer' ? 'astrologers' : 'customers';
     const built = await buildRecipients(db, table, { segments });
+    const isCustomer = recipientType === 'customer';
+    const deviceMap = isCustomer ? await liveDeviceTokens() : new Map();
+    const b = reachBreakdown(built.recipients, isCustomer, deviceMap);
     return res.json({
       success: true,
       recipientCount: built.recipients.length,
-      withPushToken: built.recipients.filter((r) => r.fcm_token).length,
+      withPushToken: b.canPush,
+      uninstalled: b.uninstalled,
+      noToken: b.noToken,
+      phones: b.tokens,
       skippedDeleted: built.skippedDeleted,
       skippedSegment: built.skippedSegment,
       truncated: built.truncated,
@@ -108,8 +177,10 @@ module.exports = function registerNotificationRoutes(app) {
       body,
       type,
     }));
-    const { error: insertErr } = await db.from('notifications').insert(rows);
-    if (insertErr) throw insertErr;
+    for (let i = 0; i < rows.length; i += INSERT_CHUNK) {
+      const { error: insertErr } = await db.from('notifications').insert(rows.slice(i, i + INSERT_CHUNK));
+      if (insertErr) throw insertErr;
+    }
 
     // 2. Instant in-app push to anyone currently foregrounded (personal room per id).
     const io = app.locals.io;
@@ -126,19 +197,27 @@ module.exports = function registerNotificationRoutes(app) {
     // notification+data messages while backgrounded). Sending data-only means every state
     // (foreground/background/killed) goes through our own handler, which sets the logo as the
     // notification's large icon — see PushNotification.js / Firebase.js on each app.
-    const tokens = recipients.map((r) => r.fcm_token).filter(Boolean);
+    const isCustomer = recipientType === 'customer';
+    const deviceMap = isCustomer ? await liveDeviceTokens() : new Map();
+    const reach = reachBreakdown(recipients, isCustomer, deviceMap);
+    const tokens = [...new Set(recipients.flatMap((r) => tokensFor(r, isCustomer, deviceMap)))];
+    const failureCodes = {};
     let successCount = 0;
     let failureCount = 0;
     const debugErrors = []; // TEMP diagnostic — remove once push delivery is confirmed working
     for (let i = 0; i < tokens.length; i += CHUNK_SIZE) {
       const chunk = tokens.slice(i, i + CHUNK_SIZE);
-      const result = await sendPush(chunk, { data: { type, title, body } });
+      const result = await sendPush(chunk, { data: { type, title, body }, confirmDeadNow: true });
       successCount += result.successCount || 0;
       failureCount += result.failureCount || 0;
       if (result.error) debugErrors.push(result.error);
       if (Array.isArray(result.responses)) {
         result.responses.forEach((r, idx) => {
-          if (!r.success) debugErrors.push(`token ${idx}: ${r.error?.code || r.error?.message || 'unknown error'}`);
+          if (!r.success) {
+            const code = String(r.error?.code || 'unknown').replace(/^messaging\//, '');
+            failureCodes[code] = (failureCodes[code] || 0) + 1;
+            if (debugErrors.length < 50) debugErrors.push(`token ${idx}: ${r.error?.code || r.error?.message || 'unknown error'}`);
+          }
         });
       }
     }
@@ -172,6 +251,11 @@ module.exports = function registerNotificationRoutes(app) {
       recipientCount: recipients.length,
       pushSuccess: successCount,
       pushFailure: failureCount,
+      phones: tokens.length,
+      canPush: reach.canPush,
+      uninstalled: reach.uninstalled,
+      noToken: reach.noToken,
+      failureCodes,
       pushReady: isPushReady(), // TEMP diagnostic
       pushDebug: getPushDebugInfo(), // TEMP diagnostic
       debugErrors, // TEMP diagnostic
