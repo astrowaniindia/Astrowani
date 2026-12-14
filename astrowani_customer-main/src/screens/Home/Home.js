@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useRef, act, useTransition, useCallback} from 'react';
 import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import {useFocusEffect, useIsFocused} from '@react-navigation/native';
+import { maybeAskForNotificationsOnHome } from '../../utils/homeNotifyPrompt';
 import {
   ImageBackground,
   ScrollView,
@@ -1455,6 +1456,16 @@ const Home = ({navigation}) => {
       getLiveAstro();
       refreshFreeChatEligibility();
     }, [refreshFreeChatEligibility]),
+  );
+
+  // Ask customers who have never been asked to allow notifications, once they have
+  // been on Home for a moment. New sign-ups were otherwise never asked in their first
+  // visit (see utils/homeNotifyPrompt.js). Cancelled if they leave Home first.
+  useFocusEffect(
+    useCallback(() => {
+      const t = setTimeout(() => { maybeAskForNotificationsOnHome(); }, 12000);
+      return () => clearTimeout(t);
+    }, []),
   );
 
   // Live sync — re-fetch the carousel when any astrologer row changes.
