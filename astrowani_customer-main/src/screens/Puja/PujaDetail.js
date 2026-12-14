@@ -18,6 +18,8 @@ import { LanguageContext } from '../../context/LanguageContext';
 import { getPujaCatalog, getPujaReviews } from '../../api/PujaApi';
 import { captureEvent } from '../../utils/Analytics';
 import FALLBACK from './pujaCatalogFallback';
+
+const SHEET_OVERLAP = verticalScale(20);
 import PUJA_DETAILS from './pujaDetails';
 import PUJA_IMAGES from './pujaPictures';
 import FastImage from 'react-native-fast-image';
@@ -56,7 +58,12 @@ const PujaDetail = ({ navigation, route }) => {
   const L = (o) => pick(o, language);
   const photos = PUJA_IMAGES[slug]?.photos || [];
   const why = PUJA_WHY[slug] || [];
-  const galleryH = Math.round(width / 1.5) + insets.top;
+  // Each photo is shown WHOLE, never cropped (owner, 2026-12-15: they were zoomed and
+  // cut). The box is square, below the status bar, because most of the photos are
+  // square; a wide one sits in the middle over a blurred copy of itself. The extra
+  // SHEET_OVERLAP is the part the rounded sheet below covers.
+  const photoTop = insets.top;
+  const galleryH = photoTop + width + SHEET_OVERLAP;
 
   // People did not realise the photos swipe (owner, 2026-12-14). So: arrows on both
   // sides, a "1/3" count with a swipe icon, and a short peek of the next photo when
@@ -111,7 +118,11 @@ const PujaDetail = ({ navigation, route }) => {
               showsHorizontalScrollIndicator={false}
               onMomentumScrollEnd={(e) => setPhoto(Math.round(e.nativeEvent.contentOffset.x / width))}>
               {photos.map((src, i) => (
-                <FastImage key={i} source={src} style={{ width, height: galleryH }} resizeMode="cover" />
+                <View key={i} style={{ width, height: galleryH }}>
+                  <Image source={src} style={StyleSheet.absoluteFill} resizeMode="cover" blurRadius={18} />
+                  <View style={[StyleSheet.absoluteFill, styles.backdropDim]} />
+                  <FastImage source={src} style={{ position: 'absolute', top: photoTop, left: 0, width, height: width }} resizeMode="contain" />
+                </View>
               ))}
             </ScrollView>
           ) : (
@@ -122,10 +133,10 @@ const PujaDetail = ({ navigation, route }) => {
           <View style={[styles.topShade, { height: insets.top + verticalScale(56) }]} pointerEvents="none" />
           {photos.length > 1 ? (
             <>
-              <TouchableOpacity style={[styles.arrow, styles.arrowL, { top: galleryH / 2 }]} onPress={() => goPhoto(photo - 1)} hitSlop={8} accessibilityLabel={t('puja.prevPhoto')}>
+              <TouchableOpacity style={[styles.arrow, styles.arrowL, { top: photoTop + width / 2 }]} onPress={() => goPhoto(photo - 1)} hitSlop={8} accessibilityLabel={t('puja.prevPhoto')}>
                 <Icon name="chevron-left" size={moderateScale(28)} color="#fff" />
               </TouchableOpacity>
-              <TouchableOpacity style={[styles.arrow, styles.arrowR, { top: galleryH / 2 }]} onPress={() => goPhoto(photo + 1)} hitSlop={8} accessibilityLabel={t('puja.nextPhoto')}>
+              <TouchableOpacity style={[styles.arrow, styles.arrowR, { top: photoTop + width / 2 }]} onPress={() => goPhoto(photo + 1)} hitSlop={8} accessibilityLabel={t('puja.nextPhoto')}>
                 <Icon name="chevron-right" size={moderateScale(28)} color="#fff" />
               </TouchableOpacity>
               <View style={styles.dots} pointerEvents="none">
@@ -275,6 +286,7 @@ const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center', padding: scale(20) },
 
   noPhoto: { backgroundColor: MAROON, alignItems: 'center', justifyContent: 'center' },
+  backdropDim: { backgroundColor: 'rgba(40,16,8,0.35)' },
   topShade: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: 'rgba(0,0,0,0.18)' },
   backBtn: {
     position: 'absolute', left: scale(14), width: moderateScale(38), height: moderateScale(38), borderRadius: moderateScale(19),
@@ -296,7 +308,7 @@ const styles = StyleSheet.create({
   dotOn: { width: moderateScale(18), backgroundColor: '#fff' },
 
   sheet: {
-    marginTop: -verticalScale(20), backgroundColor: CREAM, borderTopLeftRadius: moderateScale(24), borderTopRightRadius: moderateScale(24),
+    marginTop: -SHEET_OVERLAP, backgroundColor: CREAM, borderTopLeftRadius: moderateScale(24), borderTopRightRadius: moderateScale(24),
     paddingHorizontal: scale(18), paddingTop: verticalScale(18),
   },
   title: { color: INK, fontFamily: 'Lato-Bold', fontSize: moderateScale(24), lineHeight: moderateScale(30) },

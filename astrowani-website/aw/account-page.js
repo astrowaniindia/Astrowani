@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=97';
-import { requireSignIn } from './auth.js?v=97';
-import { isSignedIn, getUser, getToken, signIn, signOut, onAuthChange } from './session.js?v=97';
-import { toast, esc, confirmDialog } from './ui.js?v=97';
-import { T } from './i18n.js?v=97';
+import { api, ApiError } from './api.js?v=98';
+import { requireSignIn } from './auth.js?v=98';
+import { isSignedIn, getUser, getToken, signIn, signOut, onAuthChange } from './session.js?v=98';
+import { toast, esc, confirmDialog } from './ui.js?v=98';
+import { T } from './i18n.js?v=98';
 
 /**
  * account.html: the customer's own Astrowani account on the website (owner,

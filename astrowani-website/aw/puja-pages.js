@@ -383,7 +383,25 @@ const pujaImg = (p, n, attrs) => {
   const r = !PUJA_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug].photos[n - 1];
   const big = r ? r.big : versioned(`assets/pujas/${p.slug}/${n}.webp`);
   const small = r ? r.small : versioned(`assets/pujas/${p.slug}/${n}-640.webp`);
-  return `<img src="${small}" srcset="${small} 640w, ${big} 1200w" ${attrs} width="1200" height="800" decoding="async">`;
+  const [w, h] = r && r.w ? [r.w, r.h] : webpSize(path.join(__dirname, '..', 'assets', 'pujas', p.slug, `${n}.webp`));
+  return `<img src="${small}" srcset="${small} 640w, ${big} 1200w" ${attrs} width="${w}" height="${h}" decoding="async">`;
+};
+// Width and height of a local .webp, read from its header, so the page reserves the
+// photo's real shape (the photos are no longer all cut to 3:2).
+function webpSize(file) {
+  try {
+    const b = fs.readFileSync(file);
+    const t = b.toString('ascii', 12, 16);
+    if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (t === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+    if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  } catch (_) { /* fall through */ }
+  return [1200, 1200];
+}
+
+const slideBg = (p, n) => {
+  const r = !PUJA_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug].photos[n - 1];
+  return r ? r.small : versioned(`assets/pujas/${p.slug}/${n}-640.webp`);
 };
 
 // Photos of the puja, swiped or stepped with the arrows (wired in aw/puja-ui.js). The
@@ -392,7 +410,7 @@ function pujaGallery(p) {
   const kinds = photoKinds(p);
   if (!kinds) return '';
   const arrow = (d) => svg(d);
-  const slides = kinds.map((k, i) => `<figure class="pj-gallery-slide">${pujaImg(p, i + 1, `sizes="(max-width: 860px) 88vw, 700px" alt="${esc(photoAlt(p, k, i))}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}`)}</figure>`).join('');
+  const slides = kinds.map((k, i) => `<figure class="pj-gallery-slide" style="--bg:url('${slideBg(p, i + 1)}')">${pujaImg(p, i + 1, `sizes="(max-width: 860px) 88vw, 700px" alt="${esc(photoAlt(p, k, i))}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}`)}</figure>`).join('');
   return `<div class="band pj-gallery-band">
   <div class="block">
     <div class="pj-gallery" data-pj-gallery>
