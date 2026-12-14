@@ -51,7 +51,16 @@ const pujaCityFile = (p, c) => `${p.slug}-in-${c.slug}.html`;
 const cityFile = (c) => `pandit-in-${c.slug}.html`;
 const countryFile = (c) => `online-puja-in-${c.slug}.html`;
 const bookHref = (q) => 'book-puja.html?' + Object.entries(q).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
-const hoursText = (p) => `About ${p.hours[0]} to ${p.hours[1]} hours`;
+// How long a puja takes, [en, hi]. Multi-day anushthans (a Maha Rudra, a Sahasra Chandi)
+// read in days, and an equal pair reads as one number, not "3 to 3".
+function durationParts([a, b]) {
+  const days = a >= 24 && a % 24 === 0 && b % 24 === 0;
+  const [x, y] = days ? [a / 24, b / 24] : [a, b];
+  const en = days ? (x === 1 && y === 1 ? 'day' : 'days') : 'hours';
+  const hi = days ? 'दिन' : 'घंटे';
+  return x === y ? [`${x} ${en}`, `${x} ${hi}`] : [`${x} to ${y} ${en}`, `${x} से ${y} ${hi}`];
+}
+const hoursText = (p) => `About ${durationParts(p.hours)[0]}`;
 
 // ── shared blocks ───────────────────────────────────────────────────────────
 
@@ -283,7 +292,7 @@ function helpFloat() {
 function pujaCard(p, city) {
   const href = city ? pujaCityFile(p, city) : pujaFile(p);
   return `      <a class="pj-card" href="${href}" data-pj-search="${esc((p.name + ' ' + p.hi + ' ' + p.short).toLowerCase())}">
-        ${PUJA_PHOTOS[p.slug] ? `<div class="pj-card-photo">${pujaImg(p, 1, `sizes="(max-width: 560px) 92vw, 320px" alt="${esc(p.name)}" loading="lazy"`)}</div>` : '<div class="pj-card-om" aria-hidden="true">ॐ</div>'}
+        ${photoKinds(p) ? `<div class="pj-card-photo">${pujaImg(p, 1, `sizes="(max-width: 560px) 92vw, 320px" alt="${esc(p.name)}" loading="lazy"`)}</div>` : '<div class="pj-card-om" aria-hidden="true">ॐ</div>'}
         <div class="pj-card-body">
           <div class="pj-card-cat">${esc(C.CATEGORIES[p.category])}</div>
           <div class="pj-card-title">${esc(p.name)}</div>
@@ -350,7 +359,7 @@ function pujaInfo(p, cityName) {
       <ul class="pj-chips">${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
       <div class="pj-side-title" style="margin-top:18px;">Good to know</div>
       <ul class="pj-side-list">
-        <li>Takes about ${p.hours[0]} to ${p.hours[1]} hours</li>
+        <li>Takes about ${durationParts(p.hours)[0]}</li>
         <li>Choose "with samagri" and the pandit brings the materials</li>
         <li>Not sure of the date? Let Pandit Ji choose the muhurat</li>
       </ul>
@@ -367,16 +376,20 @@ const { versioned } = require('./version-images.js');
 const PUJA_PHOTOS = require('./puja-photos.js');
 const STEP_ALT = { start: 'the start of the puja', ritual: 'the main ritual', end: 'the end of the puja' };
 const photoAlt = (p, kind, i) => (kind === 'main' ? (i === 0 ? p.name : `${p.name} with the family`) : `${p.name}: ${STEP_ALT[kind]}`);
+// The further pujas' photos are in storage, like the app's other images (aw/upload-puja-photos.js).
+const REMOTE_PHOTOS = require('./puja-photos-remote.json');
+const photoKinds = (p) => PUJA_PHOTOS[p.slug] || (REMOTE_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug].photos.map((x) => x.kind));
 const pujaImg = (p, n, attrs) => {
-  const big = `assets/pujas/${p.slug}/${n}.webp`;
-  const small = `assets/pujas/${p.slug}/${n}-640.webp`;
-  return `<img src="${versioned(small)}" srcset="${versioned(small)} 640w, ${versioned(big)} 1200w" ${attrs} width="1200" height="800" decoding="async">`;
+  const r = !PUJA_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug].photos[n - 1];
+  const big = r ? r.big : versioned(`assets/pujas/${p.slug}/${n}.webp`);
+  const small = r ? r.small : versioned(`assets/pujas/${p.slug}/${n}-640.webp`);
+  return `<img src="${small}" srcset="${small} 640w, ${big} 1200w" ${attrs} width="1200" height="800" decoding="async">`;
 };
 
 // Photos of the puja, swiped or stepped with the arrows (wired in aw/puja-ui.js). The
 // next photo peeks in at the edge so it reads as more than one picture, as in the app.
 function pujaGallery(p) {
-  const kinds = PUJA_PHOTOS[p.slug];
+  const kinds = photoKinds(p);
   if (!kinds) return '';
   const arrow = (d) => svg(d);
   const slides = kinds.map((k, i) => `<figure class="pj-gallery-slide">${pujaImg(p, i + 1, `sizes="(max-width: 860px) 88vw, 700px" alt="${esc(photoAlt(p, k, i))}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}`)}</figure>`).join('');
@@ -515,7 +528,8 @@ function comingSoonMain(place, puja) {
   <p class="pj-cs-done" data-pj-notify-done hidden>Done. We will tell you as soon as ${esc(what.toLowerCase() === 'online puja' ? 'online puja' : 'bookings')} open in ${esc(place.name)}.</p>${ph ? `
   <p class="pj-cs-credit" title="${esc(photoTitle(ph))}">${esc(ph.place)}</p>` : ''}
 </div>`;
-  const pujaList = (isCountry ? C.PUJAS.filter((p) => p.category !== 'sanskar') : C.PUJAS);
+  const core = C.PUJAS.filter((p) => !p.more);
+  const pujaList = (isCountry ? core.filter((p) => p.category !== 'sanskar') : core);
   const coming = `<div class="band">
   <div class="block" style="max-width:1040px; text-align:center;">
     <div class="eyebrow">What is coming to ${esc(place.name)}</div>
@@ -602,7 +616,7 @@ ${pujaInfo(p)}
 ${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug })}
 ${howItWorks()}
-${cityCards(`${p.name} in your city`, C.CITIES.map((c) => [c, pujaCityFile(p, c)]))}
+${cityCards(`${p.name} in your city`, C.CITIES.map((c) => [c, p.more && !c.live ? cityFile(c) : pujaCityFile(p, c)]))}
 ${trustBand()}
 ${soonBand()}
 ${faqBand(`${p.name} questions`, p.faqs)}
@@ -731,7 +745,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [k.name
   <div class="block" style="max-width:1160px;">
     <div style="text-align:center;"><h2 class="serif section-title" style="margin-bottom:22px;">Pujas families in ${esc(k.name)} book online</h2></div>
     <div class="pj-grid">
-${C.PUJAS.filter((p) => p.category !== 'sanskar').map((p) => pujaCard(p).replace(/href="[^"]+"/, `href="${bookHref({ puja: p.slug, country: k.slug, mode: 'online' })}"`)).join('\n')}
+${C.PUJAS.filter((p) => !p.more && p.category !== 'sanskar').map((p) => pujaCard(p).replace(/href="[^"]+"/, `href="${bookHref({ puja: p.slug, country: k.slug, mode: 'online' })}"`)).join('\n')}
     </div>
   </div>
 </div>
@@ -806,7 +820,9 @@ function allPages() {
   for (const p of C.PUJAS) out.push(pujaPage(p));
   for (const c of C.CITIES) {
     out.push(cityPage(c));
-    for (const p of C.PUJAS) out.push(pujaCityPage(p, c));
+    // A further puja (aw/puja-more.js) gets a page only in a live city; elsewhere its city
+    // card links to the city's own "coming soon" page, which says the same thing.
+    for (const p of C.PUJAS) if (c.live || !p.more) out.push(pujaCityPage(p, c));
   }
   for (const k of C.COUNTRIES) out.push(countryPage(k));
   return out;
@@ -830,7 +846,7 @@ function catalog() {
 
 // apply-seo.js reads titles, descriptions and noindex from here.
 const PAGES = allPages().map(({ file, title, desc, noindex }) => ({ file, title, desc, noindex }));
-module.exports = { PAGES, catalog };
+module.exports = { PAGES, catalog, durationParts };
 
 if (require.main === module) {
   const tpl = fs.readFileSync(TEMPLATE, 'utf8');

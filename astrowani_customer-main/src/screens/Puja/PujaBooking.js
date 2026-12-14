@@ -43,7 +43,8 @@ import DateTimePicker from '../../components/ThemedDateTimePicker';
 import { captureEvent } from '../../utils/Analytics';
 import { getPujaCatalog, createPujaBooking, joinPujaWaitlist } from '../../api/PujaApi';
 import FALLBACK from './pujaCatalogFallback';
-import PUJA_IMAGES from './pujaImages';
+import PUJA_IMAGES from './pujaPictures';
+import FastImage from 'react-native-fast-image';
 import { searchPujas } from './pujaSearch';
 import { CITY_PHOTOS, COUNTRY_PHOTOS } from './pujaPhotos';
 import { pujaName, pujaAltName, hoursText, searchText, todayIst, isoDate, prettyDate, CATEGORY_ICON, GOLD, CREAM } from './pujaHelpers';
@@ -319,7 +320,7 @@ const PujaBooking = ({ navigation, route }) => {
       <TouchableOpacity key={slug} activeOpacity={0.88} style={[styles.tile, { width: tileW }]}
         onPress={() => choose(slug)}>
         <View style={[styles.tileImgWrap, { height: tileW }, on && styles.tileOn]}>
-          {img ? <Image source={img} style={styles.tileImg} resizeMode="cover" /> : (
+          {img ? <FastImage source={img} style={styles.tileImg} resizeMode="cover" /> : (
             <View style={[styles.tileImg, styles.tileBlank]}><MCIcon name={icon} size={moderateScale(28)} color={MAROON} /></View>
           )}
           {on ? <View style={styles.tileTick}><Icon name="check" size={moderateScale(14)} color="#fff" /></View> : null}
@@ -374,7 +375,7 @@ const PujaBooking = ({ navigation, route }) => {
               const alt = pujaAltName(p, language);
               return (
                 <TouchableOpacity key={p.slug} activeOpacity={0.85} style={[styles.result, i ? styles.resultLine : null]} onPress={() => choose(p.slug)}>
-                  {PUJA_IMAGES[p.slug] ? <Image source={PUJA_IMAGES[p.slug].cover} style={styles.resultImg} /> : <View style={[styles.resultImg, styles.tileBlank]} />}
+                  {PUJA_IMAGES[p.slug] ? <FastImage source={PUJA_IMAGES[p.slug].cover} style={styles.resultImg} /> : <View style={[styles.resultImg, styles.tileBlank]} />}
                   <View style={styles.resultBody}>
                     <Text style={styles.resultName} numberOfLines={1}>{pujaName(p, language)}</Text>
                     {alt ? <Text style={styles.resultAlt} numberOfLines={1}>{alt}</Text> : null}
@@ -407,7 +408,7 @@ const PujaBooking = ({ navigation, route }) => {
         <Section icon="hands-pray" title={t('puja.whichPuja')} error={errors.puja}>
           {chosen ? (
             <View style={styles.picked}>
-              {PUJA_IMAGES[d.puja] ? <Image source={PUJA_IMAGES[d.puja].cover} style={styles.pickedImg} /> : <View style={[styles.pickedImg, styles.tileBlank]} />}
+              {PUJA_IMAGES[d.puja] ? <FastImage source={PUJA_IMAGES[d.puja].cover} style={styles.pickedImg} /> : <View style={[styles.pickedImg, styles.tileBlank]} />}
               <View style={styles.pickedBody}>
                 <Text style={styles.pickedName} numberOfLines={2}>{pujaName(pujaObj, language)}</Text>
                 {alt ? <Text style={styles.pickedAlt} numberOfLines={1}>{alt}</Text> : null}

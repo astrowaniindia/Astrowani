@@ -2,6 +2,8 @@
 // of a puja's page so it can be understood at a glance (the longer story is behind
 // "Read more"). Written for the app, in all six languages. Worded as tradition, never as
 // a promised result: no health, money or outcome guarantees.
+import PUJA_WHY_MORE from './pujaWhyMore';
+
 const W = (icon, en, hi, ta, te, kn, ml) => ({ icon, text: { en, hi, ta, te, kn, ml } });
 
 const PUJA_WHY = {
@@ -76,5 +78,8 @@ const PUJA_WHY = {
     W('hammer-wrench', 'Often after building or renovation', 'अक्सर निर्माण या मरम्मत के बाद', 'பெரும்பாலும் கட்டுமானம் அல்லது புதுப்பித்தலுக்குப் பின்', 'తరచుగా నిర్మాణం లేదా మరమ్మతుల తర్వాత', 'ಹೆಚ್ಚಾಗಿ ನಿರ್ಮಾಣ ಅಥವಾ ನವೀಕರಣದ ನಂತರ', 'പലപ്പോഴും നിർമാണത്തിനോ പുതുക്കിപ്പണിക്കോ ശേഷം'),
   ],
 };
+
+// The further pujas' points, generated (English and Hindi only) by scripts/syncPujaDetails.js.
+for (const [slug, points] of Object.entries(PUJA_WHY_MORE)) if (!PUJA_WHY[slug]) PUJA_WHY[slug] = points;
 
 export default PUJA_WHY;

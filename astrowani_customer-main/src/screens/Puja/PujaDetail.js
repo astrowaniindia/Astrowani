@@ -19,7 +19,8 @@ import { getPujaCatalog, getPujaReviews } from '../../api/PujaApi';
 import { captureEvent } from '../../utils/Analytics';
 import FALLBACK from './pujaCatalogFallback';
 import PUJA_DETAILS from './pujaDetails';
-import PUJA_IMAGES from './pujaImages';
+import PUJA_IMAGES from './pujaPictures';
+import FastImage from 'react-native-fast-image';
 import PUJA_WHY from './pujaWhy';
 import { CATEGORY_ICON, pujaName, pujaAltName, hoursText, pick, monthYear, GOLD, CREAM } from './pujaHelpers';
 
@@ -110,7 +111,7 @@ const PujaDetail = ({ navigation, route }) => {
               showsHorizontalScrollIndicator={false}
               onMomentumScrollEnd={(e) => setPhoto(Math.round(e.nativeEvent.contentOffset.x / width))}>
               {photos.map((src, i) => (
-                <Image key={i} source={src} style={{ width, height: galleryH }} resizeMode="cover" />
+                <FastImage key={i} source={src} style={{ width, height: galleryH }} resizeMode="cover" />
               ))}
             </ScrollView>
           ) : (

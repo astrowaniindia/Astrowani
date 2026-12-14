@@ -389,6 +389,13 @@ const CATEGORIES = {
   sanskar: 'Sanskar',
 };
 
+// The 167 further pujas (aw/puja-more.js, owner 2026-12-15). Appended after the 14 above,
+// which stay first everywhere: they are the ones with full copy and bundled photos, and the
+// order of PUJAS is the order of the hub grid.
+const MORE = require('./puja-more.js');
+PUJAS.push(...MORE.PUJAS);
+for (const [k, v] of Object.entries(MORE.CATEGORIES)) CATEGORIES[k] = v[0];
+
 // `languages`: the languages pandits there most often perform in.
 // `localities`: shown on the city page so it is about THIS city, not a template.
 const CITIES = [

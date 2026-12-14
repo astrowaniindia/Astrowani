@@ -20,11 +20,12 @@ import { getPujaCatalog, joinPujaWaitlist } from '../../api/PujaApi';
 import { captureEvent } from '../../utils/Analytics';
 import FALLBACK from './pujaCatalogFallback';
 import { CITY_PHOTOS, COUNTRY_PHOTOS, STEP_PHOTOS } from './pujaPhotos';
-import PUJA_IMAGES from './pujaImages';
+import PUJA_IMAGES from './pujaPictures';
+import FastImage from 'react-native-fast-image';
 import { searchPujas } from './pujaSearch';
 import { CATEGORY_ICON, pujaName, pujaAltName, categoryName, hoursText, searchText, GOLD, CREAM } from './pujaHelpers';
 
-const CATEGORIES = ['home', 'festival', 'shiva', 'hanuman', 'dosha', 'sanskar'];
+const CATEGORIES = ['home', 'festival', 'shiva', 'hanuman', 'devi', 'dosha', 'nakshatra', 'homa', 'sanskar', 'pitru', 'business'];
 
 const PujaHome = ({ navigation }) => {
   const { t, language } = useContext(LanguageContext);
@@ -36,6 +37,7 @@ const PujaHome = ({ navigation }) => {
   const [openFaq, setOpenFaq] = useState(-1);
   const [notify, setNotify] = useState(null); // { kind, slug, name }
   const [credits, setCredits] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -48,6 +50,11 @@ const PujaHome = ({ navigation }) => {
     const inCat = (catalog.pujas || []).filter((p) => !cat || p.category === cat);
     return searchPujas(inCat, q, searchText);
   }, [catalog, cat, q]);
+  // 181 pujas is a long page of photos. Before a category or a search narrows it, show the
+  // first ones (the most booked, which lead the catalogue) and a button for the rest.
+  const FIRST = 14;
+  const capped = !cat && !q.trim() && !showAll && pujas.length > FIRST + 2;
+  const shown = capped ? pujas.slice(0, FIRST) : pujas;
 
   const openPuja = (slug) => {
     captureEvent('puja_card_tap', { puja: slug, surface: 'app_home' });
@@ -138,12 +145,12 @@ const PujaHome = ({ navigation }) => {
       </ScrollView>
 
       <View style={styles.grid}>
-        {pujas.map((p) => {
+        {shown.map((p) => {
           const img = PUJA_IMAGES[p.slug]?.cover;
           const alt = pujaAltName(p, language);
           return (
             <TouchableOpacity key={p.slug} style={styles.tile} activeOpacity={0.9} onPress={() => openPuja(p.slug)}>
-              {img ? <Image source={img} style={[styles.tileImg, { height: tileW }]} resizeMode="cover" /> : (
+              {img ? <FastImage source={img} style={[styles.tileImg, { height: tileW }]} resizeMode="cover" /> : (
                 <View style={[styles.tileImg, styles.tileBlank, { height: tileW }]}>
                   <MCIcon name={CATEGORY_ICON[p.category] || 'om'} size={moderateScale(40)} color={GOLD} />
                 </View>
@@ -164,6 +171,12 @@ const PujaHome = ({ navigation }) => {
           <Text style={styles.otherTxt}>{t('puja.otherPuja')}</Text>
         </TouchableOpacity>
       </View>
+      {capped ? (
+        <TouchableOpacity style={styles.showAll} activeOpacity={0.85} onPress={() => { setShowAll(true); captureEvent('puja_show_all', { surface: 'app_home' }); }}>
+          <Text style={styles.showAllTxt}>{t('puja.showAllPujas', { n: pujas.length })}</Text>
+          <Icon name="expand-more" size={moderateScale(20)} color={COLORS.AstroMaroon} />
+        </TouchableOpacity>
+      ) : null}
       {pujas.length === 0 ? (
         <View style={styles.emptyBox}>
           <Text style={styles.emptyTxt}>{t('puja.noMatch')}</Text>
@@ -401,6 +414,8 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
   },
   otherTxt: { marginTop: verticalScale(8), paddingHorizontal: scale(10), color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(14), textAlign: 'center' },
+  showAll: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'center', marginTop: verticalScale(4), marginBottom: verticalScale(8), paddingVertical: verticalScale(10), paddingHorizontal: scale(22), borderRadius: moderateScale(22), borderWidth: 1.5, borderColor: COLORS.AstroMaroon, backgroundColor: '#fff' },
+  showAllTxt: { color: COLORS.AstroMaroon, fontFamily: 'Lato-Bold', fontSize: moderateScale(14), marginRight: scale(4) },
   emptyBox: { alignItems: 'center', paddingVertical: verticalScale(6) },
   emptyTxt: { color: SOFT, fontFamily: 'Lato-Regular', fontSize: moderateScale(13.5), textAlign: 'center' },
 

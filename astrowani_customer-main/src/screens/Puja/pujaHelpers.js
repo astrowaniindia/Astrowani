@@ -18,6 +18,11 @@ export const CATEGORY_ICON = {
   hanuman: 'star-four-points',
   dosha: 'orbit',
   sanskar: 'account-heart',
+  homa: 'fire',
+  devi: 'flower-tulip',
+  nakshatra: 'star-shooting',
+  pitru: 'candle',
+  business: 'store',
 };
 
 export const isHindi = (language) => language === 'Hindi';
@@ -62,6 +67,10 @@ export function searchText(puja) {
 export function hoursText(hours, t) {
   if (!Array.isArray(hours) || hours.length < 2) return '';
   const [a, b] = hours;
+  // Multi-day anushthans (a Maha Rudra, a Sahasra Chandi) read in days, as on the website.
+  if (a >= 24 && a % 24 === 0 && b % 24 === 0) {
+    return a === b ? t('puja.daysOne', { h: a / 24 }) : t('puja.daysRange', { a: a / 24, b: b / 24 });
+  }
   return a === b
     ? t('puja.hoursOne', { h: a })
     : t('puja.hoursRange', { a, b });

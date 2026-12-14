@@ -26,17 +26,35 @@ export const ALIASES = {
   'griha-pravesh-puja': 'griha pravesh grihapravesh gruh pravesh grah pravesh house warming housewarming new house new home new flat flat entry home entry गृह प्रवेश गृहप्रवेश',
   'satyanarayan-puja': 'satyanarayan satyanarayana satya narayan katha vrat purnima vishnu narayan',
   'rudrabhishek-puja': 'rudrabhishek rudra abhishek rudrabhishekam shiv shiva shivling mahadev bholenath sawan shravan',
-  'sunderkand-path': 'sunderkand sundarkand sundar kand hanuman hanumanji bajrang bali bajrangbali ramayan ramcharitmanas',
+  'sunderkand-path': 'sunderkand sundarkand sundar kand ramcharitmanas',
   'mahamrityunjay-jaap': 'mahamrityunjay mahamrityunjaya maha mrityunjay mrityunjay health protection shiv mantra',
-  'navgrah-shanti-puja': 'navgrah navagraha nav grah navgraha grah shanti graha shanti planets shani rahu ketu surya grah dosh',
+  'navgrah-shanti-puja': 'navgrah navagraha nav grah navgraha grah shanti graha shanti planets grah dosh',
   'kaal-sarp-dosh-puja': 'kaal sarp kalsarp kaalsarp kal sarp sarp dosh snake naag nag rahu ketu',
   'mangal-dosh-puja': 'mangal dosh manglik mangalik kuja dosh mars',
   'vivah-puja': 'vivah vivaah marriage wedding shadi shaadi byah biyah lagan phere pheras',
   'mundan-sanskar': 'mundan mundan sanskar first haircut hair cutting baby haircut chudakarana',
   'namkaran-sanskar': 'namkaran naamkaran naming ceremony baby name naming child name',
-  'ganesh-puja': 'ganesh ganesha ganpati ganapati vinayak vinayaka chaturthi new beginning shop opening office opening',
-  'lakshmi-puja': 'lakshmi laxmi lakshmi mahalakshmi diwali deepawali dhanteras wealth business',
-  'vastu-shanti-puja': 'vastu vaastu vastu shanti vastu dosh office shop new office renovation',
+  'ganesh-puja': 'ganesh ganesha ganpati ganapati vinayak vinayaka new beginning',
+  'lakshmi-puja': 'lakshmi laxmi lakshmi mahalakshmi wealth',
+  'vastu-shanti-puja': 'vastu vaastu vastu shanti vastu dosh renovation',
+  // The further pujas (aw/puja-more.js) are found by their names; these are the words
+  // people use that are not in any name.
+  'hanuman-puja': 'hanuman hanumanji bajrang bali bajrangbali mahavir',
+  'shani-puja': 'shani shanidev shani dev sade sati sadesati saturn',
+  'diwali-puja': 'diwali deepawali deepavali',
+  'office-opening-puja': 'office opening shop opening new shop new office factory opening dukan',
+  'vehicle-puja': 'vehicle vahan vaahan car bike scooter gaadi gadi new car',
+  'upanayan-sanskar': 'upanayan upanayanam janeu janoi jenau yagnopavit yajnopavit thread ceremony sacred thread munj',
+  'pind-daan': 'pind daan pinddaan pinda gaya',
+  'teharavi-puja': 'tehravi terahvi terahvin terhvi 13th day thirteenth day',
+  'antim-sanskar': 'antim sanskar cremation last rites funeral dah sanskar',
+  'chandi-homa': 'chandi path chandi paath',
+  'sudarshana-homa': 'sudarshan',
+  'kuber-puja': 'kuber kubera',
+  'bhoomi-puja': 'bhumi bhoomi pujan foundation stone groundbreaking plot',
+  'krishna-janmashtami-puja': 'janmashtami janmastami gokulashtami krishna laddu gopal',
+  'pitru-paksha-shradh': 'pitru paksha pitri paksh shraadh shradh',
+  'vat-savitri-puja': 'vat savitri bargad banyan',
 };
 
 function norm(s) {
@@ -143,6 +161,10 @@ export function searchPujas(pujas, query, textFor) {
     if (joined) score = Math.max(score, tokenScore(joined, keys));
     // Every word should find something; one miss is allowed in a long query.
     const enough = hit === qTokens.length || (qTokens.length >= 3 && hit >= qTokens.length - 1) || (joined && tokenScore(joined, keys) > 0);
+    // With 181 pujas several share a word ("shani" is in three). The one whose own name IS
+    // what was typed comes first: "shani" opens Shani Puja, not the Shani Preeti Homa.
+    const own = norm(p.name).split(' ').filter((w) => w && !STOP.has(w)).map(sound);
+    if (enough && own.length === qTokens.length && own.every((k, j) => k === qTokens[j])) score += 0.5;
     return { p, i, score: enough ? score : 0 };
   });
   return scored

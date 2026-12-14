@@ -4,7 +4,7 @@
 export const CATEGORY_NAMES = {
  "home": {
   "en": "Home & Vastu",
-  "hi": null,
+  "hi": "गृह और वास्तु",
   "ta": "வீடு & வாஸ்து",
   "te": "ఇల్లు & వాస్తు",
   "kn": "ಮನೆ & ವಾಸ್ತು",
@@ -12,7 +12,7 @@ export const CATEGORY_NAMES = {
  },
  "festival": {
   "en": "Festivals & Katha",
-  "hi": null,
+  "hi": "त्योहार और कथा",
   "ta": "பண்டிகைகள் & கதை",
   "te": "పండుగలు & కథ",
   "kn": "ಹಬ್ಬಗಳು & ಕಥೆ",
@@ -49,6 +49,46 @@ export const CATEGORY_NAMES = {
   "te": "సంస్కారం",
   "kn": "ಸಂಸ್ಕಾರ",
   "ml": "സംസ്കാരം"
+ },
+ "homa": {
+  "en": "Homa & Havan",
+  "hi": "होम और हवन",
+  "ta": "ஹோமம்",
+  "te": "హోమాలు",
+  "kn": "ಹೋಮಗಳು",
+  "ml": "ഹോമങ്ങൾ"
+ },
+ "devi": {
+  "en": "Devi Puja",
+  "hi": "देवी पूजा",
+  "ta": "தேவி பூஜை",
+  "te": "దేవీ పూజ",
+  "kn": "ದೇವಿ ಪೂಜೆ",
+  "ml": "ദേവി പൂജ"
+ },
+ "nakshatra": {
+  "en": "Nakshatra Shanti",
+  "hi": "नक्षत्र शांति",
+  "ta": "நட்சத்திர சாந்தி",
+  "te": "నక్షత్ర శాంతి",
+  "kn": "ನಕ್ಷತ್ರ ಶಾಂತಿ",
+  "ml": "നക്ഷത്ര ശാന്തി"
+ },
+ "pitru": {
+  "en": "Shradh & Pitru",
+  "hi": "श्राद्ध और पितृ",
+  "ta": "சிரார்த்தம்",
+  "te": "శ్రాద్ధం",
+  "kn": "ಶ್ರಾದ್ಧ",
+  "ml": "ശ്രാദ്ധം"
+ },
+ "business": {
+  "en": "Business & Wealth",
+  "hi": "व्यापार और धन",
+  "ta": "வியாபாரம்",
+  "te": "వ్యాపారం",
+  "kn": "ವ್ಯಾಪಾರ",
+  "ml": "വ്യാപാരം"
  }
 };
 
@@ -210,7 +250,7 @@ const PUJA_DETAILS = {
     },
     "a": {
      "en": "You can choose a date yourself, or pick \"Let Pandit Ji decide\" when booking and the pandit will suggest an auspicious date from the Panchang.",
-     "hi": null,
+     "hi": "आप ख़ुद तारीख चुन सकते हैं, या बुकिंग में \"पंडित जी तय करें\" चुनें, पंडित जी पंचांग देखकर शुभ तारीख बताएँगे।",
      "ta": "நீங்களே ஒரு தேதியைத் தேர்ந்தெடுக்கலாம், அல்லது முன்பதிவின்போது \"பண்டிதரே முடிவு செய்யட்டும்\" என்பதைத் தேர்ந்தெடுத்தால் பஞ்சாங்கத்திலிருந்து நல்ல தேதியை பண்டிதர் பரிந்துரைப்பார்.",
      "te": "మీరే తేదీని ఎంచుకోవచ్చు, లేదా బుక్ చేసేటప్పుడు \"పండితుడినే నిర్ణయించనివ్వండి\" ఎంచుకుంటే పంచాంగం చూసి శుభ తేదీని పండితుడు సూచిస్తారు.",
      "kn": "ನೀವೇ ದಿನಾಂಕ ಆರಿಸಬಹುದು, ಅಥವಾ ಬುಕ್ ಮಾಡುವಾಗ \"ಪಂಡಿತರೇ ನಿರ್ಧರಿಸಲಿ\" ಆಯ್ಕೆಮಾಡಿದರೆ ಪಂಚಾಂಗದಿಂದ ಶುಭ ದಿನಾಂಕವನ್ನು ಪಂಡಿತರು ಸೂಚಿಸುತ್ತಾರೆ.",
@@ -1610,7 +1650,7 @@ const PUJA_DETAILS = {
     },
     "a": {
      "en": "Yes. Choose \"Let Pandit Ji decide\" and the pandit will suggest wedding dates from the Panchang.",
-     "hi": null,
+     "hi": "हाँ। \"पंडित जी तय करें\" चुनें, पंडित जी पंचांग देखकर विवाह की तारीखें बताएँगे।",
      "ta": "ஆம். \"பண்டிதரே முடிவு செய்யட்டும்\" என்பதைத் தேர்ந்தெடுங்கள், பஞ்சாங்கத்திலிருந்து திருமணத் தேதிகளை பண்டிதர் பரிந்துரைப்பார்.",
      "te": "అవును. \"పండితుడినే నిర్ణయించనివ్వండి\" ఎంచుకోండి, పంచాంగం చూసి పెళ్లి తేదీలను పండితుడు సూచిస్తారు.",
      "kn": "ಹೌದು. \"ಪಂಡಿತರೇ ನಿರ್ಧರಿಸಲಿ\" ಆಯ್ಕೆಮಾಡಿ, ಪಂಚಾಂಗದಿಂದ ಮದುವೆ ದಿನಾಂಕಗಳನ್ನು ಪಂಡಿತರು ಸೂಚಿಸುತ್ತಾರೆ.",
@@ -2505,6 +2545,14928 @@ const PUJA_DETAILS = {
      "te": "పండితుడు పూజ చేస్తారు. అమరిక సలహా కోసం Astrowaniలో వాస్తు నిపుణుడిని సంప్రదించండి.",
      "kn": "ಪಂಡಿತರು ಪೂಜೆ ಮಾಡುತ್ತಾರೆ. ವಿನ್ಯಾಸದ ಸಲಹೆಗಾಗಿ Astrowaniಯಲ್ಲಿ ವಾಸ್ತು ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
      "ml": "പണ്ഡിതൻ പൂജ നടത്തും. ഘടന സംബന്ധിച്ച ഉപദേശത്തിന് Astrowani-യിലെ വാസ്തു വിദഗ്ധനെ സമീപിക്കുക."
+    }
+   }
+  ]
+ },
+ "aghora-pashupatha-homa": {
+  "name": {
+   "en": "Aghora Pashupatha Homa",
+   "hi": "अघोर पाशुपत होम",
+   "ta": "அகோர பாசுபத ஹோமம்",
+   "te": "అఘోర పాశుపత హోమం",
+   "kn": "ಅಘೋರ ಪಾಶುಪತ ಹೋಮ",
+   "ml": "അഘോര പാശുപത ഹോമം"
+  },
+  "short": {
+   "en": "A Shiva homa with the Aghora and Pashupata mantras, for protection.",
+   "hi": "अघोर और पाशुपत मंत्रों से भगवान शिव का होम, रक्षा के लिए।"
+  },
+  "about": [
+   {
+    "en": "This homa invokes Lord Shiva in his Aghora form and as Pashupati, the lord of all beings. Devotees traditionally perform it when they feel surrounded by obstacles or negativity, seeking Shiva's protection and inner strength.",
+    "hi": "इस होम में भगवान शिव का अघोर रूप और पशुपति रूप में आवाहन किया जाता है। जब जीवन में बाधाएँ या नकारात्मकता घेरती लगे, तब भक्त परंपरा से शिव की रक्षा और आंतरिक शक्ति की कामना से यह होम करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Shiva is invoked and the Aghora mantra is chanted.",
+    "hi": "शिव का आवाहन और अघोर मंत्र का जाप।"
+   },
+   {
+    "en": "Ahutis into the fire with the Pashupata mantras.",
+    "hi": "पाशुपत मंत्रों के साथ अग्नि में आहुतियाँ।"
+   },
+   {
+    "en": "Purnahuti, aarti and prasad.",
+    "hi": "पूर्णाहुति, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Shiva Mantra Japa",
+    "hi": "शिव मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is the Aghora Pashupatha Homa safe to do at home?",
+     "hi": "क्या अघोर पाशुपत होम घर पर कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. Despite the name, it is a Vedic homa to Lord Shiva performed with the usual havan kund, and the pandit follows the standard vidhi.",
+     "hi": "हाँ। नाम के बावजूद यह भगवान शिव का वैदिक होम है, जो सामान्य हवन कुंड में किया जाता है, और पंडित जी सामान्य विधि से करते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good for it?",
+     "hi": "इसके लिए कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Mondays, Pradosh and Shivratri are popular. You can also ask Pandit Ji to choose the muhurat.",
+     "hi": "सोमवार, प्रदोष और शिवरात्रि लोकप्रिय हैं। आप पंडित जी से मुहूर्त चुनवा भी सकते हैं।"
+    }
+   }
+  ]
+ },
+ "aghorastra-homa": {
+  "name": {
+   "en": "Aghorastra Homa",
+   "hi": "अघोरास्त्र होम",
+   "ta": "அகோராஸ்திர ஹோமம்",
+   "te": "అఘోరాస్త్ర హోమం",
+   "kn": "ಅಘೋರಾಸ್ತ್ರ ಹೋಮ",
+   "ml": "അഘോരാസ്ത്ര ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Shiva's Aghorastra, traditionally done to ward off negativity.",
+   "hi": "शिव के अघोरास्त्र का होम, परंपरा से नकारात्मकता दूर करने के लिए।"
+  },
+  "about": [
+   {
+    "en": "The Aghorastra is described in the scriptures as Shiva's divine weapon. In this homa its mantra is offered into the fire, and families traditionally perform it to clear negative energy from a home or a person, or when they feel affected by the evil eye.",
+    "hi": "शास्त्रों में अघोरास्त्र को भगवान शिव का दिव्य अस्त्र बताया गया है। इस होम में उसका मंत्र अग्नि में अर्पित किया जाता है। परिवार परंपरा से घर या व्यक्ति से नकारात्मक ऊर्जा हटाने, या नज़र दोष लगने पर यह होम करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana and Shiva puja.",
+    "hi": "कलश स्थापना और शिव पूजा।"
+   },
+   {
+    "en": "Japa of the Aghorastra mantra with ahutis.",
+    "hi": "आहुतियों के साथ अघोरास्त्र मंत्र का जाप।"
+   },
+   {
+    "en": "Purnahuti, aarti and prasad.",
+    "hi": "पूर्णाहुति, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Shiva Puja",
+    "hi": "शिव पूजा",
+    "ta": "சிவ பூஜை",
+    "te": "శివ పూజ",
+    "kn": "ಶಿವ ಪೂಜೆ",
+    "ml": "ശിവ പൂജ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from the Aghora Pashupatha Homa?",
+     "hi": "यह अघोर पाशुपत होम से कैसे अलग है?"
+    },
+    "a": {
+     "en": "Both are Shiva homas. The Aghorastra Homa centres on the Aghorastra mantra and is usually chosen to clear negativity; the Pashupatha Homa is chosen for protection more broadly.",
+     "hi": "दोनों शिव के होम हैं। अघोरास्त्र होम अघोरास्त्र मंत्र पर केंद्रित है और नकारात्मकता दूर करने के लिए चुना जाता है; पाशुपत होम व्यापक रक्षा के लिए।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done for a new home or shop?",
+     "hi": "क्या नए घर या दुकान के लिए कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many families have it done there. Mention the place in the booking notes.",
+     "hi": "हाँ, कई परिवार वहाँ करवाते हैं। बुकिंग नोट में जगह बता दें।"
+    }
+   }
+  ]
+ },
+ "akhand-ramayan-path": {
+  "name": {
+   "en": "Akhand Ramayan Path",
+   "hi": "अखंड रामायण पाठ",
+   "ta": "அகண்ட ராமாயண பாராயணம்",
+   "te": "అఖండ రామాయణ పారాయణం",
+   "kn": "ಅಖಂಡ ರಾಮಾಯಣ ಪಾರಾಯಣ",
+   "ml": "അഖണ്ഡ രാമായണ പാരായണം"
+  },
+  "short": {
+   "en": "A non-stop recitation of the full Ramcharitmanas, over about 24 hours.",
+   "hi": "पूरे रामचरितमानस का लगातार पाठ, लगभग 24 घंटे में।"
+  },
+  "about": [
+   {
+    "en": "In an Akhand Ramayan Path the whole Ramcharitmanas of Goswami Tulsidas is recited without a break, usually over a day and a night, by a team of pandits taking turns. Families hold it for a new home, a wedding, an anniversary or in memory of a loved one, and relatives often join in.",
+    "hi": "अखंड रामायण पाठ में गोस्वामी तुलसीदास जी के पूरे रामचरितमानस का बिना रुके पाठ होता है, आमतौर पर एक दिन और एक रात में, जिसमें पंडितों की टीम बारी-बारी से पढ़ती है। परिवार इसे नए घर, शादी, वर्षगांठ या किसी प्रियजन की याद में रखते हैं, और रिश्तेदार भी साथ बैठते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Ram darbar sthapana.",
+    "hi": "संकल्प, गणेश पूजा और राम दरबार स्थापना।"
+   },
+   {
+    "en": "The akhand jyot is lit and the path begins.",
+    "hi": "अखंड ज्योत जलाकर पाठ की शुरुआत।"
+   },
+   {
+    "en": "Pandits recite in turns through the day and night.",
+    "hi": "पंडित दिन-रात बारी-बारी से पाठ करते हैं।"
+   },
+   {
+    "en": "Completion with havan, aarti and prasad.",
+    "hi": "हवन, आरती और प्रसाद के साथ समापन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ram Darbar Sthapana",
+    "hi": "राम दरबार स्थापना"
+   },
+   {
+    "en": "Akhand Jyot",
+    "hi": "अखंड ज्योत"
+   },
+   {
+    "en": "Team of Pandits",
+    "hi": "पंडितों की टीम"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many pandits come?",
+     "hi": "कितने पंडित आते हैं?"
+    },
+    "a": {
+     "en": "Usually two to four, so the recitation never stops. The team will confirm the number on the call.",
+     "hi": "आमतौर पर दो से चार, ताकि पाठ कभी न रुके। टीम कॉल पर संख्या बता देगी।"
+    }
+   },
+   {
+    "q": {
+     "en": "Does the family need to stay awake all night?",
+     "hi": "क्या परिवार को रात भर जागना होता है?"
+    },
+    "a": {
+     "en": "No. Someone from the family should be present at the start and the end; through the night the pandits keep the path going.",
+     "hi": "नहीं। शुरुआत और समापन पर परिवार का कोई सदस्य हो; रात भर पंडित पाठ जारी रखते हैं।"
+    }
+   }
+  ]
+ },
+ "akshaya-tritiya-puja": {
+  "name": {
+   "en": "Akshaya Tritiya Puja",
+   "hi": "अक्षय तृतीया पूजा",
+   "ta": "அட்சய திருதியை பூஜை",
+   "te": "అక్షయ తృతీయ పూజ",
+   "kn": "ಅಕ್ಷಯ ತೃತೀಯ ಪೂಜೆ",
+   "ml": "അക്ഷയ തൃതീയ പൂജ"
+  },
+  "short": {
+   "en": "Lakshmi Narayan puja on Akshaya Tritiya, a day for new beginnings.",
+   "hi": "अक्षय तृतीया पर लक्ष्मी नारायण पूजा, नई शुरुआत का दिन।"
+  },
+  "about": [
+   {
+    "en": "Akshaya Tritiya falls on the third day of the bright half of Vaishakh. \"Akshaya\" means never diminishing, and the day is treated as auspicious for any new start, so families worship Lord Vishnu and Goddess Lakshmi, buy gold, begin a business or make donations.",
+    "hi": "अक्षय तृतीया वैशाख शुक्ल तृतीया को आती है। \"अक्षय\" का अर्थ है जो कभी कम न हो, इसलिए यह दिन हर नई शुरुआत के लिए शुभ माना जाता है। परिवार भगवान विष्णु और माता लक्ष्मी की पूजा करते हैं, सोना खरीदते हैं, व्यापार शुरू करते हैं या दान करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lakshmi Narayan puja with tulsi and yellow flowers.",
+    "hi": "तुलसी और पीले फूलों से लक्ष्मी नारायण पूजा।"
+   },
+   {
+    "en": "Puja of new purchases, account books or gold.",
+    "hi": "नई खरीदारी, बही-खाते या सोने की पूजा।"
+   },
+   {
+    "en": "Aarti, prasad and daan.",
+    "hi": "आरती, प्रसाद और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Narayan Puja",
+    "hi": "लक्ष्मी नारायण पूजा"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Do I need a muhurat on Akshaya Tritiya?",
+     "hi": "क्या अक्षय तृतीया पर मुहूर्त चाहिए?"
+    },
+    "a": {
+     "en": "The whole day is considered auspicious, but Pandit Ji can suggest the best time from the Panchang.",
+     "hi": "पूरा दिन शुभ माना जाता है, फिर भी पंडित जी पंचांग से सबसे अच्छा समय बता सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at a shop?",
+     "hi": "क्या दुकान पर कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many traders have it done at their shop or office. Add the address when booking.",
+     "hi": "हाँ, कई व्यापारी दुकान या दफ़्तर पर करवाते हैं। बुकिंग में पता दे दें।"
+    }
+   }
+  ]
+ },
+ "amavasya-shradh": {
+  "name": {
+   "en": "Amavasya Shradh",
+   "hi": "अमावस्या श्राद्ध",
+   "ta": "அமாவாசை சிரார்த்தம்",
+   "te": "అమావాస్య శ్రాద్ధం",
+   "kn": "ಅಮಾವಾಸ್ಯೆ ಶ್ರಾದ್ಧ",
+   "ml": "അമാവാസി ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "Shradh and tarpan for the ancestors on Amavasya.",
+   "hi": "अमावस्या पर पितरों के लिए श्राद्ध और तर्पण।"
+  },
+  "about": [
+   {
+    "en": "Amavasya, the new moon, is the day tradition sets aside for the ancestors each month. The family offers tarpan of water, sesame and kusha, and pind daan where the custom calls for it, remembering the departed and seeking their blessings.",
+    "hi": "अमावस्या हर महीने पितरों के लिए समर्पित दिन मानी जाती है। परिवार जल, तिल और कुशा से तर्पण करता है, और जहाँ परंपरा हो वहाँ पिंड दान भी, दिवंगत परिजनों को याद करते हुए उनका आशीर्वाद माँगता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the names of the ancestors.",
+    "hi": "पितरों के नाम से संकल्प।"
+   },
+   {
+    "en": "Tarpan with water, black sesame and kusha.",
+    "hi": "जल, काले तिल और कुशा से तर्पण।"
+   },
+   {
+    "en": "Pind daan, where the family custom has it.",
+    "hi": "जहाँ कुल परंपरा हो, वहाँ पिंड दान।"
+   },
+   {
+    "en": "Food offered for cows, crows and Brahmins.",
+    "hi": "गाय, कौवे और ब्राह्मण के लिए भोजन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Who should perform it?",
+     "hi": "इसे कौन करे?"
+    },
+    "a": {
+     "en": "Usually the son or a male family member, though tradition also allows others to perform it when there is no son. The pandit guides each step.",
+     "hi": "आमतौर पर पुत्र या परिवार का कोई पुरुष सदस्य, पर पुत्र न होने पर परंपरा दूसरों को भी अनुमति देती है। पंडित जी हर चरण बताते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which Amavasya is most important?",
+     "hi": "कौन सी अमावस्या सबसे महत्वपूर्ण है?"
+    },
+    "a": {
+     "en": "Mahalaya (Sarva Pitru) Amavasya at the end of Pitru Paksha, though shradh can be done on any Amavasya.",
+     "hi": "पितृ पक्ष के अंत की महालया (सर्व पितृ) अमावस्या, हालाँकि श्राद्ध किसी भी अमावस्या को कर सकते हैं।"
+    }
+   }
+  ]
+ },
+ "angarak-dosh-puja": {
+  "name": {
+   "en": "Angarak Dosh Puja",
+   "hi": "अंगारक दोष पूजा",
+   "ta": "அங்காரக தோஷ பூஜை",
+   "te": "అంగారక దోష పూజ",
+   "kn": "ಅಂಗಾರಕ ದೋಷ ಪೂಜೆ",
+   "ml": "അംഗാരക ദോഷ പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja for Angarak yog, when Mars and Rahu sit together in the kundli.",
+   "hi": "कुंडली में मंगल और राहु साथ हों तो अंगारक योग की शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "Angarak dosh is said to form when Mars (Mangal) and Rahu are together in a birth chart. Astrologers link it with anger and haste, so families traditionally hold this shanti puja to Mangal and Rahu, often on a Tuesday.",
+    "hi": "जन्म कुंडली में मंगल और राहु एक साथ हों तो अंगारक दोष बनता है। ज्योतिषी इसे गुस्से और जल्दबाज़ी से जोड़ते हैं, इसलिए परिवार परंपरा से मंगल और राहु की यह शांति पूजा करते हैं, अक्सर मंगलवार को।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Navagraha puja.",
+    "hi": "संकल्प, गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Mangal with red flowers and masoor dal.",
+    "hi": "लाल फूल और मसूर दाल से मंगल पूजा।"
+   },
+   {
+    "en": "Mangal and Rahu mantra japa.",
+    "hi": "मंगल और राहु मंत्र जाप।"
+   },
+   {
+    "en": "Havan, aarti and daan.",
+    "hi": "हवन, आरती और दान।",
+    "ta": "ஹோமம், ஆரத்தி, தானம்.",
+    "te": "హోమం, హారతి, దానం.",
+    "kn": "ಹೋಮ, ಆರತಿ ಮತ್ತು ದಾನ.",
+    "ml": "ഹോമം, ആരതി, ദാനം."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Mangal Puja",
+    "hi": "मंगल पूजा",
+    "ta": "மங்கள பூஜை",
+    "te": "మంగళ పూజ",
+    "kn": "ಮಂಗಳ ಪೂಜೆ",
+    "ml": "മംഗള പൂജ"
+   },
+   {
+    "en": "Rahu Mantra Japa",
+    "hi": "राहु मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How do I know if I have Angarak dosh?",
+     "hi": "कैसे पता चले कि अंगारक दोष है?"
+    },
+    "a": {
+     "en": "It is read from the birth chart. You can ask an Astrowani astrologer, or share your birth details with Pandit Ji.",
+     "hi": "यह जन्म कुंडली से देखा जाता है। आप Astrowani ज्योतिषी से पूछ सकते हैं, या पंडित जी को जन्म विवरण दे सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it the same as Mangal dosh?",
+     "hi": "क्या यह मंगल दोष जैसा ही है?"
+    },
+    "a": {
+     "en": "No. Mangal dosh depends on where Mars sits; Angarak dosh is Mars together with Rahu. The pujas overlap but are not the same.",
+     "hi": "नहीं। मंगल दोष मंगल के भाव पर निर्भर है; अंगारक दोष मंगल और राहु के साथ होने से। पूजाएँ मिलती-जुलती हैं, पर एक नहीं।"
+    }
+   }
+  ]
+ },
+ "annaprashan-sanskar": {
+  "name": {
+   "en": "Annaprashan Sanskar",
+   "hi": "अन्नप्राशन संस्कार",
+   "ta": "அன்னப்பிராசனம்",
+   "te": "అన్నప్రాశన",
+   "kn": "ಅನ್ನಪ್ರಾಶನ",
+   "ml": "ചോറൂണ് (അന്നപ്രാശനം)"
+  },
+  "short": {
+   "en": "The baby's first taste of grain, usually in the sixth month.",
+   "hi": "बच्चे को पहली बार अन्न खिलाने का संस्कार, अक्सर छठे महीने में।"
+  },
+  "about": [
+   {
+    "en": "Annaprashan is the sanskar in which a baby is given its first solid food, traditionally kheer or rice, around six months for a boy and five or seven months for a girl. Family members gather to bless the child as it moves from milk to grain.",
+    "hi": "अन्नप्राशन वह संस्कार है जिसमें बच्चे को पहली बार ठोस अन्न, परंपरा से खीर या चावल, खिलाया जाता है। लड़के का अक्सर छठे महीने और लड़की का पाँचवें या सातवें महीने में। परिवार जुटकर बच्चे को आशीर्वाद देता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja of the family deity and Annapurna.",
+    "hi": "कुलदेवता और माँ अन्नपूर्णा की पूजा।"
+   },
+   {
+    "en": "The father or an elder feeds the first spoon of kheer.",
+    "hi": "पिता या बड़े पहली चम्मच खीर खिलाते हैं।"
+   },
+   {
+    "en": "Blessings, aarti and prasad.",
+    "hi": "आशीर्वाद, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Annapurna Puja",
+    "hi": "अन्नपूर्णा पूजा"
+   },
+   {
+    "en": "First Feeding",
+    "hi": "पहला अन्न"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should Annaprashan be done?",
+     "hi": "अन्नप्राशन कब करना चाहिए?"
+    },
+    "a": {
+     "en": "Commonly in the sixth month for a boy and the fifth or seventh for a girl, on a date Pandit Ji picks from the Panchang.",
+     "hi": "आमतौर पर लड़के का छठे और लड़की का पाँचवें या सातवें महीने में, पंचांग से पंडित जी की बताई तिथि पर।"
+    }
+   },
+   {
+    "q": {
+     "en": "What food is given first?",
+     "hi": "पहले क्या खिलाते हैं?"
+    },
+    "a": {
+     "en": "Usually a little kheer made of rice and milk. Ask your child's doctor if you have any concern about food.",
+     "hi": "आमतौर पर चावल और दूध की थोड़ी खीर। भोजन को लेकर कोई चिंता हो तो बच्चे के डॉक्टर से पूछें।"
+    }
+   }
+  ]
+ },
+ "antim-sanskar": {
+  "name": {
+   "en": "Antim Sanskar",
+   "hi": "अंतिम संस्कार",
+   "ta": "அந்திம சம்ஸ்காரம்",
+   "te": "అంత్యేష్టి సంస్కారం",
+   "kn": "ಅಂತ್ಯ ಸಂಸ್ಕಾರ",
+   "ml": "അന്ത്യ സംസ്കാരം"
+  },
+  "short": {
+   "en": "A pandit to guide the last rites of a loved one with the full vidhi.",
+   "hi": "प्रियजन के अंतिम संस्कार को पूरी विधि से कराने के लिए पंडित।"
+  },
+  "about": [
+   {
+    "en": "Antim Sanskar, also called Antyeshti, is the last of the sixteen sanskars. At a hard time the family needs someone who knows the vidhi; the pandit guides the rites, the mantras and the offerings, and explains what follows over the next days.",
+    "hi": "अंतिम संस्कार, जिसे अंत्येष्टि भी कहते हैं, सोलह संस्कारों में अंतिम है। कठिन समय में परिवार को विधि जानने वाले की ज़रूरत होती है; पंडित जी क्रियाएँ, मंत्र और अर्पण करवाते हैं, और आगे के दिनों में क्या करना है यह भी बताते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Preparation with Ganga jal and the required samagri.",
+    "hi": "गंगाजल और आवश्यक सामग्री से तैयारी।"
+   },
+   {
+    "en": "Mantras and rites at home before the journey.",
+    "hi": "यात्रा से पहले घर पर मंत्र और क्रियाएँ।"
+   },
+   {
+    "en": "The rites at the cremation ground.",
+    "hi": "श्मशान पर की जाने वाली क्रियाएँ।"
+   },
+   {
+    "en": "Guidance on the rites of the following days.",
+    "hi": "आगे के दिनों की क्रियाओं का मार्गदर्शन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Pandit Guidance",
+    "hi": "पंडित का मार्गदर्शन"
+   },
+   {
+    "en": "Mantras and Rites",
+    "hi": "मंत्र और क्रियाएँ"
+   },
+   {
+    "en": "Samagri List",
+    "hi": "सामग्री सूची"
+   },
+   {
+    "en": "Next-Day Guidance",
+    "hi": "आगे की क्रियाओं की जानकारी"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How quickly can a pandit come?",
+     "hi": "पंडित कितनी जल्दी आ सकते हैं?"
+    },
+    "a": {
+     "en": "Send the request and our team calls you back as soon as possible. For something this urgent, call us too.",
+     "hi": "अनुरोध भेजिए, हमारी टीम जल्द से जल्द कॉल करेगी। इतने ज़रूरी काम के लिए हमें फ़ोन भी कर दें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can the pandit also do the later rites?",
+     "hi": "क्या पंडित आगे की क्रियाएँ भी कराएँगे?"
+    },
+    "a": {
+     "en": "Yes. The tehravi, pind daan and shradh can be booked with the same pandit.",
+     "hi": "हाँ। तेरहवीं, पिंड दान और श्राद्ध भी उन्हीं पंडित जी से करा सकते हैं।"
+    }
+   }
+  ]
+ },
+ "ashlesha-bali-puja": {
+  "name": {
+   "en": "Ashlesha Bali Puja",
+   "hi": "आश्लेषा बलि पूजा",
+   "ta": "ஆயில்ய பலி பூஜை",
+   "te": "ఆశ్లేష బలి పూజ",
+   "kn": "ಆಶ್ಲೇಷ ಬಲಿ ಪೂಜೆ",
+   "ml": "ആയില്യ ബലി പൂജ"
+  },
+  "short": {
+   "en": "A puja to the Naga devatas, traditionally for sarpa dosh.",
+   "hi": "नाग देवताओं की पूजा, परंपरा से सर्प दोष के लिए।"
+  },
+  "about": [
+   {
+    "en": "Ashlesha Bali is a puja to the serpent deities, done on the day of Ashlesha nakshatra. It is well known in South India, especially at Kukke Subramanya, and families traditionally perform it for sarpa dosh. Despite the name, no animal is involved: the \"bali\" is an offering of food and flowers.",
+    "hi": "आश्लेषा बलि नाग देवताओं की पूजा है, जो आश्लेषा नक्षत्र के दिन की जाती है। यह दक्षिण भारत में, ख़ासकर कुक्के सुब्रमण्य में प्रसिद्ध है, और परिवार परंपरा से सर्प दोष के लिए करते हैं। नाम के बावजूद इसमें कोई पशु नहीं होता: \"बलि\" भोजन और फूलों का अर्पण है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp on the Ashlesha nakshatra day.",
+    "hi": "आश्लेषा नक्षत्र के दिन संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Naga devata puja.",
+    "hi": "गणेश पूजा और नाग देवता पूजा।"
+   },
+   {
+    "en": "Sarpa sukta japa and havan.",
+    "hi": "सर्प सूक्त जाप और हवन।"
+   },
+   {
+    "en": "Bali offering of food and flowers, then aarti.",
+    "hi": "भोजन और फूलों का बलि अर्पण, फिर आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Naga Devata Puja",
+    "hi": "नाग देवता पूजा"
+   },
+   {
+    "en": "Sarpa Sukta Japa",
+    "hi": "सर्प सूक्त जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is any animal sacrificed?",
+     "hi": "क्या कोई पशु बलि होती है?"
+    },
+    "a": {
+     "en": "No. The bali is an offering of rice, flowers and other food items.",
+     "hi": "नहीं। बलि चावल, फूल और अन्य भोज्य पदार्थों का अर्पण है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at home?",
+     "hi": "क्या यह घर पर हो सकता है?",
+     "ta": "வீட்டில் செய்யலாமா?",
+     "te": "ఇంట్లో చేయవచ్చా?",
+     "kn": "ಮನೆಯಲ್ಲಿ ಮಾಡಬಹುದೇ?",
+     "ml": "വീട്ടിൽ നടത്താമോ?"
+    },
+    "a": {
+     "en": "Yes, our pandit performs it at your home on the Ashlesha nakshatra day.",
+     "hi": "हाँ, हमारे पंडित जी आश्लेषा नक्षत्र के दिन आपके घर पर करते हैं।"
+    }
+   }
+  ]
+ },
+ "ashta-dravya-ganapati-homa": {
+  "name": {
+   "en": "Ashta Dravya Ganapati Homa",
+   "hi": "अष्ट द्रव्य गणपति होम",
+   "ta": "அஷ்ட திரவிய கணபதி ஹோமம்",
+   "te": "అష్ట ద్రవ్య గణపతి హోమం",
+   "kn": "ಅಷ್ಟ ದ್ರವ್ಯ ಗಣಪತಿ ಹೋಮ",
+   "ml": "അഷ്ടദ്രവ്യ ഗണപതി ഹോമം"
+  },
+  "short": {
+   "en": "A Ganapati homa with eight sacred offerings, before any new start.",
+   "hi": "आठ पवित्र द्रव्यों से गणपति होम, किसी भी नई शुरुआत से पहले।"
+  },
+  "about": [
+   {
+    "en": "In this homa eight offerings are made to Lord Ganesha: modak, coconut, sugarcane, banana, jaggery, sesame, puffed rice and honey or ghee. It is popular in Kerala and South India, and families do it before a new home, business or important event to remove obstacles from the path.",
+    "hi": "इस होम में भगवान गणेश को आठ द्रव्य अर्पित होते हैं: मोदक, नारियल, गन्ना, केला, गुड़, तिल, मुरमुरे और शहद या घी। यह केरल और दक्षिण भारत में लोकप्रिय है, और परिवार नए घर, व्यापार या किसी बड़े काम से पहले बाधाएँ दूर करने के लिए करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "The homa fire is lit and Ganapati is invoked.",
+    "hi": "होम अग्नि प्रज्वलित कर गणपति का आवाहन।"
+   },
+   {
+    "en": "Ahutis of the eight dravyas with the Ganapati mantra.",
+    "hi": "गणपति मंत्र के साथ आठ द्रव्यों की आहुति।"
+   },
+   {
+    "en": "Purnahuti, aarti and prasad.",
+    "hi": "पूर्णाहुति, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Eight Dravya Offerings",
+    "hi": "आठ द्रव्यों की आहुति"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it better done in the morning?",
+     "hi": "क्या यह सुबह करना बेहतर है?"
+    },
+    "a": {
+     "en": "Traditionally yes, often at sunrise. Pandit Ji can fix the exact muhurat.",
+     "hi": "परंपरा से हाँ, अक्सर सूर्योदय पर। पंडित जी सटीक मुहूर्त तय कर सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Do I need to arrange the eight offerings?",
+     "hi": "क्या आठ द्रव्य मुझे जुटाने होंगे?"
+    },
+    "a": {
+     "en": "Choose \"with samagri\" and the pandit brings them.",
+     "hi": "\"सामग्री के साथ\" चुनें, पंडित जी साथ लाएँगे।"
+    }
+   }
+  ]
+ },
+ "asthi-visarjan-puja": {
+  "name": {
+   "en": "Asthi Visarjan Puja",
+   "hi": "अस्थि विसर्जन पूजा",
+   "ta": "அஸ்தி விசர்ஜன பூஜை",
+   "te": "అస్థి నిమజ్జన పూజ",
+   "kn": "ಅಸ್ಥಿ ವಿಸರ್ಜನ ಪೂಜೆ",
+   "ml": "അസ്ഥി നിമജ്ജന പൂജ"
+  },
+  "short": {
+   "en": "Immersion of the ashes in a holy river, with the proper rites.",
+   "hi": "पवित्र नदी में अस्थियों का विसर्जन, उचित विधि से।"
+  },
+  "about": [
+   {
+    "en": "After cremation, the family gathers the ashes (asthi) and immerses them in a holy river such as the Ganga. The pandit performs the puja, tarpan and pind daan at the ghat, so the ritual is complete and the family can say goodbye with peace.",
+    "hi": "दाह संस्कार के बाद परिवार अस्थियाँ एकत्र कर गंगा जैसी पवित्र नदी में विसर्जित करता है। पंडित जी घाट पर पूजा, तर्पण और पिंड दान कराते हैं, ताकि क्रिया पूरी हो और परिवार शांति से विदा कर सके।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and gotra of the departed.",
+    "hi": "दिवंगत के नाम और गोत्र से संकल्प।"
+   },
+   {
+    "en": "Puja of the asthi kalash.",
+    "hi": "अस्थि कलश की पूजा।"
+   },
+   {
+    "en": "Tarpan and pind daan at the ghat.",
+    "hi": "घाट पर तर्पण और पिंड दान।"
+   },
+   {
+    "en": "Immersion of the ashes in the river.",
+    "hi": "नदी में अस्थि विसर्जन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Asthi Kalash Puja",
+    "hi": "अस्थि कलश पूजा"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Where is it done?",
+     "hi": "यह कहाँ होता है?"
+    },
+    "a": {
+     "en": "At a holy river ghat, such as Haridwar, Prayagraj or Varanasi, or the river nearest you. Tell us the place when booking.",
+     "hi": "किसी पवित्र नदी के घाट पर, जैसे हरिद्वार, प्रयागराज या वाराणसी, या आपके पास की नदी। बुकिंग में जगह बताएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "How soon after cremation?",
+     "hi": "दाह संस्कार के कितने दिन बाद?"
+    },
+    "a": {
+     "en": "Usually within ten days. The pandit will advise based on your family custom.",
+     "hi": "आमतौर पर दस दिनों के भीतर। पंडित जी कुल परंपरा के अनुसार बताएँगे।"
+    }
+   }
+  ]
+ },
+ "ayudha-puja": {
+  "name": {
+   "en": "Ayudha Puja",
+   "hi": "आयुध पूजा",
+   "ta": "ஆயுத பூஜை",
+   "te": "ఆయుధ పూజ",
+   "kn": "ಆಯುಧ ಪೂಜೆ",
+   "ml": "ആയുധ പൂജ"
+  },
+  "short": {
+   "en": "Puja of tools, machines and vehicles on Maha Navami.",
+   "hi": "महानवमी पर औज़ार, मशीन और वाहनों की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Ayudha Puja is celebrated on the ninth day of Navratri, mainly in South India. Tools, books, machines, computers and vehicles are cleaned, decorated and worshipped as part of Goddess Saraswati and Durga's blessing on the work they help us do.",
+    "hi": "आयुध पूजा नवरात्रि के नौवें दिन मनाई जाती है, मुख्यतः दक्षिण भारत में। औज़ार, किताबें, मशीनें, कंप्यूटर और वाहन साफ़ करके सजाए जाते हैं और माँ सरस्वती और दुर्गा के आशीर्वाद के रूप में उनकी पूजा होती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Tools, machines and vehicles are cleaned and decorated.",
+    "hi": "औज़ार, मशीनें और वाहन साफ़ कर सजाए जाते हैं।"
+   },
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja with kumkum, flowers and a coconut.",
+    "hi": "कुमकुम, फूल और नारियल से पूजा।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Saraswati Puja",
+    "hi": "सरस्वती पूजा",
+    "ta": "சரஸ்வதி பூஜை",
+    "te": "సరస్వతీ పూజ",
+    "kn": "ಸರಸ್ವತಿ ಪೂಜೆ",
+    "ml": "സരസ്വതി പൂജ"
+   },
+   {
+    "en": "Tools and Vehicle Puja",
+    "hi": "औज़ार और वाहन पूजा"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be done at a factory or office?",
+     "hi": "क्या फ़ैक्ट्री या दफ़्तर में कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, that is where it is most often done. Add the address in the booking.",
+     "hi": "हाँ, अक्सर वहीं होती है। बुकिंग में पता दे दें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it the same day as Vishwakarma Puja?",
+     "hi": "क्या यह विश्वकर्मा पूजा वाले दिन होती है?"
+    },
+    "a": {
+     "en": "No. Ayudha Puja is on Maha Navami; Vishwakarma Puja is usually in September.",
+     "hi": "नहीं। आयुध पूजा महानवमी पर होती है; विश्वकर्मा पूजा आमतौर पर सितंबर में।"
+    }
+   }
+  ]
+ },
+ "ayush-homa": {
+  "name": {
+   "en": "Ayush Homa",
+   "hi": "आयुष होम",
+   "ta": "ஆயுஷ் ஹோமம்",
+   "te": "ఆయుష్ హోమం",
+   "kn": "ಆಯುಷ್ ಹೋಮ",
+   "ml": "ആയുഷ് ഹോമം"
+  },
+  "short": {
+   "en": "A birthday homa to Ayur Devata, praying for a long life.",
+   "hi": "जन्मदिन पर आयुर्देवता का होम, लंबी आयु की प्रार्थना के साथ।"
+  },
+  "about": [
+   {
+    "en": "Ayush Homa is offered to Ayur Devata, the deity of lifespan. It is traditionally done on a child's first birthday and on birthdays by the nakshatra calendar, with the family praying for a long and healthy life. It is a prayer and a family occasion, not a medical treatment.",
+    "hi": "आयुष होम आयु के देवता आयुर्देवता को अर्पित है। परंपरा से यह बच्चे के पहले जन्मदिन और नक्षत्र के अनुसार जन्मदिन पर किया जाता है, जिसमें परिवार लंबी और स्वस्थ आयु की प्रार्थना करता है। यह प्रार्थना और पारिवारिक अवसर है, कोई चिकित्सा नहीं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Kalash sthapana.",
+    "hi": "गणेश पूजा और कलश स्थापना।",
+    "ta": "விநாயகர் பூஜையும் கலச ஸ்தாபனமும்.",
+    "te": "గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "ഗണപതി പൂജയും കലശ സ്ഥാപനവും."
+   },
+   {
+    "en": "Ayush sukta japa and ahutis.",
+    "hi": "आयुष सूक्त जाप और आहुतियाँ।"
+   },
+   {
+    "en": "Purnahuti, blessings and prasad.",
+    "hi": "पूर्णाहुति, आशीर्वाद और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Ayush Sukta Japa",
+    "hi": "आयुष सूक्त जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it only for children?",
+     "hi": "क्या यह सिर्फ़ बच्चों के लिए है?"
+    },
+    "a": {
+     "en": "No. It is common on a first birthday, but adults and elders have it done on their birthdays too.",
+     "hi": "नहीं। पहले जन्मदिन पर आम है, पर बड़े और बुज़ुर्ग भी अपने जन्मदिन पर करवाते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which date should I choose?",
+     "hi": "कौन सी तिथि चुनें?"
+    },
+    "a": {
+     "en": "The birthday by the nakshatra calendar is traditional. Pandit Ji can work it out from the birth details.",
+     "hi": "नक्षत्र के अनुसार जन्मदिन पारंपरिक है। पंडित जी जन्म विवरण से निकाल देंगे।"
+    }
+   }
+  ]
+ },
+ "ayuta-chandi-homa": {
+  "name": {
+   "en": "Ayuta Chandi Homa",
+   "hi": "अयुत चंडी होम",
+   "ta": "அயுத சண்டி ஹோமம்",
+   "te": "అయుత చండీ హోమం",
+   "kn": "ಅಯುತ ಚಂಡಿ ಹೋಮ",
+   "ml": "അയുത ചണ്ഡി ഹോമം"
+  },
+  "short": {
+   "en": "The largest Chandi homa: ten thousand recitations of the Durga Saptashati.",
+   "hi": "सबसे बड़ा चंडी होम: दुर्गा सप्तशती के दस हज़ार पाठ।"
+  },
+  "about": [
+   {
+    "en": "\"Ayuta\" means ten thousand. In this grand homa a large team of pandits recites the Durga Saptashati ten thousand times over several days, with offerings into the fire. It is usually organised by a temple, a community or a family for a major occasion, and needs planning well in advance.",
+    "hi": "\"अयुत\" का अर्थ है दस हज़ार। इस विशाल होम में पंडितों की बड़ी टीम कई दिनों में दुर्गा सप्तशती के दस हज़ार पाठ करती है, साथ में अग्नि में आहुतियाँ। इसे आमतौर पर मंदिर, समाज या परिवार किसी बड़े अवसर पर करवाते हैं, और इसकी तैयारी पहले से करनी होती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "The Saptashati is recited by many pandits over days.",
+    "hi": "कई पंडित दिनों तक सप्तशती का पाठ करते हैं।"
+   },
+   {
+    "en": "A grand havan with the Saptashati mantras.",
+    "hi": "सप्तशती मंत्रों से विशाल हवन।"
+   },
+   {
+    "en": "Purnahuti, kanya pujan and bhandara.",
+    "hi": "पूर्णाहुति, कन्या पूजन और भंडारा।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Large Team of Pandits",
+    "hi": "पंडितों की बड़ी टीम"
+   },
+   {
+    "en": "Durga Saptashati Path",
+    "hi": "दुर्गा सप्तशती पाठ",
+    "ta": "துர்கா சப்தசதி பாராயணம்",
+    "te": "దుర్గా సప్తశతి పారాయణం",
+    "kn": "ದುರ್ಗಾ ಸಪ್ತಶತಿ ಪಾರಾಯಣ",
+    "ml": "ദുർഗ സപ്തശതി പാരായണം"
+   },
+   {
+    "en": "Grand Havan",
+    "hi": "विशाल हवन"
+   },
+   {
+    "en": "Kanya Pujan",
+    "hi": "कन्या पूजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How far ahead should I book?",
+     "hi": "कितने पहले बुक करें?"
+    },
+    "a": {
+     "en": "At least a few weeks, since many pandits and a large venue are needed. Our team will plan it with you on the call.",
+     "hi": "कम से कम कुछ हफ़्ते पहले, क्योंकि कई पंडित और बड़ी जगह चाहिए। हमारी टीम कॉल पर योजना बनाएगी।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is there a smaller version?",
+     "hi": "क्या कोई छोटा रूप है?"
+    },
+    "a": {
+     "en": "Yes: the Chandi Homa, Navachandi, Shata Chandi and Sahasra Chandi homas are smaller and more common.",
+     "hi": "हाँ: चंडी होम, नवचंडी, शत चंडी और सहस्र चंडी होम छोटे और अधिक प्रचलित हैं।"
+    }
+   }
+  ]
+ },
+ "baglamukhi-puja": {
+  "name": {
+   "en": "Baglamukhi Puja",
+   "hi": "बगलामुखी पूजा",
+   "ta": "பகளாமுகி பூஜை",
+   "te": "బగళాముఖి పూజ",
+   "kn": "ಬಗಳಾಮುಖಿ ಪೂಜೆ",
+   "ml": "ബഗളാമുഖി പൂജ"
+  },
+  "short": {
+   "en": "Puja of Maa Baglamukhi, traditionally for victory over opposition.",
+   "hi": "माँ बगलामुखी की पूजा, परंपरा से विरोध पर विजय के लिए।"
+  },
+  "about": [
+   {
+    "en": "Maa Baglamukhi is the eighth of the ten Mahavidyas, known as Pitambara, the goddess in yellow. Devotees traditionally worship her when facing court cases, disputes or opposition, praying for the strength to stand firm. Yellow flowers, yellow cloth and turmeric are used throughout.",
+    "hi": "माँ बगलामुखी दस महाविद्याओं में आठवीं हैं, जिन्हें पीतांबरा यानी पीले वस्त्रों वाली देवी कहा जाता है। मुकदमे, विवाद या विरोध का सामना होने पर भक्त परंपरा से उनकी पूजा करते हैं, दृढ़ रहने की शक्ति माँगते हुए। पूरी पूजा में पीले फूल, पीला कपड़ा और हल्दी का उपयोग होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Baglamukhi yantra puja with yellow flowers.",
+    "hi": "पीले फूलों से बगलामुखी यंत्र पूजा।"
+   },
+   {
+    "en": "Baglamukhi mantra japa with a haldi mala.",
+    "hi": "हल्दी की माला से बगलामुखी मंत्र जाप।"
+   },
+   {
+    "en": "Havan, aarti and prasad.",
+    "hi": "हवन, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Baglamukhi Yantra Puja",
+    "hi": "बगलामुखी यंत्र पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Should I wear yellow?",
+     "hi": "क्या पीला पहनना चाहिए?"
+    },
+    "a": {
+     "en": "Traditionally yes. Yellow clothes for the family are customary but not required.",
+     "hi": "परंपरा से हाँ। परिवार का पीले कपड़े पहनना प्रचलित है, पर ज़रूरी नहीं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Thursdays and Baglamukhi Jayanti are popular. Pandit Ji can suggest a muhurat.",
+     "hi": "गुरुवार और बगलामुखी जयंती लोकप्रिय हैं। पंडित जी मुहूर्त बता सकते हैं।"
+    }
+   }
+  ]
+ },
+ "bharani-shradh-puja": {
+  "name": {
+   "en": "Bharani Shradh Puja",
+   "hi": "भरणी श्राद्ध पूजा",
+   "ta": "பரணி சிரார்த்தம்",
+   "te": "భరణి శ్రాద్ధం",
+   "kn": "ಭರಣಿ ಶ್ರಾದ್ಧ",
+   "ml": "ഭരണി ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "Shradh on Bharani nakshatra during Pitru Paksha.",
+   "hi": "पितृ पक्ष में भरणी नक्षत्र के दिन श्राद्ध।"
+  },
+  "about": [
+   {
+    "en": "Bharani Shradh, also called Maha Bharani, is held when the Moon is in Bharani nakshatra during Pitru Paksha. Bharani is ruled by Yama, so this day is considered especially important for ancestors, and is often kept for those who passed away in the last year.",
+    "hi": "भरणी श्राद्ध, जिसे महा भरणी भी कहते हैं, पितृ पक्ष में चंद्रमा के भरणी नक्षत्र में होने पर किया जाता है। भरणी के स्वामी यम हैं, इसलिए यह दिन पितरों के लिए विशेष माना जाता है, और अक्सर पिछले साल दिवंगत हुए परिजनों के लिए रखा जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the names of the ancestors.",
+    "hi": "पितरों के नाम से संकल्प।"
+   },
+   {
+    "en": "Tarpan with water, sesame and kusha.",
+    "hi": "जल, तिल और कुशा से तर्पण।"
+   },
+   {
+    "en": "Pind daan.",
+    "hi": "पिंड दान।"
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is Bharani Shradh this year?",
+     "hi": "इस साल भरणी श्राद्ध कब है?"
+    },
+    "a": {
+     "en": "It moves every year with the Moon. Pandit Ji will give you the date from the Panchang.",
+     "hi": "यह हर साल चंद्रमा के साथ बदलता है। पंडित जी पंचांग से तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at home?",
+     "hi": "क्या यह घर पर हो सकता है?",
+     "ta": "வீட்டில் செய்யலாமா?",
+     "te": "ఇంట్లో చేయవచ్చా?",
+     "kn": "ಮನೆಯಲ್ಲಿ ಮಾಡಬಹುದೇ?",
+     "ml": "വീട്ടിൽ നടത്താമോ?"
+    },
+    "a": {
+     "en": "Yes, the shradh can be done at home with our pandit.",
+     "hi": "हाँ, श्राद्ध हमारे पंडित जी घर पर करा सकते हैं।"
+    }
+   }
+  ]
+ },
+ "bhoomi-puja": {
+  "name": {
+   "en": "Bhoomi Puja",
+   "hi": "भूमि पूजन",
+   "ta": "பூமி பூஜை",
+   "te": "భూమి పూజ",
+   "kn": "ಭೂಮಿ ಪೂಜೆ",
+   "ml": "ഭൂമി പൂജ"
+  },
+  "short": {
+   "en": "Puja of the land before construction starts.",
+   "hi": "निर्माण शुरू होने से पहले भूमि की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Bhoomi Puja is done on a plot before the first digging for a house, shop or building. The family worships Mother Earth (Bhoomi Devi), Vastu Purush and Lord Ganesha, asks permission of the land and lays the first stone at an auspicious muhurat.",
+    "hi": "भूमि पूजन किसी प्लॉट पर घर, दुकान या इमारत की पहली खुदाई से पहले किया जाता है। परिवार धरती माता (भूमि देवी), वास्तु पुरुष और भगवान गणेश की पूजा करता है, भूमि से अनुमति माँगता है और शुभ मुहूर्त में पहली ईंट रखता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja at the plot.",
+    "hi": "प्लॉट पर संकल्प और गणेश पूजा।"
+   },
+   {
+    "en": "Bhoomi Devi and Vastu Purush puja.",
+    "hi": "भूमि देवी और वास्तु पुरुष पूजा।"
+   },
+   {
+    "en": "Digging at the chosen corner and placing the shila.",
+    "hi": "चुने हुए कोने में खुदाई और शिला स्थापना।"
+   },
+   {
+    "en": "Aarti and prasad for the workers and family.",
+    "hi": "मज़दूरों और परिवार के लिए आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Bhoomi Devi Puja",
+    "hi": "भूमि देवी पूजा"
+   },
+   {
+    "en": "Vastu Puja",
+    "hi": "वास्तु पूजा"
+   },
+   {
+    "en": "Shila Sthapana",
+    "hi": "शिला स्थापना"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which corner is dug first?",
+     "hi": "पहले कौन सा कोना खोदते हैं?"
+    },
+    "a": {
+     "en": "Usually the north-east, as per Vastu. The pandit will confirm on the site.",
+     "hi": "वास्तु के अनुसार आमतौर पर उत्तर-पूर्व। पंडित जी साइट पर बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it different from Griha Pravesh?",
+     "hi": "क्या यह गृह प्रवेश से अलग है?"
+    },
+    "a": {
+     "en": "Yes. Bhoomi Puja is before building starts; Griha Pravesh is when you move into the finished home.",
+     "hi": "हाँ। भूमि पूजन निर्माण से पहले होता है; गृह प्रवेश तैयार घर में जाने पर।"
+    }
+   }
+  ]
+ },
+ "bilva-patra-archana-puja": {
+  "name": {
+   "en": "Bilva Patra Archana Puja",
+   "hi": "बिल्व पत्र अर्चना पूजा",
+   "ta": "வில்வ அர்ச்சனை பூஜை",
+   "te": "బిల్వ పత్ర అర్చన పూజ",
+   "kn": "ಬಿಲ್ವ ಪತ್ರ ಅರ್ಚನೆ ಪೂಜೆ",
+   "ml": "കൂവളം അർച്ചന പൂജ"
+  },
+  "short": {
+   "en": "Offering bilva leaves to Lord Shiva with his names.",
+   "hi": "भगवान शिव के नामों के साथ बिल्व पत्र अर्पण।"
+  },
+  "about": [
+   {
+    "en": "Bilva (bel) leaves are said to be dearest to Lord Shiva. In this archana the pandit chants Shiva's names, often 108 or 1,008 of them, while a bilva leaf is offered on the Shivling with each name. It is a simple, devotional puja, popular on Mondays, in Sawan and on Shivratri.",
+    "hi": "बिल्व (बेल) पत्र भगवान शिव को सबसे प्रिय माने जाते हैं। इस अर्चना में पंडित जी शिव के नाम, अक्सर 108 या 1008, जपते हैं और हर नाम के साथ शिवलिंग पर एक बेलपत्र चढ़ाया जाता है। यह सरल भक्ति पूजा है, सोमवार, सावन और शिवरात्रि पर लोकप्रिय।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Abhishek of the Shivling with water and milk.",
+    "hi": "जल और दूध से शिवलिंग का अभिषेक।"
+   },
+   {
+    "en": "A bilva leaf offered with each of Shiva's names.",
+    "hi": "शिव के हर नाम के साथ एक बेलपत्र।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Shiva Abhishek",
+    "hi": "शिव अभिषेक"
+   },
+   {
+    "en": "Bilva Archana",
+    "hi": "बिल्व अर्चना"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Do I need a Shivling at home?",
+     "hi": "क्या घर पर शिवलिंग चाहिए?"
+    },
+    "a": {
+     "en": "If you do not have one, mention it and the pandit can bring a small one for the puja.",
+     "hi": "अगर नहीं है, तो बता दें, पंडित जी पूजा के लिए छोटा शिवलिंग ला सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "How many leaves are offered?",
+     "hi": "कितने बेलपत्र चढ़ते हैं?"
+    },
+    "a": {
+     "en": "Usually 108; for a bigger archana, 1,008.",
+     "hi": "आमतौर पर 108; बड़ी अर्चना में 1008।"
+    }
+   }
+  ]
+ },
+ "birthday-puja": {
+  "name": {
+   "en": "Birthday Puja",
+   "hi": "जन्मदिन पूजा",
+   "ta": "பிறந்தநாள் பூஜை",
+   "te": "పుట్టినరోజు పూజ",
+   "kn": "ಹುಟ್ಟುಹಬ್ಬದ ಪೂಜೆ",
+   "ml": "ജന്മദിന പൂജ"
+  },
+  "short": {
+   "en": "A birthday puja with Ganesh puja, Navagraha puja and a small havan.",
+   "hi": "गणेश पूजा, नवग्रह पूजा और छोटे हवन के साथ जन्मदिन की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Many families start a birthday with a puja rather than only a cake. The pandit performs Ganesh puja, Navagraha puja and a short havan in the name of the person, and the elders bless them for the year ahead. It suits a child's birthday, a milestone like the 60th, or any year.",
+    "hi": "कई परिवार जन्मदिन की शुरुआत सिर्फ़ केक से नहीं, पूजा से करते हैं। पंडित जी उस व्यक्ति के नाम से गणेश पूजा, नवग्रह पूजा और छोटा हवन करते हैं, और बड़े आने वाले साल के लिए आशीर्वाद देते हैं। यह बच्चे के जन्मदिन, 60वें जैसे ख़ास पड़ाव या किसी भी साल के लिए उपयुक्त है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth details.",
+    "hi": "नाम और जन्म विवरण से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "A short havan with Ayush mantras.",
+    "hi": "आयुष मंत्रों से छोटा हवन।"
+   },
+   {
+    "en": "Blessings from elders, aarti and prasad.",
+    "hi": "बड़ों का आशीर्वाद, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Should it be on the English date or the tithi?",
+     "hi": "अंग्रेज़ी तारीख़ पर या तिथि पर?"
+    },
+    "a": {
+     "en": "Either. Some families follow the tithi or nakshatra birthday; Pandit Ji can work it out.",
+     "hi": "दोनों में से कोई भी। कुछ परिवार तिथि या नक्षत्र जन्मदिन मानते हैं; पंडित जी निकाल देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can we do it for the 60th birthday?",
+     "hi": "क्या 60वें जन्मदिन के लिए कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. For the 60th many families choose the larger Shashtipoorti; mention it in the notes.",
+     "hi": "हाँ। 60वें के लिए कई परिवार बड़ी षष्ठिपूर्ति चुनते हैं; नोट में बता दें।"
+    }
+   }
+  ]
+ },
+ "brahmin-bhoj": {
+  "name": {
+   "en": "Brahmin Bhoj",
+   "hi": "ब्राह्मण भोज",
+   "ta": "பிராமண போஜனம்",
+   "te": "బ్రాహ్మణ భోజనం",
+   "kn": "ಬ್ರಾಹ್ಮಣ ಭೋಜನ",
+   "ml": "ബ്രാഹ്മണ ഭോജനം"
+  },
+  "short": {
+   "en": "Feeding pandits with respect, after a shradh or a puja.",
+   "hi": "श्राद्ध या पूजा के बाद पंडितों को आदर से भोजन कराना।"
+  },
+  "about": [
+   {
+    "en": "Brahmin Bhoj is the custom of inviting pandits to a meal and offering dakshina and gifts with respect. It completes a shradh, tehravi or major puja, and tradition holds that food offered this way reaches the ancestors. We arrange the pandits; the family serves the meal.",
+    "hi": "ब्राह्मण भोज में पंडितों को भोजन पर आमंत्रित कर आदर से दक्षिणा और उपहार दिए जाते हैं। इससे श्राद्ध, तेरहवीं या बड़ी पूजा पूर्ण होती है, और परंपरा मानती है कि इस तरह दिया भोजन पितरों तक पहुँचता है। पंडित हम भेजते हैं; भोजन परिवार परोसता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "The number of pandits is fixed with the family.",
+    "hi": "परिवार के साथ पंडितों की संख्या तय होती है।"
+   },
+   {
+    "en": "Sankalp before the meal.",
+    "hi": "भोजन से पहले संकल्प।"
+   },
+   {
+    "en": "The pandits are served with respect.",
+    "hi": "पंडितों को आदर से भोजन परोसा जाता है।"
+   },
+   {
+    "en": "Dakshina, gifts and blessings.",
+    "hi": "दक्षिणा, उपहार और आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Pandits for the Meal",
+    "hi": "भोज के लिए पंडित"
+   },
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Blessings",
+    "hi": "आशीर्वाद"
+   },
+   {
+    "en": "Guidance on the Custom",
+    "hi": "परंपरा का मार्गदर्शन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many pandits should I invite?",
+     "hi": "कितने पंडित बुलाएँ?"
+    },
+    "a": {
+     "en": "It varies by custom: one, five, eleven or more. Tell us your number and we arrange it.",
+     "hi": "परंपरा के अनुसार: एक, पाँच, ग्यारह या अधिक। संख्या बताइए, हम व्यवस्था करेंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Do you arrange the food?",
+     "hi": "क्या भोजन आप बनवाते हैं?"
+    },
+    "a": {
+     "en": "No, the family prepares or orders the meal. We send the pandits.",
+     "hi": "नहीं, भोजन परिवार बनाता या मँगवाता है। हम पंडित भेजते हैं।"
+    }
+   }
+  ]
+ },
+ "chandi-homa": {
+  "name": {
+   "en": "Chandi Homa",
+   "hi": "चंडी होम",
+   "ta": "சண்டி ஹோமம்",
+   "te": "చండీ హోమం",
+   "kn": "ಚಂಡಿ ಹೋಮ",
+   "ml": "ചണ്ഡി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Goddess Chandi with the 700 verses of the Durga Saptashati.",
+   "hi": "दुर्गा सप्तशती के 700 श्लोकों से माँ चंडी का होम।"
+  },
+  "about": [
+   {
+    "en": "In the Chandi Homa each of the 700 verses of the Durga Saptashati is recited and offered into the fire to Goddess Chandi, the fierce form of Durga. Families hold it in Navratri, before a big step in life, or when they feel the need for the goddess's protection.",
+    "hi": "चंडी होम में दुर्गा सप्तशती के 700 श्लोकों में से हर एक का पाठ कर माँ दुर्गा के उग्र रूप चंडी को अग्नि में अर्पित किया जाता है। परिवार इसे नवरात्रि में, जीवन के किसी बड़े कदम से पहले, या देवी की रक्षा की ज़रूरत महसूस होने पर करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Durga Saptashati path.",
+    "hi": "दुर्गा सप्तशती पाठ।"
+   },
+   {
+    "en": "Ahutis with each verse of the Saptashati.",
+    "hi": "सप्तशती के हर श्लोक के साथ आहुति।"
+   },
+   {
+    "en": "Purnahuti, kanya pujan and aarti.",
+    "hi": "पूर्णाहुति, कन्या पूजन और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Durga Saptashati Path",
+    "hi": "दुर्गा सप्तशती पाठ",
+    "ta": "துர்கா சப்தசதி பாராயணம்",
+    "te": "దుర్గా సప్తశతి పారాయణం",
+    "kn": "ದುರ್ಗಾ ಸಪ್ತಶತಿ ಪಾರಾಯಣ",
+    "ml": "ദുർഗ സപ്തശതി പാരായണം"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Kanya Pujan",
+    "hi": "कन्या पूजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How long does it take?",
+     "hi": "इसमें कितना समय लगता है?",
+     "ta": "இதற்கு எவ்வளவு நேரம் ஆகும்?",
+     "te": "దీనికి ఎంత సమయం పడుతుంది?",
+     "kn": "ಇದಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಬೇಕು?",
+     "ml": "ഇതിന് എത്ര സമയമെടുക്കും?"
+    },
+    "a": {
+     "en": "About four to six hours with one or more pandits.",
+     "hi": "एक या अधिक पंडितों के साथ लगभग चार से छह घंटे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done outside Navratri?",
+     "hi": "क्या नवरात्रि के बाहर कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, on any auspicious day. Fridays and Ashtami are popular.",
+     "hi": "हाँ, किसी भी शुभ दिन। शुक्रवार और अष्टमी लोकप्रिय हैं।"
+    }
+   }
+  ]
+ },
+ "chaturdravya-ganapati-homa": {
+  "name": {
+   "en": "Chaturdravya Ganapati Homa",
+   "hi": "चतुर्द्रव्य गणपति होम",
+   "ta": "சதுர்திரவிய கணபதி ஹோமம்",
+   "te": "చతుర్ద్రవ్య గణపతి హోమం",
+   "kn": "ಚತುರ್ದ್ರವ್ಯ ಗಣಪತಿ ಹೋಮ",
+   "ml": "ചതുർദ്രവ്യ ഗണപതി ഹോമം"
+  },
+  "short": {
+   "en": "A Ganapati homa with four offerings, for a smooth start.",
+   "hi": "चार द्रव्यों से गणपति होम, शुभ शुरुआत के लिए।"
+  },
+  "about": [
+   {
+    "en": "A simpler form of the Ganapati homa, offered with four items: modak, coconut, puffed rice and sugarcane or jaggery. It is a quick, popular choice before a housewarming, a new job or a business opening, to begin with Lord Ganesha's blessing.",
+    "hi": "गणपति होम का सरल रूप, चार द्रव्यों से: मोदक, नारियल, मुरमुरे और गन्ना या गुड़। गृह प्रवेश, नई नौकरी या व्यापार शुरू करने से पहले भगवान गणेश के आशीर्वाद के साथ शुरुआत के लिए यह जल्दी होने वाला, लोकप्रिय विकल्प है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "The homa fire is lit.",
+    "hi": "होम अग्नि प्रज्वलित।"
+   },
+   {
+    "en": "Ahutis of the four dravyas with the Ganapati mantra.",
+    "hi": "गणपति मंत्र के साथ चार द्रव्यों की आहुति।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Four Dravya Offerings",
+    "hi": "चार द्रव्यों की आहुति"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from the Ashta Dravya homa?",
+     "hi": "यह अष्ट द्रव्य होम से कैसे अलग है?"
+    },
+    "a": {
+     "en": "It uses four offerings instead of eight and is shorter; both are Ganapati homas.",
+     "hi": "इसमें आठ की जगह चार द्रव्य होते हैं और यह छोटा है; दोनों गणपति होम हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be added to another puja?",
+     "hi": "क्या इसे किसी और पूजा के साथ कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, it is often done at the start of a Griha Pravesh. Mention it in the notes.",
+     "hi": "हाँ, अक्सर गृह प्रवेश की शुरुआत में होता है। नोट में बता दें।"
+    }
+   }
+  ]
+ },
+ "chopda-pujan": {
+  "name": {
+   "en": "Chopda Pujan",
+   "hi": "चोपड़ा पूजन",
+   "ta": "சோப்டா பூஜை",
+   "te": "చోప్డా పూజ",
+   "kn": "ಚೋಪ್ಡಾ ಪೂಜೆ",
+   "ml": "ചോപ്ഡാ പൂജ"
+  },
+  "short": {
+   "en": "Diwali puja of new account books for the business year.",
+   "hi": "व्यापार वर्ष के लिए नए बही-खातों की दिवाली पूजा।"
+  },
+  "about": [
+   {
+    "en": "Chopda Pujan, also called Sharda Pujan, is the Gujarati and Marwari custom of worshipping new account books on Diwali. Traders write \"Shubh\" and \"Labh\" and a swastika on the first page and seek Goddess Lakshmi's blessing for the new business year.",
+    "hi": "चोपड़ा पूजन, जिसे शारदा पूजन भी कहते हैं, दिवाली पर नए बही-खातों की पूजा का गुजराती और मारवाड़ी रिवाज है। व्यापारी पहले पन्ने पर \"शुभ\", \"लाभ\" और स्वस्तिक लिखते हैं और नए व्यापार वर्ष के लिए माँ लक्ष्मी का आशीर्वाद माँगते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Shubh, Labh and a swastika written in the books.",
+    "hi": "बही में शुभ, लाभ और स्वस्तिक लिखना।"
+   },
+   {
+    "en": "Lakshmi and Saraswati puja of the books.",
+    "hi": "बही-खातों की लक्ष्मी और सरस्वती पूजा।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Account Book Puja",
+    "hi": "बही-खाता पूजा"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can we worship a laptop or ledger software?",
+     "hi": "क्या लैपटॉप या अकाउंटिंग सॉफ़्टवेयर की पूजा कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. Many businesses keep a new book for the puja and also bless their computers.",
+     "hi": "हाँ। कई व्यापारी पूजा के लिए नई बही रखते हैं और कंप्यूटर की भी पूजा करते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it on Diwali night?",
+     "hi": "क्या यह दिवाली की रात होता है?"
+    },
+    "a": {
+     "en": "It is done on Diwali in the evening muhurat, at the shop or office.",
+     "hi": "दिवाली के शाम के मुहूर्त में, दुकान या दफ़्तर में।"
+    }
+   }
+  ]
+ },
+ "das-mahavidya-puja": {
+  "name": {
+   "en": "Das Mahavidya Puja",
+   "hi": "दस महाविद्या पूजा",
+   "ta": "தச மகாவித்யா பூஜை",
+   "te": "దశ మహావిద్యా పూజ",
+   "kn": "ದಶ ಮಹಾವಿದ್ಯಾ ಪೂಜೆ",
+   "ml": "ദശ മഹാവിദ്യ പൂജ"
+  },
+  "short": {
+   "en": "Puja of the ten Mahavidyas, the ten forms of the Divine Mother.",
+   "hi": "दस महाविद्याओं, माँ के दस रूपों की पूजा।"
+  },
+  "about": [
+   {
+    "en": "The ten Mahavidyas are Kali, Tara, Tripura Sundari, Bhuvaneshwari, Bhairavi, Chhinnamasta, Dhumavati, Baglamukhi, Matangi and Kamala. In this puja each form is worshipped with her own mantra, often during Gupt Navratri. Devotees traditionally seek wisdom and the Mother's grace in every aspect of life.",
+    "hi": "दस महाविद्याएँ हैं काली, तारा, त्रिपुर सुंदरी, भुवनेश्वरी, भैरवी, छिन्नमस्ता, धूमावती, बगलामुखी, मातंगी और कमला। इस पूजा में हर रूप की उसके अपने मंत्र से पूजा होती है, अक्सर गुप्त नवरात्रि में। भक्त परंपरा से जीवन के हर पहलू में ज्ञान और माँ की कृपा चाहते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Each Mahavidya is invoked in turn.",
+    "hi": "हर महाविद्या का क्रम से आवाहन।"
+   },
+   {
+    "en": "Japa of each goddess's mantra.",
+    "hi": "हर देवी के मंत्र का जाप।"
+   },
+   {
+    "en": "Havan, aarti and prasad.",
+    "hi": "हवन, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Ten Mahavidya Puja",
+    "hi": "दस महाविद्या पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it usually done?",
+     "hi": "यह आमतौर पर कब होती है?"
+    },
+    "a": {
+     "en": "In Gupt Navratri or Navratri, or on a muhurat Pandit Ji chooses.",
+     "hi": "गुप्त नवरात्रि या नवरात्रि में, या पंडित जी के चुने मुहूर्त पर।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is there a homa version?",
+     "hi": "क्या इसका होम रूप है?"
+    },
+    "a": {
+     "en": "Yes, the Dasa Maha Vidya Homa offers the same mantras into the fire.",
+     "hi": "हाँ, दस महाविद्या होम में वही मंत्र अग्नि में अर्पित होते हैं।"
+    }
+   }
+  ]
+ },
+ "dasa-maha-vidya-homa": {
+  "name": {
+   "en": "Dasa Maha Vidya Homa",
+   "hi": "दस महाविद्या होम",
+   "ta": "தச மகாவித்யா ஹோமம்",
+   "te": "దశ మహావిద్యా హోమం",
+   "kn": "ದಶ ಮಹಾವಿದ್ಯಾ ಹೋಮ",
+   "ml": "ദശ മഹാവിദ്യ ഹോമം"
+  },
+  "short": {
+   "en": "A homa offering the mantras of all ten Mahavidyas into the fire.",
+   "hi": "दसों महाविद्याओं के मंत्रों से होम।"
+  },
+  "about": [
+   {
+    "en": "In this homa the mantras of the ten Mahavidyas, from Kali to Kamala, are chanted a set number of times and offered into the sacred fire. It is a larger, more elaborate form of the Das Mahavidya Puja, usually performed by more than one pandit.",
+    "hi": "इस होम में काली से कमला तक दसों महाविद्याओं के मंत्र निश्चित संख्या में जपकर पवित्र अग्नि में अर्पित होते हैं। यह दस महाविद्या पूजा का बड़ा और विस्तृत रूप है, जिसे आमतौर पर एक से अधिक पंडित करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Puja of the ten Mahavidyas.",
+    "hi": "दस महाविद्याओं की पूजा।"
+   },
+   {
+    "en": "Ahutis with each goddess's mantra.",
+    "hi": "हर देवी के मंत्र से आहुतियाँ।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Ten Mahavidya Puja",
+    "hi": "दस महाविद्या पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many pandits are needed?",
+     "hi": "कितने पंडित चाहिए?"
+    },
+    "a": {
+     "en": "Usually two or more. Our team confirms on the call.",
+     "hi": "आमतौर पर दो या अधिक। हमारी टीम कॉल पर बताएगी।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done in Gupt Navratri?",
+     "hi": "क्या गुप्त नवरात्रि में कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, that is one of the most popular times for it.",
+     "hi": "हाँ, यह इसका सबसे लोकप्रिय समय है।"
+    }
+   }
+  ]
+ },
+ "dhanteras-puja": {
+  "name": {
+   "en": "Dhanteras Puja",
+   "hi": "धनतेरस पूजा",
+   "ta": "தந்தேரஸ் பூஜை",
+   "te": "ధన్‌తేరస్ పూజ",
+   "kn": "ಧನತ್ರಯೋದಶಿ ಪೂಜೆ",
+   "ml": "ധൻതേരസ് പൂജ"
+  },
+  "short": {
+   "en": "Puja of Dhanvantari, Kuber and Lakshmi on the first day of Diwali.",
+   "hi": "दिवाली के पहले दिन धन्वंतरि, कुबेर और लक्ष्मी की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Dhanteras falls on Kartik Krishna Trayodashi, two days before Diwali. Families worship Lord Dhanvantari, Kuber and Goddess Lakshmi, light the Yama deepak at the door in the evening, and bless the new utensils or gold bought that day.",
+    "hi": "धनतेरस कार्तिक कृष्ण त्रयोदशी को, दिवाली से दो दिन पहले आता है। परिवार भगवान धन्वंतरि, कुबेर और माँ लक्ष्मी की पूजा करते हैं, शाम को दरवाज़े पर यम दीपक जलाते हैं, और उस दिन ख़रीदे नए बर्तन या सोने की पूजा करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Dhanvantari and Kuber puja.",
+    "hi": "धन्वंतरि और कुबेर पूजा।"
+   },
+   {
+    "en": "Lakshmi puja and puja of new purchases.",
+    "hi": "लक्ष्मी पूजा और नई ख़रीदारी की पूजा।"
+   },
+   {
+    "en": "Yama deepdaan at the door.",
+    "hi": "दरवाज़े पर यम दीपदान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Dhanvantari Puja",
+    "hi": "धन्वंतरि पूजा"
+   },
+   {
+    "en": "Kuber Puja",
+    "hi": "कुबेर पूजा",
+    "ta": "குபேர பூஜை",
+    "te": "కుబేర పూజ",
+    "kn": "ಕುಬೇರ ಪೂಜೆ",
+    "ml": "കുബേര പൂജ"
+   },
+   {
+    "en": "Yama Deepdaan",
+    "hi": "यम दीपदान"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "What is the Yama deepak?",
+     "hi": "यम दीपक क्या है?"
+    },
+    "a": {
+     "en": "A four-wick lamp lit facing south at the door on Dhanteras evening, in honour of Yama.",
+     "hi": "धनतेरस की शाम दरवाज़े पर दक्षिण की ओर जलाया जाने वाला चौमुखा दीपक, यमराज के सम्मान में।"
+    }
+   },
+   {
+    "q": {
+     "en": "Should the puja be in the evening?",
+     "hi": "क्या पूजा शाम को हो?"
+    },
+    "a": {
+     "en": "Yes, usually in the Pradosh kaal muhurat after sunset.",
+     "hi": "हाँ, आमतौर पर सूर्यास्त के बाद प्रदोष काल के मुहूर्त में।"
+    }
+   }
+  ]
+ },
+ "dhanwantari-homa": {
+  "name": {
+   "en": "Dhanwantari Homa",
+   "hi": "धन्वंतरि होम",
+   "ta": "தன்வந்திரி ஹோமம்",
+   "te": "ధన్వంతరి హోమం",
+   "kn": "ಧನ್ವಂತರಿ ಹೋಮ",
+   "ml": "ധന്വന്തരി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Lord Dhanvantari, prayed to for good health.",
+   "hi": "भगवान धन्वंतरि का होम, अच्छे स्वास्थ्य की प्रार्थना के लिए।"
+  },
+  "about": [
+   {
+    "en": "Lord Dhanvantari is the physician of the gods and the patron of Ayurveda. Families traditionally perform this homa when a member is unwell or before a surgery, praying for strength and recovery. It is a prayer offered alongside medical care, never a replacement for it.",
+    "hi": "भगवान धन्वंतरि देवताओं के वैद्य और आयुर्वेद के प्रवर्तक हैं। परिवार परंपरा से यह होम तब करते हैं जब कोई सदस्य अस्वस्थ हो या ऑपरेशन से पहले, शक्ति और स्वस्थ होने की प्रार्थना के साथ। यह इलाज के साथ की जाने वाली प्रार्थना है, उसका विकल्प कभी नहीं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the person.",
+    "hi": "व्यक्ति के नाम से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Dhanvantari puja.",
+    "hi": "गणेश पूजा और धन्वंतरि पूजा।"
+   },
+   {
+    "en": "Dhanvantari mantra japa with ahutis.",
+    "hi": "आहुतियों के साथ धन्वंतरि मंत्र जाप।"
+   },
+   {
+    "en": "Purnahuti and prasad.",
+    "hi": "पूर्णाहुति और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Dhanvantari Puja",
+    "hi": "धन्वंतरि पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be done if the person is in hospital?",
+     "hi": "क्या व्यक्ति अस्पताल में हो तब भी कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. The family can take the sankalp on their behalf at home.",
+     "hi": "हाँ। परिवार घर पर उनकी ओर से संकल्प ले सकता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Does it replace treatment?",
+     "hi": "क्या यह इलाज की जगह है?"
+    },
+    "a": {
+     "en": "No. Please follow your doctor's advice; the homa is a prayer alongside it.",
+     "hi": "नहीं। कृपया डॉक्टर की सलाह मानें; होम उसके साथ एक प्रार्थना है।"
+    }
+   }
+  ]
+ },
+ "diwali-puja": {
+  "name": {
+   "en": "Diwali Puja",
+   "hi": "दिवाली पूजा",
+   "ta": "தீபாவளி பூஜை",
+   "te": "దీపావళి పూజ",
+   "kn": "ದೀಪಾವಳಿ ಪೂಜೆ",
+   "ml": "ദീപാവലി പൂജ"
+  },
+  "short": {
+   "en": "Lakshmi Ganesh puja on Diwali night, at the right muhurat.",
+   "hi": "दिवाली की रात सही मुहूर्त पर लक्ष्मी गणेश पूजा।"
+  },
+  "about": [
+   {
+    "en": "On Diwali, Kartik Amavasya, families welcome Goddess Lakshmi and Lord Ganesha into a clean, lamp-lit home. The pandit performs the Lakshmi Ganesh puja in the Pradosh kaal or Sthir lagna muhurat, along with Kuber puja and the puja of the family's wealth and account books.",
+    "hi": "दिवाली, यानी कार्तिक अमावस्या पर परिवार साफ़-सुथरे, दीपों से जगमगाते घर में माँ लक्ष्मी और भगवान गणेश का स्वागत करते हैं। पंडित जी प्रदोष काल या स्थिर लग्न के मुहूर्त में लक्ष्मी गणेश पूजा करते हैं, साथ में कुबेर पूजा और परिवार के धन व बही-खातों की पूजा।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Kalash sthapana.",
+    "hi": "संकल्प और कलश स्थापना।"
+   },
+   {
+    "en": "Ganesh and Lakshmi puja with the shodashopachar.",
+    "hi": "षोडशोपचार से गणेश और लक्ष्मी पूजा।"
+   },
+   {
+    "en": "Kuber puja and puja of gold and books.",
+    "hi": "कुबेर पूजा और सोने व बही की पूजा।"
+   },
+   {
+    "en": "Deepdaan, aarti and prasad.",
+    "hi": "दीपदान, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Kuber Puja",
+    "hi": "कुबेर पूजा",
+    "ta": "குபேர பூஜை",
+    "te": "కుబేర పూజ",
+    "kn": "ಕುಬೇರ ಪೂಜೆ",
+    "ml": "കുബേര പൂജ"
+   },
+   {
+    "en": "Deepdaan",
+    "hi": "दीपदान"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Should I book early for Diwali?",
+     "hi": "दिवाली के लिए जल्दी बुक करें?"
+    },
+    "a": {
+     "en": "Yes, please. Pandits are in high demand on Diwali night, so book a few days ahead.",
+     "hi": "हाँ। दिवाली की रात पंडितों की बहुत माँग रहती है, इसलिए कुछ दिन पहले बुक करें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can the same pandit do the shop puja too?",
+     "hi": "क्या वही पंडित दुकान की पूजा भी करेंगे?"
+    },
+    "a": {
+     "en": "Often yes, one after the other. Mention both addresses in the notes.",
+     "hi": "अक्सर हाँ, एक के बाद एक। नोट में दोनों पते बता दें।"
+    }
+   }
+  ]
+ },
+ "durga-puja": {
+  "name": {
+   "en": "Durga Puja",
+   "hi": "दुर्गा पूजा",
+   "ta": "துர்கா பூஜை",
+   "te": "దుర్గా పూజ",
+   "kn": "ದುರ್ಗಾ ಪೂಜೆ",
+   "ml": "ദുർഗ പൂജ"
+  },
+  "short": {
+   "en": "Puja of Maa Durga at home, in Navratri or on any auspicious day.",
+   "hi": "घर पर माँ दुर्गा की पूजा, नवरात्रि में या किसी भी शुभ दिन।"
+  },
+  "about": [
+   {
+    "en": "Maa Durga is worshipped as the mother who protects her devotees. This home puja includes the shodashopachar puja of the goddess, recitation of selected chapters of the Durga Saptashati and an aarti. It is most popular in the Navratris and on Ashtami.",
+    "hi": "माँ दुर्गा को भक्तों की रक्षा करने वाली माँ के रूप में पूजा जाता है। इस घरेलू पूजा में देवी की षोडशोपचार पूजा, दुर्गा सप्तशती के चुने अध्यायों का पाठ और आरती होती है। यह नवरात्रि और अष्टमी पर सबसे लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Shodashopachar puja of Maa Durga.",
+    "hi": "माँ दुर्गा की षोडशोपचार पूजा।"
+   },
+   {
+    "en": "Selected chapters of the Durga Saptashati.",
+    "hi": "दुर्गा सप्तशती के चुने अध्याय।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Durga Puja",
+    "hi": "दुर्गा पूजा",
+    "ta": "துர்கா பூஜை",
+    "te": "దుర్గా పూజ",
+    "kn": "ದುರ್ಗಾ ಪೂಜೆ",
+    "ml": "ദുർഗ പൂജ"
+   },
+   {
+    "en": "Saptashati Path",
+    "hi": "सप्तशती पाठ"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it the same as the Bengali Durga Puja?",
+     "hi": "क्या यह बंगाली दुर्गा पूजा जैसी है?"
+    },
+    "a": {
+     "en": "This is a home puja. The pandal festival of Bengal is a five-day community event; tell us if you want a pandit for that.",
+     "hi": "यह घरेलू पूजा है। बंगाल का पंडाल उत्सव पाँच दिन का सामुदायिक आयोजन है; उसके लिए पंडित चाहिए तो बताएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can kanya pujan be added?",
+     "hi": "क्या कन्या पूजन जोड़ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, mention it when booking.",
+     "hi": "हाँ, बुकिंग में बता दें।"
+    }
+   }
+  ]
+ },
+ "durga-saptashati-path": {
+  "name": {
+   "en": "Durga Saptashati Path",
+   "hi": "दुर्गा सप्तशती पाठ",
+   "ta": "துர்கா சப்தசதி பாராயணம்",
+   "te": "దుర్గా సప్తశతి పారాయణం",
+   "kn": "ದುರ್ಗಾ ಸಪ್ತಶತಿ ಪಾರಾಯಣ",
+   "ml": "ദുർഗ സപ്തശതി പാരായണം"
+  },
+  "short": {
+   "en": "Recitation of all 700 verses of the Durga Saptashati.",
+   "hi": "दुर्गा सप्तशती के सभी 700 श्लोकों का पाठ।"
+  },
+  "about": [
+   {
+    "en": "The Durga Saptashati, from the Markandeya Purana, tells in 13 chapters how the goddess defeated Mahishasura and other demons. A full path recites all 700 verses with the Kavach, Argala and Keelak. Families hold it in Navratri, at a new home or in a hard phase of life.",
+    "hi": "मार्कंडेय पुराण से ली गई दुर्गा सप्तशती 13 अध्यायों में बताती है कि देवी ने महिषासुर और अन्य असुरों को कैसे हराया। पूरे पाठ में कवच, अर्गला और कीलक के साथ सभी 700 श्लोक पढ़े जाते हैं। परिवार इसे नवरात्रि में, नए घर में या जीवन के कठिन दौर में करवाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Kavach, Argala and Keelak.",
+    "hi": "कवच, अर्गला और कीलक।"
+   },
+   {
+    "en": "The 13 chapters are recited.",
+    "hi": "13 अध्यायों का पाठ।"
+   },
+   {
+    "en": "Aarti, kshama prarthana and prasad.",
+    "hi": "आरती, क्षमा प्रार्थना और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Full Saptashati Path",
+    "hi": "संपूर्ण सप्तशती पाठ"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can a havan be added?",
+     "hi": "क्या हवन जोड़ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. With a havan it becomes a Chandi Homa; choose that puja or mention it in the notes.",
+     "hi": "हाँ। हवन के साथ यह चंडी होम बन जाता है; वह पूजा चुनें या नोट में बताएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Should the family read too?",
+     "hi": "क्या परिवार भी पढ़े?"
+    },
+    "a": {
+     "en": "You can sit and listen, or read along. The pandit does the full recitation.",
+     "hi": "आप बैठकर सुन सकते हैं या साथ पढ़ सकते हैं। पूरा पाठ पंडित जी करते हैं।"
+    }
+   }
+  ]
+ },
+ "dussehra-puja": {
+  "name": {
+   "en": "Dussehra Puja",
+   "hi": "दशहरा पूजा",
+   "ta": "தசரா பூஜை",
+   "te": "దసరా పూజ",
+   "kn": "ದಸರಾ ಪೂಜೆ",
+   "ml": "ദസറ പൂജ"
+  },
+  "short": {
+   "en": "Vijayadashami puja: Shami puja, Aparajita puja and Ram puja.",
+   "hi": "विजयादशमी पूजा: शमी पूजा, अपराजिता पूजा और राम पूजा।"
+  },
+  "about": [
+   {
+    "en": "Dussehra, or Vijayadashami, celebrates Lord Ram's victory over Ravana and Durga's victory over Mahishasura. Families worship Goddess Aparajita, the Shami tree and Lord Ram, and many bless their tools and vehicles, as the day is held auspicious for any new venture.",
+    "hi": "दशहरा या विजयादशमी भगवान राम की रावण पर और माँ दुर्गा की महिषासुर पर विजय का पर्व है। परिवार देवी अपराजिता, शमी वृक्ष और भगवान राम की पूजा करते हैं, और कई अपने औज़ार और वाहन पूजते हैं, क्योंकि यह दिन हर नए काम के लिए शुभ माना जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Aparajita puja.",
+    "hi": "अपराजिता पूजा।"
+   },
+   {
+    "en": "Shami puja and Ram puja.",
+    "hi": "शमी पूजा और राम पूजा।"
+   },
+   {
+    "en": "Puja of tools or vehicles, then aarti.",
+    "hi": "औज़ार या वाहनों की पूजा, फिर आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Aparajita Puja",
+    "hi": "अपराजिता पूजा"
+   },
+   {
+    "en": "Shami Puja",
+    "hi": "शमी पूजा"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "What is the best time?",
+     "hi": "सबसे अच्छा समय कौन सा है?"
+    },
+    "a": {
+     "en": "The Vijay muhurat in the afternoon is traditional. Pandit Ji will give the exact time.",
+     "hi": "दोपहर का विजय मुहूर्त पारंपरिक है। पंडित जी सटीक समय बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at the office?",
+     "hi": "क्या दफ़्तर में कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many businesses hold it there.",
+     "hi": "हाँ, कई व्यापार वहीं करवाते हैं।"
+    }
+   }
+  ]
+ },
+ "ekadasha-rudra-homa": {
+  "name": {
+   "en": "Ekadasha Rudra Homa",
+   "hi": "एकादश रुद्र होम",
+   "ta": "ஏகாதச ருத்ர ஹோமம்",
+   "te": "ఏకాదశ రుద్ర హోమం",
+   "kn": "ಏಕಾದಶ ರುದ್ರ ಹೋಮ",
+   "ml": "ഏകാദശ രുദ്ര ഹോമം"
+  },
+  "short": {
+   "en": "Eleven recitations of the Sri Rudram with a homa to Lord Shiva.",
+   "hi": "श्री रुद्रम के ग्यारह पाठ के साथ भगवान शिव का होम।"
+  },
+  "about": [
+   {
+    "en": "In the Ekadasha Rudra the Sri Rudram from the Yajurveda is chanted eleven times, honouring the eleven forms of Rudra, and offered into the fire. It is a step up from a Rudrabhishek, usually performed by several pandits, often in Sawan or on Mahashivratri.",
+    "hi": "एकादश रुद्र में यजुर्वेद का श्री रुद्रम ग्यारह बार जपा जाता है, रुद्र के ग्यारह रूपों के सम्मान में, और अग्नि में अर्पित होता है। यह रुद्राभिषेक से बड़ा अनुष्ठान है, जिसे आमतौर पर कई पंडित करते हैं, अक्सर सावन या महाशिवरात्रि पर।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Abhishek of the Shivling.",
+    "hi": "शिवलिंग का अभिषेक।"
+   },
+   {
+    "en": "Sri Rudram chanted eleven times.",
+    "hi": "श्री रुद्रम का ग्यारह बार पाठ।"
+   },
+   {
+    "en": "Homa, purnahuti and aarti.",
+    "hi": "होम, पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Rudrabhishek",
+    "hi": "रुद्राभिषेक",
+    "ta": "ருத்ராபிஷேகம்",
+    "te": "రుద్రాభిషేకం",
+    "kn": "ರುದ್ರಾಭಿಷೇಕ",
+    "ml": "രുദ്രാഭിഷേകം"
+   },
+   {
+    "en": "Sri Rudram Path",
+    "hi": "श्री रुद्रम पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from Laghu Rudra and Maha Rudra?",
+     "hi": "यह लघु रुद्र और महा रुद्र से कैसे अलग है?"
+    },
+    "a": {
+     "en": "Ekadasha Rudra is 11 recitations, Laghu Rudra 121 and Maha Rudra 1,331. The count and the number of pandits grow.",
+     "hi": "एकादश रुद्र में 11 पाठ, लघु रुद्र में 121 और महा रुद्र में 1331। संख्या और पंडित बढ़ते जाते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "How many pandits come?",
+     "hi": "कितने पंडित आते हैं?"
+    },
+    "a": {
+     "en": "Usually two to five. The team will confirm.",
+     "hi": "आमतौर पर दो से पाँच। टीम पुष्टि करेगी।"
+    }
+   }
+  ]
+ },
+ "ekadashi-vrat-udyapan-puja": {
+  "name": {
+   "en": "Ekadashi Vrat Udyapan Puja",
+   "hi": "एकादशी व्रत उद्यापन पूजा",
+   "ta": "ஏகாதசி விரத உத்யாபன பூஜை",
+   "te": "ఏకాదశి వ్రత ఉద్యాపన పూజ",
+   "kn": "ಏಕಾದಶಿ ವ್ರತ ಉದ್ಯಾಪನ ಪೂಜೆ",
+   "ml": "ഏകാദശി വ്രത ഉദ്യാപന പൂജ"
+  },
+  "short": {
+   "en": "The closing puja after keeping Ekadashi fasts for a set period.",
+   "hi": "तय अवधि तक एकादशी व्रत रखने के बाद समापन पूजा।"
+  },
+  "about": [
+   {
+    "en": "Many devotees keep the Ekadashi fast for a year or more as a vow. Udyapan is the formal closing of that vow: a Lord Vishnu puja and havan, followed by feeding Brahmins and giving daan, after which the vow is considered complete.",
+    "hi": "कई भक्त संकल्प के रूप में एक साल या अधिक तक एकादशी का व्रत रखते हैं। उद्यापन उस संकल्प का विधिवत समापन है: भगवान विष्णु की पूजा और हवन, फिर ब्राह्मण भोजन और दान, जिसके बाद व्रत पूर्ण माना जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lakshmi Narayan puja with tulsi.",
+    "hi": "तुलसी से लक्ष्मी नारायण पूजा।"
+   },
+   {
+    "en": "Havan with Vishnu mantras.",
+    "hi": "विष्णु मंत्रों से हवन।"
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vishnu Puja",
+    "hi": "विष्णु पूजा",
+    "ta": "விஷ்ணு பூஜை",
+    "te": "విష్ణు పూజ",
+    "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+    "ml": "വിഷ്ണു പൂജ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "On which day is the udyapan done?",
+     "hi": "उद्यापन किस दिन होता है?"
+    },
+    "a": {
+     "en": "Usually on an Ekadashi or the Dwadashi after it. Pandit Ji will advise.",
+     "hi": "आमतौर पर एकादशी या उसके बाद की द्वादशी पर। पंडित जी बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "What daan is given?",
+     "hi": "क्या दान दिया जाता है?"
+    },
+    "a": {
+     "en": "Customs vary; the pandit will share a list on the call.",
+     "hi": "परंपराएँ अलग हैं; पंडित जी कॉल पर सूची बताएँगे।"
+    }
+   }
+  ]
+ },
+ "engagement-puja": {
+  "name": {
+   "en": "Engagement Puja",
+   "hi": "सगाई पूजा",
+   "ta": "நிச்சயதார்த்த பூஜை",
+   "te": "నిశ్చితార్థ పూజ",
+   "kn": "ನಿಶ್ಚಿತಾರ್ಥ ಪೂಜೆ",
+   "ml": "വിവാഹ നിശ്ചയ പൂജ"
+  },
+  "short": {
+   "en": "Sagai or roka puja before the ring ceremony.",
+   "hi": "अंगूठी की रस्म से पहले सगाई या रोका पूजा।"
+  },
+  "about": [
+   {
+    "en": "The engagement, called sagai, roka or nischitartham, is where two families formally agree to the marriage. The pandit performs Ganesh puja and a short puja of the rings and gifts, the families exchange tilak and blessings, and the date of the wedding is often fixed.",
+    "hi": "सगाई, जिसे रोका या निश्चितार्थ भी कहते हैं, वह रस्म है जिसमें दो परिवार विवाह पर औपचारिक सहमति देते हैं। पंडित जी गणेश पूजा और अंगूठियों व उपहारों की छोटी पूजा करते हैं, परिवार तिलक और आशीर्वाद देते हैं, और अक्सर विवाह की तिथि भी तय होती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja of the rings and gifts.",
+    "hi": "अंगूठियों और उपहारों की पूजा।"
+   },
+   {
+    "en": "Tilak and exchange of rings.",
+    "hi": "तिलक और अंगूठी की अदला-बदली।"
+   },
+   {
+    "en": "Blessings from both families.",
+    "hi": "दोनों परिवारों का आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Ring Puja",
+    "hi": "अंगूठी पूजा"
+   },
+   {
+    "en": "Tilak Ceremony",
+    "hi": "तिलक रस्म"
+   },
+   {
+    "en": "Muhurat Guidance",
+    "hi": "मुहूर्त मार्गदर्शन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can the pandit also suggest a wedding date?",
+     "hi": "क्या पंडित शादी की तारीख़ भी बताएँगे?"
+    },
+    "a": {
+     "en": "Yes. Share both birth details and Pandit Ji can suggest muhurats.",
+     "hi": "हाँ। दोनों के जन्म विवरण दें, पंडित जी मुहूर्त बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it done at a venue or at home?",
+     "hi": "यह वेन्यू पर होता है या घर पर?"
+    },
+    "a": {
+     "en": "Either. Add the address in the booking.",
+     "hi": "दोनों में से कहीं भी। बुकिंग में पता दे दें।"
+    }
+   }
+  ]
+ },
+ "ganapati-homa": {
+  "name": {
+   "en": "Ganapati Homa",
+   "hi": "गणपति होम",
+   "ta": "கணபதி ஹோமம்",
+   "te": "గణపతి హోమం",
+   "kn": "ಗಣಪತಿ ಹೋಮ",
+   "ml": "ഗണപതി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Lord Ganesha, the remover of obstacles.",
+   "hi": "विघ्नहर्ता भगवान गणेश का होम।"
+  },
+  "about": [
+   {
+    "en": "The Ganapati Homa is one of the most common homas, done before any new beginning: a housewarming, a business, a wedding or an exam year. Ganesha's mantras are chanted and offerings of modak, durva and ghee are made into the fire.",
+    "hi": "गणपति होम सबसे प्रचलित होमों में से है, जो हर नई शुरुआत से पहले किया जाता है: गृह प्रवेश, व्यापार, विवाह या परीक्षा का साल। गणेश जी के मंत्र जपे जाते हैं और मोदक, दूर्वा और घी की आहुतियाँ अग्नि में दी जाती हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana and the homa fire.",
+    "hi": "कलश स्थापना और होम अग्नि।"
+   },
+   {
+    "en": "Ganapati mantra with modak and durva ahutis.",
+    "hi": "मोदक और दूर्वा की आहुतियों के साथ गणपति मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Ganapati Mantra Japa",
+    "hi": "गणपति मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which day is best?",
+     "hi": "कौन सा दिन सबसे अच्छा है?",
+     "ta": "எந்த நாள் சிறந்தது?",
+     "te": "ఏ రోజు ఉత్తమం?",
+     "kn": "ಯಾವ ದಿನ ಉತ್ತಮ?",
+     "ml": "ഏത് ദിവസമാണ് ഏറ്റവും നല്ലത്?"
+    },
+    "a": {
+     "en": "Wednesdays and Chaturthi are popular, or any day before a new start.",
+     "hi": "बुधवार और चतुर्थी लोकप्रिय हैं, या किसी नई शुरुआत से पहले कोई भी दिन।"
+    }
+   },
+   {
+    "q": {
+     "en": "How is it different from Ganesh Puja?",
+     "hi": "यह गणेश पूजा से कैसे अलग है?"
+    },
+    "a": {
+     "en": "Ganesh Puja is worship with flowers and offerings; the homa adds offerings into the sacred fire.",
+     "hi": "गणेश पूजा फूलों और भोग से होती है; होम में पवित्र अग्नि में आहुतियाँ भी दी जाती हैं।"
+    }
+   }
+  ]
+ },
+ "gand-mool-nakshatra-shanti-puja": {
+  "name": {
+   "en": "Gand Mool Nakshatra Shanti Puja",
+   "hi": "गंड मूल नक्षत्र शांति पूजा",
+   "ta": "கண்ட மூல நட்சத்திர சாந்தி பூஜை",
+   "te": "గండ మూల నక్షత్ర శాంతి పూజ",
+   "kn": "ಗಂಡ ಮೂಲ ನಕ್ಷತ್ರ ಶಾಂತಿ ಪೂಜೆ",
+   "ml": "ഗണ്ഡ മൂല നക്ഷത്ര ശാന്തി പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja for a baby born in one of the six Gand Mool nakshatras.",
+   "hi": "छह गंड मूल नक्षत्रों में जन्मे बच्चे के लिए शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "Ashwini, Ashlesha, Magha, Jyeshtha, Moola and Revati are the six Gand Mool nakshatras, at the joins of the water and fire signs. Tradition calls for a shanti puja when a baby is born in one of them, usually on the 27th day after birth, when the same nakshatra returns.",
+    "hi": "अश्विनी, आश्लेषा, मघा, ज्येष्ठा, मूल और रेवती छह गंड मूल नक्षत्र हैं, जो जल और अग्नि राशियों के संधि-स्थल पर हैं। इनमें बच्चे का जन्म हो तो परंपरा शांति पूजा बताती है, आमतौर पर जन्म के 27वें दिन, जब वही नक्षत्र लौटता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the baby's name and birth nakshatra.",
+    "hi": "बच्चे के नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja, Kalash sthapana and Navagraha puja.",
+    "hi": "गणेश पूजा, कलश स्थापना और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of the nakshatra deity and 27-well water snan.",
+    "hi": "नक्षत्र देवता की पूजा और 27 कुओं के जल से स्नान।"
+   },
+   {
+    "en": "Havan, aarti and blessings.",
+    "hi": "हवन, आरती और आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Puja",
+    "hi": "नक्षत्र पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "What if the 27th day has passed?",
+     "hi": "अगर 27वाँ दिन निकल गया हो तो?"
+    },
+    "a": {
+     "en": "It can be done later, on the day the birth nakshatra returns. Pandit Ji will find the date.",
+     "hi": "बाद में भी कर सकते हैं, जिस दिन जन्म नक्षत्र लौटे। पंडित जी तिथि निकाल देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know the birth nakshatra?",
+     "hi": "जन्म नक्षत्र कैसे पता करें?"
+    },
+    "a": {
+     "en": "From the date, time and place of birth. Share them when booking.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें।"
+    }
+   }
+  ]
+ },
+ "ganesh-chaturthi-puja": {
+  "name": {
+   "en": "Ganesh Chaturthi Puja",
+   "hi": "गणेश चतुर्थी पूजा",
+   "ta": "விநாயகர் சதுர்த்தி பூஜை",
+   "te": "వినాయక చవితి పూజ",
+   "kn": "ಗಣೇಶ ಚತುರ್ಥಿ ಪೂಜೆ",
+   "ml": "വിനായക ചതുർഥി പൂജ"
+  },
+  "short": {
+   "en": "Ganpati sthapana and puja on Ganesh Chaturthi.",
+   "hi": "गणेश चतुर्थी पर गणपति स्थापना और पूजा।"
+  },
+  "about": [
+   {
+    "en": "On Bhadrapada Shukla Chaturthi families bring Ganpati home. The pandit performs the pran pratishtha of the murti and the shodashopachar puja, with 21 modaks and durva, and explains the daily aarti for the days Ganpati stays: one and a half, three, five, seven or ten.",
+    "hi": "भाद्रपद शुक्ल चतुर्थी पर परिवार गणपति को घर लाते हैं। पंडित जी मूर्ति की प्राण प्रतिष्ठा और 21 मोदक व दूर्वा के साथ षोडशोपचार पूजा करते हैं, और गणपति के रहने के दिनों (डेढ़, तीन, पाँच, सात या दस) की रोज़ की आरती समझाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and sthapana of the murti.",
+    "hi": "संकल्प और मूर्ति स्थापना।"
+   },
+   {
+    "en": "Pran pratishtha of Ganpati.",
+    "hi": "गणपति की प्राण प्रतिष्ठा।"
+   },
+   {
+    "en": "Shodashopachar puja with 21 modaks and durva.",
+    "hi": "21 मोदक और दूर्वा से षोडशोपचार पूजा।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganpati Sthapana",
+    "hi": "गणपति स्थापना"
+   },
+   {
+    "en": "Pran Pratishtha",
+    "hi": "प्राण प्रतिष्ठा",
+    "ta": "பிராண பிரதிஷ்டை",
+    "te": "ప్రాణ ప్రతిష్ఠ",
+    "kn": "ಪ್ರಾಣ ಪ್ರತಿಷ್ಠೆ",
+    "ml": "പ്രാണ പ്രതിഷ്ഠ"
+   },
+   {
+    "en": "Shodashopachar Puja",
+    "hi": "षोडशोपचार पूजा",
+    "ta": "ஷோடசோபசார பூஜை",
+    "te": "షోడశోపచార పూజ",
+    "kn": "ಷೋಡಶೋಪಚಾರ ಪೂಜೆ",
+    "ml": "ഷോഡശോപചാര പൂജ"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can the pandit come back for the visarjan?",
+     "hi": "क्या पंडित विसर्जन के लिए फिर आएँगे?"
+    },
+    "a": {
+     "en": "Yes. Book the Ganesh Visarjan Puja for the last day, or mention it in the notes.",
+     "hi": "हाँ। आख़िरी दिन के लिए गणेश विसर्जन पूजा बुक करें, या नोट में बताएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Should I book early?",
+     "hi": "क्या जल्दी बुक करूँ?"
+    },
+    "a": {
+     "en": "Yes, the morning muhurat on Chaturthi is in high demand.",
+     "hi": "हाँ, चतुर्थी के सुबह के मुहूर्त की बहुत माँग रहती है।"
+    }
+   }
+  ]
+ },
+ "ganesh-visarjan-puja": {
+  "name": {
+   "en": "Ganesh Visarjan Puja",
+   "hi": "गणेश विसर्जन पूजा",
+   "ta": "விநாயகர் விசர்ஜன பூஜை",
+   "te": "వినాయక నిమజ్జన పూజ",
+   "kn": "ಗಣೇಶ ವಿಸರ್ಜನೆ ಪೂಜೆ",
+   "ml": "ഗണേശ നിമജ്ജന പൂജ"
+  },
+  "short": {
+   "en": "The farewell puja before Ganpati's immersion.",
+   "hi": "गणपति के विसर्जन से पहले विदाई पूजा।"
+  },
+  "about": [
+   {
+    "en": "At the end of Ganeshotsav, Ganpati is given a loving farewell. The pandit performs the uttar puja, the aarti and the visarjan mantras, asking forgiveness for any mistakes and inviting Ganpati to return next year, before the murti is immersed.",
+    "hi": "गणेशोत्सव के अंत में गणपति को प्रेम से विदा किया जाता है। पंडित जी उत्तर पूजा, आरती और विसर्जन मंत्र करते हैं, किसी भूल के लिए क्षमा माँगते हुए और अगले साल फिर आने का निमंत्रण देते हुए, फिर मूर्ति का विसर्जन होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Uttar puja of Ganpati.",
+    "hi": "गणपति की उत्तर पूजा।"
+   },
+   {
+    "en": "Aarti and kshama prarthana.",
+    "hi": "आरती और क्षमा प्रार्थना।"
+   },
+   {
+    "en": "Visarjan mantras.",
+    "hi": "विसर्जन मंत्र।"
+   },
+   {
+    "en": "Immersion, at home or at a water body.",
+    "hi": "घर पर या जलाशय में विसर्जन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Uttar Puja",
+    "hi": "उत्तर पूजा"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   },
+   {
+    "en": "Visarjan Mantras",
+    "hi": "विसर्जन मंत्र"
+   },
+   {
+    "en": "Kshama Prarthana",
+    "hi": "क्षमा प्रार्थना"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can the immersion be done at home?",
+     "hi": "क्या विसर्जन घर पर कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, in a tub or bucket for an eco-friendly murti. The water can go to your plants afterwards.",
+     "hi": "हाँ, इको-फ़्रेंडली मूर्ति का टब या बाल्टी में। बाद में पानी पौधों में डाल सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "On which day?",
+     "hi": "किस दिन?"
+    },
+    "a": {
+     "en": "On the day your family keeps: often the second, fifth, seventh or Anant Chaturdashi.",
+     "hi": "जिस दिन आपका परिवार मानता है: अक्सर दूसरे, पाँचवें, सातवें दिन या अनंत चतुर्दशी।"
+    }
+   }
+  ]
+ },
+ "garbhadhana-sanskar": {
+  "name": {
+   "en": "Garbhadhana Sanskar",
+   "hi": "गर्भाधान संस्कार",
+   "ta": "கர்ப்பாதான சம்ஸ்காரம்",
+   "te": "గర్భాదాన సంస్కారం",
+   "kn": "ಗರ್ಭಾದಾನ ಸಂಸ್ಕಾರ",
+   "ml": "ഗർഭാധാന സംസ്കാരം"
+  },
+  "short": {
+   "en": "The first of the sixteen sanskars, a couple's prayer as they plan a family.",
+   "hi": "सोलह संस्कारों में पहला, परिवार शुरू करने की तैयारी में दंपति की प्रार्थना।"
+  },
+  "about": [
+   {
+    "en": "Garbhadhana is the first of the sixteen sanskars. A married couple takes a sankalp and prays together, with the blessings of the family deity, as they prepare to welcome a child. It is a spiritual rite, and any medical questions about pregnancy belong with a doctor.",
+    "hi": "गर्भाधान सोलह संस्कारों में पहला है। विवाहित दंपति कुलदेवता के आशीर्वाद के साथ संकल्प लेकर साथ प्रार्थना करते हैं, संतान के स्वागत की तैयारी में। यह आध्यात्मिक संस्कार है; गर्भ से जुड़े चिकित्सा प्रश्न डॉक्टर से पूछें।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of the family deity.",
+    "hi": "कुलदेवता की पूजा।",
+    "ta": "குலதெய்வ பூஜை.",
+    "te": "కులదేవత పూజ.",
+    "kn": "ಕುಲದೇವರ ಪೂಜೆ.",
+    "ml": "കുലദേവതാ പൂജ."
+   },
+   {
+    "en": "Havan and blessings from elders.",
+    "hi": "हवन और बड़ों का आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Kuldevta Puja",
+    "hi": "कुलदेवता पूजा",
+    "ta": "குலதெய்வ பூஜை",
+    "te": "కులదేవత పూజ",
+    "kn": "ಕುಲದೇವರ ಪೂಜೆ",
+    "ml": "കുലദേവതാ പൂജ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is a muhurat needed?",
+     "hi": "क्या मुहूर्त चाहिए?"
+    },
+    "a": {
+     "en": "Tradition sets one; Pandit Ji can choose it from the couple's details.",
+     "hi": "परंपरा में मुहूर्त होता है; पंडित जी दंपति के विवरण से चुन सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is this a medical treatment?",
+     "hi": "क्या यह कोई इलाज है?"
+    },
+    "a": {
+     "en": "No. It is a prayer and a family rite. Please speak to a doctor for medical advice.",
+     "hi": "नहीं। यह प्रार्थना और पारिवारिक संस्कार है। चिकित्सा सलाह के लिए डॉक्टर से बात करें।"
+    }
+   }
+  ]
+ },
+ "garud-puran-path": {
+  "name": {
+   "en": "Garud Puran Path",
+   "hi": "गरुड़ पुराण पाठ",
+   "ta": "கருட புராண பாராயணம்",
+   "te": "గరుడ పురాణ పారాయణం",
+   "kn": "ಗರುಡ ಪುರಾಣ ಪಾರಾಯಣ",
+   "ml": "ഗരുഡ പുരാണ പാരായണം"
+  },
+  "short": {
+   "en": "Recitation of the Garud Puran in the days after a death.",
+   "hi": "मृत्यु के बाद के दिनों में गरुड़ पुराण का पाठ।"
+  },
+  "about": [
+   {
+    "en": "In many families the Garud Puran is read at home during the thirteen days after a death. It speaks of the soul's journey, karma and dharma, and is meant to comfort the family and guide the departed soul. The pandit reads a portion each day, usually in the afternoon or evening.",
+    "hi": "कई परिवारों में मृत्यु के बाद तेरह दिनों तक घर पर गरुड़ पुराण पढ़ा जाता है। यह आत्मा की यात्रा, कर्म और धर्म की बात करता है, और परिवार को सांत्वना और दिवंगत आत्मा को मार्ग देने के लिए है। पंडित जी हर दिन एक भाग पढ़ते हैं, आमतौर पर दोपहर या शाम को।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the departed.",
+    "hi": "दिवंगत के नाम से संकल्प।"
+   },
+   {
+    "en": "A lamp is lit and Lord Vishnu is remembered.",
+    "hi": "दीपक जलाकर भगवान विष्णु का स्मरण।"
+   },
+   {
+    "en": "A portion of the Garud Puran is read each day.",
+    "hi": "हर दिन गरुड़ पुराण का एक भाग पढ़ा जाता है।"
+   },
+   {
+    "en": "The path is completed before the tehravi.",
+    "hi": "तेरहवीं से पहले पाठ पूर्ण होता है।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Daily Path",
+    "hi": "दैनिक पाठ"
+   },
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Vishnu Smaran",
+    "hi": "विष्णु स्मरण"
+   },
+   {
+    "en": "Completion Puja",
+    "hi": "समापन पूजा"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "For how many days?",
+     "hi": "कितने दिन?"
+    },
+    "a": {
+     "en": "Usually from the third or tenth day until the thirteenth. Tell us your family custom.",
+     "hi": "आमतौर पर तीसरे या दसवें दिन से तेरहवें तक। अपनी कुल परंपरा बताएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can the family listen?",
+     "hi": "क्या परिवार सुन सकता है?"
+    },
+    "a": {
+     "en": "Yes, the family usually sits together and listens.",
+     "hi": "हाँ, परिवार आमतौर पर साथ बैठकर सुनता है।"
+    }
+   }
+  ]
+ },
+ "gauri-ganesh-homa": {
+  "name": {
+   "en": "Gauri Ganesh Homa",
+   "hi": "गौरी गणेश होम",
+   "ta": "கௌரி கணேஷ ஹோமம்",
+   "te": "గౌరీ గణేశ హోమం",
+   "kn": "ಗೌರಿ ಗಣೇಶ ಹೋಮ",
+   "ml": "ഗൗരി ഗണേശ ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Goddess Gauri and Lord Ganesha, mother and son.",
+   "hi": "माँ गौरी और भगवान गणेश, माता और पुत्र का होम।"
+  },
+  "about": [
+   {
+    "en": "Gauri and Ganesh are worshipped together before weddings, at the start of family functions and on Gauri Ganesh festival days. The homa offers both their mantras into the fire, praying for harmony in the family and a smooth beginning to what lies ahead.",
+    "hi": "गौरी और गणेश की साथ पूजा विवाह से पहले, पारिवारिक कार्यों की शुरुआत में और गौरी गणेश त्योहारों पर होती है। इस होम में दोनों के मंत्र अग्नि में अर्पित होते हैं, परिवार में सामंजस्य और आगे के काम की शुभ शुरुआत की प्रार्थना के साथ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Kalash sthapana.",
+    "hi": "संकल्प और कलश स्थापना।"
+   },
+   {
+    "en": "Gauri and Ganesh puja.",
+    "hi": "गौरी और गणेश पूजा।"
+   },
+   {
+    "en": "Ahutis with both their mantras.",
+    "hi": "दोनों के मंत्रों से आहुतियाँ।"
+   },
+   {
+    "en": "Purnahuti, aarti and prasad.",
+    "hi": "पूर्णाहुति, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Gauri Puja",
+    "hi": "गौरी पूजा"
+   },
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it done before a wedding?",
+     "hi": "क्या यह शादी से पहले होता है?"
+    },
+    "a": {
+     "en": "Yes, it is a common pre-wedding ritual in many families.",
+     "hi": "हाँ, कई परिवारों में यह शादी से पहले की आम रस्म है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can women perform it?",
+     "hi": "क्या महिलाएँ कर सकती हैं?"
+    },
+    "a": {
+     "en": "Yes. Any family member can take the sankalp.",
+     "hi": "हाँ। परिवार का कोई भी सदस्य संकल्प ले सकता है।"
+    }
+   }
+  ]
+ },
+ "gayatri-homa": {
+  "name": {
+   "en": "Gayatri Homa",
+   "hi": "गायत्री होम",
+   "ta": "காயத்ரி ஹோமம்",
+   "te": "గాయత్రీ హోమం",
+   "kn": "ಗಾಯತ್ರಿ ಹೋಮ",
+   "ml": "ഗായത്രി ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the Gayatri mantra, the mother of the Vedas.",
+   "hi": "वेदमाता गायत्री मंत्र से होम।"
+  },
+  "about": [
+   {
+    "en": "The Gayatri mantra is a prayer to the light of Savitur to illuminate the mind. In the Gayatri Homa it is chanted 108 or 1,008 times with offerings into the fire. Students, families starting something new and anyone seeking clarity of thought choose it.",
+    "hi": "गायत्री मंत्र सविता के प्रकाश से बुद्धि को प्रकाशित करने की प्रार्थना है। गायत्री होम में इसे 108 या 1008 बार जपकर अग्नि में आहुति दी जाती है। विद्यार्थी, नई शुरुआत करने वाले परिवार और विचारों में स्पष्टता चाहने वाले इसे चुनते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Gayatri devi puja.",
+    "hi": "गायत्री देवी पूजा।"
+   },
+   {
+    "en": "Gayatri mantra with 108 or 1,008 ahutis.",
+    "hi": "108 या 1008 आहुतियों के साथ गायत्री मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Gayatri Puja",
+    "hi": "गायत्री पूजा"
+   },
+   {
+    "en": "Gayatri Mantra Japa",
+    "hi": "गायत्री मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "108 or 1,008?",
+     "hi": "108 या 1008?"
+    },
+    "a": {
+     "en": "108 ahutis is a short homa; 1,008 takes longer and usually more pandits.",
+     "hi": "108 आहुतियाँ छोटा होम है; 1008 में अधिक समय और अक्सर अधिक पंडित लगते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it good for students?",
+     "hi": "क्या यह विद्यार्थियों के लिए अच्छा है?"
+    },
+    "a": {
+     "en": "Many families do it at the start of an exam year or a new course.",
+     "hi": "कई परिवार परीक्षा के साल या नए कोर्स की शुरुआत में करवाते हैं।"
+    }
+   }
+  ]
+ },
+ "gayatri-mantra-jaap": {
+  "name": {
+   "en": "Gayatri Mantra Jaap",
+   "hi": "गायत्री मंत्र जाप",
+   "ta": "காயத்ரி மந்திர ஜபம்",
+   "te": "గాయత్రీ మంత్ర జపం",
+   "kn": "ಗಾಯತ್ರಿ ಮಂತ್ರ ಜಪ",
+   "ml": "ഗായത്രി മന്ത്ര ജപം"
+  },
+  "short": {
+   "en": "Japa of the Gayatri mantra by pandits, often 24,000 or 1.25 lakh times.",
+   "hi": "पंडितों द्वारा गायत्री मंत्र का जाप, अक्सर 24 हज़ार या सवा लाख बार।"
+  },
+  "about": [
+   {
+    "en": "For a Gayatri Mantra Jaap, pandits chant the Gayatri mantra a set number of times on your behalf, commonly 24,000 or 1,25,000, over one or several days, ending with a havan of one-tenth of the count. The family takes the sankalp at the start and joins for the havan.",
+    "hi": "गायत्री मंत्र जाप में पंडित आपकी ओर से गायत्री मंत्र निश्चित संख्या में जपते हैं, आमतौर पर 24,000 या 1,25,000, एक या कई दिनों में, और अंत में जाप के दशांश का हवन होता है। परिवार शुरू में संकल्प लेता है और हवन में शामिल होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the count of japa.",
+    "hi": "जाप की संख्या के साथ संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Gayatri puja.",
+    "hi": "गणेश पूजा और गायत्री पूजा।"
+   },
+   {
+    "en": "Pandits complete the japa over the days.",
+    "hi": "पंडित दिनों में जाप पूरा करते हैं।"
+   },
+   {
+    "en": "Dashansh havan and purnahuti.",
+    "hi": "दशांश हवन और पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Gayatri Mantra Japa",
+    "hi": "गायत्री मंत्र जाप"
+   },
+   {
+    "en": "Dashansh Havan",
+    "hi": "दशांश हवन"
+   },
+   {
+    "en": "Team of Pandits",
+    "hi": "पंडितों की टीम"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many days does it take?",
+     "hi": "कितने दिन लगते हैं?"
+    },
+    "a": {
+     "en": "It depends on the count and the number of pandits; 1.25 lakh japa usually takes four to five days.",
+     "hi": "यह संख्या और पंडितों पर निर्भर है; सवा लाख जाप में आमतौर पर चार-पाँच दिन लगते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Do I need to be present all the time?",
+     "hi": "क्या मुझे पूरे समय रहना होगा?"
+    },
+    "a": {
+     "en": "No. Be present for the sankalp and the havan.",
+     "hi": "नहीं। संकल्प और हवन के समय उपस्थित रहें।"
+    }
+   }
+  ]
+ },
+ "ghatasthapana": {
+  "name": {
+   "en": "Ghatasthapana",
+   "hi": "घटस्थापना",
+   "ta": "கடஸ்தாபனம்",
+   "te": "ఘటస్థాపన",
+   "kn": "ಘಟಸ್ಥಾಪನೆ",
+   "ml": "ഘടസ്ഥാപനം"
+  },
+  "short": {
+   "en": "Kalash sthapana on the first day of Navratri.",
+   "hi": "नवरात्रि के पहले दिन कलश स्थापना।"
+  },
+  "about": [
+   {
+    "en": "Ghatasthapana marks the start of Navratri. A kalash is placed over a bed of soil sown with barley (jau), and Maa Durga is invoked into it for the nine days. It must be done in the right muhurat on Pratipada, usually in the morning, and the jau that sprouts is seen as a blessing.",
+    "hi": "घटस्थापना नवरात्रि की शुरुआत है। जौ बोई मिट्टी पर कलश रखा जाता है और नौ दिनों के लिए उसमें माँ दुर्गा का आवाहन होता है। यह प्रतिपदा पर सही मुहूर्त में, आमतौर पर सुबह, करना होता है, और उगने वाले जौ को आशीर्वाद माना जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp for the nine days.",
+    "hi": "नौ दिनों का संकल्प।"
+   },
+   {
+    "en": "Soil and jau are laid and the kalash placed.",
+    "hi": "मिट्टी और जौ बिछाकर कलश स्थापना।"
+   },
+   {
+    "en": "Maa Durga is invoked and the akhand jyot lit.",
+    "hi": "माँ दुर्गा का आवाहन और अखंड ज्योत।"
+   },
+   {
+    "en": "Aarti and guidance for the daily puja.",
+    "hi": "आरती और रोज़ की पूजा का मार्गदर्शन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Jau Sowing",
+    "hi": "जौ बोना"
+   },
+   {
+    "en": "Durga Avahan",
+    "hi": "दुर्गा आवाहन"
+   },
+   {
+    "en": "Akhand Jyot",
+    "hi": "अखंड ज्योत"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "What is the muhurat?",
+     "hi": "मुहूर्त क्या है?"
+    },
+    "a": {
+     "en": "It is in the morning on Pratipada and changes each year. Pandit Ji will tell you.",
+     "hi": "यह प्रतिपदा की सुबह होता है और हर साल बदलता है। पंडित जी बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Who does the daily puja after that?",
+     "hi": "उसके बाद रोज़ की पूजा कौन करे?"
+    },
+    "a": {
+     "en": "The family, with the simple steps Pandit Ji explains. Daily pandit visits can also be arranged.",
+     "hi": "परिवार, पंडित जी के बताए सरल तरीके से। रोज़ पंडित जी का आना भी तय हो सकता है।"
+    }
+   }
+  ]
+ },
+ "godh-bharai-ceremony": {
+  "name": {
+   "en": "Godh Bharai Ceremony",
+   "hi": "गोद भराई",
+   "ta": "வளைகாப்பு",
+   "te": "సీమంతం",
+   "kn": "ಸೀಮಂತ",
+   "ml": "വളകാപ്പ്"
+  },
+  "short": {
+   "en": "Baby shower blessings for the mother-to-be.",
+   "hi": "होने वाली माँ के लिए गोद भराई का आशीर्वाद।"
+  },
+  "about": [
+   {
+    "en": "Godh Bharai, known as Seemantham or Valaikaappu in the South, celebrates the mother-to-be, usually in the seventh or eighth month. Her lap is filled with fruit, sweets and gifts, the women of the family bless her, and a pandit performs a short puja for the wellbeing of mother and child.",
+    "hi": "गोद भराई, जिसे दक्षिण में सीमंतम या वलैकाप्पु कहते हैं, होने वाली माँ का उत्सव है, आमतौर पर सातवें या आठवें महीने में। उसकी गोद फल, मिठाई और उपहारों से भरी जाती है, परिवार की महिलाएँ आशीर्वाद देती हैं, और पंडित जी माँ और बच्चे के कल्याण के लिए छोटी पूजा करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja for the wellbeing of mother and child.",
+    "hi": "माँ और बच्चे के कल्याण की पूजा।"
+   },
+   {
+    "en": "Filling the lap with fruit and gifts.",
+    "hi": "गोद में फल और उपहार भरना।"
+   },
+   {
+    "en": "Blessings and aarti.",
+    "hi": "आशीर्वाद और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Wellbeing Puja",
+    "hi": "कल्याण पूजा"
+   },
+   {
+    "en": "Godh Bharai Rasam",
+    "hi": "गोद भराई रस्म"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "In which month is it done?",
+     "hi": "यह किस महीने में होता है?"
+    },
+    "a": {
+     "en": "Usually the seventh or eighth month. Pandit Ji can suggest a muhurat.",
+     "hi": "आमतौर पर सातवें या आठवें महीने में। पंडित जी मुहूर्त बता सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Will the mother have to sit for long?",
+     "hi": "क्या माँ को देर तक बैठना होगा?"
+    },
+    "a": {
+     "en": "No. The puja is short and she can sit comfortably on a chair.",
+     "hi": "नहीं। पूजा छोटी है और वे आराम से कुर्सी पर बैठ सकती हैं।"
+    }
+   }
+  ]
+ },
+ "govardhan-puja": {
+  "name": {
+   "en": "Govardhan Puja",
+   "hi": "गोवर्धन पूजा",
+   "ta": "கோவர்தன பூஜை",
+   "te": "గోవర్ధన పూజ",
+   "kn": "ಗೋವರ್ಧನ ಪೂಜೆ",
+   "ml": "ഗോവർധന പൂജ"
+  },
+  "short": {
+   "en": "The day after Diwali: Govardhan parikrama and Annakoot bhog.",
+   "hi": "दिवाली के अगले दिन: गोवर्धन परिक्रमा और अन्नकूट भोग।"
+  },
+  "about": [
+   {
+    "en": "Govardhan Puja recalls how Lord Krishna lifted the Govardhan hill to shelter the people of Braj from Indra's rain. Families make a small Govardhan of cow dung or clay, do its parikrama, and offer Annakoot, a mountain of many dishes, to Krishna.",
+    "hi": "गोवर्धन पूजा याद दिलाती है कि भगवान कृष्ण ने इंद्र की वर्षा से ब्रज वासियों को बचाने के लिए गोवर्धन पर्वत उठाया था। परिवार गोबर या मिट्टी का छोटा गोवर्धन बनाकर उसकी परिक्रमा करते हैं और कृष्ण को अन्नकूट, यानी अनेक व्यंजनों का पर्वत, भोग लगाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Govardhan is shaped and decorated.",
+    "hi": "गोवर्धन बनाकर सजाया जाता है।"
+   },
+   {
+    "en": "Sankalp and Krishna puja.",
+    "hi": "संकल्प और कृष्ण पूजा।"
+   },
+   {
+    "en": "Parikrama of Govardhan.",
+    "hi": "गोवर्धन की परिक्रमा।"
+   },
+   {
+    "en": "Annakoot bhog and aarti.",
+    "hi": "अन्नकूट भोग और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Krishna Puja",
+    "hi": "कृष्ण पूजा"
+   },
+   {
+    "en": "Govardhan Puja",
+    "hi": "गोवर्धन पूजा",
+    "ta": "கோவர்தன பூஜை",
+    "te": "గోవర్ధన పూజ",
+    "kn": "ಗೋವರ್ಧನ ಪೂಜೆ",
+    "ml": "ഗോവർധന പൂജ"
+   },
+   {
+    "en": "Parikrama",
+    "hi": "परिक्रमा"
+   },
+   {
+    "en": "Annakoot Bhog",
+    "hi": "अन्नकूट भोग"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is cow dung needed?",
+     "hi": "क्या गोबर ज़रूरी है?"
+    },
+    "a": {
+     "en": "It is traditional, but clay or a symbolic Govardhan also works. Pandit Ji will guide you.",
+     "hi": "परंपरा है, पर मिट्टी या प्रतीकात्मक गोवर्धन भी चलता है। पंडित जी बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "What goes into Annakoot?",
+     "hi": "अन्नकूट में क्या बनता है?"
+    },
+    "a": {
+     "en": "As many dishes as the family can make: sabzis, kadhi, rice, sweets. There is no fixed list.",
+     "hi": "जितने व्यंजन परिवार बना सके: सब्ज़ियाँ, कढ़ी, चावल, मिठाई। कोई तय सूची नहीं है।"
+    }
+   }
+  ]
+ },
+ "hanuman-chalisa-path": {
+  "name": {
+   "en": "Hanuman Chalisa Path",
+   "hi": "हनुमान चालीसा पाठ",
+   "ta": "அனுமன் சாலீசா பாராயணம்",
+   "te": "హనుమాన్ చాలీసా పారాయణం",
+   "kn": "ಹನುಮಾನ್ ಚಾಲೀಸಾ ಪಾರಾಯಣ",
+   "ml": "ഹനുമാൻ ചാലീസ പാരായണം"
+  },
+  "short": {
+   "en": "Hanuman Chalisa recited 11, 21 or 108 times with Hanuman puja.",
+   "hi": "हनुमान पूजा के साथ 11, 21 या 108 बार हनुमान चालीसा पाठ।"
+  },
+  "about": [
+   {
+    "en": "The Hanuman Chalisa of Goswami Tulsidas is forty verses in praise of Hanuman. In this path it is recited a set number of times, often 11, 21 or 108, along with a Hanuman puja with sindoor and chola. It is popular on Tuesdays and Saturdays and in times of worry.",
+    "hi": "गोस्वामी तुलसीदास जी की हनुमान चालीसा हनुमान जी की स्तुति के चालीस छंद हैं। इस पाठ में इसे निश्चित संख्या में, अक्सर 11, 21 या 108 बार, पढ़ा जाता है, साथ में सिंदूर और चोले से हनुमान पूजा। यह मंगलवार और शनिवार को और चिंता के समय लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the number of paths.",
+    "hi": "पाठ की संख्या के साथ संकल्प।"
+   },
+   {
+    "en": "Ram darbar and Hanuman puja.",
+    "hi": "राम दरबार और हनुमान पूजा।"
+   },
+   {
+    "en": "The Chalisa is recited the set number of times.",
+    "hi": "चालीसा का निश्चित संख्या में पाठ।"
+   },
+   {
+    "en": "Aarti and prasad of boondi or laddoo.",
+    "hi": "आरती और बूंदी या लड्डू का प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Hanuman Puja",
+    "hi": "हनुमान पूजा",
+    "ta": "அனுமன் பூஜை",
+    "te": "హనుమాన్ పూజ",
+    "kn": "ಹನುಮಾನ್ ಪೂಜೆ",
+    "ml": "ഹനുമാൻ പൂജ"
+   },
+   {
+    "en": "Chalisa Path",
+    "hi": "चालीसा पाठ"
+   },
+   {
+    "en": "Chola and Sindoor",
+    "hi": "चोला और सिंदूर"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many times should it be read?",
+     "hi": "कितनी बार पढ़ना चाहिए?"
+    },
+    "a": {
+     "en": "11 is common for a home path; 108 is a bigger path. Choose in the notes.",
+     "hi": "घर के पाठ में 11 आम है; 108 बड़ा पाठ है। नोट में चुनें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can the family read with the pandit?",
+     "hi": "क्या परिवार पंडित जी के साथ पढ़ सकता है?"
+    },
+    "a": {
+     "en": "Yes, everyone is welcome to join in.",
+     "hi": "हाँ, सब साथ पढ़ सकते हैं।"
+    }
+   }
+  ]
+ },
+ "hanuman-janmotsav-puja": {
+  "name": {
+   "en": "Hanuman Janmotsav Puja",
+   "hi": "हनुमान जन्मोत्सव पूजा",
+   "ta": "அனுமன் ஜெயந்தி பூஜை",
+   "te": "హనుమాన్ జయంతి పూజ",
+   "kn": "ಹನುಮಾನ್ ಜಯಂತಿ ಪೂಜೆ",
+   "ml": "ഹനുമാൻ ജയന്തി പൂജ"
+  },
+  "short": {
+   "en": "Puja on Hanuman Janmotsav, Hanuman Ji's birthday.",
+   "hi": "हनुमान जी के जन्मदिन, हनुमान जन्मोत्सव पर पूजा।"
+  },
+  "about": [
+   {
+    "en": "Hanuman Janmotsav is celebrated on Chaitra Purnima in North India, and on other dates in the South. Devotees offer Hanuman Ji a new chola of sindoor and jasmine oil, recite the Chalisa and Sunderkand, and share boondi prasad.",
+    "hi": "हनुमान जन्मोत्सव उत्तर भारत में चैत्र पूर्णिमा को और दक्षिण में अलग तिथियों पर मनाया जाता है। भक्त हनुमान जी को सिंदूर और चमेली के तेल का नया चोला चढ़ाते हैं, चालीसा और सुंदरकांड पढ़ते हैं और बूंदी का प्रसाद बाँटते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ram darbar puja.",
+    "hi": "संकल्प और राम दरबार पूजा।"
+   },
+   {
+    "en": "Chola of sindoor and jasmine oil.",
+    "hi": "सिंदूर और चमेली के तेल का चोला।"
+   },
+   {
+    "en": "Hanuman Chalisa and Bajrang Baan.",
+    "hi": "हनुमान चालीसा और बजरंग बाण।"
+   },
+   {
+    "en": "Aarti and boondi prasad.",
+    "hi": "आरती और बूंदी प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ram Darbar Puja",
+    "hi": "राम दरबार पूजा"
+   },
+   {
+    "en": "Chola Arpan",
+    "hi": "चोला अर्पण"
+   },
+   {
+    "en": "Chalisa Path",
+    "hi": "चालीसा पाठ"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can Sunderkand be added?",
+     "hi": "क्या सुंदरकांड जोड़ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, it is a popular addition. Mention it in the notes.",
+     "hi": "हाँ, यह लोकप्रिय जोड़ है। नोट में बताएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it the same date across India?",
+     "hi": "क्या पूरे भारत में एक ही तिथि है?"
+    },
+    "a": {
+     "en": "No. North India keeps Chaitra Purnima; some southern states keep other dates.",
+     "hi": "नहीं। उत्तर भारत चैत्र पूर्णिमा मानता है; कुछ दक्षिणी राज्य दूसरी तिथियाँ।"
+    }
+   }
+  ]
+ },
+ "hanuman-puja": {
+  "name": {
+   "en": "Hanuman Puja",
+   "hi": "हनुमान पूजा",
+   "ta": "அனுமன் பூஜை",
+   "te": "హనుమాన్ పూజ",
+   "kn": "ಹನುಮಾನ್ ಪೂಜೆ",
+   "ml": "ഹനുമാൻ പൂജ"
+  },
+  "short": {
+   "en": "Puja of Hanuman Ji with chola, Chalisa and aarti.",
+   "hi": "चोला, चालीसा और आरती के साथ हनुमान जी की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Hanuman Ji is worshipped for courage, devotion and protection. This home puja includes Ram darbar puja, a chola of sindoor, the Hanuman Chalisa and an aarti, and is a simple way to begin a Tuesday or Saturday, a journey or a new phase.",
+    "hi": "हनुमान जी की पूजा साहस, भक्ति और रक्षा के लिए की जाती है। इस घरेलू पूजा में राम दरबार पूजा, सिंदूर का चोला, हनुमान चालीसा और आरती होती है। मंगलवार या शनिवार, किसी यात्रा या नए दौर की शुरुआत के लिए यह सरल पूजा है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Ram darbar puja.",
+    "hi": "राम दरबार पूजा।"
+   },
+   {
+    "en": "Chola and Hanuman puja.",
+    "hi": "चोला और हनुमान पूजा।"
+   },
+   {
+    "en": "Chalisa, aarti and prasad.",
+    "hi": "चालीसा, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Ram Darbar Puja",
+    "hi": "राम दरबार पूजा"
+   },
+   {
+    "en": "Chola Arpan",
+    "hi": "चोला अर्पण"
+   },
+   {
+    "en": "Chalisa Path",
+    "hi": "चालीसा पाठ"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which day is best?",
+     "hi": "कौन सा दिन सबसे अच्छा है?",
+     "ta": "எந்த நாள் சிறந்தது?",
+     "te": "ఏ రోజు ఉత్తమం?",
+     "kn": "ಯಾವ ದಿನ ಉತ್ತಮ?",
+     "ml": "ഏത് ദിവസമാണ് ഏറ്റവും നല്ലത്?"
+    },
+    "a": {
+     "en": "Tuesdays and Saturdays are traditional.",
+     "hi": "मंगलवार और शनिवार पारंपरिक हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Do women offer the chola?",
+     "hi": "क्या महिलाएँ चोला चढ़ाती हैं?"
+    },
+    "a": {
+     "en": "Customs differ by family; the pandit can offer it on your behalf.",
+     "hi": "परिवारों की परंपराएँ अलग हैं; पंडित जी आपकी ओर से चढ़ा सकते हैं।"
+    }
+   }
+  ]
+ },
+ "hiranya-shradh": {
+  "name": {
+   "en": "Hiranya Shradh",
+   "hi": "हिरण्य श्राद्ध",
+   "ta": "ஹிரண்ய சிரார்த்தம்",
+   "te": "హిరణ్య శ్రాద్ధం",
+   "kn": "ಹಿರಣ್ಯ ಶ್ರಾದ್ಧ",
+   "ml": "ഹിരണ്യ ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "A simpler shradh with an offering of dakshina instead of a cooked meal.",
+   "hi": "पके भोजन की जगह दक्षिणा अर्पण से सरल श्राद्ध।"
+  },
+  "about": [
+   {
+    "en": "Hiranya Shradh is a form of shradh in which, instead of a full cooked meal, uncooked grains and a dakshina (hiranya, literally gold) are offered in the ancestors' name. It is allowed when a full shradh is not possible, for instance while travelling or when the family cannot cook.",
+    "hi": "हिरण्य श्राद्ध श्राद्ध का एक रूप है जिसमें पूरे पके भोजन की जगह पितरों के नाम से कच्चा अनाज और दक्षिणा (हिरण्य, यानी सोना) अर्पित की जाती है। जब पूरा श्राद्ध संभव न हो, जैसे यात्रा में या खाना न बना सकने पर, तब यह मान्य है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the names of the ancestors.",
+    "hi": "पितरों के नाम से संकल्प।"
+   },
+   {
+    "en": "Tarpan with water and sesame.",
+    "hi": "जल और तिल से तर्पण।"
+   },
+   {
+    "en": "Offering of uncooked grains and dakshina.",
+    "hi": "कच्चे अनाज और दक्षिणा का अर्पण।"
+   },
+   {
+    "en": "Prayer for the ancestors' blessings.",
+    "hi": "पितरों के आशीर्वाद की प्रार्थना।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Hiranya Daan",
+    "hi": "हिरण्य दान"
+   },
+   {
+    "en": "Pandit Guidance",
+    "hi": "पंडित का मार्गदर्शन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it as valid as a full shradh?",
+     "hi": "क्या यह पूरे श्राद्ध जितना मान्य है?"
+    },
+    "a": {
+     "en": "Tradition allows it when a full shradh cannot be done. Pandit Ji will advise for your family.",
+     "hi": "जब पूरा श्राद्ध न हो सके, परंपरा इसकी अनुमति देती है। पंडित जी आपके परिवार के लिए बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How long does it take?",
+     "hi": "इसमें कितना समय लगता है?",
+     "ta": "இதற்கு எவ்வளவு நேரம் ஆகும்?",
+     "te": "దీనికి ఎంత సమయం పడుతుంది?",
+     "kn": "ಇದಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಬೇಕು?",
+     "ml": "ഇതിന് എത്ര സമയമെടുക്കും?"
+    },
+    "a": {
+     "en": "About an hour.",
+     "hi": "लगभग एक घंटा।"
+    }
+   }
+  ]
+ },
+ "holika-puja": {
+  "name": {
+   "en": "Holika Puja",
+   "hi": "होलिका पूजा",
+   "ta": "ஹோலிகா பூஜை",
+   "te": "హోలికా పూజ",
+   "kn": "ಹೋಳಿಕಾ ಪೂಜೆ",
+   "ml": "ഹോളിക പൂജ"
+  },
+  "short": {
+   "en": "Holika Dahan puja on the eve of Holi.",
+   "hi": "होली की पूर्व संध्या पर होलिका दहन पूजा।"
+  },
+  "about": [
+   {
+    "en": "On Phalgun Purnima, the night before Holi, families worship and light the Holika fire, remembering how Prahlad's devotion to Lord Vishnu protected him while Holika burned. Raw thread is tied round the pyre, and new wheat ears and coconuts are offered.",
+    "hi": "फाल्गुन पूर्णिमा, होली से पहले की रात, परिवार होलिका की पूजा कर उसे जलाते हैं, यह याद करते हुए कि प्रह्लाद की विष्णु भक्ति ने उन्हें बचाया और होलिका जल गई। चिता के चारों ओर कच्चा सूत बाँधा जाता है, और गेहूँ की नई बालियाँ और नारियल अर्पित होते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp at the Holika.",
+    "hi": "होलिका पर संकल्प।"
+   },
+   {
+    "en": "Puja with roli, rice, flowers and raw thread.",
+    "hi": "रोली, चावल, फूल और कच्चे सूत से पूजा।"
+   },
+   {
+    "en": "Parikrama, tying the thread round the pyre.",
+    "hi": "परिक्रमा करते हुए सूत बाँधना।"
+   },
+   {
+    "en": "Holika dahan at the muhurat.",
+    "hi": "मुहूर्त पर होलिका दहन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Holika Puja",
+    "hi": "होलिका पूजा",
+    "ta": "ஹோலிகா பூஜை",
+    "te": "హోలికా పూజ",
+    "kn": "ಹೋಳಿಕಾ ಪೂಜೆ",
+    "ml": "ഹോളിക പൂജ"
+   },
+   {
+    "en": "Parikrama",
+    "hi": "परिक्रमा"
+   },
+   {
+    "en": "Holika Dahan",
+    "hi": "होलिका दहन"
+   },
+   {
+    "en": "Muhurat Guidance",
+    "hi": "मुहूर्त मार्गदर्शन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is the muhurat?",
+     "hi": "मुहूर्त कब है?"
+    },
+    "a": {
+     "en": "After sunset on Phalgun Purnima, avoiding Bhadra. Pandit Ji will give the exact time.",
+     "hi": "फाल्गुन पूर्णिमा को सूर्यास्त के बाद, भद्रा को छोड़कर। पंडित जी सटीक समय बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done for a society?",
+     "hi": "क्या सोसाइटी के लिए कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many housing societies book a pandit for it.",
+     "hi": "हाँ, कई सोसाइटी इसके लिए पंडित बुक करती हैं।"
+    }
+   }
+  ]
+ },
+ "jagadhatri-puja": {
+  "name": {
+   "en": "Jagadhatri Puja",
+   "hi": "जगद्धात्री पूजा",
+   "ta": "ஜகத்தாத்ரி பூஜை",
+   "te": "జగద్ధాత్రి పూజ",
+   "kn": "ಜಗದ್ಧಾತ್ರಿ ಪೂಜೆ",
+   "ml": "ജഗദ്ധാത്രി പൂജ"
+  },
+  "short": {
+   "en": "Puja of Maa Jagadhatri, the holder of the world, in Kartik.",
+   "hi": "कार्तिक में जगत को धारण करने वाली माँ जगद्धात्री की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Maa Jagadhatri, a form of Durga riding a lion, is especially worshipped in Bengal on Kartik Shukla Navami, a month after Durga Puja. Her name means the one who holds the world, and she is worshipped in a single day with the three pujas of morning, noon and evening.",
+    "hi": "माँ जगद्धात्री, सिंह पर सवार दुर्गा का एक रूप, ख़ासकर बंगाल में कार्तिक शुक्ल नवमी को, दुर्गा पूजा के एक महीने बाद पूजी जाती हैं। उनके नाम का अर्थ है जगत को धारण करने वाली, और उनकी पूजा एक ही दिन सुबह, दोपहर और शाम की तीन पूजाओं से होती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Avahan of Maa Jagadhatri.",
+    "hi": "माँ जगद्धात्री का आवाहन।"
+   },
+   {
+    "en": "Shodashopachar puja and anjali.",
+    "hi": "षोडशोपचार पूजा और अंजलि।"
+   },
+   {
+    "en": "Aarti and bhog.",
+    "hi": "आरती और भोग।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Jagadhatri Puja",
+    "hi": "जगद्धात्री पूजा",
+    "ta": "ஜகத்தாத்ரி பூஜை",
+    "te": "జగద్ధాత్రి పూజ",
+    "kn": "ಜಗದ್ಧಾತ್ರಿ ಪೂಜೆ",
+    "ml": "ജഗദ്ധാത്രി പൂജ"
+   },
+   {
+    "en": "Pushpanjali",
+    "hi": "पुष्पांजलि"
+   },
+   {
+    "en": "Aarti and Bhog",
+    "hi": "आरती और भोग"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is a Bengali pandit available?",
+     "hi": "क्या बंगाली पंडित उपलब्ध हैं?"
+    },
+    "a": {
+     "en": "Choose Bengali as the language when booking and we will try to assign one.",
+     "hi": "बुकिंग में भाषा बंगाली चुनें, हम ऐसे पंडित देने की कोशिश करेंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "When is it celebrated?",
+     "hi": "यह कब मनाई जाती है?"
+    },
+    "a": {
+     "en": "On Kartik Shukla Navami, about a month after Durga Puja.",
+     "hi": "कार्तिक शुक्ल नवमी को, दुर्गा पूजा के लगभग एक महीने बाद।"
+    }
+   }
+  ]
+ },
+ "jatakarma-sanskar": {
+  "name": {
+   "en": "Jatakarma Sanskar",
+   "hi": "जातकर्म संस्कार",
+   "ta": "ஜாதகர்ம சம்ஸ்காரம்",
+   "te": "జాతకర్మ సంస్కారం",
+   "kn": "ಜಾತಕರ್ಮ ಸಂಸ್ಕಾರ",
+   "ml": "ജാതകർമ സംസ്കാരം"
+  },
+  "short": {
+   "en": "The newborn's welcome sanskar, soon after birth.",
+   "hi": "जन्म के तुरंत बाद नवजात के स्वागत का संस्कार।"
+  },
+  "about": [
+   {
+    "en": "Jatakarma is the sanskar that welcomes a newborn. Traditionally the father touches the baby's tongue with a little honey and ghee using a gold ring and whispers a prayer for wisdom and a long life. Today it is often combined with the naming ceremony.",
+    "hi": "जातकर्म नवजात के स्वागत का संस्कार है। परंपरा से पिता सोने की अंगूठी से बच्चे की जीभ पर थोड़ा शहद और घी लगाते हैं और बुद्धि और लंबी आयु की प्रार्थना फुसफुसाते हैं। आजकल इसे अक्सर नामकरण के साथ किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Prayer for the newborn.",
+    "hi": "नवजात के लिए प्रार्थना।"
+   },
+   {
+    "en": "A touch of honey and ghee, as the family custom has it.",
+    "hi": "कुल परंपरा के अनुसार शहद और घी का स्पर्श।"
+   },
+   {
+    "en": "Blessings and aarti.",
+    "hi": "आशीर्वाद और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Prayer for the Newborn",
+    "hi": "नवजात के लिए प्रार्थना"
+   },
+   {
+    "en": "Blessings",
+    "hi": "आशीर्वाद"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is honey safe for a newborn?",
+     "hi": "क्या नवजात को शहद देना सुरक्षित है?"
+    },
+    "a": {
+     "en": "Doctors advise no honey before one year. The pandit can do it symbolically, without any going in the baby's mouth.",
+     "hi": "डॉक्टर एक साल से पहले शहद न देने की सलाह देते हैं। पंडित जी इसे प्रतीकात्मक रूप से कर सकते हैं, बच्चे के मुँह में कुछ गए बिना।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done with the naming?",
+     "hi": "क्या नामकरण के साथ हो सकता है?"
+    },
+    "a": {
+     "en": "Yes, most families now combine the two.",
+     "hi": "हाँ, अधिकांश परिवार अब दोनों साथ करते हैं।"
+    }
+   }
+  ]
+ },
+ "kaal-bhairav-homa": {
+  "name": {
+   "en": "Kaal Bhairav Homa",
+   "hi": "काल भैरव होम",
+   "ta": "கால பைரவ ஹோமம்",
+   "te": "కాల భైరవ హోమం",
+   "kn": "ಕಾಲ ಭೈರವ ಹೋಮ",
+   "ml": "കാല ഭൈരവ ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Kaal Bhairav, the guardian form of Shiva.",
+   "hi": "शिव के रक्षक रूप काल भैरव का होम।"
+  },
+  "about": [
+   {
+    "en": "Kaal Bhairav is the fierce, protective form of Lord Shiva and the guardian of time and of Kashi. Devotees traditionally perform this homa for protection, discipline and freedom from fear, often on Kalashtami or a Sunday.",
+    "hi": "काल भैरव भगवान शिव का उग्र, रक्षक रूप हैं, समय और काशी के रक्षक। भक्त परंपरा से रक्षा, अनुशासन और भय से मुक्ति के लिए यह होम करते हैं, अक्सर कालाष्टमी या रविवार को।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kaal Bhairav puja.",
+    "hi": "काल भैरव पूजा।"
+   },
+   {
+    "en": "Bhairav mantra with ahutis.",
+    "hi": "आहुतियों के साथ भैरव मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kaal Bhairav Puja",
+    "hi": "काल भैरव पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Kalashtami, the eighth day of the waning moon, and Sundays are popular.",
+     "hi": "कालाष्टमी, कृष्ण पक्ष की अष्टमी, और रविवार लोकप्रिय हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at home?",
+     "hi": "क्या यह घर पर हो सकता है?",
+     "ta": "வீட்டில் செய்யலாமா?",
+     "te": "ఇంట్లో చేయవచ్చా?",
+     "kn": "ಮನೆಯಲ್ಲಿ ಮಾಡಬಹುದೇ?",
+     "ml": "വീട്ടിൽ നടത്താമോ?"
+    },
+    "a": {
+     "en": "Yes, with the usual havan kund.",
+     "hi": "हाँ, सामान्य हवन कुंड में।"
+    }
+   }
+  ]
+ },
+ "kali-puja": {
+  "name": {
+   "en": "Kali Puja",
+   "hi": "काली पूजा",
+   "ta": "காளி பூஜை",
+   "te": "కాళీ పూజ",
+   "kn": "ಕಾಳಿ ಪೂಜೆ",
+   "ml": "കാളി പൂജ"
+  },
+  "short": {
+   "en": "Puja of Maa Kali, most popular on Diwali night in Bengal.",
+   "hi": "माँ काली की पूजा, बंगाल में दिवाली की रात सबसे लोकप्रिय।"
+  },
+  "about": [
+   {
+    "en": "Maa Kali is the fierce form of the Divine Mother who destroys evil and fear. In Bengal, Assam and Odisha she is worshipped on Kartik Amavasya, Diwali night. The puja includes her avahan, hibiscus flowers, a lamp offering and bhog, and is performed at night.",
+    "hi": "माँ काली दिव्य माँ का उग्र रूप हैं जो बुराई और भय का नाश करती हैं। बंगाल, असम और ओडिशा में उनकी पूजा कार्तिक अमावस्या, दिवाली की रात होती है। पूजा में उनका आवाहन, गुड़हल के फूल, दीप अर्पण और भोग होते हैं, और यह रात को की जाती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Avahan of Maa Kali.",
+    "hi": "माँ काली का आवाहन।"
+   },
+   {
+    "en": "Puja with hibiscus and 108 lamps.",
+    "hi": "गुड़हल और 108 दीपों से पूजा।"
+   },
+   {
+    "en": "Bhog, aarti and pushpanjali.",
+    "hi": "भोग, आरती और पुष्पांजलि।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kali Puja",
+    "hi": "काली पूजा",
+    "ta": "காளி பூஜை",
+    "te": "కాళీ పూజ",
+    "kn": "ಕಾಳಿ ಪೂಜೆ",
+    "ml": "കാളി പൂജ"
+   },
+   {
+    "en": "Deep Arpan",
+    "hi": "दीप अर्पण"
+   },
+   {
+    "en": "Aarti and Bhog",
+    "hi": "आरती और भोग"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it only on Diwali?",
+     "hi": "क्या यह सिर्फ़ दिवाली पर होती है?"
+    },
+    "a": {
+     "en": "It is most popular then, but it can be done on any Amavasya or auspicious night.",
+     "hi": "तब सबसे लोकप्रिय है, पर किसी भी अमावस्या या शुभ रात को कर सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is any animal offered?",
+     "hi": "क्या कोई पशु बलि होती है?"
+    },
+    "a": {
+     "en": "No. Our pandits perform a sattvic puja with flowers, lamps and food.",
+     "hi": "नहीं। हमारे पंडित फूल, दीप और भोजन से सात्विक पूजा करते हैं।"
+    }
+   }
+  ]
+ },
+ "karnavedha-sanskar": {
+  "name": {
+   "en": "Karnavedha Sanskar",
+   "hi": "कर्णवेध संस्कार",
+   "ta": "காது குத்து (கர்ணவேதம்)",
+   "te": "కర్ణవేధ సంస్కారం",
+   "kn": "ಕರ್ಣವೇಧ ಸಂಸ್ಕಾರ",
+   "ml": "കാതുകുത്ത് (കർണവേധം)"
+  },
+  "short": {
+   "en": "The ear-piercing sanskar for a child.",
+   "hi": "बच्चे के कान छेदने का संस्कार।"
+  },
+  "about": [
+   {
+    "en": "Karnavedha is the ear-piercing sanskar, usually done between the sixth month and the fifth year, often at a temple or at home on an auspicious day. The pandit performs Ganesh puja and a short puja, then the ears are pierced, traditionally the right ear first for a boy and the left for a girl.",
+    "hi": "कर्णवेध कान छेदने का संस्कार है, आमतौर पर छठे महीने से पाँचवें साल के बीच, अक्सर मंदिर में या घर पर शुभ दिन। पंडित जी गणेश पूजा और छोटी पूजा करते हैं, फिर कान छेदे जाते हैं, परंपरा से लड़के का पहले दायाँ और लड़की का बायाँ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja of the family deity.",
+    "hi": "कुलदेवता की पूजा।",
+    "ta": "குலதெய்வ பூஜை.",
+    "te": "కులదేవత పూజ.",
+    "kn": "ಕುಲದೇವರ ಪೂಜೆ.",
+    "ml": "കുലദേവതാ പൂജ."
+   },
+   {
+    "en": "Ear piercing by the family's chosen piercer.",
+    "hi": "परिवार के चुने व्यक्ति द्वारा कान छेदना।"
+   },
+   {
+    "en": "Blessings and prasad.",
+    "hi": "आशीर्वाद और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kuldevta Puja",
+    "hi": "कुलदेवता पूजा",
+    "ta": "குலதெய்வ பூஜை",
+    "te": "కులదేవత పూజ",
+    "kn": "ಕುಲದೇವರ ಪೂಜೆ",
+    "ml": "കുലദേവതാ പൂജ"
+   },
+   {
+    "en": "Muhurat Guidance",
+    "hi": "मुहूर्त मार्गदर्शन"
+   },
+   {
+    "en": "Blessings",
+    "hi": "आशीर्वाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Does the pandit pierce the ears?",
+     "hi": "क्या पंडित जी कान छेदते हैं?"
+    },
+    "a": {
+     "en": "No. The family arranges a goldsmith or a clinic; the pandit performs the puja.",
+     "hi": "नहीं। परिवार सुनार या क्लिनिक की व्यवस्था करता है; पंडित जी पूजा करते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "At what age?",
+     "hi": "किस उम्र में?"
+    },
+    "a": {
+     "en": "Commonly between six months and five years.",
+     "hi": "आमतौर पर छह महीने से पाँच साल के बीच।"
+    }
+   }
+  ]
+ },
+ "krishna-janmashtami-puja": {
+  "name": {
+   "en": "Krishna Janmashtami Puja",
+   "hi": "कृष्ण जन्माष्टमी पूजा",
+   "ta": "கிருஷ்ண ஜெயந்தி பூஜை",
+   "te": "కృష్ణాష్టమి పూజ",
+   "kn": "ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ ಪೂಜೆ",
+   "ml": "അഷ്ടമി രോഹിണി പൂജ"
+  },
+  "short": {
+   "en": "Midnight puja of Laddu Gopal on Janmashtami.",
+   "hi": "जन्माष्टमी पर आधी रात को लड्डू गोपाल की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Janmashtami celebrates Lord Krishna's birth at midnight on Bhadrapada Krishna Ashtami. Families decorate a jhula for Laddu Gopal, keep a fast, and at midnight perform the abhishek with panchamrit, dress him in new clothes and offer makhan-mishri and 56 bhog.",
+    "hi": "जन्माष्टमी भाद्रपद कृष्ण अष्टमी की आधी रात भगवान कृष्ण के जन्म का उत्सव है। परिवार लड्डू गोपाल के लिए झूला सजाते हैं, व्रत रखते हैं, और आधी रात पंचामृत से अभिषेक कर उन्हें नए वस्त्र पहनाते हैं और माखन-मिश्री व छप्पन भोग लगाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Panchamrit abhishek at midnight.",
+    "hi": "आधी रात पंचामृत अभिषेक।"
+   },
+   {
+    "en": "New clothes and shringar of Laddu Gopal.",
+    "hi": "लड्डू गोपाल को नए वस्त्र और श्रृंगार।"
+   },
+   {
+    "en": "Bhog, aarti and jhula.",
+    "hi": "भोग, आरती और झूला।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Panchamrit Abhishek",
+    "hi": "पंचामृत अभिषेक",
+    "ta": "பஞ்சாமிர்த அபிஷேகம்",
+    "te": "పంచామృత అభిషేకం",
+    "kn": "ಪಂಚಾಮೃತ ಅಭಿಷೇಕ",
+    "ml": "പഞ്ചാമൃത അഭിഷേകം"
+   },
+   {
+    "en": "Laddu Gopal Shringar",
+    "hi": "लड्डू गोपाल श्रृंगार"
+   },
+   {
+    "en": "Aarti and Bhog",
+    "hi": "आरती और भोग"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Will the pandit come at midnight?",
+     "hi": "क्या पंडित जी आधी रात को आएँगे?"
+    },
+    "a": {
+     "en": "Yes, the main puja is around midnight. Book early, as Janmashtami night is busy.",
+     "hi": "हाँ, मुख्य पूजा लगभग आधी रात को होती है। जल्दी बुक करें, जन्माष्टमी की रात व्यस्त रहती है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done in the evening instead?",
+     "hi": "क्या शाम को कर सकते हैं?"
+    },
+    "a": {
+     "en": "Some families prefer an evening puja; mention it and Pandit Ji will advise.",
+     "hi": "कुछ परिवार शाम की पूजा पसंद करते हैं; बताएँ, पंडित जी सलाह देंगे।"
+    }
+   }
+  ]
+ },
+ "kuber-puja": {
+  "name": {
+   "en": "Kuber Puja",
+   "hi": "कुबेर पूजा",
+   "ta": "குபேர பூஜை",
+   "te": "కుబేర పూజ",
+   "kn": "ಕುಬೇರ ಪೂಜೆ",
+   "ml": "കുബേര പൂജ"
+  },
+  "short": {
+   "en": "Puja of Kuber, the treasurer of the gods.",
+   "hi": "देवताओं के कोषाध्यक्ष कुबेर की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Lord Kuber is the keeper of the gods' treasury and the guardian of the north. Families and traders worship him, often with Goddess Lakshmi, on Dhanteras, Diwali or at a new shop, with the Kuber yantra and mantra, praying for wealth to be kept well and used wisely.",
+    "hi": "भगवान कुबेर देवताओं के कोष के रक्षक और उत्तर दिशा के स्वामी हैं। परिवार और व्यापारी उनकी पूजा, अक्सर माँ लक्ष्मी के साथ, धनतेरस, दिवाली या नई दुकान पर करते हैं, कुबेर यंत्र और मंत्र से, धन के अच्छे संरक्षण और सही उपयोग की प्रार्थना के साथ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kuber yantra sthapana.",
+    "hi": "कुबेर यंत्र स्थापना।"
+   },
+   {
+    "en": "Kuber and Lakshmi puja with the mantra.",
+    "hi": "मंत्र के साथ कुबेर और लक्ष्मी पूजा।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kuber Yantra Puja",
+    "hi": "कुबेर यंत्र पूजा"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Where should the Kuber yantra be kept?",
+     "hi": "कुबेर यंत्र कहाँ रखें?"
+    },
+    "a": {
+     "en": "Traditionally facing north, in the locker or cash area. Pandit Ji will show you.",
+     "hi": "परंपरा से उत्तर की ओर, तिजोरी या कैश रखने की जगह। पंडित जी दिखा देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Dhanteras, Diwali, Thursdays or a shop opening.",
+     "hi": "धनतेरस, दिवाली, गुरुवार या दुकान का उद्घाटन।"
+    }
+   }
+  ]
+ },
+ "labh-pancham-puja": {
+  "name": {
+   "en": "Labh Pancham Puja",
+   "hi": "लाभ पंचम पूजा",
+   "ta": "லாப பஞ்சமி பூஜை",
+   "te": "లాభ పంచమి పూజ",
+   "kn": "ಲಾಭ ಪಂಚಮಿ ಪೂಜೆ",
+   "ml": "ലാഭ പഞ്ചമി പൂജ"
+  },
+  "short": {
+   "en": "Reopening of business after Diwali, on Kartik Shukla Panchami.",
+   "hi": "दिवाली के बाद कार्तिक शुक्ल पंचमी पर व्यापार की पुनः शुरुआत।"
+  },
+  "about": [
+   {
+    "en": "Labh Pancham, or Saubhagya Panchami, is the day many Gujarati businesses reopen after the Diwali break. Traders worship Ganesh and Lakshmi at the shop, write the first entry in the new books and begin the new year's trade.",
+    "hi": "लाभ पंचम या सौभाग्य पंचमी वह दिन है जब कई गुजराती व्यापार दिवाली की छुट्टी के बाद फिर खुलते हैं। व्यापारी दुकान पर गणेश और लक्ष्मी की पूजा करते हैं, नई बही में पहली प्रविष्टि लिखते हैं और नए साल का व्यापार शुरू करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja at the shop.",
+    "hi": "दुकान पर संकल्प और गणेश पूजा।"
+   },
+   {
+    "en": "Lakshmi puja.",
+    "hi": "लक्ष्मी पूजा।"
+   },
+   {
+    "en": "First entry in the new books.",
+    "hi": "नई बही में पहली प्रविष्टि।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Account Book Puja",
+    "hi": "बही-खाता पूजा"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it the same as Chopda Pujan?",
+     "hi": "क्या यह चोपड़ा पूजन जैसा है?"
+    },
+    "a": {
+     "en": "Related. Chopda Pujan is on Diwali; Labh Pancham is when trade actually restarts.",
+     "hi": "जुड़ा हुआ है। चोपड़ा पूजन दिवाली पर होता है; लाभ पंचम पर व्यापार फिर शुरू होता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it done in the morning?",
+     "hi": "क्या यह सुबह होता है?"
+    },
+    "a": {
+     "en": "Usually yes, before the shop opens for business.",
+     "hi": "आमतौर पर हाँ, दुकान खुलने से पहले।"
+    }
+   }
+  ]
+ },
+ "laghu-rudra": {
+  "name": {
+   "en": "Laghu Rudra",
+   "hi": "लघु रुद्र",
+   "ta": "லகு ருத்ரம்",
+   "te": "లఘు రుద్రం",
+   "kn": "ಲಘು ರುದ್ರ",
+   "ml": "ലഘു രുദ്രം"
+  },
+  "short": {
+   "en": "121 recitations of the Sri Rudram with abhishek and homa.",
+   "hi": "अभिषेक और होम के साथ श्री रुद्रम के 121 पाठ।"
+  },
+  "about": [
+   {
+    "en": "In a Laghu Rudra, eleven pandits each recite the Sri Rudram eleven times, 121 in all, during the abhishek of the Shivling, followed by a homa. It is a large Shiva anushthan, chosen for major family occasions, in Sawan or on Mahashivratri.",
+    "hi": "लघु रुद्र में ग्यारह पंडित शिवलिंग के अभिषेक के दौरान श्री रुद्रम का ग्यारह-ग्यारह बार पाठ करते हैं, कुल 121, फिर होम होता है। यह शिव का बड़ा अनुष्ठान है, जिसे परिवार के बड़े अवसरों, सावन या महाशिवरात्रि पर चुना जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Rudrabhishek with 121 Rudram paths.",
+    "hi": "121 रुद्रम पाठ के साथ रुद्राभिषेक।"
+   },
+   {
+    "en": "Rudra homa.",
+    "hi": "रुद्र होम।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Eleven Pandits",
+    "hi": "ग्यारह पंडित"
+   },
+   {
+    "en": "Rudrabhishek",
+    "hi": "रुद्राभिषेक",
+    "ta": "ருத்ராபிஷேகம்",
+    "te": "రుద్రాభిషేకం",
+    "kn": "ರುದ್ರಾಭಿಷೇಕ",
+    "ml": "രുദ്രാഭിഷേകം"
+   },
+   {
+    "en": "121 Rudram Paths",
+    "hi": "121 रुद्रम पाठ"
+   },
+   {
+    "en": "Rudra Homa",
+    "hi": "रुद्र होम",
+    "ta": "ருத்ர ஹோமம்",
+    "te": "రుద్ర హోమం",
+    "kn": "ರುದ್ರ ಹೋಮ",
+    "ml": "രുദ്ര ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many pandits come?",
+     "hi": "कितने पंडित आते हैं?"
+    },
+    "a": {
+     "en": "Traditionally eleven. Our team will confirm the arrangement on the call.",
+     "hi": "परंपरा से ग्यारह। हमारी टीम कॉल पर व्यवस्था की पुष्टि करेगी।"
+    }
+   },
+   {
+    "q": {
+     "en": "How far ahead should I book?",
+     "hi": "कितने पहले बुक करें?"
+    },
+    "a": {
+     "en": "At least a week or two, to arrange the pandits.",
+     "hi": "पंडितों की व्यवस्था के लिए कम से कम एक-दो हफ़्ते पहले।"
+    }
+   }
+  ]
+ },
+ "lakshmi-homa": {
+  "name": {
+   "en": "Lakshmi Homa",
+   "hi": "लक्ष्मी होम",
+   "ta": "லட்சுமி ஹோமம்",
+   "te": "లక్ష్మీ హోమం",
+   "kn": "ಲಕ್ಷ್ಮಿ ಹೋಮ",
+   "ml": "ലക്ഷ്മി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Goddess Lakshmi with the Sri Sukta and lotus offerings.",
+   "hi": "श्री सूक्त और कमल की आहुतियों से माँ लक्ष्मी का होम।"
+  },
+  "about": [
+   {
+    "en": "In the Lakshmi Homa, Goddess Lakshmi is invoked and the Sri Sukta and Lakshmi mantras are offered into the fire, often with lotus seeds and ghee. Families do it on Fridays, on Diwali, at a new home or a new business, praying for abundance and harmony in the home.",
+    "hi": "लक्ष्मी होम में माँ लक्ष्मी का आवाहन कर श्री सूक्त और लक्ष्मी मंत्र अग्नि में अर्पित होते हैं, अक्सर कमलगट्टे और घी के साथ। परिवार इसे शुक्रवार, दिवाली, नए घर या नए व्यापार पर करते हैं, घर में समृद्धि और सामंजस्य की प्रार्थना के साथ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lakshmi puja.",
+    "hi": "लक्ष्मी पूजा।"
+   },
+   {
+    "en": "Sri Sukta with ahutis of lotus seeds and ghee.",
+    "hi": "कमलगट्टे और घी की आहुतियों के साथ श्री सूक्त।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Sri Sukta Path",
+    "hi": "श्री सूक्त पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which day is best?",
+     "hi": "कौन सा दिन सबसे अच्छा है?",
+     "ta": "எந்த நாள் சிறந்தது?",
+     "te": "ఏ రోజు ఉత్తమం?",
+     "kn": "ಯಾವ ದಿನ ಉತ್ತಮ?",
+     "ml": "ഏത് ദിവസമാണ് ഏറ്റവും നല്ലത്?"
+    },
+    "a": {
+     "en": "Fridays, Purnima and Diwali are popular.",
+     "hi": "शुक्रवार, पूर्णिमा और दिवाली लोकप्रिय हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at an office?",
+     "hi": "क्या दफ़्तर में कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many businesses hold it there.",
+     "hi": "हाँ, कई व्यापार वहीं करवाते हैं।"
+    }
+   }
+  ]
+ },
+ "lakshmi-kubera-homa": {
+  "name": {
+   "en": "Lakshmi Kubera Homa",
+   "hi": "लक्ष्मी कुबेर होम",
+   "ta": "லட்சுமி குபேர ஹோமம்",
+   "te": "లక్ష్మీ కుబేర హోమం",
+   "kn": "ಲಕ್ಷ್ಮಿ ಕುಬೇರ ಹೋಮ",
+   "ml": "ലക്ഷ്മി കുബേര ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Lakshmi and Kuber together, for prosperity.",
+   "hi": "समृद्धि के लिए लक्ष्मी और कुबेर का साथ होम।"
+  },
+  "about": [
+   {
+    "en": "Goddess Lakshmi brings wealth and Lord Kuber guards it, so they are often worshipped together. In this homa both are invoked with their mantras and the Kuber yantra, and offerings are made into the fire. It is popular for new businesses and on Dhanteras and Akshaya Tritiya.",
+    "hi": "माँ लक्ष्मी धन देती हैं और भगवान कुबेर उसकी रक्षा करते हैं, इसलिए दोनों की अक्सर साथ पूजा होती है। इस होम में दोनों का उनके मंत्रों और कुबेर यंत्र से आवाहन कर अग्नि में आहुतियाँ दी जाती हैं। यह नए व्यापार, धनतेरस और अक्षय तृतीया पर लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lakshmi and Kuber puja with the yantra.",
+    "hi": "यंत्र के साथ लक्ष्मी और कुबेर पूजा।"
+   },
+   {
+    "en": "Ahutis with both mantras.",
+    "hi": "दोनों मंत्रों से आहुतियाँ।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kuber Yantra Puja",
+    "hi": "कुबेर यंत्र पूजा"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it good for a shop opening?",
+     "hi": "क्या दुकान खोलने के लिए अच्छा है?"
+    },
+    "a": {
+     "en": "Yes, it is a popular choice for one.",
+     "hi": "हाँ, यह लोकप्रिय विकल्प है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Does it promise more income?",
+     "hi": "क्या इससे आय बढ़ने की गारंटी है?"
+    },
+    "a": {
+     "en": "No puja can promise that. It is a traditional prayer for prosperity.",
+     "hi": "कोई पूजा इसकी गारंटी नहीं दे सकती। यह समृद्धि की पारंपरिक प्रार्थना है।"
+    }
+   }
+  ]
+ },
+ "lakshmi-narasimha-homa": {
+  "name": {
+   "en": "Lakshmi Narasimha Homa",
+   "hi": "लक्ष्मी नृसिंह होम",
+   "ta": "லட்சுமி நரசிம்ம ஹோமம்",
+   "te": "లక్ష్మీ నరసింహ హోమం",
+   "kn": "ಲಕ್ಷ್ಮಿ ನರಸಿಂಹ ಹೋಮ",
+   "ml": "ലക്ഷ്മി നരസിംഹ ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Lord Narasimha with Lakshmi, for protection.",
+   "hi": "रक्षा के लिए लक्ष्मी सहित भगवान नृसिंह का होम।"
+  },
+  "about": [
+   {
+    "en": "Lord Narasimha, Vishnu's half-lion avatar, protected his devotee Prahlad. In this homa he is worshipped in his calm form with Goddess Lakshmi on his lap, and his mantra is offered into the fire. Devotees traditionally seek protection and courage, often on Narasimha Jayanti or a Saturday.",
+    "hi": "भगवान नृसिंह, विष्णु के आधे सिंह वाले अवतार, ने अपने भक्त प्रह्लाद की रक्षा की थी। इस होम में उनकी शांत रूप में, गोद में माँ लक्ष्मी के साथ पूजा होती है, और उनका मंत्र अग्नि में अर्पित होता है। भक्त परंपरा से रक्षा और साहस की कामना करते हैं, अक्सर नृसिंह जयंती या शनिवार को।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lakshmi Narasimha puja.",
+    "hi": "लक्ष्मी नृसिंह पूजा।"
+   },
+   {
+    "en": "Narasimha mantra with ahutis.",
+    "hi": "आहुतियों के साथ नृसिंह मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Narasimha Puja",
+    "hi": "लक्ष्मी नृसिंह पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Narasimha Jayanti, Swati nakshatra days and Saturdays are popular.",
+     "hi": "नृसिंह जयंती, स्वाति नक्षत्र के दिन और शनिवार लोकप्रिय हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it a South Indian ritual?",
+     "hi": "क्या यह दक्षिण भारतीय अनुष्ठान है?"
+    },
+    "a": {
+     "en": "It is especially popular in the South, but performed everywhere.",
+     "hi": "यह दक्षिण में ख़ास लोकप्रिय है, पर हर जगह किया जाता है।"
+    }
+   }
+  ]
+ },
+ "lakshmi-narayan-homa": {
+  "name": {
+   "en": "Lakshmi Narayan Homa",
+   "hi": "लक्ष्मी नारायण होम",
+   "ta": "லட்சுமி நாராயண ஹோமம்",
+   "te": "లక్ష్మీ నారాయణ హోమం",
+   "kn": "ಲಕ್ಷ್ಮಿ ನಾರಾಯಣ ಹೋಮ",
+   "ml": "ലക്ഷ്മി നാരായണ ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Lord Vishnu and Lakshmi together, for harmony at home.",
+   "hi": "घर में सामंजस्य के लिए भगवान विष्णु और लक्ष्मी का साथ होम।"
+  },
+  "about": [
+   {
+    "en": "Lakshmi and Narayan together stand for a household where wealth and dharma go hand in hand. This homa offers the Vishnu and Lakshmi mantras into the fire and is a favourite for anniversaries, a new home and Ekadashi or Purnima days.",
+    "hi": "लक्ष्मी और नारायण साथ में ऐसे घर का प्रतीक हैं जहाँ धन और धर्म साथ चलते हैं। इस होम में विष्णु और लक्ष्मी के मंत्र अग्नि में अर्पित होते हैं, और यह वर्षगांठ, नए घर और एकादशी या पूर्णिमा पर पसंदीदा है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lakshmi Narayan puja with tulsi.",
+    "hi": "तुलसी से लक्ष्मी नारायण पूजा।"
+   },
+   {
+    "en": "Ahutis with Vishnu and Lakshmi mantras.",
+    "hi": "विष्णु और लक्ष्मी मंत्रों से आहुतियाँ।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Narayan Puja",
+    "hi": "लक्ष्मी नारायण पूजा"
+   },
+   {
+    "en": "Vishnu Mantra Japa",
+    "hi": "विष्णु मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it good for a wedding anniversary?",
+     "hi": "क्या शादी की सालगिरह के लिए अच्छा है?"
+    },
+    "a": {
+     "en": "Yes, it is one of the most chosen pujas for one.",
+     "hi": "हाँ, इसके लिए सबसे ज़्यादा चुनी जाने वाली पूजाओं में से है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is best?",
+     "hi": "कौन सा दिन सबसे अच्छा है?",
+     "ta": "எந்த நாள் சிறந்தது?",
+     "te": "ఏ రోజు ఉత్తమం?",
+     "kn": "ಯಾವ ದಿನ ಉತ್ತಮ?",
+     "ml": "ഏത് ദിവസമാണ് ഏറ്റവും നല്ലത്?"
+    },
+    "a": {
+     "en": "Ekadashi, Purnima and Thursdays are popular.",
+     "hi": "एकादशी, पूर्णिमा और गुरुवार लोकप्रिय हैं।"
+    }
+   }
+  ]
+ },
+ "lakshmi-narayana-hrudaya-parayana-homa": {
+  "name": {
+   "en": "Lakshmi Narayana Hrudaya Parayana Homa",
+   "hi": "लक्ष्मी नारायण हृदय पारायण होम",
+   "ta": "லட்சுமி நாராயண ஹ்ருதய பாராயண ஹோமம்",
+   "te": "లక్ష్మీ నారాయణ హృదయ పారాయణ హోమం",
+   "kn": "ಲಕ್ಷ್ಮಿ ನಾರಾಯಣ ಹೃದಯ ಪಾರಾಯಣ ಹೋಮ",
+   "ml": "ലക്ഷ്മി നാരായണ ഹൃദയ പാരായണ ഹോമം"
+  },
+  "short": {
+   "en": "Recitation of the Lakshmi Hrudaya and Narayana Hrudaya stotras with a homa.",
+   "hi": "होम के साथ लक्ष्मी हृदय और नारायण हृदय स्तोत्र का पाठ।"
+  },
+  "about": [
+   {
+    "en": "The Lakshmi Hrudaya and Narayana Hrudaya are stotras from the Atharvana tradition, recited together, since tradition says the Lakshmi Hrudaya should be read with the Narayana Hrudaya. In this anushthan both are recited, often several times, and offered into the fire.",
+    "hi": "लक्ष्मी हृदय और नारायण हृदय अथर्वण परंपरा के स्तोत्र हैं, जो साथ पढ़े जाते हैं, क्योंकि परंपरा कहती है कि लक्ष्मी हृदय नारायण हृदय के साथ पढ़ना चाहिए। इस अनुष्ठान में दोनों का पाठ, अक्सर कई बार, कर अग्नि में अर्पित किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Narayana Hrudaya parayana.",
+    "hi": "नारायण हृदय पारायण।"
+   },
+   {
+    "en": "Lakshmi Hrudaya parayana.",
+    "hi": "लक्ष्मी हृदय पारायण।"
+   },
+   {
+    "en": "Homa, purnahuti and aarti.",
+    "hi": "होम, पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Narayana Hrudaya Path",
+    "hi": "नारायण हृदय पाठ"
+   },
+   {
+    "en": "Lakshmi Hrudaya Path",
+    "hi": "लक्ष्मी हृदय पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Why are both stotras recited?",
+     "hi": "दोनों स्तोत्र क्यों पढ़े जाते हैं?"
+    },
+    "a": {
+     "en": "Tradition holds that the Lakshmi Hrudaya is read together with the Narayana Hrudaya.",
+     "hi": "परंपरा मानती है कि लक्ष्मी हृदय नारायण हृदय के साथ पढ़ा जाए।"
+    }
+   },
+   {
+    "q": {
+     "en": "How many times are they recited?",
+     "hi": "कितनी बार पाठ होता है?"
+    },
+    "a": {
+     "en": "It varies; Pandit Ji will suggest a count on the call.",
+     "hi": "यह अलग-अलग है; पंडित जी कॉल पर संख्या बताएँगे।"
+    }
+   }
+  ]
+ },
+ "lalita-sahasranama-homa": {
+  "name": {
+   "en": "Lalita Sahasranama Homa",
+   "hi": "ललिता सहस्रनाम होम",
+   "ta": "லலிதா சகஸ்ரநாம ஹோமம்",
+   "te": "లలితా సహస్రనామ హోమం",
+   "kn": "ಲಲಿತಾ ಸಹಸ್ರನಾಮ ಹೋಮ",
+   "ml": "ലളിതാ സഹസ്രനാമ ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the thousand names of Goddess Lalita.",
+   "hi": "माँ ललिता के हज़ार नामों से होम।"
+  },
+  "about": [
+   {
+    "en": "The Lalita Sahasranama, from the Brahmanda Purana, praises the Divine Mother as Lalita Tripura Sundari through a thousand names. In this homa an ahuti is offered with each name. It is especially loved in South India, and done on Fridays, Navratri and Purnima.",
+    "hi": "ब्रह्मांड पुराण का ललिता सहस्रनाम दिव्य माँ की ललिता त्रिपुर सुंदरी के रूप में हज़ार नामों से स्तुति करता है। इस होम में हर नाम के साथ एक आहुति दी जाती है। यह दक्षिण भारत में ख़ास प्रिय है, और शुक्रवार, नवरात्रि और पूर्णिमा पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lalita devi puja with Sri Chakra.",
+    "hi": "श्री चक्र के साथ ललिता देवी पूजा।"
+   },
+   {
+    "en": "An ahuti with each of the thousand names.",
+    "hi": "हज़ार नामों में हर नाम के साथ आहुति।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Sri Chakra Puja",
+    "hi": "श्री चक्र पूजा"
+   },
+   {
+    "en": "Sahasranama Archana",
+    "hi": "सहस्रनाम अर्चना"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How long does it take?",
+     "hi": "इसमें कितना समय लगता है?",
+     "ta": "இதற்கு எவ்வளவு நேரம் ஆகும்?",
+     "te": "దీనికి ఎంత సమయం పడుతుంది?",
+     "kn": "ಇದಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಬೇಕು?",
+     "ml": "ഇതിന് എത്ര സമയമെടുക്കും?"
+    },
+    "a": {
+     "en": "About three to four hours.",
+     "hi": "लगभग तीन से चार घंटे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can women take the sankalp?",
+     "hi": "क्या महिलाएँ संकल्प ले सकती हैं?"
+    },
+    "a": {
+     "en": "Yes, very often the women of the family do.",
+     "hi": "हाँ, अक्सर परिवार की महिलाएँ ही लेती हैं।"
+    }
+   }
+  ]
+ },
+ "maha-ashtami-sandhi-puja": {
+  "name": {
+   "en": "Maha Ashtami Sandhi Puja",
+   "hi": "महा अष्टमी संधि पूजा",
+   "ta": "மகா அஷ்டமி சந்தி பூஜை",
+   "te": "మహా అష్టమి సంధి పూజ",
+   "kn": "ಮಹಾ ಅಷ್ಟಮಿ ಸಂಧಿ ಪೂಜೆ",
+   "ml": "മഹാ അഷ്ടമി സന്ധി പൂജ"
+  },
+  "short": {
+   "en": "The 48-minute puja where Ashtami meets Navami in Durga Puja.",
+   "hi": "दुर्गा पूजा में अष्टमी और नवमी के मिलन की 48 मिनट की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Sandhi Puja is held in the 48 minutes where Maha Ashtami ends and Navami begins, the moment Maa Durga is said to have taken the Chamunda form to defeat Chanda and Munda. 108 lamps and 108 lotuses are offered, and the puja must start exactly on time.",
+    "hi": "संधि पूजा उन 48 मिनटों में होती है जब महा अष्टमी समाप्त होकर नवमी शुरू होती है, वह क्षण जब माँ दुर्गा ने चंड और मुंड को हराने के लिए चामुंडा रूप लिया माना जाता है। 108 दीप और 108 कमल अर्पित होते हैं, और पूजा ठीक समय पर शुरू होनी चाहिए।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Preparation before the sandhi moment.",
+    "hi": "संधि क्षण से पहले तैयारी।"
+   },
+   {
+    "en": "Chamunda puja as the sandhi begins.",
+    "hi": "संधि शुरू होते ही चामुंडा पूजा।"
+   },
+   {
+    "en": "108 lamps and 108 lotuses offered.",
+    "hi": "108 दीप और 108 कमल अर्पण।"
+   },
+   {
+    "en": "Aarti and pushpanjali.",
+    "hi": "आरती और पुष्पांजलि।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Chamunda Puja",
+    "hi": "चामुंडा पूजा"
+   },
+   {
+    "en": "108 Lamps",
+    "hi": "108 दीप"
+   },
+   {
+    "en": "108 Lotuses",
+    "hi": "108 कमल"
+   },
+   {
+    "en": "Pushpanjali",
+    "hi": "पुष्पांजलि"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When exactly is the sandhi?",
+     "hi": "संधि ठीक कब है?"
+    },
+    "a": {
+     "en": "It changes each year and can fall at night. Pandit Ji will give you the exact time.",
+     "hi": "यह हर साल बदलती है और रात में भी पड़ सकती है। पंडित जी सटीक समय बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at home?",
+     "hi": "क्या यह घर पर हो सकता है?",
+     "ta": "வீட்டில் செய்யலாமா?",
+     "te": "ఇంట్లో చేయవచ్చా?",
+     "kn": "ಮನೆಯಲ್ಲಿ ಮಾಡಬಹುದೇ?",
+     "ml": "വീട്ടിൽ നടത്താമോ?"
+    },
+    "a": {
+     "en": "Yes, our pandit performs it at your home or pandal.",
+     "hi": "हाँ, हमारे पंडित जी घर या पंडाल पर करते हैं।"
+    }
+   }
+  ]
+ },
+ "maha-mrityunjaya-homa": {
+  "name": {
+   "en": "Maha Mrityunjaya Homa",
+   "hi": "महामृत्युंजय होम",
+   "ta": "மகா மிருத்யுஞ்சய ஹோமம்",
+   "te": "మహా మృత్యుంజయ హోమం",
+   "kn": "ಮಹಾ ಮೃತ್ಯುಂಜಯ ಹೋಮ",
+   "ml": "മഹാ മൃത്യുഞ്ജയ ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the Mahamrityunjay mantra, prayed for health and long life.",
+   "hi": "महामृत्युंजय मंत्र से होम, स्वास्थ्य और लंबी आयु की प्रार्थना।"
+  },
+  "about": [
+   {
+    "en": "The Mahamrityunjay mantra from the Rigveda is a prayer to Lord Shiva as Tryambaka for freedom from fear and a long life. In this homa the mantra is chanted, often 1,008 or more times, with ahutis. Families have it done in illness, after an accident or on a birthday, as a prayer alongside medical care.",
+    "hi": "ऋग्वेद का महामृत्युंजय मंत्र त्र्यंबक शिव से भय से मुक्ति और लंबी आयु की प्रार्थना है। इस होम में मंत्र, अक्सर 1008 या अधिक बार, आहुतियों के साथ जपा जाता है। परिवार बीमारी, दुर्घटना के बाद या जन्मदिन पर, इलाज के साथ प्रार्थना के रूप में करवाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Shiva puja and Rudrabhishek.",
+    "hi": "शिव पूजा और रुद्राभिषेक।"
+   },
+   {
+    "en": "Mahamrityunjay mantra with ahutis.",
+    "hi": "आहुतियों के साथ महामृत्युंजय मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Rudrabhishek",
+    "hi": "रुद्राभिषेक",
+    "ta": "ருத்ராபிஷேகம்",
+    "te": "రుద్రాభిషేకం",
+    "kn": "ರುದ್ರಾಭಿಷೇಕ",
+    "ml": "രുദ്രാഭിഷേകം"
+   },
+   {
+    "en": "Mahamrityunjay Japa",
+    "hi": "महामृत्युंजय जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from the Mahamrityunjay Jaap?",
+     "hi": "यह महामृत्युंजय जाप से कैसे अलग है?"
+    },
+    "a": {
+     "en": "The jaap is a large count of the mantra over days; the homa is a shorter anushthan centred on the fire.",
+     "hi": "जाप में दिनों तक मंत्र की बड़ी संख्या होती है; होम अग्नि पर केंद्रित छोटा अनुष्ठान है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Does it replace treatment?",
+     "hi": "क्या यह इलाज की जगह है?"
+    },
+    "a": {
+     "en": "No. It is a prayer offered alongside medical care.",
+     "hi": "नहीं। यह इलाज के साथ की जाने वाली प्रार्थना है।"
+    }
+   }
+  ]
+ },
+ "maha-navami-homa-kanya-pujan": {
+  "name": {
+   "en": "Maha Navami Homa and Kanya Pujan",
+   "hi": "महानवमी होम और कन्या पूजन",
+   "ta": "மகா நவமி ஹோமம் மற்றும் கன்யா பூஜை",
+   "te": "మహా నవమి హోమం, కన్యా పూజ",
+   "kn": "ಮಹಾ ನವಮಿ ಹೋಮ ಮತ್ತು ಕನ್ಯಾ ಪೂಜೆ",
+   "ml": "മഹാനവമി ഹോമവും കന്യാ പൂജയും"
+  },
+  "short": {
+   "en": "The Navami havan that closes Navratri, with kanya pujan.",
+   "hi": "नवरात्रि का समापन करने वाला नवमी हवन, कन्या पूजन के साथ।"
+  },
+  "about": [
+   {
+    "en": "On Maha Navami, families close the Navratri fast with a havan to Maa Durga and then worship young girls, usually nine, as forms of the goddess. The girls' feet are washed, they are given a meal of puri, chana and halwa, and sent off with gifts and blessings.",
+    "hi": "महानवमी पर परिवार माँ दुर्गा के हवन से नवरात्रि व्रत का समापन करते हैं और फिर कन्याओं, आमतौर पर नौ, को देवी के रूप में पूजते हैं। कन्याओं के पैर धोए जाते हैं, उन्हें पूरी, चना और हलवा खिलाया जाता है, और उपहार व आशीर्वाद देकर विदा किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Durga puja.",
+    "hi": "संकल्प और दुर्गा पूजा।"
+   },
+   {
+    "en": "Navami havan with Saptashati mantras.",
+    "hi": "सप्तशती मंत्रों से नवमी हवन।"
+   },
+   {
+    "en": "Kanya pujan: feet washing and tilak.",
+    "hi": "कन्या पूजन: पैर धोना और तिलक।"
+   },
+   {
+    "en": "Bhojan, gifts and blessings.",
+    "hi": "भोजन, उपहार और आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Durga Puja",
+    "hi": "दुर्गा पूजा",
+    "ta": "துர்கா பூஜை",
+    "te": "దుర్గా పూజ",
+    "kn": "ದುರ್ಗಾ ಪೂಜೆ",
+    "ml": "ദുർഗ പൂജ"
+   },
+   {
+    "en": "Navami Havan",
+    "hi": "नवमी हवन"
+   },
+   {
+    "en": "Kanya Pujan",
+    "hi": "कन्या पूजन"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many girls are invited?",
+     "hi": "कितनी कन्याएँ बुलाते हैं?"
+    },
+    "a": {
+     "en": "Usually nine, with one young boy as Bhairav. Fewer is fine too.",
+     "hi": "आमतौर पर नौ, और एक छोटा लड़का भैरव के रूप में। कम भी चल सकती हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be on Ashtami instead?",
+     "hi": "क्या अष्टमी पर कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many families keep kanya pujan on Ashtami.",
+     "hi": "हाँ, कई परिवार अष्टमी पर कन्या पूजन करते हैं।"
+    }
+   }
+  ]
+ },
+ "maha-rudra-homa": {
+  "name": {
+   "en": "Maha Rudra Homa",
+   "hi": "महा रुद्र होम",
+   "ta": "மகா ருத்ர ஹோமம்",
+   "te": "మహా రుద్ర హోమం",
+   "kn": "ಮಹಾ ರುದ್ರ ಹೋಮ",
+   "ml": "മഹാ രുദ്ര ഹോമം"
+  },
+  "short": {
+   "en": "1,331 recitations of the Sri Rudram by a large team, over days.",
+   "hi": "बड़ी टीम द्वारा दिनों में श्री रुद्रम के 1331 पाठ।"
+  },
+  "about": [
+   {
+    "en": "The Maha Rudra is the grandest of the Rudra anushthans: the Sri Rudram is recited 1,331 times by many pandits over several days, with abhishek and a homa. It is usually organised by a temple, a community or a family for a major occasion, and is planned well in advance.",
+    "hi": "महा रुद्र रुद्र अनुष्ठानों में सबसे भव्य है: कई पंडित कई दिनों में श्री रुद्रम के 1331 पाठ करते हैं, अभिषेक और होम के साथ। इसे आमतौर पर मंदिर, समाज या परिवार किसी बड़े अवसर पर करवाता है, और पहले से योजना बनती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Daily Rudrabhishek with Rudram paths.",
+    "hi": "रुद्रम पाठ के साथ रोज़ रुद्राभिषेक।"
+   },
+   {
+    "en": "1,331 recitations completed over the days.",
+    "hi": "दिनों में 1331 पाठ पूर्ण।"
+   },
+   {
+    "en": "Maha Rudra homa and purnahuti.",
+    "hi": "महा रुद्र होम और पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Large Team of Pandits",
+    "hi": "पंडितों की बड़ी टीम"
+   },
+   {
+    "en": "Rudrabhishek",
+    "hi": "रुद्राभिषेक",
+    "ta": "ருத்ராபிஷேகம்",
+    "te": "రుద్రాభిషేకం",
+    "kn": "ರುದ್ರಾಭಿಷೇಕ",
+    "ml": "രുദ്രാഭിഷേകം"
+   },
+   {
+    "en": "1,331 Rudram Paths",
+    "hi": "1331 रुद्रम पाठ"
+   },
+   {
+    "en": "Maha Rudra Homa",
+    "hi": "महा रुद्र होम",
+    "ta": "மகா ருத்ர ஹோமம்",
+    "te": "మహా రుద్ర హోమం",
+    "kn": "ಮಹಾ ರುದ್ರ ಹೋಮ",
+    "ml": "മഹാ രുദ്ര ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How long does it take?",
+     "hi": "इसमें कितना समय लगता है?",
+     "ta": "இதற்கு எவ்வளவு நேரம் ஆகும்?",
+     "te": "దీనికి ఎంత సమయం పడుతుంది?",
+     "kn": "ಇದಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಬೇಕು?",
+     "ml": "ഇതിന് എത്ര സമയമെടുക്കും?"
+    },
+    "a": {
+     "en": "Usually three to eleven days, depending on the number of pandits.",
+     "hi": "पंडितों की संख्या के अनुसार आमतौर पर तीन से ग्यारह दिन।"
+    }
+   },
+   {
+    "q": {
+     "en": "How far ahead should I book?",
+     "hi": "कितने पहले बुक करें?"
+    },
+    "a": {
+     "en": "A month or more. Our team will plan it with you.",
+     "hi": "एक महीना या अधिक। हमारी टीम आपके साथ योजना बनाएगी।"
+    }
+   }
+  ]
+ },
+ "maha-sudarshana-homa": {
+  "name": {
+   "en": "Maha Sudarshana Homa",
+   "hi": "महा सुदर्शन होम",
+   "ta": "மகா சுதர்சன ஹோமம்",
+   "te": "మహా సుదర్శన హోమం",
+   "kn": "ಮಹಾ ಸುದರ್ಶನ ಹೋಮ",
+   "ml": "മഹാ സുദർശന ഹോമം"
+  },
+  "short": {
+   "en": "A large homa to the Sudarshana Chakra, Lord Vishnu's discus.",
+   "hi": "भगवान विष्णु के सुदर्शन चक्र का बड़ा होम।"
+  },
+  "about": [
+   {
+    "en": "The Sudarshana Chakra is Lord Vishnu's divine discus, the symbol of his protection. The Maha Sudarshana Homa is the larger form of the Sudarshana Homa, with the Sudarshana mantra chanted many times and offered into the fire, traditionally to clear obstacles and negativity before a big step.",
+    "hi": "सुदर्शन चक्र भगवान विष्णु का दिव्य चक्र है, उनकी रक्षा का प्रतीक। महा सुदर्शन होम सुदर्शन होम का बड़ा रूप है, जिसमें सुदर्शन मंत्र कई बार जपकर अग्नि में अर्पित होता है, परंपरा से किसी बड़े कदम से पहले बाधाएँ और नकारात्मकता दूर करने के लिए।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Sudarshana yantra and Vishnu puja.",
+    "hi": "सुदर्शन यंत्र और विष्णु पूजा।"
+   },
+   {
+    "en": "Sudarshana mantra with many ahutis.",
+    "hi": "अनेक आहुतियों के साथ सुदर्शन मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Sudarshana Yantra Puja",
+    "hi": "सुदर्शन यंत्र पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from the Sudarshana Homa?",
+     "hi": "यह सुदर्शन होम से कैसे अलग है?"
+    },
+    "a": {
+     "en": "It is the larger form, with a higher count of the mantra and usually more pandits.",
+     "hi": "यह बड़ा रूप है, मंत्र की अधिक संख्या और आमतौर पर अधिक पंडितों के साथ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it good before a new home?",
+     "hi": "क्या नए घर से पहले अच्छा है?"
+    },
+    "a": {
+     "en": "Yes, many families do it before moving in.",
+     "hi": "हाँ, कई परिवार घर में जाने से पहले करवाते हैं।"
+    }
+   }
+  ]
+ },
+ "mahalaya-shradh-puja": {
+  "name": {
+   "en": "Mahalaya Shradh Puja",
+   "hi": "महालय श्राद्ध पूजा",
+   "ta": "மகாளய சிரார்த்தம்",
+   "te": "మహాలయ శ్రాద్ధం",
+   "kn": "ಮಹಾಲಯ ಶ್ರಾದ್ಧ",
+   "ml": "മഹാലയ ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "Shradh on Mahalaya Amavasya, for all the ancestors at once.",
+   "hi": "महालय अमावस्या पर सभी पितरों के लिए एक साथ श्राद्ध।"
+  },
+  "about": [
+   {
+    "en": "Mahalaya, or Sarva Pitru Amavasya, ends Pitru Paksha. On this day shradh can be offered for every ancestor, including those whose tithi is not known, so it is the day families do not miss. Tarpan, pind daan and Brahmin bhojan are offered for all the generations.",
+    "hi": "महालय, या सर्व पितृ अमावस्या, पितृ पक्ष का समापन है। इस दिन हर पितर का श्राद्ध किया जा सकता है, जिनकी तिथि ज्ञात न हो उनका भी, इसलिए परिवार यह दिन नहीं छोड़ते। सभी पीढ़ियों के लिए तर्पण, पिंड दान और ब्राह्मण भोजन होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp for all the ancestors.",
+    "hi": "सभी पितरों के लिए संकल्प।"
+   },
+   {
+    "en": "Tarpan with water, sesame and kusha.",
+    "hi": "जल, तिल और कुशा से तर्पण।"
+   },
+   {
+    "en": "Pind daan.",
+    "hi": "पिंड दान।"
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "What if I don't know the tithi of an ancestor?",
+     "hi": "अगर किसी पितर की तिथि न पता हो?"
+    },
+    "a": {
+     "en": "Mahalaya is the day for exactly that: shradh for all ancestors.",
+     "hi": "महालय ठीक इसी के लिए है: सभी पितरों का श्राद्ध।"
+    }
+   },
+   {
+    "q": {
+     "en": "Should I book early?",
+     "hi": "क्या जल्दी बुक करूँ?"
+    },
+    "a": {
+     "en": "Yes, it is one of the busiest days for pandits.",
+     "hi": "हाँ, यह पंडितों के सबसे व्यस्त दिनों में से है।"
+    }
+   }
+  ]
+ },
+ "mangal-bhat-puja": {
+  "name": {
+   "en": "Mangal Bhat Puja",
+   "hi": "मंगल भात पूजा",
+   "ta": "மங்கள் பாத் பூஜை",
+   "te": "మంగళ్ భాత్ పూజ",
+   "kn": "ಮಂಗಳ ಭಾತ್ ಪೂಜೆ",
+   "ml": "മംഗൾ ഭാത് പൂജ"
+  },
+  "short": {
+   "en": "Bhat (cooked rice) puja of Mangal, famous at Ujjain's Mangalnath.",
+   "hi": "मंगल की भात पूजा, उज्जैन के मंगलनाथ में प्रसिद्ध।"
+  },
+  "about": [
+   {
+    "en": "In Mangal Bhat Puja, cooked rice (bhat) is offered over the Shivling worshipped as Mangal, the planet Mars. It is famous at the Mangalnath temple in Ujjain, said to be the birthplace of Mars, and families traditionally perform it for Mangal dosh, often on a Tuesday.",
+    "hi": "मंगल भात पूजा में मंगल ग्रह के रूप में पूजे जाने वाले शिवलिंग पर पका हुआ चावल (भात) अर्पित होता है। यह उज्जैन के मंगलनाथ मंदिर में प्रसिद्ध है, जिसे मंगल की जन्मभूमि माना जाता है, और परिवार परंपरा से मंगल दोष के लिए करते हैं, अक्सर मंगलवार को।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Mangal puja with red flowers and sindoor.",
+    "hi": "लाल फूल और सिंदूर से मंगल पूजा।"
+   },
+   {
+    "en": "Cooked rice offered over the Shivling.",
+    "hi": "शिवलिंग पर भात का अर्पण।"
+   },
+   {
+    "en": "Mangal mantra, aarti and prasad.",
+    "hi": "मंगल मंत्र, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Mangal Puja",
+    "hi": "मंगल पूजा",
+    "ta": "மங்கள பூஜை",
+    "te": "మంగళ పూజ",
+    "kn": "ಮಂಗಳ ಪೂಜೆ",
+    "ml": "മംഗള പൂജ"
+   },
+   {
+    "en": "Bhat Arpan",
+    "hi": "भात अर्पण"
+   },
+   {
+    "en": "Mangal Mantra Japa",
+    "hi": "मंगल मंत्र जाप"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Must it be done in Ujjain?",
+     "hi": "क्या यह उज्जैन में ही होनी चाहिए?"
+    },
+    "a": {
+     "en": "Ujjain is the most famous place for it, but our pandit can perform it at your home.",
+     "hi": "उज्जैन इसके लिए सबसे प्रसिद्ध जगह है, पर हमारे पंडित जी आपके घर पर कर सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it the same as Mangal Dosh Puja?",
+     "hi": "क्या यह मंगल दोष पूजा जैसी है?"
+    },
+    "a": {
+     "en": "Both are for Mangal; the bhat offering is what makes this one distinct.",
+     "hi": "दोनों मंगल के लिए हैं; भात का अर्पण इसे अलग बनाता है।"
+    }
+   }
+  ]
+ },
+ "marriage-anniversary-puja": {
+  "name": {
+   "en": "Marriage Anniversary Puja",
+   "hi": "विवाह वर्षगांठ पूजा",
+   "ta": "திருமண நாள் பூஜை",
+   "te": "పెళ్లి రోజు పూజ",
+   "kn": "ವಿವಾಹ ವಾರ್ಷಿಕೋತ್ಸವ ಪೂಜೆ",
+   "ml": "വിവാഹ വാർഷിക പൂജ"
+  },
+  "short": {
+   "en": "A couple's puja on their wedding anniversary.",
+   "hi": "शादी की सालगिरह पर दंपति की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Many couples mark their anniversary with a puja, giving thanks for the years together. The pandit performs Ganesh puja and Gauri Shankar or Lakshmi Narayan puja for the couple, often with a short havan, and the family blesses them. Milestones like the 25th and 50th are especially loved.",
+    "hi": "कई दंपति अपनी सालगिरह पूजा से मनाते हैं, साथ बिताए सालों के लिए धन्यवाद करते हुए। पंडित जी दंपति के लिए गणेश पूजा और गौरी शंकर या लक्ष्मी नारायण पूजा करते हैं, अक्सर छोटे हवन के साथ, और परिवार आशीर्वाद देता है। 25वीं और 50वीं जैसी सालगिरह ख़ास पसंद की जाती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Gauri Shankar puja.",
+    "hi": "गणेश पूजा और गौरी शंकर पूजा।"
+   },
+   {
+    "en": "A short havan.",
+    "hi": "छोटा हवन।"
+   },
+   {
+    "en": "Blessings, aarti and prasad.",
+    "hi": "आशीर्वाद, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Gauri Shankar Puja",
+    "hi": "गौरी शंकर पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can we renew our vows?",
+     "hi": "क्या हम फिर से फेरे ले सकते हैं?"
+    },
+    "a": {
+     "en": "For milestone anniversaries some couples do; mention it and Pandit Ji will plan it.",
+     "hi": "ख़ास सालगिरह पर कुछ दंपति करते हैं; बताएँ, पंडित जी योजना बनाएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Should it be on the exact date?",
+     "hi": "क्या ठीक तारीख़ पर होना चाहिए?"
+    },
+    "a": {
+     "en": "It is nice, but any convenient day close to it works.",
+     "hi": "अच्छा है, पर उसके आसपास कोई भी सुविधाजनक दिन चलेगा।"
+    }
+   }
+  ]
+ },
+ "medha-sukta-saraswati-homa": {
+  "name": {
+   "en": "Medha Sukta Saraswati Homa",
+   "hi": "मेधा सूक्त सरस्वती होम",
+   "ta": "மேதா சூக்த சரஸ்வதி ஹோமம்",
+   "te": "మేధా సూక్త సరస్వతీ హోమం",
+   "kn": "ಮೇಧಾ ಸೂಕ್ತ ಸರಸ್ವತಿ ಹೋಮ",
+   "ml": "മേധാ സൂക്ത സരസ്വതി ഹോമം"
+  },
+  "short": {
+   "en": "A Saraswati homa with the Medha Sukta, for students.",
+   "hi": "विद्यार्थियों के लिए मेधा सूक्त से सरस्वती होम।"
+  },
+  "about": [
+   {
+    "en": "The Medha Sukta is a Vedic hymn praying for medha, the power of learning and memory. In this homa it is offered into the fire to Goddess Saraswati. Families often have it done for children before exams, at the start of school or before a new course of study.",
+    "hi": "मेधा सूक्त एक वैदिक स्तुति है जो मेधा, यानी सीखने और याद रखने की शक्ति के लिए प्रार्थना है। इस होम में इसे माँ सरस्वती को अग्नि में अर्पित किया जाता है। परिवार अक्सर बच्चों के लिए परीक्षा से पहले, स्कूल की शुरुआत में या नई पढ़ाई से पहले करवाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the student's name.",
+    "hi": "विद्यार्थी के नाम से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Saraswati puja.",
+    "hi": "गणेश पूजा और सरस्वती पूजा।"
+   },
+   {
+    "en": "Medha Sukta with ahutis.",
+    "hi": "आहुतियों के साथ मेधा सूक्त।"
+   },
+   {
+    "en": "Puja of books and pens, then aarti.",
+    "hi": "किताबों और कलम की पूजा, फिर आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Saraswati Puja",
+    "hi": "सरस्वती पूजा",
+    "ta": "சரஸ்வதி பூஜை",
+    "te": "సరస్వతీ పూజ",
+    "kn": "ಸರಸ್ವತಿ ಪೂಜೆ",
+    "ml": "സരസ്വതി പൂജ"
+   },
+   {
+    "en": "Medha Sukta Path",
+    "hi": "मेधा सूक्त पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Should the student sit in the puja?",
+     "hi": "क्या विद्यार्थी पूजा में बैठे?"
+    },
+    "a": {
+     "en": "Yes, ideally the student takes the sankalp and offers the ahutis.",
+     "hi": "हाँ, बेहतर है कि विद्यार्थी स्वयं संकल्प ले और आहुति दे।"
+    }
+   },
+   {
+    "q": {
+     "en": "When is it best done?",
+     "hi": "यह कब करना सबसे अच्छा है?"
+    },
+    "a": {
+     "en": "Vasant Panchami is traditional, or before exams.",
+     "hi": "वसंत पंचमी पारंपरिक है, या परीक्षा से पहले।"
+    }
+   }
+  ]
+ },
+ "nadi-dosh-nivaran-puja": {
+  "name": {
+   "en": "Nadi Dosh Nivaran Puja",
+   "hi": "नाड़ी दोष निवारण पूजा",
+   "ta": "நாடி தோஷ நிவாரண பூஜை",
+   "te": "నాడీ దోష నివారణ పూజ",
+   "kn": "ನಾಡಿ ದೋಷ ನಿವಾರಣ ಪೂಜೆ",
+   "ml": "നാഡി ദോഷ നിവാരണ പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja when kundli matching shows Nadi dosh.",
+   "hi": "कुंडली मिलान में नाड़ी दोष आने पर शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "In Guna Milan, Nadi carries 8 of the 36 points. When the bride and groom share the same Nadi, astrologers call it Nadi dosh. Families who decide to go ahead traditionally hold this shanti puja, with Mahamrityunjay japa and daan, before the wedding.",
+    "hi": "गुण मिलान में नाड़ी के 36 में से 8 गुण होते हैं। जब वर और वधू की नाड़ी एक हो, तो ज्योतिषी इसे नाड़ी दोष कहते हैं। जो परिवार आगे बढ़ने का निर्णय लेते हैं, वे परंपरा से विवाह से पहले महामृत्युंजय जाप और दान के साथ यह शांति पूजा करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with both birth details.",
+    "hi": "दोनों के जन्म विवरण से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Mahamrityunjay japa.",
+    "hi": "महामृत्युंजय जाप।"
+   },
+   {
+    "en": "Havan and daan.",
+    "hi": "हवन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Mahamrityunjay Japa",
+    "hi": "महामृत्युंजय जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is Nadi dosh always a problem?",
+     "hi": "क्या नाड़ी दोष हमेशा समस्या है?"
+    },
+    "a": {
+     "en": "Astrologers say it can be cancelled by other factors. Ask an Astrowani astrologer to read both charts.",
+     "hi": "ज्योतिषी कहते हैं कि दूसरे कारणों से यह कट सकता है। Astrowani ज्योतिषी से दोनों कुंडलियाँ दिखवाएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "When should it be done?",
+     "hi": "यह कब करनी चाहिए?",
+     "ta": "இதை எப்போது செய்ய வேண்டும்?",
+     "te": "దీన్ని ఎప్పుడు చేయాలి?",
+     "kn": "ಇದನ್ನು ಯಾವಾಗ ಮಾಡಬೇಕು?",
+     "ml": "ഇത് എപ്പോഴാണ് ചെയ്യേണ്ടത്?"
+    },
+    "a": {
+     "en": "Before the wedding, on a date Pandit Ji picks.",
+     "hi": "विवाह से पहले, पंडित जी की चुनी तिथि पर।"
+    }
+   }
+  ]
+ },
+ "nakshatra-shanti-puja": {
+  "name": {
+   "en": "Nakshatra Shanti Puja",
+   "hi": "नक्षत्र शांति पूजा",
+   "ta": "நட்சத்திர சாந்தி பூஜை",
+   "te": "నక్షత్ర శాంతి పూజ",
+   "kn": "ನಕ್ಷತ್ರ ಶಾಂತಿ ಪೂಜೆ",
+   "ml": "നക്ഷത്ര ശാന്തി പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja of your birth nakshatra, whichever it is.",
+   "hi": "आपके जन्म नक्षत्र की शांति पूजा, चाहे कोई भी हो।"
+  },
+  "about": [
+   {
+    "en": "Every person is born under one of the 27 nakshatras. A Nakshatra Shanti Puja worships the deity and ruling planet of your birth nakshatra and offers its mantras into the fire. It is done on a nakshatra birthday, when the kundli suggests it, or when you are unsure which specific homa to choose.",
+    "hi": "हर व्यक्ति 27 नक्षत्रों में से किसी एक में जन्म लेता है। नक्षत्र शांति पूजा में आपके जन्म नक्षत्र के देवता और स्वामी ग्रह की पूजा होती है और उसके मंत्र अग्नि में अर्पित होते हैं। यह नक्षत्र जन्मदिन पर, कुंडली के सुझाव पर, या जब आप तय न कर पाएँ कि कौन सा होम चुनें, तब की जाती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the birth nakshatra.",
+    "hi": "जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja and mantra of the nakshatra deity.",
+    "hi": "नक्षत्र देवता की पूजा और मंत्र।"
+   },
+   {
+    "en": "Havan and purnahuti.",
+    "hi": "हवन और पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Mantra Japa",
+    "hi": "नक्षत्र मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "I don't know my nakshatra. Can I still book?",
+     "hi": "मुझे अपना नक्षत्र नहीं पता। क्या फिर भी बुक कर सकता हूँ?"
+    },
+    "a": {
+     "en": "Yes. Share your date, time and place of birth and Pandit Ji will work it out.",
+     "hi": "हाँ। जन्म की तारीख़, समय और स्थान बताइए, पंडित जी निकाल देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is there a homa for each nakshatra?",
+     "hi": "क्या हर नक्षत्र का अलग होम है?"
+    },
+    "a": {
+     "en": "Yes, you can also pick your nakshatra's own shanti homa from the list.",
+     "hi": "हाँ, आप सूची से अपने नक्षत्र का शांति होम भी चुन सकते हैं।"
+    }
+   }
+  ]
+ },
+ "narayan-bali-puja": {
+  "name": {
+   "en": "Narayan Bali Puja",
+   "hi": "नारायण बलि पूजा",
+   "ta": "நாராயண பலி பூஜை",
+   "te": "నారాయణ బలి పూజ",
+   "kn": "ನಾರಾಯಣ ಬಲಿ ಪೂಜೆ",
+   "ml": "നാരായണ ബലി പൂജ"
+  },
+  "short": {
+   "en": "A rite for an ancestor whose last rites could not be done properly.",
+   "hi": "उस पितर के लिए अनुष्ठान जिनका अंतिम संस्कार ठीक से न हो सका हो।"
+  },
+  "about": [
+   {
+    "en": "Narayan Bali is performed for a family member who died an untimely death, or whose last rites could not be completed, so that the soul finds peace. A symbolic body is made of kusha and wheat flour and the rites are completed in Lord Narayan's name. Trimbakeshwar is famous for it, and no animal is involved.",
+    "hi": "नारायण बलि उस परिजन के लिए की जाती है जिनकी अकाल मृत्यु हुई हो, या जिनके अंतिम संस्कार पूरे न हो सके हों, ताकि आत्मा को शांति मिले। कुशा और आटे से प्रतीकात्मक शरीर बनाकर भगवान नारायण के नाम से क्रियाएँ पूरी की जाती हैं। त्र्यंबकेश्वर इसके लिए प्रसिद्ध है, और इसमें कोई पशु नहीं होता।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the departed.",
+    "hi": "दिवंगत के नाम से संकल्प।"
+   },
+   {
+    "en": "Vishnu puja and a symbolic body of kusha.",
+    "hi": "विष्णु पूजा और कुशा का प्रतीकात्मक शरीर।"
+   },
+   {
+    "en": "The rites completed in Narayan's name.",
+    "hi": "नारायण के नाम से क्रियाओं की पूर्णता।"
+   },
+   {
+    "en": "Pind daan and tarpan.",
+    "hi": "पिंड दान और तर्पण।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Vishnu Puja",
+    "hi": "विष्णु पूजा",
+    "ta": "விஷ்ணு பூஜை",
+    "te": "విష్ణు పూజ",
+    "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+    "ml": "വിഷ്ണു പൂജ"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Must it be done at Trimbakeshwar?",
+     "hi": "क्या त्र्यंबकेश्वर में ही होनी चाहिए?"
+    },
+    "a": {
+     "en": "Trimbakeshwar is the best known place, but it can be done at other holy places or rivers. Ask on the call.",
+     "hi": "त्र्यंबकेश्वर सबसे प्रसिद्ध है, पर अन्य तीर्थों या नदियों पर भी हो सकती है। कॉल पर पूछें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it related to Narayan Nagbali?",
+     "hi": "क्या यह नारायण नागबली से जुड़ी है?"
+    },
+    "a": {
+     "en": "Yes. Narayan Nagbali combines this rite with Nagbali in one anushthan.",
+     "hi": "हाँ। नारायण नागबली में यह अनुष्ठान नागबली के साथ एक साथ होता है।"
+    }
+   }
+  ]
+ },
+ "narayan-nagbali-puja": {
+  "name": {
+   "en": "Narayan Nagbali Puja",
+   "hi": "नारायण नागबली पूजा",
+   "ta": "நாராயண நாகபலி பூஜை",
+   "te": "నారాయణ నాగబలి పూజ",
+   "kn": "ನಾರಾಯಣ ನಾಗಬಲಿ ಪೂಜೆ",
+   "ml": "നാരായണ നാഗബലി പൂജ"
+  },
+  "short": {
+   "en": "A three-day rite combining Narayan Bali and Nagbali.",
+   "hi": "नारायण बलि और नागबली को जोड़ने वाला तीन दिन का अनुष्ठान।"
+  },
+  "about": [
+   {
+    "en": "Narayan Nagbali is a three-day anushthan that combines Narayan Bali, for ancestors whose rites were incomplete, and Nagbali, traditionally done for sarpa dosh or the harm of a snake. It is most famously performed at Trimbakeshwar, and is chosen when an astrologer suggests pitru dosh or sarpa dosh.",
+    "hi": "नारायण नागबली तीन दिन का अनुष्ठान है जिसमें नारायण बलि, उन पितरों के लिए जिनकी क्रियाएँ अधूरी रहीं, और नागबली, परंपरा से सर्प दोष या सर्प हानि के लिए, साथ होते हैं। यह सबसे प्रसिद्ध रूप से त्र्यंबकेश्वर में होता है, और तब चुना जाता है जब ज्योतिषी पितृ दोष या सर्प दोष बताएँ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Day 1: sankalp and Narayan Bali.",
+    "hi": "पहला दिन: संकल्प और नारायण बलि।"
+   },
+   {
+    "en": "Day 2: Nagbali.",
+    "hi": "दूसरा दिन: नागबली।"
+   },
+   {
+    "en": "Day 3: completion puja.",
+    "hi": "तीसरा दिन: समापन पूजा।"
+   },
+   {
+    "en": "Pind daan, tarpan and daan.",
+    "hi": "पिंड दान, तर्पण और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Narayan Bali",
+    "hi": "नारायण बलि"
+   },
+   {
+    "en": "Nagbali",
+    "hi": "नागबली"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Three-Day Anushthan",
+    "hi": "तीन दिन का अनुष्ठान"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Does the family have to stay all three days?",
+     "hi": "क्या परिवार को तीनों दिन रहना होगा?"
+    },
+    "a": {
+     "en": "Yes, the person taking the sankalp is present for all three days.",
+     "hi": "हाँ, संकल्प लेने वाला व्यक्ति तीनों दिन उपस्थित रहता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Where is it done?",
+     "hi": "यह कहाँ होता है?"
+    },
+    "a": {
+     "en": "Traditionally at Trimbakeshwar. Our team will discuss the place on the call.",
+     "hi": "परंपरा से त्र्यंबकेश्वर में। हमारी टीम कॉल पर जगह के बारे में बात करेगी।"
+    }
+   }
+  ]
+ },
+ "navachandi-homa": {
+  "name": {
+   "en": "Navachandi Homa",
+   "hi": "नवचंडी होम",
+   "ta": "நவசண்டி ஹோமம்",
+   "te": "నవచండీ హోమం",
+   "kn": "ನವಚಂಡಿ ಹೋಮ",
+   "ml": "നവചണ്ഡി ഹോമം"
+  },
+  "short": {
+   "en": "Nine Durga Saptashati paths with a homa to Goddess Chandi.",
+   "hi": "माँ चंडी के होम के साथ दुर्गा सप्तशती के नौ पाठ।"
+  },
+  "about": [
+   {
+    "en": "In the Navachandi, the Durga Saptashati is recited nine times, usually by several pandits, followed by a homa offering its verses to Goddess Chandi. It is a popular, substantial Devi anushthan for Navratri, a new home or a hard phase, and is usually completed in a day.",
+    "hi": "नवचंडी में दुर्गा सप्तशती का नौ बार पाठ होता है, आमतौर पर कई पंडितों द्वारा, फिर उसके श्लोकों से माँ चंडी का होम। यह नवरात्रि, नए घर या कठिन दौर के लिए लोकप्रिय, बड़ा देवी अनुष्ठान है, जो आमतौर पर एक दिन में पूरा होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Nine Saptashati paths.",
+    "hi": "सप्तशती के नौ पाठ।"
+   },
+   {
+    "en": "Chandi homa with the verses.",
+    "hi": "श्लोकों से चंडी होम।"
+   },
+   {
+    "en": "Purnahuti, kanya pujan and aarti.",
+    "hi": "पूर्णाहुति, कन्या पूजन और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Team of Pandits",
+    "hi": "पंडितों की टीम"
+   },
+   {
+    "en": "Nine Saptashati Paths",
+    "hi": "सप्तशती के नौ पाठ"
+   },
+   {
+    "en": "Chandi Homa",
+    "hi": "चंडी होम",
+    "ta": "சண்டி ஹோமம்",
+    "te": "చండీ హోమం",
+    "kn": "ಚಂಡಿ ಹೋಮ",
+    "ml": "ചണ്ഡി ഹോമം"
+   },
+   {
+    "en": "Kanya Pujan",
+    "hi": "कन्या पूजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many pandits come?",
+     "hi": "कितने पंडित आते हैं?"
+    },
+    "a": {
+     "en": "Usually three to nine, so it finishes in a day. The team will confirm.",
+     "hi": "आमतौर पर तीन से नौ, ताकि एक दिन में पूरा हो। टीम पुष्टि करेगी।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it bigger than a Chandi Homa?",
+     "hi": "क्या यह चंडी होम से बड़ा है?"
+    },
+    "a": {
+     "en": "Yes: a Chandi Homa is one path, a Navachandi is nine.",
+     "hi": "हाँ: चंडी होम में एक पाठ, नवचंडी में नौ।"
+    }
+   }
+  ]
+ },
+ "navagraha-homa": {
+  "name": {
+   "en": "Navagraha Homa",
+   "hi": "नवग्रह होम",
+   "ta": "நவக்கிரக ஹோமம்",
+   "te": "నవగ్రహ హోమం",
+   "kn": "ನವಗ್ರಹ ಹೋಮ",
+   "ml": "നവഗ്രഹ ഹോമം"
+  },
+  "short": {
+   "en": "A homa to all nine planets, each with its own samidha.",
+   "hi": "नौ ग्रहों का होम, हर ग्रह की अपनी समिधा से।"
+  },
+  "about": [
+   {
+    "en": "In the Navagraha Homa each of the nine planets, from Surya to Ketu, is offered ahutis with its own mantra and its own wood (samidha): arka for Surya, palash for Chandra, khair for Mangal and so on. It is done at the start of big events and when the kundli shows difficult planetary periods.",
+    "hi": "नवग्रह होम में सूर्य से केतु तक नौ ग्रहों में से हर एक को उसके अपने मंत्र और अपनी लकड़ी (समिधा) से आहुति दी जाती है: सूर्य के लिए आक, चंद्र के लिए पलाश, मंगल के लिए खैर आदि। यह बड़े कार्यों की शुरुआत में और जब कुंडली में कठिन ग्रह दशा हो, तब किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Navagraha mandal puja.",
+    "hi": "नवग्रह मंडल पूजा।"
+   },
+   {
+    "en": "Ahutis to each planet with its samidha.",
+    "hi": "हर ग्रह को उसकी समिधा से आहुति।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Mandal Puja",
+    "hi": "नवग्रह मंडल पूजा"
+   },
+   {
+    "en": "Nine Samidhas",
+    "hi": "नौ समिधाएँ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from Navgrah Shanti Puja?",
+     "hi": "यह नवग्रह शांति पूजा से कैसे अलग है?"
+    },
+    "a": {
+     "en": "The shanti puja centres on puja and japa; the homa centres on offerings into the fire. Many families combine them.",
+     "hi": "शांति पूजा पूजा और जाप पर केंद्रित है; होम अग्नि में आहुति पर। कई परिवार दोनों साथ करते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Do I need my kundli?",
+     "hi": "क्या मेरी कुंडली चाहिए?"
+    },
+    "a": {
+     "en": "Not required, but birth details help Pandit Ji focus on the right planets.",
+     "hi": "ज़रूरी नहीं, पर जन्म विवरण से पंडित जी सही ग्रहों पर ध्यान दे सकते हैं।"
+    }
+   }
+  ]
+ },
+ "navratri-puja": {
+  "name": {
+   "en": "Navratri Puja",
+   "hi": "नवरात्रि पूजा",
+   "ta": "நவராத்திரி பூஜை",
+   "te": "నవరాత్రి పూజ",
+   "kn": "ನವರಾತ್ರಿ ಪೂಜೆ",
+   "ml": "നവരാത്രി പൂജ"
+  },
+  "short": {
+   "en": "Puja of the nine forms of Durga across the nine nights.",
+   "hi": "नौ रातों में माँ दुर्गा के नौ रूपों की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Navratri, in Chaitra and in Sharad, honours the nine forms of Maa Durga, from Shailputri on the first day to Siddhidatri on the ninth. Book a pandit for the first day's kalash sthapana, for daily puja through the nine days, or for the Ashtami and Navami puja with kanya pujan.",
+    "hi": "चैत्र और शारदीय नवरात्रि माँ दुर्गा के नौ रूपों का सम्मान करती हैं, पहले दिन शैलपुत्री से नौवें दिन सिद्धिदात्री तक। पहले दिन कलश स्थापना, नौ दिनों की रोज़ पूजा, या कन्या पूजन के साथ अष्टमी-नवमी पूजा के लिए पंडित बुक करें।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Ghatasthapana on the first day.",
+    "hi": "पहले दिन घटस्थापना।"
+   },
+   {
+    "en": "Puja of that day's form of the goddess.",
+    "hi": "उस दिन के देवी रूप की पूजा।"
+   },
+   {
+    "en": "Durga Saptashati or Chalisa path.",
+    "hi": "दुर्गा सप्तशती या चालीसा पाठ।"
+   },
+   {
+    "en": "Aarti and bhog.",
+    "hi": "आरती और भोग।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Navdurga Puja",
+    "hi": "नवदुर्गा पूजा"
+   },
+   {
+    "en": "Saptashati Path",
+    "hi": "सप्तशती पाठ"
+   },
+   {
+    "en": "Aarti and Bhog",
+    "hi": "आरती और भोग"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can a pandit come every day?",
+     "hi": "क्या पंडित जी रोज़ आ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, mention daily puja in the notes and we will arrange it.",
+     "hi": "हाँ, नोट में रोज़ की पूजा लिखें, हम व्यवस्था करेंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which days matter most?",
+     "hi": "कौन से दिन सबसे महत्वपूर्ण हैं?"
+    },
+    "a": {
+     "en": "The first day (Ghatasthapana), Ashtami and Navami.",
+     "hi": "पहला दिन (घटस्थापना), अष्टमी और नवमी।"
+    }
+   }
+  ]
+ },
+ "nishkraman-sanskar": {
+  "name": {
+   "en": "Nishkraman Sanskar",
+   "hi": "निष्क्रमण संस्कार",
+   "ta": "நிஷ்கிரமண சம்ஸ்காரம்",
+   "te": "నిష్క్రమణ సంస్కారం",
+   "kn": "ನಿಷ್ಕ್ರಮಣ ಸಂಸ್ಕಾರ",
+   "ml": "നിഷ്ക്രമണ സംസ്കാരം"
+  },
+  "short": {
+   "en": "The baby's first outing, to see the sun and the temple.",
+   "hi": "बच्चे का पहली बार बाहर निकलना, सूर्य और मंदिर दर्शन।"
+  },
+  "about": [
+   {
+    "en": "Nishkraman is the sanskar of a baby's first formal outing, traditionally in the fourth month. After a puja at home, the parents take the baby out to see the sun, and often to a temple, offering thanks and asking the gods of the directions to protect the child.",
+    "hi": "निष्क्रमण बच्चे के पहली बार औपचारिक रूप से घर से बाहर निकलने का संस्कार है, परंपरा से चौथे महीने में। घर पर पूजा के बाद माता-पिता बच्चे को सूर्य दर्शन, और अक्सर मंदिर, ले जाते हैं, धन्यवाद करते हुए और दिशाओं के देवताओं से बच्चे की रक्षा की प्रार्थना करते हुए।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja of the family deity.",
+    "hi": "कुलदेवता की पूजा।",
+    "ta": "குலதெய்வ பூஜை.",
+    "te": "కులదేవత పూజ.",
+    "kn": "ಕುಲದೇವರ ಪೂಜೆ.",
+    "ml": "കുലദേവതാ പൂജ."
+   },
+   {
+    "en": "Surya darshan for the baby.",
+    "hi": "बच्चे को सूर्य दर्शन।"
+   },
+   {
+    "en": "A temple visit, if the family wishes.",
+    "hi": "परिवार चाहे तो मंदिर दर्शन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kuldevta Puja",
+    "hi": "कुलदेवता पूजा",
+    "ta": "குலதெய்வ பூஜை",
+    "te": "కులదేవత పూజ",
+    "kn": "ಕುಲದೇವರ ಪೂಜೆ",
+    "ml": "കുലദേവതാ പൂജ"
+   },
+   {
+    "en": "Surya Darshan",
+    "hi": "सूर्य दर्शन"
+   },
+   {
+    "en": "Blessings",
+    "hi": "आशीर्वाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Should the baby look at the sun?",
+     "hi": "क्या बच्चा सूर्य की ओर देखे?"
+    },
+    "a": {
+     "en": "Only symbolically, in soft morning light. Never let a baby look directly at the sun.",
+     "hi": "सिर्फ़ प्रतीकात्मक रूप से, सुबह की हल्की रोशनी में। बच्चे को कभी सीधे सूर्य की ओर न देखने दें।"
+    }
+   },
+   {
+    "q": {
+     "en": "In which month?",
+     "hi": "किस महीने में?"
+    },
+    "a": {
+     "en": "Traditionally the fourth month after birth.",
+     "hi": "परंपरा से जन्म के चौथे महीने में।"
+    }
+   }
+  ]
+ },
+ "nitya-tarpan-puja": {
+  "name": {
+   "en": "Nitya Tarpan Puja",
+   "hi": "नित्य तर्पण पूजा",
+   "ta": "நித்ய தர்ப்பணம்",
+   "te": "నిత్య తర్పణం",
+   "kn": "ನಿತ್ಯ ತರ್ಪಣ",
+   "ml": "നിത്യ തർപ്പണം"
+  },
+  "short": {
+   "en": "Tarpan for the ancestors, gods and sages, guided by a pandit.",
+   "hi": "पंडित के मार्गदर्शन में पितरों, देवताओं और ऋषियों का तर्पण।"
+  },
+  "about": [
+   {
+    "en": "Tarpan is the offering of water, with sesame and kusha, to the gods, the sages and the ancestors. It is meant to be part of daily or regular worship, and especially through Pitru Paksha. A pandit performs it with you and teaches the family the steps so it can be continued.",
+    "hi": "तर्पण देवताओं, ऋषियों और पितरों को तिल और कुशा के साथ जल अर्पण है। यह रोज़ या नियमित पूजा का हिस्सा होना चाहिए, और ख़ासकर पितृ पक्ष में। पंडित जी आपके साथ करते हैं और परिवार को चरण सिखाते हैं ताकि आगे जारी रखा जा सके।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp.",
+    "hi": "संकल्प।",
+    "ta": "சங்கல்பம்.",
+    "te": "సంకల్పం.",
+    "kn": "ಸಂಕಲ್ಪ.",
+    "ml": "സങ്കൽപം."
+   },
+   {
+    "en": "Deva tarpan.",
+    "hi": "देव तर्पण।"
+   },
+   {
+    "en": "Rishi tarpan.",
+    "hi": "ऋषि तर्पण।"
+   },
+   {
+    "en": "Pitru tarpan with sesame.",
+    "hi": "तिल से पितृ तर्पण।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Deva Tarpan",
+    "hi": "देव तर्पण"
+   },
+   {
+    "en": "Rishi Tarpan",
+    "hi": "ऋषि तर्पण"
+   },
+   {
+    "en": "Pitru Tarpan",
+    "hi": "पितृ तर्पण"
+   },
+   {
+    "en": "Guidance for the Family",
+    "hi": "परिवार के लिए मार्गदर्शन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can I learn to do it myself?",
+     "hi": "क्या मैं स्वयं करना सीख सकता हूँ?"
+    },
+    "a": {
+     "en": "Yes, that is part of the purpose. Pandit Ji will teach the steps.",
+     "hi": "हाँ, यही इसका एक उद्देश्य है। पंडित जी चरण सिखाएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be booked for all of Pitru Paksha?",
+     "hi": "क्या पूरे पितृ पक्ष के लिए बुक कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, mention it in the notes.",
+     "hi": "हाँ, नोट में बताएँ।"
+    }
+   }
+  ]
+ },
+ "office-opening-puja": {
+  "name": {
+   "en": "Office Opening Puja",
+   "hi": "ऑफ़िस उद्घाटन पूजा",
+   "ta": "அலுவலக திறப்பு பூஜை",
+   "te": "ఆఫీస్ ప్రారంభ పూజ",
+   "kn": "ಕಚೇರಿ ಉದ್ಘಾಟನಾ ಪೂಜೆ",
+   "ml": "ഓഫീസ് ഉദ്ഘാടന പൂജ"
+  },
+  "short": {
+   "en": "Puja before opening a new office, shop or factory.",
+   "hi": "नया ऑफ़िस, दुकान या फ़ैक्टरी खोलने से पहले पूजा।"
+  },
+  "about": [
+   {
+    "en": "Before work begins in a new office, shop or factory, many businesses hold a puja to start on an auspicious note. The pandit performs Ganesh and Lakshmi puja, a short Vastu puja of the premises and a havan, and blesses the desks, cash counter and machines.",
+    "hi": "नए ऑफ़िस, दुकान या फ़ैक्टरी में काम शुरू होने से पहले कई व्यापार शुभ शुरुआत के लिए पूजा करवाते हैं। पंडित जी गणेश और लक्ष्मी पूजा, परिसर की छोटी वास्तु पूजा और हवन करते हैं, और डेस्क, कैश काउंटर और मशीनों का पूजन करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the business name.",
+    "hi": "व्यापार के नाम से संकल्प।"
+   },
+   {
+    "en": "Ganesh and Lakshmi puja.",
+    "hi": "गणेश और लक्ष्मी पूजा।"
+   },
+   {
+    "en": "Vastu puja and havan.",
+    "hi": "वास्तु पूजा और हवन।"
+   },
+   {
+    "en": "Puja of the cash counter and machines, then aarti.",
+    "hi": "कैश काउंटर और मशीनों की पूजा, फिर आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Vastu Puja",
+    "hi": "वास्तु पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be done before the office is furnished?",
+     "hi": "क्या फ़र्नीचर लगने से पहले कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, though many prefer it once the space is ready, the day work begins.",
+     "hi": "हाँ, हालाँकि कई लोग जगह तैयार होने पर, काम शुरू होने के दिन करवाते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is a muhurat needed?",
+     "hi": "क्या मुहूर्त चाहिए?"
+    },
+    "a": {
+     "en": "Pandit Ji can suggest one if you share the dates you have in mind.",
+     "hi": "जो तारीख़ें सोच रहे हैं, बताएँ, पंडित जी मुहूर्त सुझा देंगे।"
+    }
+   }
+  ]
+ },
+ "pavamana-homa": {
+  "name": {
+   "en": "Pavamana Homa",
+   "hi": "पवमान होम",
+   "ta": "பவமான ஹோமம்",
+   "te": "పవమాన హోమం",
+   "kn": "ಪವಮಾನ ಹೋಮ",
+   "ml": "പവമാന ഹോമം"
+  },
+  "short": {
+   "en": "A purifying homa with the Pavamana Suktas of the Rigveda.",
+   "hi": "ऋग्वेद के पवमान सूक्तों से शुद्धि का होम।"
+  },
+  "about": [
+   {
+    "en": "The Pavamana Suktas, from the ninth mandala of the Rigveda, are hymns of purification. In the Pavamana Homa they are recited and offered into the fire, traditionally to purify a home, a person or a family after a difficult time, and before important rituals.",
+    "hi": "ऋग्वेद के नौवें मंडल के पवमान सूक्त शुद्धि के मंत्र हैं। पवमान होम में इनका पाठ कर अग्नि में आहुति दी जाती है, परंपरा से किसी कठिन समय के बाद घर, व्यक्ति या परिवार की शुद्धि के लिए, और महत्वपूर्ण अनुष्ठानों से पहले।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana.",
+    "hi": "कलश स्थापना।"
+   },
+   {
+    "en": "Pavamana Suktas with ahutis.",
+    "hi": "आहुतियों के साथ पवमान सूक्त।"
+   },
+   {
+    "en": "Sprinkling of the kalash water and purnahuti.",
+    "hi": "कलश जल का छिड़काव और पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Pavamana Sukta Path",
+    "hi": "पवमान सूक्त पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it done?",
+     "hi": "यह कब किया जाता है?"
+    },
+    "a": {
+     "en": "After a difficult period, before a big ritual, or to purify a new home.",
+     "hi": "किसी कठिन दौर के बाद, बड़े अनुष्ठान से पहले, या नए घर की शुद्धि के लिए।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it a Vedic ritual?",
+     "hi": "क्या यह वैदिक अनुष्ठान है?"
+    },
+    "a": {
+     "en": "Yes, the hymns are from the Rigveda.",
+     "hi": "हाँ, मंत्र ऋग्वेद से हैं।"
+    }
+   }
+  ]
+ },
+ "pind-daan": {
+  "name": {
+   "en": "Pind Daan",
+   "hi": "पिंड दान",
+   "ta": "பிண்ட தானம்",
+   "te": "పిండ ప్రదానం",
+   "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+   "ml": "പിണ്ഡദാനം"
+  },
+  "short": {
+   "en": "Offering of pinds (rice balls) to the ancestors.",
+   "hi": "पितरों को पिंड (चावल के गोले) का अर्पण।"
+  },
+  "about": [
+   {
+    "en": "In Pind Daan, balls of cooked rice, barley flour, sesame and ghee are offered to the ancestors with mantras, so that they are nourished and at peace. It is done after a death, in Pitru Paksha, and at holy places like Gaya, Haridwar and Prayagraj, but can also be done at home.",
+    "hi": "पिंड दान में पके चावल, जौ के आटे, तिल और घी के गोले मंत्रों के साथ पितरों को अर्पित किए जाते हैं, ताकि वे तृप्त और शांत रहें। यह मृत्यु के बाद, पितृ पक्ष में, और गया, हरिद्वार और प्रयागराज जैसे तीर्थों पर किया जाता है, पर घर पर भी हो सकता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the names of the ancestors.",
+    "hi": "पितरों के नाम से संकल्प।"
+   },
+   {
+    "en": "Pinds are prepared.",
+    "hi": "पिंड तैयार किए जाते हैं।"
+   },
+   {
+    "en": "Pinds offered with mantras.",
+    "hi": "मंत्रों के साथ पिंड अर्पण।"
+   },
+   {
+    "en": "Tarpan and immersion of the pinds.",
+    "hi": "तर्पण और पिंडों का विसर्जन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Pind Preparation",
+    "hi": "पिंड तैयारी"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be done at home?",
+     "hi": "क्या यह घर पर हो सकता है?",
+     "ta": "வீட்டில் செய்யலாமா?",
+     "te": "ఇంట్లో చేయవచ్చా?",
+     "kn": "ಮನೆಯಲ್ಲಿ ಮಾಡಬಹುದೇ?",
+     "ml": "വീട്ടിൽ നടത്താമോ?"
+    },
+    "a": {
+     "en": "Yes. Gaya and other tirthas are traditional, but a home pind daan is also done.",
+     "hi": "हाँ। गया और अन्य तीर्थ पारंपरिक हैं, पर घर पर भी पिंड दान होता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Who should perform it?",
+     "hi": "इसे कौन करे?"
+    },
+    "a": {
+     "en": "Usually the son or a close male relative, but customs vary. Pandit Ji will guide you.",
+     "hi": "आमतौर पर पुत्र या कोई निकट संबंधी, पर परंपराएँ अलग हैं। पंडित जी बताएँगे।"
+    }
+   }
+  ]
+ },
+ "pitru-dosh-nivaran-puja": {
+  "name": {
+   "en": "Pitru Dosh Nivaran Puja",
+   "hi": "पितृ दोष निवारण पूजा",
+   "ta": "பித்ரு தோஷ நிவாரண பூஜை",
+   "te": "పితృ దోష నివారణ పూజ",
+   "kn": "ಪಿತೃ ದೋಷ ನಿವಾರಣ ಪೂಜೆ",
+   "ml": "പിതൃ ദോഷ നിവാരണ പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja when the kundli shows pitru dosh.",
+   "hi": "कुंडली में पितृ दोष होने पर शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "Astrologers speak of pitru dosh when the kundli suggests the ancestors are not at peace, for instance when the Sun is afflicted by Rahu in the ninth house. The nivaran puja combines tarpan, pind daan, Narayan puja and a havan, asking the ancestors' forgiveness and blessings.",
+    "hi": "ज्योतिषी पितृ दोष की बात तब करते हैं जब कुंडली संकेत दे कि पितर शांत नहीं हैं, जैसे नौवें भाव में सूर्य पर राहु का प्रभाव। निवारण पूजा में तर्पण, पिंड दान, नारायण पूजा और हवन होते हैं, पितरों से क्षमा और आशीर्वाद माँगते हुए।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Narayan puja.",
+    "hi": "नारायण पूजा।"
+   },
+   {
+    "en": "Tarpan and pind daan.",
+    "hi": "तर्पण और पिंड दान।"
+   },
+   {
+    "en": "Havan, Brahmin bhojan and daan.",
+    "hi": "हवन, ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Narayan Puja",
+    "hi": "नारायण पूजा"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How do I know if I have pitru dosh?",
+     "hi": "कैसे पता चले कि पितृ दोष है?"
+    },
+    "a": {
+     "en": "An astrologer reads it from the kundli. You can consult one on Astrowani first.",
+     "hi": "ज्योतिषी कुंडली से देखते हैं। पहले Astrowani पर किसी ज्योतिषी से परामर्श कर सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "When is the best time?",
+     "hi": "सबसे अच्छा समय कब है?"
+    },
+    "a": {
+     "en": "Pitru Paksha and Amavasya are traditional.",
+     "hi": "पितृ पक्ष और अमावस्या पारंपरिक हैं।"
+    }
+   }
+  ]
+ },
+ "pitru-paksha-shradh": {
+  "name": {
+   "en": "Pitru Paksha Shradh",
+   "hi": "पितृ पक्ष श्राद्ध",
+   "ta": "மகாளய பட்ச சிரார்த்தம்",
+   "te": "పితృ పక్ష శ్రాద్ధం",
+   "kn": "ಪಿತೃ ಪಕ್ಷ ಶ್ರಾದ್ಧ",
+   "ml": "പിതൃ പക്ഷ ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "Shradh on the ancestor's tithi during the 16 days of Pitru Paksha.",
+   "hi": "पितृ पक्ष के 16 दिनों में पितर की तिथि पर श्राद्ध।"
+  },
+  "about": [
+   {
+    "en": "Pitru Paksha, the dark fortnight of Bhadrapada or Ashwin, is set aside for the ancestors. Each ancestor's shradh is done on the tithi of their passing: tarpan, pind daan, food for the cow, crow and dog, and a meal for Brahmins, given in the ancestors' name.",
+    "hi": "पितृ पक्ष, भाद्रपद या आश्विन का कृष्ण पक्ष, पितरों के लिए समर्पित है। हर पितर का श्राद्ध उनके निधन की तिथि पर होता है: तर्पण, पिंड दान, गाय, कौवे और कुत्ते के लिए भोजन, और पितरों के नाम से ब्राह्मण भोजन।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the ancestor's name and tithi.",
+    "hi": "पितर के नाम और तिथि से संकल्प।"
+   },
+   {
+    "en": "Tarpan with water and sesame.",
+    "hi": "जल और तिल से तर्पण।"
+   },
+   {
+    "en": "Pind daan and panchbali.",
+    "hi": "पिंड दान और पंचबलि।"
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Panchbali",
+    "hi": "पंचबलि"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "What if I don't know the tithi?",
+     "hi": "अगर तिथि न पता हो?"
+    },
+    "a": {
+     "en": "Do it on Mahalaya (Sarva Pitru) Amavasya, the last day of Pitru Paksha.",
+     "hi": "महालय (सर्व पितृ) अमावस्या, पितृ पक्ष के अंतिम दिन करें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can Brahmin bhojan be arranged?",
+     "hi": "क्या ब्राह्मण भोजन की व्यवस्था हो सकती है?"
+    },
+    "a": {
+     "en": "Yes, mention it in the booking notes.",
+     "hi": "हाँ, बुकिंग नोट में बताएँ।"
+    }
+   }
+  ]
+ },
+ "pran-pratishtha": {
+  "name": {
+   "en": "Pran Pratishtha",
+   "hi": "प्राण प्रतिष्ठा",
+   "ta": "பிராண பிரதிஷ்டை",
+   "te": "ప్రాణ ప్రతిష్ఠ",
+   "kn": "ಪ್ರಾಣ ಪ್ರತಿಷ್ಠೆ",
+   "ml": "പ്രാണ പ്രതിഷ്ഠ"
+  },
+  "short": {
+   "en": "Consecration of a new murti for a home temple or a mandir.",
+   "hi": "घर के मंदिर या मंदिर के लिए नई मूर्ति की प्रतिष्ठा।"
+  },
+  "about": [
+   {
+    "en": "Before a new murti is worshipped, it is consecrated in a Pran Pratishtha: it is bathed in many waters (adhivas), the eyes are symbolically opened, and the deity is invoked into it with mantras. Families do this for a new home temple, and communities for a new mandir.",
+    "hi": "नई मूर्ति की पूजा शुरू होने से पहले प्राण प्रतिष्ठा में उसकी प्रतिष्ठा होती है: उसे अनेक जलों से स्नान (अधिवास) कराया जाता है, प्रतीकात्मक रूप से नेत्र खोले जाते हैं, और मंत्रों से देवता का आवाहन होता है। परिवार इसे नए घरेलू मंदिर के लिए और समाज नए मंदिर के लिए करवाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Adhivas: bathing the murti.",
+    "hi": "अधिवास: मूर्ति का स्नान।"
+   },
+   {
+    "en": "Netra unmeelan and pran pratishtha mantras.",
+    "hi": "नेत्र उन्मीलन और प्राण प्रतिष्ठा मंत्र।"
+   },
+   {
+    "en": "Havan, first aarti and bhog.",
+    "hi": "हवन, पहली आरती और भोग।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Adhivas",
+    "hi": "अधिवास"
+   },
+   {
+    "en": "Pran Pratishtha",
+    "hi": "प्राण प्रतिष्ठा",
+    "ta": "பிராண பிரதிஷ்டை",
+    "te": "ప్రాణ ప్రతిష్ఠ",
+    "kn": "ಪ್ರಾಣ ಪ್ರತಿಷ್ಠೆ",
+    "ml": "പ്രാണ പ്രതിഷ്ഠ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Does every murti need it?",
+     "hi": "क्या हर मूर्ति के लिए ज़रूरी है?"
+    },
+    "a": {
+     "en": "Tradition says a murti for regular worship should be consecrated. Pandit Ji can advise for small home murtis.",
+     "hi": "परंपरा कहती है कि नियमित पूजा वाली मूर्ति की प्रतिष्ठा हो। छोटी घरेलू मूर्तियों के लिए पंडित जी सलाह देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How long does it take for a temple?",
+     "hi": "मंदिर के लिए कितना समय लगता है?"
+    },
+    "a": {
+     "en": "A large temple consecration can take several days. Our team will plan it with you.",
+     "hi": "बड़े मंदिर की प्रतिष्ठा में कई दिन लग सकते हैं। हमारी टीम योजना बनाएगी।"
+    }
+   }
+  ]
+ },
+ "pratyangira-homa": {
+  "name": {
+   "en": "Pratyangira Homa",
+   "hi": "प्रत्यंगिरा होम",
+   "ta": "பிரத்தியங்கிரா ஹோமம்",
+   "te": "ప్రత్యంగిరా హోమం",
+   "kn": "ಪ್ರತ್ಯಂಗಿರಾ ಹೋಮ",
+   "ml": "പ്രത്യംഗിര ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Goddess Pratyangira, the lion-faced protector.",
+   "hi": "सिंहमुखी रक्षक माँ प्रत्यंगिरा का होम।"
+  },
+  "about": [
+   {
+    "en": "Goddess Pratyangira is a fierce, lion-faced form of the Divine Mother, worshipped for protection. In this homa, often held on Amavasya, red chillies and other traditional samagri are offered into the fire with her mantra. It is especially popular in South India.",
+    "hi": "माँ प्रत्यंगिरा दिव्य माँ का उग्र, सिंहमुखी रूप हैं, जिनकी पूजा रक्षा के लिए होती है। इस होम में, जो अक्सर अमावस्या को होता है, उनके मंत्र के साथ लाल मिर्च और अन्य पारंपरिक सामग्री अग्नि में अर्पित होती है। यह दक्षिण भारत में ख़ास लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Pratyangira devi puja.",
+    "hi": "प्रत्यंगिरा देवी पूजा।"
+   },
+   {
+    "en": "Mantra with ahutis of red chillies and samagri.",
+    "hi": "लाल मिर्च और सामग्री की आहुतियों के साथ मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Pratyangira Puja",
+    "hi": "प्रत्यंगिरा पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Why red chillies?",
+     "hi": "लाल मिर्च क्यों?"
+    },
+    "a": {
+     "en": "It is the traditional offering for this goddess, and the smoke is said not to sting during the homa.",
+     "hi": "यह इस देवी की पारंपरिक आहुति है, और कहा जाता है कि होम में इसका धुआँ नहीं चुभता।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is it done?",
+     "hi": "यह किस दिन होता है?"
+    },
+    "a": {
+     "en": "Amavasya is the most common.",
+     "hi": "अमावस्या सबसे आम है।"
+    }
+   }
+  ]
+ },
+ "pumsavana-sanskar": {
+  "name": {
+   "en": "Pumsavana Sanskar",
+   "hi": "पुंसवन संस्कार",
+   "ta": "பும்சவன சம்ஸ்காரம்",
+   "te": "పుంసవన సంస్కారం",
+   "kn": "ಪುಂಸವನ ಸಂಸ್ಕಾರ",
+   "ml": "പുംസവന സംസ്കാരം"
+  },
+  "short": {
+   "en": "The second sanskar, a prayer for a healthy pregnancy.",
+   "hi": "दूसरा संस्कार, स्वस्थ गर्भावस्था की प्रार्थना।"
+  },
+  "about": [
+   {
+    "en": "Pumsavana is the second of the sixteen sanskars, traditionally done in the third month of pregnancy. Today it is understood as a family's prayer for the healthy growth of the child and the wellbeing of the mother. We do not perform it for, and it can never decide, the sex of the child.",
+    "hi": "पुंसवन सोलह संस्कारों में दूसरा है, परंपरा से गर्भावस्था के तीसरे महीने में किया जाता है। आज इसे बच्चे के स्वस्थ विकास और माँ के कल्याण के लिए परिवार की प्रार्थना माना जाता है। हम इसे बच्चे के लिंग के लिए नहीं करते, और यह कभी लिंग तय नहीं कर सकता।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Ganesh puja.",
+    "hi": "गणेश पूजा।"
+   },
+   {
+    "en": "Prayer for the mother and child.",
+    "hi": "माँ और बच्चे के लिए प्रार्थना।"
+   },
+   {
+    "en": "Blessings from the elders.",
+    "hi": "बड़ों का आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Prayer for Mother and Child",
+    "hi": "माँ और बच्चे के लिए प्रार्थना"
+   },
+   {
+    "en": "Blessings",
+    "hi": "आशीर्वाद"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it about having a boy?",
+     "hi": "क्या यह लड़के के लिए है?"
+    },
+    "a": {
+     "en": "No. Pre-birth sex selection is illegal in India, and this rite is a prayer for a healthy child, whoever they are.",
+     "hi": "नहीं। भारत में जन्म से पहले लिंग चयन अवैध है, और यह संस्कार स्वस्थ बच्चे की प्रार्थना है, चाहे वह कोई भी हो।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it a medical treatment?",
+     "hi": "क्या यह इलाज है?"
+    },
+    "a": {
+     "en": "No. Please follow your doctor's advice through the pregnancy.",
+     "hi": "नहीं। गर्भावस्था में डॉक्टर की सलाह मानें।"
+    }
+   }
+  ]
+ },
+ "purnima-vrat-udyapan-puja": {
+  "name": {
+   "en": "Purnima Vrat Udyapan Puja",
+   "hi": "पूर्णिमा व्रत उद्यापन पूजा",
+   "ta": "பௌர்ணமி விரத உத்யாபன பூஜை",
+   "te": "పౌర్ణమి వ్రత ఉద్యాపన పూజ",
+   "kn": "ಹುಣ್ಣಿಮೆ ವ್ರತ ಉದ್ಯಾಪನ ಪೂಜೆ",
+   "ml": "പൗർണമി വ്രത ഉദ്യാപന പൂജ"
+  },
+  "short": {
+   "en": "The closing puja after keeping Purnima fasts for a set period.",
+   "hi": "तय अवधि तक पूर्णिमा व्रत रखने के बाद समापन पूजा।"
+  },
+  "about": [
+   {
+    "en": "Many devotees keep the Purnima fast for a year or more, often with the Satyanarayan katha each month. The udyapan formally completes the vow, with Satyanarayan or Vishnu puja, a havan, Brahmin bhojan and daan, after which the vow is considered fulfilled.",
+    "hi": "कई भक्त एक साल या अधिक तक पूर्णिमा का व्रत रखते हैं, अक्सर हर महीने सत्यनारायण कथा के साथ। उद्यापन से व्रत विधिवत पूर्ण होता है, सत्यनारायण या विष्णु पूजा, हवन, ब्राह्मण भोजन और दान के साथ, जिसके बाद व्रत पूरा माना जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Satyanarayan puja and katha.",
+    "hi": "सत्यनारायण पूजा और कथा।"
+   },
+   {
+    "en": "Havan.",
+    "hi": "हवन।",
+    "ta": "ஹோமம்.",
+    "te": "హోమం.",
+    "kn": "ಹೋಮ.",
+    "ml": "ഹോമം."
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Satyanarayan Katha",
+    "hi": "सत्यनारायण कथा",
+    "ta": "சத்யநாராயண கதை",
+    "te": "సత్యనారాయణ కథ",
+    "kn": "ಸತ್ಯನಾರಾಯಣ ಕಥೆ",
+    "ml": "സത്യനാരായണ കഥ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it done on a Purnima?",
+     "hi": "क्या यह पूर्णिमा पर होता है?"
+    },
+    "a": {
+     "en": "Yes, usually on the Purnima that completes the vow.",
+     "hi": "हाँ, आमतौर पर उस पूर्णिमा पर जिससे व्रत पूरा होता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "How many Brahmins are fed?",
+     "hi": "कितने ब्राह्मणों को भोजन?"
+    },
+    "a": {
+     "en": "Customs vary; the pandit will advise.",
+     "hi": "परंपराएँ अलग हैं; पंडित जी बताएँगे।"
+    }
+   }
+  ]
+ },
+ "purusha-sukta-homa": {
+  "name": {
+   "en": "Purusha Sukta Homa",
+   "hi": "पुरुष सूक्त होम",
+   "ta": "புருஷ சூக்த ஹோமம்",
+   "te": "పురుష సూక్త హోమం",
+   "kn": "ಪುರುಷ ಸೂಕ್ತ ಹೋಮ",
+   "ml": "പുരുഷ സൂക്ത ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the Purusha Sukta, the Vedic hymn to the cosmic being.",
+   "hi": "विराट पुरुष के वैदिक सूक्त, पुरुष सूक्त से होम।"
+  },
+  "about": [
+   {
+    "en": "The Purusha Sukta of the Rigveda describes the cosmic being from whom all creation arises, and is used in the worship of Lord Vishnu. In this homa it is recited and each verse offered into the fire. It is often combined with the Sri Sukta and done for family harmony.",
+    "hi": "ऋग्वेद का पुरुष सूक्त उस विराट पुरुष का वर्णन करता है जिनसे सारी सृष्टि उत्पन्न होती है, और भगवान विष्णु की पूजा में प्रयुक्त होता है। इस होम में इसका पाठ कर हर मंत्र अग्नि में अर्पित होता है। इसे अक्सर श्री सूक्त के साथ और परिवार के सामंजस्य के लिए किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Vishnu puja.",
+    "hi": "विष्णु पूजा।"
+   },
+   {
+    "en": "Purusha Sukta with ahutis.",
+    "hi": "आहुतियों के साथ पुरुष सूक्त।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vishnu Puja",
+    "hi": "विष्णु पूजा",
+    "ta": "விஷ்ணு பூஜை",
+    "te": "విష్ణు పూజ",
+    "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+    "ml": "വിഷ്ണു പൂജ"
+   },
+   {
+    "en": "Purusha Sukta Path",
+    "hi": "पुरुष सूक्त पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be done with the Sri Sukta?",
+     "hi": "क्या इसे श्री सूक्त के साथ कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, the two are often recited together.",
+     "hi": "हाँ, दोनों अक्सर साथ पढ़े जाते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Thursdays, Ekadashi and Purnima are popular.",
+     "hi": "गुरुवार, एकादशी और पूर्णिमा लोकप्रिय हैं।"
+    }
+   }
+  ]
+ },
+ "putrakameshti-homa": {
+  "name": {
+   "en": "Putrakameshti Homa",
+   "hi": "पुत्रकामेष्टि होम",
+   "ta": "புத்ரகாமேஷ்டி ஹோமம்",
+   "te": "పుత్రకామేష్టి హోమం",
+   "kn": "ಪುತ್ರಕಾಮೇಷ್ಟಿ ಹೋಮ",
+   "ml": "പുത്രകാമേഷ്ടി ഹോമം"
+  },
+  "short": {
+   "en": "A traditional homa of couples praying to be blessed with a child.",
+   "hi": "संतान के आशीर्वाद के लिए दंपति का पारंपरिक होम।"
+  },
+  "about": [
+   {
+    "en": "The Putrakameshti is the yajna King Dasharatha performed in the Ramayana before the birth of his sons. Couples who wish for a child perform it today as a prayer, with Santan Gopal and Vishnu mantras. It is a prayer for any child, never a promise, and goes alongside medical care, not instead of it.",
+    "hi": "पुत्रकामेष्टि वह यज्ञ है जो रामायण में राजा दशरथ ने अपने पुत्रों के जन्म से पहले किया था। संतान की इच्छा रखने वाले दंपति आज इसे प्रार्थना के रूप में, संतान गोपाल और विष्णु मंत्रों के साथ करते हैं। यह किसी भी संतान की प्रार्थना है, कभी वादा नहीं, और इलाज के साथ की जाती है, उसकी जगह नहीं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Vishnu puja.",
+    "hi": "गणेश पूजा और विष्णु पूजा।"
+   },
+   {
+    "en": "Santan Gopal mantra with ahutis.",
+    "hi": "आहुतियों के साथ संतान गोपाल मंत्र।"
+   },
+   {
+    "en": "Purnahuti, aarti and blessings.",
+    "hi": "पूर्णाहुति, आरती और आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vishnu Puja",
+    "hi": "विष्णु पूजा",
+    "ta": "விஷ்ணு பூஜை",
+    "te": "విష్ణు పూజ",
+    "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+    "ml": "വിഷ്ണു പൂജ"
+   },
+   {
+    "en": "Santan Gopal Mantra",
+    "hi": "संतान गोपाल मंत्र"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Does the homa guarantee a child?",
+     "hi": "क्या होम से संतान की गारंटी है?"
+    },
+    "a": {
+     "en": "No. It is a prayer. Please also consult a doctor.",
+     "hi": "नहीं। यह प्रार्थना है। कृपया डॉक्टर से भी परामर्श करें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Despite the name, is it only for a son?",
+     "hi": "नाम के बावजूद, क्या यह सिर्फ़ पुत्र के लिए है?"
+    },
+    "a": {
+     "en": "No. We perform it as a prayer for a healthy child, son or daughter.",
+     "hi": "नहीं। हम इसे स्वस्थ संतान, बेटा या बेटी, की प्रार्थना के रूप में करते हैं।"
+    }
+   }
+  ]
+ },
+ "rahu-ketu-puja": {
+  "name": {
+   "en": "Rahu Ketu Puja",
+   "hi": "राहु केतु पूजा",
+   "ta": "ராகு கேது பூஜை",
+   "te": "రాహు కేతు పూజ",
+   "kn": "ರಾಹು ಕೇತು ಪೂಜೆ",
+   "ml": "രാഹു കേതു പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja of the shadow planets Rahu and Ketu.",
+   "hi": "छाया ग्रह राहु और केतु की शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "Rahu and Ketu are the two shadow planets of Vedic astrology, the points where the Moon's path crosses the Sun's. When the kundli shows a difficult Rahu or Ketu dasha, families traditionally perform this puja with their mantras, specific grains and daan, praying for calm and clarity.",
+    "hi": "राहु और केतु वैदिक ज्योतिष के दो छाया ग्रह हैं, वे बिंदु जहाँ चंद्रमा का मार्ग सूर्य के मार्ग को काटता है। जब कुंडली में राहु या केतु की कठिन दशा हो, परिवार परंपरा से उनके मंत्रों, विशेष अनाज और दान के साथ यह पूजा करते हैं, शांति और स्पष्टता की प्रार्थना के साथ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Navagraha puja.",
+    "hi": "नवग्रह पूजा।"
+   },
+   {
+    "en": "Rahu and Ketu mantra japa.",
+    "hi": "राहु और केतु मंत्र जाप।"
+   },
+   {
+    "en": "Havan and daan.",
+    "hi": "हवन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Rahu Ketu Japa",
+    "hi": "राहु केतु जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it the same as Kaal Sarp Dosh Puja?",
+     "hi": "क्या यह काल सर्प दोष पूजा जैसी है?"
+    },
+    "a": {
+     "en": "Related but different. Kaal Sarp is a specific placement; this puja is for Rahu and Ketu in general.",
+     "hi": "जुड़ी है पर अलग। काल सर्प एक विशेष स्थिति है; यह पूजा सामान्य रूप से राहु-केतु के लिए है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Saturdays and Amavasya are popular.",
+     "hi": "शनिवार और अमावस्या लोकप्रिय हैं।"
+    }
+   }
+  ]
+ },
+ "ram-navami-puja": {
+  "name": {
+   "en": "Ram Navami Puja",
+   "hi": "राम नवमी पूजा",
+   "ta": "ராம நவமி பூஜை",
+   "te": "శ్రీరామ నవమి పూజ",
+   "kn": "ರಾಮ ನವಮಿ ಪೂಜೆ",
+   "ml": "രാമനവമി പൂജ"
+  },
+  "short": {
+   "en": "Puja of Lord Ram at noon on Ram Navami.",
+   "hi": "राम नवमी पर दोपहर में भगवान राम की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Ram Navami, Chaitra Shukla Navami, celebrates Lord Ram's birth at noon. Families worship the Ram darbar with Sita, Lakshman and Hanuman, read from the Ramcharitmanas, and offer panjiri, panakam and fruit. It also closes the Chaitra Navratri.",
+    "hi": "राम नवमी, चैत्र शुक्ल नवमी, दोपहर में भगवान राम के जन्म का उत्सव है। परिवार सीता, लक्ष्मण और हनुमान सहित राम दरबार की पूजा करते हैं, रामचरितमानस से पाठ करते हैं, और पंजीरी, पानकम और फल का भोग लगाते हैं। इससे चैत्र नवरात्रि का समापन भी होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Ram darbar puja at the noon muhurat.",
+    "hi": "दोपहर के मुहूर्त में राम दरबार पूजा।"
+   },
+   {
+    "en": "Path from the Ramcharitmanas.",
+    "hi": "रामचरितमानस से पाठ।"
+   },
+   {
+    "en": "Aarti and bhog.",
+    "hi": "आरती और भोग।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Ram Darbar Puja",
+    "hi": "राम दरबार पूजा"
+   },
+   {
+    "en": "Ramayan Path",
+    "hi": "रामायण पाठ"
+   },
+   {
+    "en": "Aarti and Bhog",
+    "hi": "आरती और भोग"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Why at noon?",
+     "hi": "दोपहर में क्यों?"
+    },
+    "a": {
+     "en": "Lord Ram is said to have been born at noon, in the Madhyahna.",
+     "hi": "माना जाता है कि भगवान राम का जन्म दोपहर, मध्याह्न में हुआ था।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can a full Ramayan path be added?",
+     "hi": "क्या पूरा रामायण पाठ जोड़ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. Book the Akhand Ramayan Path, or mention it in the notes.",
+     "hi": "हाँ। अखंड रामायण पाठ बुक करें, या नोट में बताएँ।"
+    }
+   }
+  ]
+ },
+ "ramataraka-homa": {
+  "name": {
+   "en": "Ramataraka Homa",
+   "hi": "राम तारक होम",
+   "ta": "ராம தாரக ஹோமம்",
+   "te": "రామ తారక హోమం",
+   "kn": "ರಾಮ ತಾರಕ ಹೋಮ",
+   "ml": "രാമ താരക ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the Ram Taraka mantra, the mantra that carries across.",
+   "hi": "राम तारक मंत्र, पार लगाने वाले मंत्र से होम।"
+  },
+  "about": [
+   {
+    "en": "The Ram Taraka mantra, \"Shri Ram Jai Ram Jai Jai Ram\", is called taraka, the one that carries a devotee across the ocean of life. In this homa the mantra is chanted and offered into the fire with Ram puja. It is loved by Ram devotees and done on Ram Navami or any Thursday.",
+    "hi": "राम तारक मंत्र, \"श्री राम जय राम जय जय राम\", तारक कहलाता है, जो भक्त को भवसागर से पार लगाता है। इस होम में राम पूजा के साथ मंत्र जपकर अग्नि में अर्पित किया जाता है। यह राम भक्तों को प्रिय है और राम नवमी या किसी भी गुरुवार को किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Ram darbar puja.",
+    "hi": "राम दरबार पूजा।"
+   },
+   {
+    "en": "Ram Taraka mantra with ahutis.",
+    "hi": "आहुतियों के साथ राम तारक मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Ram Darbar Puja",
+    "hi": "राम दरबार पूजा"
+   },
+   {
+    "en": "Ram Taraka Japa",
+    "hi": "राम तारक जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can the family chant along?",
+     "hi": "क्या परिवार साथ जप सकता है?"
+    },
+    "a": {
+     "en": "Yes, the mantra is simple and everyone is welcome to join.",
+     "hi": "हाँ, मंत्र सरल है और सब साथ जप सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Ram Navami, Thursdays and Ekadashi.",
+     "hi": "राम नवमी, गुरुवार और एकादशी।"
+    }
+   }
+  ]
+ },
+ "rin-mukti-puja": {
+  "name": {
+   "en": "Rin Mukti Puja",
+   "hi": "ऋण मुक्ति पूजा",
+   "ta": "கடன் நிவாரண பூஜை",
+   "te": "ఋణ విమోచన పూజ",
+   "kn": "ಋಣ ಮುಕ್ತಿ ಪೂಜೆ",
+   "ml": "ഋണ മുക്തി പൂജ"
+  },
+  "short": {
+   "en": "A traditional puja prayed for relief from debt.",
+   "hi": "कर्ज़ से राहत की प्रार्थना के लिए पारंपरिक पूजा।"
+  },
+  "about": [
+   {
+    "en": "Rin Mukti Puja is traditionally offered to Lord Ganesha as Rinharta and to Mangal, whom astrology links with debt, with the Rin Mochan Mangal Stotra. Families pray for the strength and right judgement to clear what they owe. It is a prayer, not a financial remedy, and cannot settle a debt by itself.",
+    "hi": "ऋण मुक्ति पूजा परंपरा से ऋणहर्ता भगवान गणेश और मंगल को, जिन्हें ज्योतिष ऋण से जोड़ता है, ऋण मोचन मंगल स्तोत्र के साथ अर्पित की जाती है। परिवार ऋण चुकाने की शक्ति और सही विवेक की प्रार्थना करते हैं। यह प्रार्थना है, वित्तीय उपाय नहीं, और अपने आप कोई कर्ज़ नहीं चुका सकती।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Rinharta Ganesh puja.",
+    "hi": "ऋणहर्ता गणेश पूजा।"
+   },
+   {
+    "en": "Rin Mochan Mangal Stotra.",
+    "hi": "ऋण मोचन मंगल स्तोत्र।"
+   },
+   {
+    "en": "Havan and aarti.",
+    "hi": "हवन और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Mangal Puja",
+    "hi": "मंगल पूजा",
+    "ta": "மங்கள பூஜை",
+    "te": "మంగళ పూజ",
+    "kn": "ಮಂಗಳ ಪೂಜೆ",
+    "ml": "മംഗള പൂജ"
+   },
+   {
+    "en": "Rin Mochan Stotra",
+    "hi": "ऋण मोचन स्तोत्र"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Will it clear my debt?",
+     "hi": "क्या इससे कर्ज़ उतर जाएगा?"
+    },
+    "a": {
+     "en": "No puja can promise that. It is a traditional prayer; please also take sound financial advice.",
+     "hi": "कोई पूजा इसका वादा नहीं कर सकती। यह पारंपरिक प्रार्थना है; कृपया उचित वित्तीय सलाह भी लें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Tuesdays are traditional for the Mangal stotra.",
+     "hi": "मंगल स्तोत्र के लिए मंगलवार पारंपरिक है।"
+    }
+   }
+  ]
+ },
+ "rudra-homa": {
+  "name": {
+   "en": "Rudra Homa",
+   "hi": "रुद्र होम",
+   "ta": "ருத்ர ஹோமம்",
+   "te": "రుద్ర హోమం",
+   "kn": "ರುದ್ರ ಹೋಮ",
+   "ml": "രുദ്ര ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the Sri Rudram, offered to Lord Shiva.",
+   "hi": "श्री रुद्रम से भगवान शिव का होम।"
+  },
+  "about": [
+   {
+    "en": "The Sri Rudram from the Krishna Yajurveda is the great hymn to Lord Shiva as Rudra. In the Rudra Homa it is recited and offered into the fire, with an abhishek of the Shivling. It is a compact Shiva homa, popular on Mondays, Pradosh and in Sawan.",
+    "hi": "कृष्ण यजुर्वेद का श्री रुद्रम रुद्र रूप में भगवान शिव की महान स्तुति है। रुद्र होम में शिवलिंग के अभिषेक के साथ इसका पाठ कर अग्नि में आहुति दी जाती है। यह छोटा शिव होम है, जो सोमवार, प्रदोष और सावन में लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Abhishek of the Shivling.",
+    "hi": "शिवलिंग का अभिषेक।"
+   },
+   {
+    "en": "Sri Rudram with ahutis.",
+    "hi": "आहुतियों के साथ श्री रुद्रम।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Rudrabhishek",
+    "hi": "रुद्राभिषेक",
+    "ta": "ருத்ராபிஷேகம்",
+    "te": "రుద్రాభిషేకం",
+    "kn": "ರುದ್ರಾಭಿಷೇಕ",
+    "ml": "രുദ്രാഭിഷേകം"
+   },
+   {
+    "en": "Sri Rudram Path",
+    "hi": "श्री रुद्रम पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from Rudrabhishek?",
+     "hi": "यह रुद्राभिषेक से कैसे अलग है?"
+    },
+    "a": {
+     "en": "Rudrabhishek centres on bathing the Shivling; the homa adds offerings into the fire.",
+     "hi": "रुद्राभिषेक शिवलिंग के स्नान पर केंद्रित है; होम में अग्नि में आहुति भी होती है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Mondays, Pradosh and Sawan.",
+     "hi": "सोमवार, प्रदोष और सावन।"
+    }
+   }
+  ]
+ },
+ "sahasra-chandi-homa": {
+  "name": {
+   "en": "Sahasra Chandi Homa",
+   "hi": "सहस्र चंडी होम",
+   "ta": "சஹஸ்ர சண்டி ஹோமம்",
+   "te": "సహస్ర చండీ హోమం",
+   "kn": "ಸಹಸ್ರ ಚಂಡಿ ಹೋಮ",
+   "ml": "സഹസ്ര ചണ്ഡി ഹോമം"
+  },
+  "short": {
+   "en": "A thousand Durga Saptashati paths with a grand Chandi homa.",
+   "hi": "भव्य चंडी होम के साथ दुर्गा सप्तशती के हज़ार पाठ।"
+  },
+  "about": [
+   {
+    "en": "The Sahasra Chandi is among the grandest Devi anushthans: the Durga Saptashati is recited a thousand times by a large team of pandits over several days, ending in a Chandi homa. It is usually organised by a temple or a community, and planned well ahead.",
+    "hi": "सहस्र चंडी सबसे भव्य देवी अनुष्ठानों में है: पंडितों की बड़ी टीम कई दिनों में दुर्गा सप्तशती के हज़ार पाठ करती है, और अंत में चंडी होम होता है। इसे आमतौर पर मंदिर या समाज करवाता है, और पहले से योजना बनती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "Daily Saptashati paths by the team.",
+    "hi": "टीम द्वारा रोज़ सप्तशती पाठ।"
+   },
+   {
+    "en": "A thousand paths completed.",
+    "hi": "हज़ार पाठ पूर्ण।"
+   },
+   {
+    "en": "Sahasra Chandi homa and purnahuti.",
+    "hi": "सहस्र चंडी होम और पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Large Team of Pandits",
+    "hi": "पंडितों की बड़ी टीम"
+   },
+   {
+    "en": "1,000 Saptashati Paths",
+    "hi": "1000 सप्तशती पाठ"
+   },
+   {
+    "en": "Chandi Homa",
+    "hi": "चंडी होम",
+    "ta": "சண்டி ஹோமம்",
+    "te": "చండీ హోమం",
+    "kn": "ಚಂಡಿ ಹೋಮ",
+    "ml": "ചണ്ഡി ഹോമം"
+   },
+   {
+    "en": "Kanya Pujan",
+    "hi": "कन्या पूजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many days does it take?",
+     "hi": "कितने दिन लगते हैं?"
+    },
+    "a": {
+     "en": "Usually three to five days, with many pandits.",
+     "hi": "आमतौर पर तीन से पाँच दिन, कई पंडितों के साथ।"
+    }
+   },
+   {
+    "q": {
+     "en": "How far ahead should it be booked?",
+     "hi": "कितने पहले बुक करें?"
+    },
+    "a": {
+     "en": "A month or more. Our team will plan it with you.",
+     "hi": "एक महीना या अधिक। हमारी टीम आपके साथ योजना बनाएगी।"
+    }
+   }
+  ]
+ },
+ "samavartana-sanskar": {
+  "name": {
+   "en": "Samavartana Sanskar",
+   "hi": "समावर्तन संस्कार",
+   "ta": "சமாவர்த்தன சம்ஸ்காரம்",
+   "te": "సమావర్తన సంస్కారం",
+   "kn": "ಸಮಾವರ್ತನ ಸಂಸ್ಕಾರ",
+   "ml": "സമാവർത്തന സംസ്കാരം"
+  },
+  "short": {
+   "en": "The sanskar that marks the completion of studies.",
+   "hi": "शिक्षा पूरी होने का संस्कार।"
+  },
+  "about": [
+   {
+    "en": "Samavartana marked the end of a student's years in the gurukul and the return home, ready for the next stage of life. Today families do it at a graduation or the end of Vedic studies: a ritual bath, a havan and blessings, much like a convocation in the traditional way.",
+    "hi": "समावर्तन गुरुकुल में विद्यार्थी के वर्षों के अंत और जीवन के अगले चरण के लिए घर लौटने का संस्कार था। आज परिवार इसे स्नातक होने या वैदिक अध्ययन पूरा होने पर करते हैं: विधिवत स्नान, हवन और आशीर्वाद, पारंपरिक ढंग का दीक्षांत समारोह।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Ritual bath (snan).",
+    "hi": "विधिवत स्नान।"
+   },
+   {
+    "en": "Havan and guru vandana.",
+    "hi": "हवन और गुरु वंदना।"
+   },
+   {
+    "en": "Blessings from the elders.",
+    "hi": "बड़ों का आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Snan Ritual",
+    "hi": "स्नान विधि"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Guru Vandana",
+    "hi": "गुरु वंदना"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it done today?",
+     "hi": "आज यह कब किया जाता है?"
+    },
+    "a": {
+     "en": "Often at a graduation, or before the wedding for those who keep the older custom.",
+     "hi": "अक्सर स्नातक होने पर, या पुरानी परंपरा मानने वाले विवाह से पहले।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is the thread ceremony needed first?",
+     "hi": "क्या पहले जनेऊ ज़रूरी है?"
+    },
+    "a": {
+     "en": "Traditionally yes. Pandit Ji will advise for your family.",
+     "hi": "परंपरा से हाँ। पंडित जी आपके परिवार के लिए बताएँगे।"
+    }
+   }
+  ]
+ },
+ "sanatana-gopala-homa": {
+  "name": {
+   "en": "Sanatana Gopala Homa",
+   "hi": "सनातन गोपाल होम",
+   "ta": "சந்தான கோபால ஹோமம்",
+   "te": "సంతాన గోపాల హోమం",
+   "kn": "ಸಂತಾನ ಗೋಪಾಲ ಹೋಮ",
+   "ml": "സന്താന ഗോപാല ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Bal Gopal, prayed by couples wishing for a child.",
+   "hi": "संतान की इच्छा रखने वाले दंपतियों द्वारा बाल गोपाल का होम।"
+  },
+  "about": [
+   {
+    "en": "In this homa Lord Krishna is worshipped as Bal Gopal, the infant, and the Santan Gopal mantra is offered into the fire. Couples traditionally perform it while hoping for a child. It is a prayer and never a promise, and goes alongside, not instead of, any medical advice.",
+    "hi": "इस होम में भगवान कृष्ण की बाल गोपाल, यानी शिशु रूप में पूजा होती है, और संतान गोपाल मंत्र अग्नि में अर्पित होता है। दंपति परंपरा से संतान की आशा में इसे करते हैं। यह प्रार्थना है, कभी वादा नहीं, और किसी भी चिकित्सा सलाह के साथ की जाती है, उसकी जगह नहीं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Bal Gopal puja.",
+    "hi": "बाल गोपाल पूजा।"
+   },
+   {
+    "en": "Santan Gopal mantra with ahutis.",
+    "hi": "आहुतियों के साथ संतान गोपाल मंत्र।"
+   },
+   {
+    "en": "Purnahuti, aarti and makhan bhog.",
+    "hi": "पूर्णाहुति, आरती और माखन भोग।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Bal Gopal Puja",
+    "hi": "बाल गोपाल पूजा"
+   },
+   {
+    "en": "Santan Gopal Mantra",
+    "hi": "संतान गोपाल मंत्र"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Aarti and Bhog",
+    "hi": "आरती और भोग"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Does it guarantee a child?",
+     "hi": "क्या इससे संतान की गारंटी है?"
+    },
+    "a": {
+     "en": "No. It is a traditional prayer. Please also consult a doctor.",
+     "hi": "नहीं। यह पारंपरिक प्रार्थना है। कृपया डॉक्टर से भी परामर्श करें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Should both partners sit?",
+     "hi": "क्या दोनों साथ बैठें?"
+    },
+    "a": {
+     "en": "Yes, the couple usually takes the sankalp together.",
+     "hi": "हाँ, दंपति आमतौर पर साथ संकल्प लेते हैं।"
+    }
+   }
+  ]
+ },
+ "santan-gopal-mantra-jaap": {
+  "name": {
+   "en": "Santan Gopal Mantra Jaap",
+   "hi": "संतान गोपाल मंत्र जाप",
+   "ta": "சந்தான கோபால மந்திர ஜபம்",
+   "te": "సంతాన గోపాల మంత్ర జపం",
+   "kn": "ಸಂತಾನ ಗೋಪಾಲ ಮಂತ್ರ ಜಪ",
+   "ml": "സന്താന ഗോപാല മന്ത്ര ജപം"
+  },
+  "short": {
+   "en": "Japa of the Santan Gopal mantra by pandits, completed with a havan.",
+   "hi": "पंडितों द्वारा संतान गोपाल मंत्र का जाप, हवन के साथ पूर्ण।"
+  },
+  "about": [
+   {
+    "en": "For this jaap, pandits chant the Santan Gopal mantra a set number of times on a couple's behalf, often 1.25 lakh, over several days, finishing with a havan. It is a long traditional prayer for a child, never a promise, and goes alongside medical care.",
+    "hi": "इस जाप में पंडित दंपति की ओर से संतान गोपाल मंत्र निश्चित संख्या में, अक्सर सवा लाख, कई दिनों में जपते हैं, और हवन से पूर्ण करते हैं। यह संतान के लिए लंबी पारंपरिक प्रार्थना है, कभी वादा नहीं, और इलाज के साथ की जाती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple with the count.",
+    "hi": "संख्या के साथ दंपति का संकल्प।"
+   },
+   {
+    "en": "Bal Gopal puja.",
+    "hi": "बाल गोपाल पूजा।"
+   },
+   {
+    "en": "Pandits complete the japa over the days.",
+    "hi": "पंडित दिनों में जाप पूरा करते हैं।"
+   },
+   {
+    "en": "Dashansh havan and purnahuti.",
+    "hi": "दशांश हवन और पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Santan Gopal Japa",
+    "hi": "संतान गोपाल जाप"
+   },
+   {
+    "en": "Dashansh Havan",
+    "hi": "दशांश हवन"
+   },
+   {
+    "en": "Team of Pandits",
+    "hi": "पंडितों की टीम"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many days does it take?",
+     "hi": "कितने दिन लगते हैं?"
+    },
+    "a": {
+     "en": "It depends on the count and pandits; 1.25 lakh usually takes four to five days.",
+     "hi": "संख्या और पंडितों पर निर्भर है; सवा लाख में आमतौर पर चार-पाँच दिन।"
+    }
+   },
+   {
+    "q": {
+     "en": "Does it promise a child?",
+     "hi": "क्या इससे संतान का वादा है?"
+    },
+    "a": {
+     "en": "No. It is a prayer; please also follow your doctor's advice.",
+     "hi": "नहीं। यह प्रार्थना है; कृपया डॉक्टर की सलाह भी मानें।"
+    }
+   }
+  ]
+ },
+ "sapindikaran": {
+  "name": {
+   "en": "Sapindikaran",
+   "hi": "सपिंडीकरण",
+   "ta": "சபிண்டீகரணம்",
+   "te": "సపిండీకరణం",
+   "kn": "ಸಪಿಂಡೀಕರಣ",
+   "ml": "സപിണ്ഡീകരണം"
+  },
+  "short": {
+   "en": "The rite that unites the departed with the ancestors.",
+   "hi": "दिवंगत को पितरों से जोड़ने का अनुष्ठान।"
+  },
+  "about": [
+   {
+    "en": "Sapindikaran is the rite by which a recently departed person joins the ancestors (pitru). Their pind is merged with those of the three previous generations. Traditionally done at the end of the first year, many families now do it on the twelfth or thirteenth day.",
+    "hi": "सपिंडीकरण वह अनुष्ठान है जिससे हाल में दिवंगत व्यक्ति पितरों में सम्मिलित होते हैं। उनका पिंड पिछली तीन पीढ़ियों के पिंडों से मिलाया जाता है। परंपरा से पहले साल के अंत में होता है, पर अब कई परिवार इसे बारहवें या तेरहवें दिन करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the departed.",
+    "hi": "दिवंगत के नाम से संकल्प।"
+   },
+   {
+    "en": "Pinds for the departed and three generations.",
+    "hi": "दिवंगत और तीन पीढ़ियों के पिंड।"
+   },
+   {
+    "en": "The departed's pind merged with the ancestors'.",
+    "hi": "दिवंगत का पिंड पितरों के पिंडों से मिलाना।"
+   },
+   {
+    "en": "Tarpan, Brahmin bhojan and daan.",
+    "hi": "तर्पण, ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Sapindan",
+    "hi": "सपिंडन"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it done?",
+     "hi": "यह कब किया जाता है?"
+    },
+    "a": {
+     "en": "On the twelfth day, or at the end of the first year, depending on family custom.",
+     "hi": "कुल परंपरा के अनुसार बारहवें दिन, या पहले साल के अंत में।"
+    }
+   },
+   {
+    "q": {
+     "en": "Who performs it?",
+     "hi": "इसे कौन करता है?"
+    },
+    "a": {
+     "en": "Usually the person who performed the last rites.",
+     "hi": "आमतौर पर वही जिसने अंतिम संस्कार किया।"
+    }
+   }
+  ]
+ },
+ "saptahik-masik-shradh": {
+  "name": {
+   "en": "Saptahik and Masik Shradh",
+   "hi": "साप्ताहिक और मासिक श्राद्ध",
+   "ta": "மாசிக சிரார்த்தம்",
+   "te": "మాసిక శ్రాద్ధం",
+   "kn": "ಮಾಸಿಕ ಶ್ರಾದ್ಧ",
+   "ml": "മാസിക ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "The weekly and monthly shradh in the first year after a death.",
+   "hi": "मृत्यु के बाद पहले साल का साप्ताहिक और मासिक श्राद्ध।"
+  },
+  "about": [
+   {
+    "en": "In the first year after a death, many families offer a shradh every month on the tithi of the passing (masik), and in some customs a weekly one in the early weeks (saptahik). Each is a short rite of tarpan, pind and a meal in the departed's name.",
+    "hi": "मृत्यु के बाद पहले साल में कई परिवार हर महीने निधन की तिथि पर श्राद्ध (मासिक) करते हैं, और कुछ परंपराओं में शुरुआती हफ़्तों में साप्ताहिक भी। हर एक तर्पण, पिंड और दिवंगत के नाम से भोजन का छोटा अनुष्ठान है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the departed.",
+    "hi": "दिवंगत के नाम से संकल्प।"
+   },
+   {
+    "en": "Tarpan.",
+    "hi": "तर्पण।"
+   },
+   {
+    "en": "Pind offering.",
+    "hi": "पिंड अर्पण।"
+   },
+   {
+    "en": "A meal in their name.",
+    "hi": "उनके नाम से भोजन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can a pandit come every month?",
+     "hi": "क्या पंडित जी हर महीने आ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. Book each one, or mention the full year in the notes.",
+     "hi": "हाँ। हर बार बुक करें, या नोट में पूरे साल का बताएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I find the monthly tithi?",
+     "hi": "मासिक तिथि कैसे पता करें?"
+    },
+    "a": {
+     "en": "Pandit Ji will give you the dates for the year.",
+     "hi": "पंडित जी साल भर की तिथियाँ बता देंगे।"
+    }
+   }
+  ]
+ },
+ "saraswati-homa": {
+  "name": {
+   "en": "Saraswati Homa",
+   "hi": "सरस्वती होम",
+   "ta": "சரஸ்வதி ஹோமம்",
+   "te": "సరస్వతీ హోమం",
+   "kn": "ಸರಸ್ವತಿ ಹೋಮ",
+   "ml": "സരസ്വതി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Goddess Saraswati, for learning and the arts.",
+   "hi": "विद्या और कला के लिए माँ सरस्वती का होम।"
+  },
+  "about": [
+   {
+    "en": "Goddess Saraswati is the patron of knowledge, speech, music and the arts. In this homa her mantras are offered into the fire, and books, instruments and pens are placed before her. Students, musicians and families do it on Vasant Panchami and before exams.",
+    "hi": "माँ सरस्वती ज्ञान, वाणी, संगीत और कलाओं की अधिष्ठात्री हैं। इस होम में उनके मंत्र अग्नि में अर्पित होते हैं, और किताबें, वाद्य और कलम उनके सामने रखे जाते हैं। विद्यार्थी, संगीतकार और परिवार इसे वसंत पंचमी और परीक्षा से पहले करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Saraswati puja with books and instruments.",
+    "hi": "किताबों और वाद्यों के साथ सरस्वती पूजा।"
+   },
+   {
+    "en": "Saraswati mantra with ahutis.",
+    "hi": "आहुतियों के साथ सरस्वती मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Saraswati Puja",
+    "hi": "सरस्वती पूजा",
+    "ta": "சரஸ்வதி பூஜை",
+    "te": "సరస్వతీ పూజ",
+    "kn": "ಸರಸ್ವತಿ ಪೂಜೆ",
+    "ml": "സരസ്വതി പൂജ"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it the same as the Medha Sukta homa?",
+     "hi": "क्या यह मेधा सूक्त होम जैसा है?"
+    },
+    "a": {
+     "en": "Both are to Saraswati; the Medha Sukta homa uses that specific Vedic hymn.",
+     "hi": "दोनों सरस्वती के लिए हैं; मेधा सूक्त होम में वह विशेष वैदिक सूक्त होता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "When is it best?",
+     "hi": "यह कब सबसे अच्छा है?"
+    },
+    "a": {
+     "en": "Vasant Panchami, or before exams and performances.",
+     "hi": "वसंत पंचमी, या परीक्षा और प्रस्तुति से पहले।"
+    }
+   }
+  ]
+ },
+ "saraswati-puja": {
+  "name": {
+   "en": "Saraswati Puja",
+   "hi": "सरस्वती पूजा",
+   "ta": "சரஸ்வதி பூஜை",
+   "te": "సరస్వతీ పూజ",
+   "kn": "ಸರಸ್ವತಿ ಪೂಜೆ",
+   "ml": "സരസ്വതി പൂജ"
+  },
+  "short": {
+   "en": "Puja of Goddess Saraswati on Vasant Panchami.",
+   "hi": "वसंत पंचमी पर माँ सरस्वती की पूजा।"
+  },
+  "about": [
+   {
+    "en": "On Vasant Panchami, Magh Shukla Panchami, families and schools worship Goddess Saraswati in yellow, offering yellow flowers and sweets. Children's books and pens are placed before her, and many families begin a young child's first letters (akshar abhyas) on this day.",
+    "hi": "वसंत पंचमी, माघ शुक्ल पंचमी, पर परिवार और स्कूल पीले वस्त्रों में माँ सरस्वती की पूजा करते हैं, पीले फूल और मिठाई चढ़ाते हैं। बच्चों की किताबें और कलम उनके सामने रखे जाते हैं, और कई परिवार इसी दिन छोटे बच्चे का अक्षर अभ्यास शुरू करवाते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Saraswati puja with yellow flowers.",
+    "hi": "पीले फूलों से सरस्वती पूजा।"
+   },
+   {
+    "en": "Puja of books, pens and instruments.",
+    "hi": "किताबों, कलम और वाद्यों की पूजा।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Saraswati Puja",
+    "hi": "सरस्वती पूजा",
+    "ta": "சரஸ்வதி பூஜை",
+    "te": "సరస్వతీ పూజ",
+    "kn": "ಸರಸ್ವತಿ ಪೂಜೆ",
+    "ml": "സരസ്വതി പൂജ"
+   },
+   {
+    "en": "Book and Pen Puja",
+    "hi": "किताब और कलम पूजा"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can a child start writing that day?",
+     "hi": "क्या बच्चा उस दिन लिखना शुरू कर सकता है?"
+    },
+    "a": {
+     "en": "Yes. Mention it and Pandit Ji will include the akshar abhyas.",
+     "hi": "हाँ। बताएँ, पंडित जी अक्षर अभ्यास शामिल कर देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at a school?",
+     "hi": "क्या स्कूल में कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many schools book it.",
+     "hi": "हाँ, कई स्कूल बुक करते हैं।"
+    }
+   }
+  ]
+ },
+ "shani-preeti-homa": {
+  "name": {
+   "en": "Shani Preeti Homa",
+   "hi": "शनि प्रीति होम",
+   "ta": "சனி ப்ரீதி ஹோமம்",
+   "te": "శని ప్రీతి హోమం",
+   "kn": "ಶನಿ ಪ್ರೀತಿ ಹೋಮ",
+   "ml": "ശനി പ്രീതി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to please Lord Shani, during Sade Sati or Shani dasha.",
+   "hi": "शनि देव की प्रसन्नता के लिए होम, साढ़ेसाती या शनि दशा में।"
+  },
+  "about": [
+   {
+    "en": "Shani Preeti means pleasing Lord Shani. In this homa, sesame, black urad and mustard oil are offered with Shani's mantra and the Shani Stotra. Families traditionally do it during Sade Sati, Dhaiya or Shani dasha, on a Saturday or Shani Jayanti, along with daan to those in need.",
+    "hi": "शनि प्रीति का अर्थ है शनि देव को प्रसन्न करना। इस होम में शनि मंत्र और शनि स्तोत्र के साथ तिल, काली उड़द और सरसों का तेल अर्पित होता है। परिवार परंपरा से साढ़ेसाती, ढैया या शनि दशा में, शनिवार या शनि जयंती पर, ज़रूरतमंदों को दान के साथ करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Shani puja with mustard oil.",
+    "hi": "सरसों के तेल से शनि पूजा।"
+   },
+   {
+    "en": "Shani mantra with sesame and urad ahutis.",
+    "hi": "तिल और उड़द की आहुतियों के साथ शनि मंत्र।"
+   },
+   {
+    "en": "Daan and aarti.",
+    "hi": "दान और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Shani Puja",
+    "hi": "शनि पूजा",
+    "ta": "சனி பூஜை",
+    "te": "శని పూజ",
+    "kn": "ಶನಿ ಪೂಜೆ",
+    "ml": "ശനി പൂജ"
+   },
+   {
+    "en": "Shani Mantra Japa",
+    "hi": "शनि मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is Sade Sati always bad?",
+     "hi": "क्या साढ़ेसाती हमेशा बुरी होती है?"
+    },
+    "a": {
+     "en": "Astrologers say it depends on the whole chart. An Astrowani astrologer can read yours.",
+     "hi": "ज्योतिषी कहते हैं कि यह पूरी कुंडली पर निर्भर है। Astrowani ज्योतिषी आपकी देख सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "What daan is given?",
+     "hi": "क्या दान दिया जाता है?"
+    },
+    "a": {
+     "en": "Traditionally black sesame, oil, blankets or food for those in need.",
+     "hi": "परंपरा से काले तिल, तेल, कंबल या ज़रूरतमंदों को भोजन।"
+    }
+   }
+  ]
+ },
+ "shani-puja": {
+  "name": {
+   "en": "Shani Puja",
+   "hi": "शनि पूजा",
+   "ta": "சனி பூஜை",
+   "te": "శని పూజ",
+   "kn": "ಶನಿ ಪೂಜೆ",
+   "ml": "ശനി പൂജ"
+  },
+  "short": {
+   "en": "Puja of Lord Shani on a Saturday, with oil abhishek and the Shani Chalisa.",
+   "hi": "शनिवार को तेल अभिषेक और शनि चालीसा के साथ शनि पूजा।"
+  },
+  "about": [
+   {
+    "en": "Lord Shani is worshipped as the planet of discipline, patience and karma. This puja includes an abhishek of the Shani murti or shila with mustard oil, blue flowers, black sesame, the Shani Chalisa and a lamp of sesame oil. It is the simpler, regular form of Shani worship.",
+    "hi": "शनि देव की पूजा अनुशासन, धैर्य और कर्म के ग्रह के रूप में होती है। इस पूजा में शनि मूर्ति या शिला का सरसों के तेल से अभिषेक, नीले फूल, काले तिल, शनि चालीसा और तिल के तेल का दीपक होता है। यह शनि उपासना का सरल, नियमित रूप है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Oil abhishek of Shani.",
+    "hi": "शनि का तेल अभिषेक।"
+   },
+   {
+    "en": "Offerings of blue flowers and black sesame.",
+    "hi": "नीले फूल और काले तिल का अर्पण।"
+   },
+   {
+    "en": "Shani Chalisa and aarti.",
+    "hi": "शनि चालीसा और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Tel Abhishek",
+    "hi": "तेल अभिषेक"
+   },
+   {
+    "en": "Shani Chalisa",
+    "hi": "शनि चालीसा"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from the Shani Preeti Homa?",
+     "hi": "यह शनि प्रीति होम से कैसे अलग है?"
+    },
+    "a": {
+     "en": "This is a puja without a havan; the homa adds offerings into the fire.",
+     "hi": "यह बिना हवन की पूजा है; होम में अग्नि में आहुति भी होती है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done every Saturday?",
+     "hi": "क्या हर शनिवार कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, many families keep it as a regular practice.",
+     "hi": "हाँ, कई परिवार इसे नियमित रूप से करते हैं।"
+    }
+   }
+  ]
+ },
+ "shata-chandi-homa": {
+  "name": {
+   "en": "Shata Chandi Homa",
+   "hi": "शत चंडी होम",
+   "ta": "சத சண்டி ஹோமம்",
+   "te": "శత చండీ హోమం",
+   "kn": "ಶತ ಚಂಡಿ ಹೋಮ",
+   "ml": "ശത ചണ്ഡി ഹോമം"
+  },
+  "short": {
+   "en": "A hundred Durga Saptashati paths with a Chandi homa.",
+   "hi": "चंडी होम के साथ दुर्गा सप्तशती के सौ पाठ।"
+  },
+  "about": [
+   {
+    "en": "In the Shata Chandi, the Durga Saptashati is recited a hundred times by a team of pandits, usually over one to three days, and completed with a Chandi homa and kanya pujan. It sits between the Navachandi (nine paths) and the Sahasra Chandi (a thousand).",
+    "hi": "शत चंडी में पंडितों की टीम दुर्गा सप्तशती के सौ पाठ करती है, आमतौर पर एक से तीन दिनों में, और चंडी होम व कन्या पूजन से पूर्ण होता है। यह नवचंडी (नौ पाठ) और सहस्र चंडी (हज़ार) के बीच का अनुष्ठान है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Kalash sthapana.",
+    "hi": "संकल्प, गणेश पूजा और कलश स्थापना।",
+    "ta": "சங்கல்பம், விநாயகர் பூஜை, கலச ஸ்தாபனம்.",
+    "te": "సంకల్పం, గణపతి పూజ, కలశ స్థాపన.",
+    "kn": "ಸಂಕಲ್ಪ, ಗಣಪತಿ ಪೂಜೆ ಮತ್ತು ಕಲಶ ಸ್ಥಾಪನೆ.",
+    "ml": "സങ്കൽപം, ഗണപതി പൂജ, കലശ സ്ഥാപനം."
+   },
+   {
+    "en": "A hundred Saptashati paths.",
+    "hi": "सप्तशती के सौ पाठ।"
+   },
+   {
+    "en": "Shata Chandi homa.",
+    "hi": "शत चंडी होम।"
+   },
+   {
+    "en": "Purnahuti and kanya pujan.",
+    "hi": "पूर्णाहुति और कन्या पूजन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Team of Pandits",
+    "hi": "पंडितों की टीम"
+   },
+   {
+    "en": "100 Saptashati Paths",
+    "hi": "100 सप्तशती पाठ"
+   },
+   {
+    "en": "Chandi Homa",
+    "hi": "चंडी होम",
+    "ta": "சண்டி ஹோமம்",
+    "te": "చండీ హోమం",
+    "kn": "ಚಂಡಿ ಹೋಮ",
+    "ml": "ചണ്ഡി ഹോമം"
+   },
+   {
+    "en": "Kanya Pujan",
+    "hi": "कन्या पूजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many pandits come?",
+     "hi": "कितने पंडित आते हैं?"
+    },
+    "a": {
+     "en": "Usually ten or more, depending on the days. The team will confirm.",
+     "hi": "दिनों के अनुसार आमतौर पर दस या अधिक। टीम पुष्टि करेगी।"
+    }
+   },
+   {
+    "q": {
+     "en": "How far ahead should I book?",
+     "hi": "कितने पहले बुक करें?"
+    },
+    "a": {
+     "en": "Two weeks or more.",
+     "hi": "दो हफ़्ते या अधिक।"
+    }
+   }
+  ]
+ },
+ "shatru-samhara-homa": {
+  "name": {
+   "en": "Shatru Samhara Homa",
+   "hi": "शत्रु संहार होम",
+   "ta": "சத்ரு சம்ஹார ஹோமம்",
+   "te": "శత్రు సంహార హోమం",
+   "kn": "ಶತ್ರು ಸಂಹಾರ ಹೋಮ",
+   "ml": "ശത്രു സംഹാര ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Lord Subramanya, prayed to overcome obstacles and opposition.",
+   "hi": "बाधाओं और विरोध पर विजय की प्रार्थना से भगवान सुब्रह्मण्य का होम।"
+  },
+  "about": [
+   {
+    "en": "The Shatru Samhara Homa is offered to Lord Subramanya (Kartikeya), the commander of the gods. Traditionally it is a prayer to overcome what stands against us, including our own inner enemies of anger, envy and fear. It is especially popular in Tamil Nadu and on Skanda Shashti.",
+    "hi": "शत्रु संहार होम देवताओं के सेनापति भगवान सुब्रह्मण्य (कार्तिकेय) को अर्पित होता है। परंपरा से यह हमारे विरुद्ध खड़ी बाधाओं पर, और क्रोध, ईर्ष्या और भय जैसे भीतरी शत्रुओं पर विजय की प्रार्थना है। यह तमिलनाडु और स्कंद षष्ठी पर ख़ास लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Subramanya puja.",
+    "hi": "सुब्रह्मण्य पूजा।"
+   },
+   {
+    "en": "Shatru Samhara mantra with ahutis.",
+    "hi": "आहुतियों के साथ शत्रु संहार मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Subramanya Puja",
+    "hi": "सुब्रह्मण्य पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it meant to harm anyone?",
+     "hi": "क्या यह किसी को हानि पहुँचाने के लिए है?"
+    },
+    "a": {
+     "en": "No. It is a prayer for protection and strength, never to harm another person.",
+     "hi": "नहीं। यह रक्षा और शक्ति की प्रार्थना है, कभी किसी को हानि के लिए नहीं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Skanda Shashti and Tuesdays.",
+     "hi": "स्कंद षष्ठी और मंगलवार।"
+    }
+   }
+  ]
+ },
+ "shiv-puran-puja": {
+  "name": {
+   "en": "Shiv Puran Puja",
+   "hi": "शिव पुराण पूजा",
+   "ta": "சிவ புராண பூஜை",
+   "te": "శివ పురాణ పూజ",
+   "kn": "ಶಿವ ಪುರಾಣ ಪೂಜೆ",
+   "ml": "ശിവ പുരാണ പൂജ"
+  },
+  "short": {
+   "en": "Katha from the Shiv Puran with Shiva puja.",
+   "hi": "शिव पूजा के साथ शिव पुराण की कथा।"
+  },
+  "about": [
+   {
+    "en": "The Shiv Puran tells the stories of Lord Shiva, from the appearance of the jyotirlinga to his marriage with Parvati. Families hold a Shiv Puran katha at home, often in Sawan, with a Shiva puja and Rudrabhishek. A full katha runs over several days; a shorter one is done in a day.",
+    "hi": "शिव पुराण भगवान शिव की कथाएँ बताता है, ज्योतिर्लिंग के प्रकट होने से पार्वती से विवाह तक। परिवार घर पर शिव पुराण कथा करवाते हैं, अक्सर सावन में, शिव पूजा और रुद्राभिषेक के साथ। पूरी कथा कई दिन चलती है; छोटी एक दिन में होती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Shiva puja and abhishek.",
+    "hi": "शिव पूजा और अभिषेक।"
+   },
+   {
+    "en": "Katha from the Shiv Puran.",
+    "hi": "शिव पुराण की कथा।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Shiva Puja",
+    "hi": "शिव पूजा",
+    "ta": "சிவ பூஜை",
+    "te": "శివ పూజ",
+    "kn": "ಶಿವ ಪೂಜೆ",
+    "ml": "ശിവ പൂജ"
+   },
+   {
+    "en": "Shiv Puran Katha",
+    "hi": "शिव पुराण कथा"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many days is the full katha?",
+     "hi": "पूरी कथा कितने दिन की होती है?"
+    },
+    "a": {
+     "en": "Usually seven days. A one-day katha covers selected stories.",
+     "hi": "आमतौर पर सात दिन। एक दिन की कथा में चुनी कथाएँ होती हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "When is it popular?",
+     "hi": "यह कब लोकप्रिय है?"
+    },
+    "a": {
+     "en": "In Sawan and around Mahashivratri.",
+     "hi": "सावन में और महाशिवरात्रि के आसपास।"
+    }
+   }
+  ]
+ },
+ "shiva-shakti-puja": {
+  "name": {
+   "en": "Shiva Shakti Puja",
+   "hi": "शिव शक्ति पूजा",
+   "ta": "சிவ சக்தி பூஜை",
+   "te": "శివ శక్తి పూజ",
+   "kn": "ಶಿವ ಶಕ್ತಿ ಪೂಜೆ",
+   "ml": "ശിവ ശക്തി പൂജ"
+  },
+  "short": {
+   "en": "Joint puja of Shiva and Parvati, for harmony between couples.",
+   "hi": "शिव और पार्वती की संयुक्त पूजा, दंपतियों के सामंजस्य के लिए।"
+  },
+  "about": [
+   {
+    "en": "Shiva and Shakti together, as Ardhanarishvara, stand for the union of two halves into one whole. Couples do this puja before a wedding, on an anniversary or in a hard phase of their marriage, with a Shivling abhishek and the shringar of Maa Parvati.",
+    "hi": "शिव और शक्ति साथ में, अर्धनारीश्वर के रूप में, दो हिस्सों के एक पूर्ण में मिलन का प्रतीक हैं। दंपति इसे विवाह से पहले, सालगिरह पर, या विवाह के कठिन दौर में करते हैं, शिवलिंग अभिषेक और माँ पार्वती के श्रृंगार के साथ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Shivling abhishek.",
+    "hi": "शिवलिंग अभिषेक।"
+   },
+   {
+    "en": "Shringar and puja of Parvati.",
+    "hi": "पार्वती का श्रृंगार और पूजा।"
+   },
+   {
+    "en": "Aarti and blessings.",
+    "hi": "आरती और आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Shiva Abhishek",
+    "hi": "शिव अभिषेक"
+   },
+   {
+    "en": "Parvati Shringar",
+    "hi": "पार्वती श्रृंगार"
+   },
+   {
+    "en": "Gauri Shankar Puja",
+    "hi": "गौरी शंकर पूजा"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Should both partners be present?",
+     "hi": "क्या दोनों साथ हों?"
+    },
+    "a": {
+     "en": "Ideally yes, the couple takes the sankalp together.",
+     "hi": "बेहतर है हाँ, दंपति साथ संकल्प लेते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Mondays, Sawan and Teej.",
+     "hi": "सोमवार, सावन और तीज।"
+    }
+   }
+  ]
+ },
+ "shuddhikaran-puja": {
+  "name": {
+   "en": "Shuddhikaran Puja",
+   "hi": "शुद्धिकरण पूजा",
+   "ta": "சுத்திகரண பூஜை",
+   "te": "శుద్ధికరణ పూజ",
+   "kn": "ಶುದ್ಧೀಕರಣ ಪೂಜೆ",
+   "ml": "ശുദ്ധീകരണ പൂജ"
+  },
+  "short": {
+   "en": "A purification puja for a home, after a death, a birth or a long absence.",
+   "hi": "मृत्यु, जन्म या लंबे समय बाद घर की शुद्धि की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Shuddhikaran is the purification of a home. It is done after the sutak period following a birth or a death, before moving into a house that stood empty for long, or after renovation. Ganga jal and panchgavya are sprinkled, a havan is held, and normal worship resumes.",
+    "hi": "शुद्धिकरण घर की शुद्धि है। यह जन्म या मृत्यु के बाद सूतक की अवधि पूरी होने पर, लंबे समय से ख़ाली घर में जाने से पहले, या मरम्मत के बाद किया जाता है। गंगाजल और पंचगव्य छिड़का जाता है, हवन होता है, और सामान्य पूजा फिर शुरू होती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana with Ganga jal.",
+    "hi": "गंगाजल से कलश स्थापना।"
+   },
+   {
+    "en": "Sprinkling of Ganga jal through the home.",
+    "hi": "पूरे घर में गंगाजल का छिड़काव।"
+   },
+   {
+    "en": "Havan and aarti.",
+    "hi": "हवन और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Ganga Jal Shuddhi",
+    "hi": "गंगाजल शुद्धि"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it done after a death?",
+     "hi": "मृत्यु के बाद कब किया जाता है?"
+    },
+    "a": {
+     "en": "Usually after the thirteenth day, when the sutak ends.",
+     "hi": "आमतौर पर तेरहवें दिन के बाद, जब सूतक समाप्त होता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it the same as Vastu Shanti?",
+     "hi": "क्या यह वास्तु शांति जैसी है?"
+    },
+    "a": {
+     "en": "No. Vastu Shanti is for the house and its directions; this purifies it after an event.",
+     "hi": "नहीं। वास्तु शांति घर और दिशाओं के लिए है; यह किसी घटना के बाद शुद्धि है।"
+    }
+   }
+  ]
+ },
+ "simantonnayana-sanskar": {
+  "name": {
+   "en": "Simantonnayana Sanskar",
+   "hi": "सीमंतोन्नयन संस्कार",
+   "ta": "சீமந்தம்",
+   "te": "సీమంతోన్నయనం",
+   "kn": "ಸೀಮಂತೋನ್ನಯನ",
+   "ml": "സീമന്തോന്നയനം"
+  },
+  "short": {
+   "en": "The third sanskar, celebrating the mother in pregnancy.",
+   "hi": "तीसरा संस्कार, गर्भावस्था में माँ का उत्सव।"
+  },
+  "about": [
+   {
+    "en": "Simantonnayana, the third sanskar, is done in the seventh or eighth month. Traditionally the husband parts his wife's hair with a porcupine quill or durva, and the family prays for her calm and the baby's wellbeing. Music is played, as tradition says the child hears it.",
+    "hi": "सीमंतोन्नयन, तीसरा संस्कार, सातवें या आठवें महीने में होता है। परंपरा से पति साही के काँटे या दूर्वा से पत्नी की माँग निकालते हैं, और परिवार उनकी शांति और बच्चे के कल्याण की प्रार्थना करता है। संगीत बजाया जाता है, क्योंकि परंपरा कहती है कि बच्चा इसे सुनता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Ganesh puja.",
+    "hi": "गणेश पूजा।"
+   },
+   {
+    "en": "Parting of the hair (simanta).",
+    "hi": "माँग निकालना (सीमंत)।"
+   },
+   {
+    "en": "Prayer, music and blessings.",
+    "hi": "प्रार्थना, संगीत और आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Simanta Rite",
+    "hi": "सीमंत विधि"
+   },
+   {
+    "en": "Prayer for Mother and Child",
+    "hi": "माँ और बच्चे के लिए प्रार्थना"
+   },
+   {
+    "en": "Blessings",
+    "hi": "आशीर्वाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it the same as Godh Bharai?",
+     "hi": "क्या यह गोद भराई जैसा है?"
+    },
+    "a": {
+     "en": "They are often combined. This is the Vedic sanskar; Godh Bharai is the family celebration.",
+     "hi": "दोनों अक्सर साथ होते हैं। यह वैदिक संस्कार है; गोद भराई परिवार का उत्सव।"
+    }
+   },
+   {
+    "q": {
+     "en": "Will the mother sit for long?",
+     "hi": "क्या माँ को देर तक बैठना होगा?"
+    },
+    "a": {
+     "en": "No, it is short and she can sit comfortably.",
+     "hi": "नहीं, यह छोटा है और वे आराम से बैठ सकती हैं।"
+    }
+   }
+  ]
+ },
+ "sri-sukta-homa": {
+  "name": {
+   "en": "Sri Sukta Homa",
+   "hi": "श्री सूक्त होम",
+   "ta": "ஸ்ரீ சூக்த ஹோமம்",
+   "te": "శ్రీ సూక్త హోమం",
+   "kn": "ಶ್ರೀ ಸೂಕ್ತ ಹೋಮ",
+   "ml": "ശ്രീ സൂക്ത ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the Sri Sukta, the Rigveda's hymn to Lakshmi.",
+   "hi": "लक्ष्मी के ऋग्वैदिक सूक्त, श्री सूक्त से होम।"
+  },
+  "about": [
+   {
+    "en": "The Sri Sukta is the Rigvedic hymn to Goddess Lakshmi, sixteen verses praying for her presence in the home. In this homa each verse is offered into the fire, traditionally with lotus seeds, bilva and ghee. It is popular on Fridays, Purnima and Diwali.",
+    "hi": "श्री सूक्त माँ लक्ष्मी की ऋग्वैदिक स्तुति है, सोलह मंत्र जो घर में उनकी उपस्थिति की प्रार्थना करते हैं। इस होम में हर मंत्र अग्नि में अर्पित होता है, परंपरा से कमलगट्टे, बिल्व और घी के साथ। यह शुक्रवार, पूर्णिमा और दिवाली पर लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Lakshmi puja.",
+    "hi": "लक्ष्मी पूजा।"
+   },
+   {
+    "en": "Sri Sukta with ahutis.",
+    "hi": "आहुतियों के साथ श्री सूक्त।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Puja",
+    "hi": "लक्ष्मी पूजा",
+    "ta": "லட்சுமி பூஜை",
+    "te": "లక్ష్మీ పూజ",
+    "kn": "ಲಕ್ಷ್ಮೀ ಪೂಜೆ",
+    "ml": "ലക്ഷ്മി പൂജ"
+   },
+   {
+    "en": "Sri Sukta Path",
+    "hi": "श्री सूक्त पाठ"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How many times is the Sukta recited?",
+     "hi": "सूक्त कितनी बार पढ़ा जाता है?"
+    },
+    "a": {
+     "en": "Often 16 or 108 times. Pandit Ji will suggest a count.",
+     "hi": "अक्सर 16 या 108 बार। पंडित जी संख्या बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How is it different from Lakshmi Homa?",
+     "hi": "यह लक्ष्मी होम से कैसे अलग है?"
+    },
+    "a": {
+     "en": "This homa is built entirely on the Sri Sukta hymn.",
+     "hi": "यह होम पूरी तरह श्री सूक्त पर आधारित है।"
+    }
+   }
+  ]
+ },
+ "sudarshana-homa": {
+  "name": {
+   "en": "Sudarshana Homa",
+   "hi": "सुदर्शन होम",
+   "ta": "சுதர்சன ஹோமம்",
+   "te": "సుదర్శన హోమం",
+   "kn": "ಸುದರ್ಶನ ಹೋಮ",
+   "ml": "സുദർശന ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Lord Vishnu's Sudarshana Chakra, for protection.",
+   "hi": "रक्षा के लिए भगवान विष्णु के सुदर्शन चक्र का होम।"
+  },
+  "about": [
+   {
+    "en": "The Sudarshana Homa invokes Lord Vishnu's divine discus with the Sudarshana mantra. Families do it before moving into a new home, before a big venture or after a difficult time, traditionally to clear negativity and obstacles. It is especially common in South India.",
+    "hi": "सुदर्शन होम में सुदर्शन मंत्र से भगवान विष्णु के दिव्य चक्र का आवाहन होता है। परिवार इसे नए घर में जाने से पहले, किसी बड़े काम से पहले या कठिन समय के बाद करते हैं, परंपरा से नकारात्मकता और बाधाएँ दूर करने के लिए। यह दक्षिण भारत में ख़ास आम है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Sudarshana yantra puja.",
+    "hi": "सुदर्शन यंत्र पूजा।"
+   },
+   {
+    "en": "Sudarshana mantra with ahutis.",
+    "hi": "आहुतियों के साथ सुदर्शन मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Sudarshana Yantra Puja",
+    "hi": "सुदर्शन यंत्र पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it good before a housewarming?",
+     "hi": "क्या गृह प्रवेश से पहले अच्छा है?"
+    },
+    "a": {
+     "en": "Yes, many families combine it with the Griha Pravesh.",
+     "hi": "हाँ, कई परिवार इसे गृह प्रवेश के साथ करते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is there a bigger form?",
+     "hi": "क्या इसका बड़ा रूप है?"
+    },
+    "a": {
+     "en": "Yes, the Maha Sudarshana Homa.",
+     "hi": "हाँ, महा सुदर्शन होम।"
+    }
+   }
+  ]
+ },
+ "surya-puja": {
+  "name": {
+   "en": "Surya Puja",
+   "hi": "सूर्य पूजा",
+   "ta": "சூரிய பூஜை",
+   "te": "సూర్య పూజ",
+   "kn": "ಸೂರ್ಯ ಪೂಜೆ",
+   "ml": "സൂര്യ പൂജ"
+  },
+  "short": {
+   "en": "Puja of Surya Dev with arghya and the Aditya Hridayam.",
+   "hi": "अर्घ्य और आदित्य हृदयम् के साथ सूर्य देव की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Surya Dev is worshipped as the visible god who sustains all life. The puja begins at sunrise with arghya, water offered from a copper vessel with red flowers, followed by the Aditya Hridayam from the Ramayana. Families do it on Sundays, Ratha Saptami, Chhath or when the kundli shows a weak Sun.",
+    "hi": "सूर्य देव की पूजा सारे जीवन को धारण करने वाले प्रत्यक्ष देवता के रूप में होती है। पूजा सूर्योदय पर अर्घ्य से शुरू होती है, लाल फूलों के साथ तांबे के पात्र से जल अर्पण, फिर रामायण का आदित्य हृदयम्। परिवार इसे रविवार, रथ सप्तमी, छठ या कुंडली में सूर्य कमज़ोर होने पर करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp at sunrise.",
+    "hi": "सूर्योदय पर संकल्प।"
+   },
+   {
+    "en": "Arghya with a copper vessel.",
+    "hi": "तांबे के पात्र से अर्घ्य।"
+   },
+   {
+    "en": "Aditya Hridayam path.",
+    "hi": "आदित्य हृदयम् पाठ।"
+   },
+   {
+    "en": "Surya mantra and aarti.",
+    "hi": "सूर्य मंत्र और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Arghya",
+    "hi": "अर्घ्य"
+   },
+   {
+    "en": "Surya Puja",
+    "hi": "सूर्य पूजा",
+    "ta": "சூரிய பூஜை",
+    "te": "సూర్య పూజ",
+    "kn": "ಸೂರ್ಯ ಪೂಜೆ",
+    "ml": "സൂര്യ പൂജ"
+   },
+   {
+    "en": "Aditya Hridayam",
+    "hi": "आदित्य हृदयम्"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Must it be done at sunrise?",
+     "hi": "क्या सूर्योदय पर ही होनी चाहिए?"
+    },
+    "a": {
+     "en": "Yes, the arghya is traditionally given to the rising sun.",
+     "hi": "हाँ, अर्घ्य परंपरा से उगते सूर्य को दिया जाता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is best?",
+     "hi": "कौन सा दिन सबसे अच्छा है?",
+     "ta": "எந்த நாள் சிறந்தது?",
+     "te": "ఏ రోజు ఉత్తమం?",
+     "kn": "ಯಾವ ದಿನ ಉತ್ತಮ?",
+     "ml": "ഏത് ദിവസമാണ് ഏറ്റവും നല്ലത്?"
+    },
+    "a": {
+     "en": "Sundays and Ratha Saptami.",
+     "hi": "रविवार और रथ सप्तमी।"
+    }
+   }
+  ]
+ },
+ "swayamvara-parvati-homa": {
+  "name": {
+   "en": "Swayamvara Parvati Homa",
+   "hi": "स्वयंवर पार्वती होम",
+   "ta": "சுயம்வர பார்வதி ஹோமம்",
+   "te": "స్వయంవర పార్వతీ హోమం",
+   "kn": "ಸ್ವಯಂವರ ಪಾರ್ವತಿ ಹೋಮ",
+   "ml": "സ്വയംവര പാർവതി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Maa Parvati, traditionally prayed for a good marriage.",
+   "hi": "माँ पार्वती का होम, परंपरा से अच्छे विवाह की प्रार्थना।"
+  },
+  "about": [
+   {
+    "en": "Maa Parvati won Lord Shiva as her husband through devotion and tapasya. The Swayamvara Parvati mantra honours that, and families traditionally perform this homa for a son or daughter whose marriage is delayed, praying for the right match at the right time. It is a prayer, never a promise.",
+    "hi": "माँ पार्वती ने भक्ति और तपस्या से भगवान शिव को पति रूप में पाया। स्वयंवर पार्वती मंत्र इसी का सम्मान करता है, और परिवार परंपरा से उस बेटे या बेटी के लिए यह होम करते हैं जिनके विवाह में देरी हो, सही समय पर सही रिश्ते की प्रार्थना के साथ। यह प्रार्थना है, कभी वादा नहीं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the person's name.",
+    "hi": "व्यक्ति के नाम से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Parvati puja.",
+    "hi": "गणेश पूजा और पार्वती पूजा।"
+   },
+   {
+    "en": "Swayamvara Parvati mantra with ahutis.",
+    "hi": "आहुतियों के साथ स्वयंवर पार्वती मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Parvati Puja",
+    "hi": "पार्वती पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it only for women?",
+     "hi": "क्या यह सिर्फ़ महिलाओं के लिए है?"
+    },
+    "a": {
+     "en": "No, it is done for both sons and daughters.",
+     "hi": "नहीं, यह बेटे और बेटी दोनों के लिए किया जाता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Does it guarantee a marriage?",
+     "hi": "क्या इससे विवाह की गारंटी है?"
+    },
+    "a": {
+     "en": "No puja can promise that. It is a traditional prayer.",
+     "hi": "कोई पूजा इसका वादा नहीं कर सकती। यह पारंपरिक प्रार्थना है।"
+    }
+   }
+  ]
+ },
+ "teharavi-puja": {
+  "name": {
+   "en": "Tehravi Puja",
+   "hi": "तेरहवीं पूजा",
+   "ta": "பதிமூன்றாம் நாள் சடங்கு",
+   "te": "పదమూడవ రోజు కర్మ",
+   "kn": "ಹದಿಮೂರನೇ ದಿನದ ಕರ್ಮ",
+   "ml": "പതിമൂന്നാം നാൾ ചടങ്ങ്"
+  },
+  "short": {
+   "en": "The thirteenth-day rite after a death.",
+   "hi": "मृत्यु के बाद तेरहवें दिन का अनुष्ठान।"
+  },
+  "about": [
+   {
+    "en": "Tehravi, on the thirteenth day after a death, closes the period of mourning. The pandit performs a havan and shradh, the family feeds Brahmins and relatives in the departed's name, and the household returns to its normal routine and worship.",
+    "hi": "तेरहवीं, मृत्यु के तेरहवें दिन, शोक की अवधि का समापन है। पंडित जी हवन और श्राद्ध करते हैं, परिवार दिवंगत के नाम से ब्राह्मणों और संबंधियों को भोजन कराता है, और घर अपनी सामान्य दिनचर्या और पूजा पर लौटता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the departed.",
+    "hi": "दिवंगत के नाम से संकल्प।"
+   },
+   {
+    "en": "Shradh and pind daan.",
+    "hi": "श्राद्ध और पिंड दान।"
+   },
+   {
+    "en": "Havan.",
+    "hi": "हवन।",
+    "ta": "ஹோமம்.",
+    "te": "హోమం.",
+    "kn": "ಹೋಮ.",
+    "ml": "ഹോമം."
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Shradh",
+    "hi": "श्राद्ध"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can a Garud Puran path be added before it?",
+     "hi": "क्या उससे पहले गरुड़ पुराण पाठ जोड़ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes. Book the Garud Puran Path for the days before.",
+     "hi": "हाँ। पहले के दिनों के लिए गरुड़ पुराण पाठ बुक करें।"
+    }
+   },
+   {
+    "q": {
+     "en": "How many Brahmins are fed?",
+     "hi": "कितने ब्राह्मणों को भोजन?"
+    },
+    "a": {
+     "en": "Customs vary; Pandit Ji will advise.",
+     "hi": "परंपराएँ अलग हैं; पंडित जी बताएँगे।"
+    }
+   }
+  ]
+ },
+ "tilanjali": {
+  "name": {
+   "en": "Tilanjali",
+   "hi": "तिलांजलि",
+   "ta": "திலாஞ்சலி",
+   "te": "తిలాంజలి",
+   "kn": "ತಿಲಾಂಜಲಿ",
+   "ml": "തിലാഞ്ജലി"
+  },
+  "short": {
+   "en": "Offering of water and sesame to the departed.",
+   "hi": "दिवंगत को जल और तिल का अर्पण।"
+  },
+  "about": [
+   {
+    "en": "Tilanjali is the offering of water mixed with black sesame from cupped hands, made to the departed in the days after a death, usually at a river or at home. It is the simplest of the rites for the ancestors, and a pandit guides the family through the mantras.",
+    "hi": "तिलांजलि अंजलि से काले तिल मिले जल का अर्पण है, जो मृत्यु के बाद के दिनों में दिवंगत को दिया जाता है, आमतौर पर नदी पर या घर पर। यह पितरों के अनुष्ठानों में सबसे सरल है, और पंडित जी परिवार को मंत्रों में मार्गदर्शन देते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the departed.",
+    "hi": "दिवंगत के नाम से संकल्प।"
+   },
+   {
+    "en": "Water and black sesame prepared.",
+    "hi": "जल और काले तिल तैयार।"
+   },
+   {
+    "en": "Tilanjali with mantras.",
+    "hi": "मंत्रों के साथ तिलांजलि।"
+   },
+   {
+    "en": "Prayer for peace.",
+    "hi": "शांति की प्रार्थना।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Sankalp",
+    "hi": "संकल्प",
+    "ta": "சங்கல்பம்",
+    "te": "సంకల్పం",
+    "kn": "ಸಂಕಲ್ಪ",
+    "ml": "സങ്കൽപം"
+   },
+   {
+    "en": "Tilanjali",
+    "hi": "तिलांजलि",
+    "ta": "திலாஞ்சலி",
+    "te": "తిలాంజలి",
+    "kn": "ತಿಲಾಂಜಲಿ",
+    "ml": "തിലാഞ്ജലി"
+   },
+   {
+    "en": "Mantras",
+    "hi": "मंत्र"
+   },
+   {
+    "en": "Pandit Guidance",
+    "hi": "पंडित का मार्गदर्शन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "On which days is it given?",
+     "hi": "किन दिनों में दी जाती है?"
+    },
+    "a": {
+     "en": "Usually in the first ten days after a death, as the family custom has it.",
+     "hi": "आमतौर पर मृत्यु के बाद पहले दस दिनों में, कुल परंपरा के अनुसार।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at home?",
+     "hi": "क्या यह घर पर हो सकता है?",
+     "ta": "வீட்டில் செய்யலாமா?",
+     "te": "ఇంట్లో చేయవచ్చా?",
+     "kn": "ಮನೆಯಲ್ಲಿ ಮಾಡಬಹುದೇ?",
+     "ml": "വീട്ടിൽ നടത്താമോ?"
+    },
+    "a": {
+     "en": "Yes, if a river is not close by.",
+     "hi": "हाँ, अगर नदी पास न हो।"
+    }
+   }
+  ]
+ },
+ "tithi-shradh": {
+  "name": {
+   "en": "Tithi Shradh",
+   "hi": "तिथि श्राद्ध",
+   "ta": "திதி சிரார்த்தம்",
+   "te": "తిథి శ్రాద్ధం",
+   "kn": "ತಿಥಿ ಶ್ರಾದ್ಧ",
+   "ml": "തിഥി ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "Yearly shradh on the tithi of an ancestor's passing.",
+   "hi": "पितर के निधन की तिथि पर वार्षिक श्राद्ध।"
+  },
+  "about": [
+   {
+    "en": "Each year, on the lunar tithi on which an ancestor passed away, families offer a shradh: tarpan, pind daan and a meal in their name. Because it follows the lunar calendar, the date moves each year; the pandit works it out from the date of passing.",
+    "hi": "हर साल, उस चंद्र तिथि पर जिस दिन पितर का निधन हुआ, परिवार श्राद्ध करते हैं: तर्पण, पिंड दान और उनके नाम से भोजन। चंद्र पंचांग के कारण तारीख़ हर साल बदलती है; पंडित जी निधन की तारीख़ से इसे निकालते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the ancestor's name.",
+    "hi": "पितर के नाम से संकल्प।"
+   },
+   {
+    "en": "Tarpan.",
+    "hi": "तर्पण।"
+   },
+   {
+    "en": "Pind daan.",
+    "hi": "पिंड दान।"
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   },
+   {
+    "en": "Tithi Guidance",
+    "hi": "तिथि मार्गदर्शन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How do I find the tithi?",
+     "hi": "तिथि कैसे पता करें?"
+    },
+    "a": {
+     "en": "Share the date of passing and Pandit Ji will find this year's date.",
+     "hi": "निधन की तारीख़ बताएँ, पंडित जी इस साल की तारीख़ निकाल देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it the same as Varshika Shradh?",
+     "hi": "क्या यह वार्षिक श्राद्ध जैसा है?"
+    },
+    "a": {
+     "en": "Yes, broadly. Varshika often refers to the first anniversary.",
+     "hi": "मोटे तौर पर हाँ। वार्षिक अक्सर पहली बरसी को कहते हैं।"
+    }
+   }
+  ]
+ },
+ "tripindi-shradh": {
+  "name": {
+   "en": "Tripindi Shradh",
+   "hi": "त्रिपिंडी श्राद्ध",
+   "ta": "திரிபிண்டி சிரார்த்தம்",
+   "te": "త్రిపిండి శ్రాద్ధం",
+   "kn": "ತ್ರಿಪಿಂಡಿ ಶ್ರಾದ್ಧ",
+   "ml": "ത്രിപിണ്ഡി ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "Shradh for ancestors of three generations whose rites were missed.",
+   "hi": "तीन पीढ़ियों के उन पितरों का श्राद्ध जिनके कर्म छूट गए।"
+  },
+  "about": [
+   {
+    "en": "Tripindi Shradh is performed when the shradh of ancestors has not been done for several years, or for those who died young or unknown to the family. Three pinds are offered, to Brahma, Vishnu and Rudra, on behalf of the three generations. Trimbakeshwar is well known for it.",
+    "hi": "त्रिपिंडी श्राद्ध तब किया जाता है जब कई सालों से पितरों का श्राद्ध न हुआ हो, या उनके लिए जिनकी मृत्यु कम आयु में हुई या जो परिवार को ज्ञात न हों। तीन पीढ़ियों की ओर से ब्रह्मा, विष्णु और रुद्र को तीन पिंड अर्पित होते हैं। त्र्यंबकेश्वर इसके लिए प्रसिद्ध है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja of Brahma, Vishnu and Rudra.",
+    "hi": "ब्रह्मा, विष्णु और रुद्र की पूजा।"
+   },
+   {
+    "en": "Three pinds offered.",
+    "hi": "तीन पिंडों का अर्पण।"
+   },
+   {
+    "en": "Tarpan, Brahmin bhojan and daan.",
+    "hi": "तर्पण, ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Trideva Puja",
+    "hi": "त्रिदेव पूजा"
+   },
+   {
+    "en": "Tripindi Daan",
+    "hi": "त्रिपिंडी दान"
+   },
+   {
+    "en": "Tarpan",
+    "hi": "तर्पण"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it needed?",
+     "hi": "यह कब ज़रूरी है?"
+    },
+    "a": {
+     "en": "When shradh has been missed for years, or an astrologer suggests it.",
+     "hi": "जब सालों से श्राद्ध छूटा हो, या ज्योतिषी सुझाएँ।"
+    }
+   },
+   {
+    "q": {
+     "en": "Must it be at Trimbakeshwar?",
+     "hi": "क्या त्र्यंबकेश्वर में ही होना चाहिए?"
+    },
+    "a": {
+     "en": "It is best known there, but can be done elsewhere. Ask on the call.",
+     "hi": "यह वहाँ सबसे प्रसिद्ध है, पर अन्यत्र भी हो सकता है। कॉल पर पूछें।"
+    }
+   }
+  ]
+ },
+ "tulsi-vivah": {
+  "name": {
+   "en": "Tulsi Vivah",
+   "hi": "तुलसी विवाह",
+   "ta": "துளசி விவாகம்",
+   "te": "తులసీ వివాహం",
+   "kn": "ತುಳಸಿ ವಿವಾಹ",
+   "ml": "തുളസി വിവാഹം"
+  },
+  "short": {
+   "en": "The ceremonial marriage of Tulsi and Shaligram, after Dev Uthani Ekadashi.",
+   "hi": "देव उठनी एकादशी के बाद तुलसी और शालिग्राम का विवाह।"
+  },
+  "about": [
+   {
+    "en": "Tulsi Vivah, in Kartik Shukla after Dev Uthani Ekadashi, is the marriage of the Tulsi plant with Lord Vishnu as Shaligram. Families perform it like a wedding, with a mandap of sugarcane, kanyadaan and pheras, and it marks the start of the Hindu wedding season.",
+    "hi": "तुलसी विवाह, कार्तिक शुक्ल में देव उठनी एकादशी के बाद, तुलसी के पौधे का शालिग्राम रूप भगवान विष्णु से विवाह है। परिवार इसे विवाह की तरह करते हैं, गन्ने के मंडप, कन्यादान और फेरों के साथ, और इससे हिंदू विवाहों का मौसम शुरू होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "A mandap of sugarcane is set up.",
+    "hi": "गन्ने का मंडप सजाया जाता है।"
+   },
+   {
+    "en": "Shringar of Tulsi and puja of Shaligram.",
+    "hi": "तुलसी का श्रृंगार और शालिग्राम पूजा।"
+   },
+   {
+    "en": "Kanyadaan and pheras.",
+    "hi": "कन्यादान और फेरे।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Tulsi Shringar",
+    "hi": "तुलसी श्रृंगार"
+   },
+   {
+    "en": "Shaligram Puja",
+    "hi": "शालिग्राम पूजा"
+   },
+   {
+    "en": "Vivah Vidhi",
+    "hi": "विवाह विधि"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "On which day is it done?",
+     "hi": "यह किस दिन होता है?"
+    },
+    "a": {
+     "en": "Between Dev Uthani Ekadashi and Kartik Purnima; Dwadashi is common.",
+     "hi": "देव उठनी एकादशी और कार्तिक पूर्णिमा के बीच; द्वादशी आम है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Do we need a Shaligram?",
+     "hi": "क्या शालिग्राम चाहिए?"
+    },
+    "a": {
+     "en": "Traditionally yes. If you do not have one, tell us when booking.",
+     "hi": "परंपरा से हाँ। अगर नहीं है तो बुकिंग में बताएँ।"
+    }
+   }
+  ]
+ },
+ "udaka-shanti-puja": {
+  "name": {
+   "en": "Udaka Shanti Puja",
+   "hi": "उदक शांति पूजा",
+   "ta": "உதக சாந்தி பூஜை",
+   "te": "ఉదక శాంతి పూజ",
+   "kn": "ಉದಕ ಶಾಂತಿ ಪೂಜೆ",
+   "ml": "ഉദക ശാന്തി പൂജ"
+  },
+  "short": {
+   "en": "A Vedic shanti with water charged by mantras, sprinkled for peace.",
+   "hi": "मंत्रों से अभिमंत्रित जल का शांति के लिए छिड़काव, वैदिक शांति।"
+  },
+  "about": [
+   {
+    "en": "In Udaka Shanti, a kalash of water is charged with Vedic peace mantras from all four Vedas, then sprinkled over the family and the home. It is done before a wedding or thread ceremony, at a new home, or for peace in the family after an illness or a difficult time.",
+    "hi": "उदक शांति में चारों वेदों के शांति मंत्रों से जल का कलश अभिमंत्रित किया जाता है, फिर परिवार और घर पर छिड़का जाता है। यह विवाह या जनेऊ से पहले, नए घर में, या बीमारी या कठिन समय के बाद परिवार की शांति के लिए किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana.",
+    "hi": "कलश स्थापना।"
+   },
+   {
+    "en": "Shanti mantras from the four Vedas.",
+    "hi": "चारों वेदों के शांति मंत्र।"
+   },
+   {
+    "en": "The water is sprinkled over family and home.",
+    "hi": "परिवार और घर पर जल का छिड़काव।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Kalash Sthapana",
+    "hi": "कलश स्थापना",
+    "ta": "கலச ஸ்தாபனம்",
+    "te": "కలశ స్థాపన",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ",
+    "ml": "കലശ സ്ഥാപനം"
+   },
+   {
+    "en": "Vedic Shanti Path",
+    "hi": "वैदिक शांति पाठ"
+   },
+   {
+    "en": "Abhishek of Family",
+    "hi": "परिवार पर अभिषेक"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it a Maharashtrian ritual?",
+     "hi": "क्या यह महाराष्ट्रीय अनुष्ठान है?"
+    },
+    "a": {
+     "en": "It is very common in Maharashtra and Karnataka, but performed everywhere.",
+     "hi": "यह महाराष्ट्र और कर्नाटक में बहुत आम है, पर हर जगह होता है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is a havan included?",
+     "hi": "क्या हवन शामिल है?"
+    },
+    "a": {
+     "en": "Not always; the centre is the mantra-charged water. A havan can be added.",
+     "hi": "हमेशा नहीं; केंद्र अभिमंत्रित जल है। हवन जोड़ा जा सकता है।"
+    }
+   }
+  ]
+ },
+ "uma-maheshwari-homa": {
+  "name": {
+   "en": "Uma Maheshwari Homa",
+   "hi": "उमा महेश्वरी होम",
+   "ta": "உமா மகேஸ்வர ஹோமம்",
+   "te": "ఉమా మహేశ్వర హోమం",
+   "kn": "ಉಮಾ ಮಹೇಶ್ವರ ಹೋಮ",
+   "ml": "ഉമാ മഹേശ്വര ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Shiva and Parvati together, for harmony in marriage.",
+   "hi": "वैवाहिक सामंजस्य के लिए शिव और पार्वती का साथ होम।"
+  },
+  "about": [
+   {
+    "en": "Uma Maheshwara is Shiva and Parvati as the ideal couple. In this homa both are invoked and their mantras offered into the fire. Couples traditionally do it for understanding and harmony in their marriage, and families do it when a child's marriage is being arranged.",
+    "hi": "उमा महेश्वर आदर्श दंपति के रूप में शिव और पार्वती हैं। इस होम में दोनों का आवाहन कर उनके मंत्र अग्नि में अर्पित होते हैं। दंपति परंपरा से विवाह में समझ और सामंजस्य के लिए इसे करते हैं, और परिवार बच्चे का रिश्ता तय होते समय।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Uma Maheshwara puja.",
+    "hi": "उमा महेश्वर पूजा।"
+   },
+   {
+    "en": "Ahutis with both mantras.",
+    "hi": "दोनों मंत्रों से आहुतियाँ।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Uma Maheshwara Puja",
+    "hi": "उमा महेश्वर पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How is it different from the Uma Maheshwari Puja?",
+     "hi": "यह उमा महेश्वरी पूजा से कैसे अलग है?"
+    },
+    "a": {
+     "en": "The puja is worship without fire; the homa adds offerings into the fire.",
+     "hi": "पूजा बिना अग्नि की उपासना है; होम में अग्नि में आहुति भी होती है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Mondays, Pradosh and Teej.",
+     "hi": "सोमवार, प्रदोष और तीज।"
+    }
+   }
+  ]
+ },
+ "uma-maheshwari-puja": {
+  "name": {
+   "en": "Uma Maheshwari Puja",
+   "hi": "उमा महेश्वरी पूजा",
+   "ta": "உமா மகேஸ்வர பூஜை",
+   "te": "ఉమా మహేశ్వర పూజ",
+   "kn": "ಉಮಾ ಮಹೇಶ್ವರ ಪೂಜೆ",
+   "ml": "ഉമാ മഹേശ്വര പൂജ"
+  },
+  "short": {
+   "en": "Puja of Shiva and Parvati together, for a happy married life.",
+   "hi": "सुखी वैवाहिक जीवन के लिए शिव और पार्वती की साथ पूजा।"
+  },
+  "about": [
+   {
+    "en": "In this puja Lord Shiva and Maa Parvati are worshipped together as Uma Maheshwara, with an abhishek of the Shivling and the shringar of Parvati with suhag items. Couples and families do it on Mondays, Teej and anniversaries, praying for a loving, long married life.",
+    "hi": "इस पूजा में भगवान शिव और माँ पार्वती की उमा महेश्वर के रूप में साथ पूजा होती है, शिवलिंग के अभिषेक और सुहाग सामग्री से पार्वती के श्रृंगार के साथ। दंपति और परिवार इसे सोमवार, तीज और सालगिरह पर, प्रेमपूर्ण और लंबे वैवाहिक जीवन की प्रार्थना के साथ करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp by the couple.",
+    "hi": "दंपति का संकल्प।"
+   },
+   {
+    "en": "Shivling abhishek.",
+    "hi": "शिवलिंग अभिषेक।"
+   },
+   {
+    "en": "Parvati shringar with suhag items.",
+    "hi": "सुहाग सामग्री से पार्वती श्रृंगार।"
+   },
+   {
+    "en": "Aarti and prasad.",
+    "hi": "आरती और प्रसाद।",
+    "ta": "ஆரத்தியும் பிரசாதமும்.",
+    "te": "హారతి, ప్రసాదం.",
+    "kn": "ಆರತಿ ಮತ್ತು ಪ್ರಸಾದ.",
+    "ml": "ആരതിയും പ്രസാദവും."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Shiva Abhishek",
+    "hi": "शिव अभिषेक"
+   },
+   {
+    "en": "Parvati Shringar",
+    "hi": "पार्वती श्रृंगार"
+   },
+   {
+    "en": "Uma Maheshwara Puja",
+    "hi": "उमा महेश्वर पूजा"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can unmarried people do it?",
+     "hi": "क्या अविवाहित लोग कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, it is also done by those praying for a good marriage.",
+     "hi": "हाँ, अच्छे विवाह की प्रार्थना करने वाले भी करते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Mondays, Teej and Mahashivratri.",
+     "hi": "सोमवार, तीज और महाशिवरात्रि।"
+    }
+   }
+  ]
+ },
+ "upanayan-sanskar": {
+  "name": {
+   "en": "Upanayan Sanskar",
+   "hi": "उपनयन संस्कार",
+   "ta": "உபநயனம் (பூணூல்)",
+   "te": "ఉపనయనం (ఒడుగు)",
+   "kn": "ಉಪನಯನ",
+   "ml": "ഉപനയനം"
+  },
+  "short": {
+   "en": "The sacred thread ceremony (janeu).",
+   "hi": "यज्ञोपवीत (जनेऊ) संस्कार।"
+  },
+  "about": [
+   {
+    "en": "Upanayan is the sacred thread ceremony, traditionally the start of a child's formal learning. The boy receives the yajnopavit (janeu), is taught the Gayatri mantra by his father or the acharya, and asks for bhiksha from his mother. It is usually between ages seven and sixteen.",
+    "hi": "उपनयन यज्ञोपवीत संस्कार है, परंपरा से बच्चे की औपचारिक शिक्षा की शुरुआत। बालक को यज्ञोपवीत (जनेऊ) मिलता है, पिता या आचार्य उसे गायत्री मंत्र सिखाते हैं, और वह माता से भिक्षा माँगता है। यह आमतौर पर सात से सोलह वर्ष की आयु में होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp, Ganesh puja and Navagraha puja.",
+    "hi": "संकल्प, गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Mundan and snan.",
+    "hi": "मुंडन और स्नान।"
+   },
+   {
+    "en": "Janeu dharan and Gayatri upadesh.",
+    "hi": "जनेऊ धारण और गायत्री उपदेश।"
+   },
+   {
+    "en": "Bhiksha, havan and blessings.",
+    "hi": "भिक्षा, हवन और आशीर्वाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Janeu Dharan",
+    "hi": "जनेऊ धारण"
+   },
+   {
+    "en": "Gayatri Upadesh",
+    "hi": "गायत्री उपदेश"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "At what age?",
+     "hi": "किस उम्र में?"
+    },
+    "a": {
+     "en": "Usually between seven and sixteen; families follow their own custom.",
+     "hi": "आमतौर पर सात से सोलह के बीच; परिवार अपनी परंपरा मानते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is a muhurat needed?",
+     "hi": "क्या मुहूर्त चाहिए?"
+    },
+    "a": {
+     "en": "Yes. Share the child's birth details and Pandit Ji will suggest dates.",
+     "hi": "हाँ। बच्चे के जन्म विवरण दें, पंडित जी तारीख़ें सुझाएँगे।"
+    }
+   }
+  ]
+ },
+ "varahi-homa": {
+  "name": {
+   "en": "Varahi Homa",
+   "hi": "वाराही होम",
+   "ta": "வாராஹி ஹோமம்",
+   "te": "వారాహి హోమం",
+   "kn": "ವಾರಾಹಿ ಹೋಮ",
+   "ml": "വാരാഹി ഹോമം"
+  },
+  "short": {
+   "en": "A homa to Goddess Varahi, one of the Saptamatrikas.",
+   "hi": "सप्तमातृकाओं में से एक माँ वाराही का होम।"
+  },
+  "about": [
+   {
+    "en": "Goddess Varahi, the boar-faced mother and commander of Lalita's army, is one of the seven Matrikas. She is worshipped for protection and courage, especially in South India and during the Ashada Navratri. In this homa her mantras are offered into the fire, often at dusk.",
+    "hi": "माँ वाराही, वराहमुखी माता और ललिता की सेना की सेनापति, सात मातृकाओं में से एक हैं। उनकी पूजा रक्षा और साहस के लिए होती है, ख़ासकर दक्षिण भारत में और आषाढ़ नवरात्रि में। इस होम में उनके मंत्र अग्नि में अर्पित होते हैं, अक्सर संध्या को।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Varahi devi puja.",
+    "hi": "वाराही देवी पूजा।"
+   },
+   {
+    "en": "Varahi mantra with ahutis.",
+    "hi": "आहुतियों के साथ वाराही मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Varahi Puja",
+    "hi": "वाराही पूजा"
+   },
+   {
+    "en": "Mantra Japa",
+    "hi": "मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it done?",
+     "hi": "यह कब किया जाता है?"
+    },
+    "a": {
+     "en": "Panchami days, Fridays and the Ashada Navratri are traditional.",
+     "hi": "पंचमी, शुक्रवार और आषाढ़ नवरात्रि पारंपरिक हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Why at dusk?",
+     "hi": "संध्या को क्यों?"
+    },
+    "a": {
+     "en": "Varahi is traditionally worshipped in the evening; Pandit Ji will advise the time.",
+     "hi": "वाराही की पूजा परंपरा से शाम को होती है; पंडित जी समय बताएँगे।"
+    }
+   }
+  ]
+ },
+ "varshika-shradh-puja": {
+  "name": {
+   "en": "Varshika Shradh Puja",
+   "hi": "वार्षिक श्राद्ध पूजा",
+   "ta": "வருஷாப்திகம்",
+   "te": "ఆబ్దికం",
+   "kn": "ವಾರ್ಷಿಕ ಶ್ರಾದ್ಧ",
+   "ml": "വാർഷിക ശ്രാദ്ധം"
+  },
+  "short": {
+   "en": "The first death anniversary shradh (barsi).",
+   "hi": "पहली पुण्यतिथि का श्राद्ध (बरसी)।"
+  },
+  "about": [
+   {
+    "en": "Varshika Shradh, or barsi, is the shradh on the first anniversary of a death, by the lunar tithi. It is one of the most important rites for the departed: shradh, pind daan, a havan and a meal for Brahmins and family. After it, the yearly tithi shradh continues.",
+    "hi": "वार्षिक श्राद्ध, या बरसी, मृत्यु की पहली पुण्यतिथि पर चंद्र तिथि के अनुसार श्राद्ध है। यह दिवंगत के लिए सबसे महत्वपूर्ण कर्मों में से है: श्राद्ध, पिंड दान, हवन और ब्राह्मणों व परिवार के लिए भोजन। इसके बाद हर साल तिथि श्राद्ध चलता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name of the departed.",
+    "hi": "दिवंगत के नाम से संकल्प।"
+   },
+   {
+    "en": "Shradh and pind daan.",
+    "hi": "श्राद्ध और पिंड दान।"
+   },
+   {
+    "en": "Havan.",
+    "hi": "हवन।",
+    "ta": "ஹோமம்.",
+    "te": "హోమం.",
+    "kn": "ಹೋಮ.",
+    "ml": "ഹോമം."
+   },
+   {
+    "en": "Brahmin bhojan and daan.",
+    "hi": "ब्राह्मण भोजन और दान।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Shradh",
+    "hi": "श्राद्ध"
+   },
+   {
+    "en": "Pind Daan",
+    "hi": "पिंड दान",
+    "ta": "பிண்ட தானம்",
+    "te": "పిండ ప్రదానం",
+    "kn": "ಪಿಂಡ ಪ್ರದಾನ",
+    "ml": "പിണ്ഡദാനം"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Brahmin Bhojan",
+    "hi": "ब्राह्मण भोजन"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is it by the English date or the tithi?",
+     "hi": "अंग्रेज़ी तारीख़ से या तिथि से?"
+    },
+    "a": {
+     "en": "Traditionally by the tithi. Pandit Ji will find the date.",
+     "hi": "परंपरा से तिथि से। पंडित जी तारीख़ निकाल देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can relatives join?",
+     "hi": "क्या संबंधी शामिल हो सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, the whole family usually gathers.",
+     "hi": "हाँ, आमतौर पर पूरा परिवार एकत्र होता है।"
+    }
+   }
+  ]
+ },
+ "vasudev-mantra-homa": {
+  "name": {
+   "en": "Vasudev Mantra Homa",
+   "hi": "वासुदेव मंत्र होम",
+   "ta": "வாசுதேவ மந்திர ஹோமம்",
+   "te": "వాసుదేవ మంత్ర హోమం",
+   "kn": "ವಾಸುದೇವ ಮಂತ್ರ ಹೋಮ",
+   "ml": "വാസുദേവ മന്ത്ര ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the twelve-syllable Vasudev mantra.",
+   "hi": "द्वादशाक्षर वासुदेव मंत्र से होम।"
+  },
+  "about": [
+   {
+    "en": "\"Om Namo Bhagavate Vasudevaya\", the twelve-syllable mantra of Lord Vishnu and Krishna, is the mantra Dhruva chanted in the Bhagavat Puran. In this homa it is chanted 108 or 1,008 times and offered into the fire, as a prayer for peace and devotion.",
+    "hi": "\"ॐ नमो भगवते वासुदेवाय\", भगवान विष्णु और कृष्ण का द्वादशाक्षर मंत्र, वह मंत्र है जिसे भागवत पुराण में ध्रुव ने जपा था। इस होम में इसे 108 या 1008 बार जपकर अग्नि में अर्पित किया जाता है, शांति और भक्ति की प्रार्थना के रूप में।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Vishnu puja with tulsi.",
+    "hi": "तुलसी से विष्णु पूजा।"
+   },
+   {
+    "en": "Vasudev mantra with 108 or 1,008 ahutis.",
+    "hi": "108 या 1008 आहुतियों के साथ वासुदेव मंत्र।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vishnu Puja",
+    "hi": "विष्णु पूजा",
+    "ta": "விஷ்ணு பூஜை",
+    "te": "విష్ణు పూజ",
+    "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+    "ml": "വിഷ്ണു പൂജ"
+   },
+   {
+    "en": "Vasudev Mantra Japa",
+    "hi": "वासुदेव मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can the family chant too?",
+     "hi": "क्या परिवार भी जप सकता है?"
+    },
+    "a": {
+     "en": "Yes, everyone is welcome to join.",
+     "hi": "हाँ, सब साथ जप सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is good?",
+     "hi": "कौन सा दिन अच्छा है?"
+    },
+    "a": {
+     "en": "Ekadashi, Thursdays and Janmashtami.",
+     "hi": "एकादशी, गुरुवार और जन्माष्टमी।"
+    }
+   }
+  ]
+ },
+ "vat-savitri-puja": {
+  "name": {
+   "en": "Vat Savitri Puja",
+   "hi": "वट सावित्री पूजा",
+   "ta": "வட சாவித்திரி பூஜை",
+   "te": "వట సావిత్రి పూజ",
+   "kn": "ವಟ ಸಾವಿತ್ರಿ ಪೂಜೆ",
+   "ml": "വട സാവിത്രി പൂജ"
+  },
+  "short": {
+   "en": "Puja at the banyan tree by married women, recalling Savitri.",
+   "hi": "सावित्री की स्मृति में विवाहित महिलाओं की वट वृक्ष पूजा।"
+  },
+  "about": [
+   {
+    "en": "On Vat Savitri, married women worship the banyan tree, tie raw thread around it in parikrama and hear the katha of Savitri, who won back her husband Satyavan from Yama through her devotion and wisdom. It falls on Jyeshtha Amavasya in the North and Jyeshtha Purnima in the West.",
+    "hi": "वट सावित्री पर विवाहित महिलाएँ बरगद के पेड़ की पूजा करती हैं, परिक्रमा करते हुए कच्चा सूत बाँधती हैं, और सावित्री की कथा सुनती हैं, जिन्होंने अपनी भक्ति और बुद्धि से पति सत्यवान को यमराज से वापस पाया। यह उत्तर में ज्येष्ठ अमावस्या और पश्चिम में ज्येष्ठ पूर्णिमा को होता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Puja of the banyan tree.",
+    "hi": "वट वृक्ष की पूजा।"
+   },
+   {
+    "en": "Parikrama with raw thread.",
+    "hi": "कच्चे सूत के साथ परिक्रमा।"
+   },
+   {
+    "en": "Savitri Satyavan katha and aarti.",
+    "hi": "सावित्री सत्यवान कथा और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vat Vriksha Puja",
+    "hi": "वट वृक्ष पूजा"
+   },
+   {
+    "en": "Parikrama",
+    "hi": "परिक्रमा"
+   },
+   {
+    "en": "Savitri Katha",
+    "hi": "सावित्री कथा"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "What if there is no banyan tree nearby?",
+     "hi": "अगर पास में बरगद न हो?"
+    },
+    "a": {
+     "en": "A banyan branch or a picture can be used; Pandit Ji will guide you.",
+     "hi": "बरगद की टहनी या चित्र से भी हो सकती है; पंडित जी बताएँगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can a group of women do it together?",
+     "hi": "क्या महिलाओं का समूह साथ कर सकता है?"
+    },
+    "a": {
+     "en": "Yes, a pandit often leads the puja for a group.",
+     "hi": "हाँ, अक्सर पंडित जी समूह की पूजा करवाते हैं।"
+    }
+   }
+  ]
+ },
+ "vedarambha-sanskar": {
+  "name": {
+   "en": "Vedarambha Sanskar",
+   "hi": "वेदारंभ संस्कार",
+   "ta": "வேதாரம்ப சம்ஸ்காரம்",
+   "te": "వేదారంభ సంస్కారం",
+   "kn": "ವೇದಾರಂಭ ಸಂಸ್ಕಾರ",
+   "ml": "വേദാരംഭ സംസ്കാരം"
+  },
+  "short": {
+   "en": "The sanskar that begins Vedic study, after the thread ceremony.",
+   "hi": "जनेऊ के बाद वैदिक अध्ययन की शुरुआत का संस्कार।"
+  },
+  "about": [
+   {
+    "en": "Vedarambha marks the beginning of the study of the Vedas, usually soon after Upanayan. The guru teaches the first mantras of the family's own Veda, and the student offers respect to the guru and to Goddess Saraswati. Today families often do it together with Upanayan.",
+    "hi": "वेदारंभ वेदों के अध्ययन की शुरुआत है, आमतौर पर उपनयन के तुरंत बाद। गुरु परिवार के अपने वेद के पहले मंत्र सिखाते हैं, और विद्यार्थी गुरु और माँ सरस्वती को प्रणाम करता है। आज परिवार अक्सर इसे उपनयन के साथ करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Saraswati puja.",
+    "hi": "सरस्वती पूजा।"
+   },
+   {
+    "en": "The first Vedic mantras are taught.",
+    "hi": "पहले वैदिक मंत्रों की शिक्षा।"
+   },
+   {
+    "en": "Guru vandana and havan.",
+    "hi": "गुरु वंदना और हवन।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Saraswati Puja",
+    "hi": "सरस्वती पूजा",
+    "ta": "சரஸ்வதி பூஜை",
+    "te": "సరస్వతీ పూజ",
+    "kn": "ಸರಸ್ವತಿ ಪೂಜೆ",
+    "ml": "സരസ്വതി പൂജ"
+   },
+   {
+    "en": "Veda Mantra Upadesh",
+    "hi": "वेद मंत्र उपदेश"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be combined with the thread ceremony?",
+     "hi": "क्या इसे जनेऊ के साथ कर सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, that is common today.",
+     "hi": "हाँ, आज यह आम है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which Veda is taught?",
+     "hi": "कौन सा वेद सिखाया जाता है?"
+    },
+    "a": {
+     "en": "The family's own Veda (shakha). Tell Pandit Ji if you know it.",
+     "hi": "परिवार का अपना वेद (शाखा)। पता हो तो पंडित जी को बताएँ।"
+    }
+   }
+  ]
+ },
+ "vehicle-puja": {
+  "name": {
+   "en": "Vehicle Puja",
+   "hi": "वाहन पूजा",
+   "ta": "வாகன பூஜை",
+   "te": "వాహన పూజ",
+   "kn": "ವಾಹನ ಪೂಜೆ",
+   "ml": "വാഹന പൂജ"
+  },
+  "short": {
+   "en": "Puja of a new car or bike before its first drive.",
+   "hi": "नई कार या बाइक की पहली सवारी से पहले पूजा।"
+  },
+  "about": [
+   {
+    "en": "Before a new car, bike or truck is driven, families hold a short vahan puja: Ganesh puja, a swastik drawn on the vehicle, a coconut broken, lemons placed under the wheels and a prayer for safe journeys. It can be done at home or at the showroom.",
+    "hi": "नई कार, बाइक या ट्रक चलाने से पहले परिवार छोटी वाहन पूजा करते हैं: गणेश पूजा, वाहन पर स्वस्तिक, नारियल फोड़ना, पहियों के नीचे नींबू रखना और सुरक्षित यात्राओं की प्रार्थना। यह घर पर या शोरूम में हो सकती है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Swastik and kalava on the vehicle.",
+    "hi": "वाहन पर स्वस्तिक और कलावा।"
+   },
+   {
+    "en": "Coconut and lemons.",
+    "hi": "नारियल और नींबू।"
+   },
+   {
+    "en": "Aarti and a prayer for safe journeys.",
+    "hi": "आरती और सुरक्षित यात्रा की प्रार्थना।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vahan Puja",
+    "hi": "वाहन पूजा"
+   },
+   {
+    "en": "Swastik and Kalava",
+    "hi": "स्वस्तिक और कलावा"
+   },
+   {
+    "en": "Aarti",
+    "hi": "आरती",
+    "ta": "ஆரத்தி",
+    "te": "హారతి",
+    "kn": "ಆರತಿ",
+    "ml": "ആരതി"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is a muhurat needed?",
+     "hi": "क्या मुहूर्त चाहिए?"
+    },
+    "a": {
+     "en": "It helps; Pandit Ji can suggest one for the delivery day.",
+     "hi": "अच्छा रहता है; पंडित जी डिलीवरी के दिन का मुहूर्त बता सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can it be done at the showroom?",
+     "hi": "क्या शोरूम में हो सकती है?"
+    },
+    "a": {
+     "en": "Yes, add the showroom address in the booking.",
+     "hi": "हाँ, बुकिंग में शोरूम का पता दें।"
+    }
+   }
+  ]
+ },
+ "vidyarambh-sanskar": {
+  "name": {
+   "en": "Vidyarambh Sanskar",
+   "hi": "विद्यारंभ संस्कार",
+   "ta": "வித்யாரம்பம்",
+   "te": "అక్షరాభ్యాసం",
+   "kn": "ಅಕ್ಷರಾಭ್ಯಾಸ",
+   "ml": "വിദ്യാരംഭം"
+  },
+  "short": {
+   "en": "A child's first letters (akshar abhyas).",
+   "hi": "बच्चे के पहले अक्षर (अक्षर अभ्यास)।"
+  },
+  "about": [
+   {
+    "en": "Vidyarambh, called Aksharabhyasam in the South, is when a young child writes their first letters, usually around age three to five. After Ganesh and Saraswati puja, the child traces \"Om\" and the first letters in rice or on a slate, guided by a parent or the pandit.",
+    "hi": "विद्यारंभ, जिसे दक्षिण में अक्षराभ्यासम् कहते हैं, वह संस्कार है जब छोटा बच्चा अपने पहले अक्षर लिखता है, आमतौर पर तीन से पाँच वर्ष की आयु में। गणेश और सरस्वती पूजा के बाद बच्चा माता-पिता या पंडित जी के मार्गदर्शन में चावल या स्लेट पर \"ॐ\" और पहले अक्षर लिखता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Saraswati puja.",
+    "hi": "सरस्वती पूजा।"
+   },
+   {
+    "en": "The child writes \"Om\" in rice.",
+    "hi": "बच्चा चावल पर \"ॐ\" लिखता है।"
+   },
+   {
+    "en": "Blessings and prasad.",
+    "hi": "आशीर्वाद और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Saraswati Puja",
+    "hi": "सरस्वती पूजा",
+    "ta": "சரஸ்வதி பூஜை",
+    "te": "సరస్వతీ పూజ",
+    "kn": "ಸರಸ್ವತಿ ಪೂಜೆ",
+    "ml": "സരസ്വതി പൂജ"
+   },
+   {
+    "en": "Akshar Abhyas",
+    "hi": "अक्षर अभ्यास"
+   },
+   {
+    "en": "Blessings",
+    "hi": "आशीर्वाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When is it done?",
+     "hi": "यह कब किया जाता है?"
+    },
+    "a": {
+     "en": "Vasant Panchami and Vijayadashami are popular days.",
+     "hi": "वसंत पंचमी और विजयादशमी लोकप्रिय दिन हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "At what age?",
+     "hi": "किस उम्र में?"
+    },
+    "a": {
+     "en": "Usually between three and five.",
+     "hi": "आमतौर पर तीन से पाँच वर्ष के बीच।"
+    }
+   }
+  ]
+ },
+ "vishnu-puja": {
+  "name": {
+   "en": "Vishnu Puja",
+   "hi": "विष्णु पूजा",
+   "ta": "விஷ்ணு பூஜை",
+   "te": "విష్ణు పూజ",
+   "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+   "ml": "വിഷ്ണു പൂജ"
+  },
+  "short": {
+   "en": "Puja of Lord Vishnu with tulsi, on Ekadashi or Thursdays.",
+   "hi": "एकादशी या गुरुवार को तुलसी से भगवान विष्णु की पूजा।"
+  },
+  "about": [
+   {
+    "en": "Lord Vishnu is the preserver of the universe. This home puja includes a panchamrit abhishek, worship with tulsi leaves and yellow flowers, the Vishnu Sahasranama or Vishnu stotra, and an aarti. It is popular on Ekadashi, Thursdays and Purnima.",
+    "hi": "भगवान विष्णु सृष्टि के पालनहार हैं। इस घरेलू पूजा में पंचामृत अभिषेक, तुलसी दल और पीले फूलों से पूजा, विष्णु सहस्रनाम या विष्णु स्तोत्र, और आरती होती है। यह एकादशी, गुरुवार और पूर्णिमा पर लोकप्रिय है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Panchamrit abhishek.",
+    "hi": "पंचामृत अभिषेक।"
+   },
+   {
+    "en": "Puja with tulsi and yellow flowers.",
+    "hi": "तुलसी और पीले फूलों से पूजा।"
+   },
+   {
+    "en": "Vishnu stotra and aarti.",
+    "hi": "विष्णु स्तोत्र और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Panchamrit Abhishek",
+    "hi": "पंचामृत अभिषेक",
+    "ta": "பஞ்சாமிர்த அபிஷேகம்",
+    "te": "పంచామృత అభిషేకం",
+    "kn": "ಪಂಚಾಮೃತ ಅಭಿಷೇಕ",
+    "ml": "പഞ്ചാമൃത അഭിഷേകം"
+   },
+   {
+    "en": "Vishnu Puja",
+    "hi": "विष्णु पूजा",
+    "ta": "விஷ்ணு பூஜை",
+    "te": "విష్ణు పూజ",
+    "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+    "ml": "വിഷ്ണു പൂജ"
+   },
+   {
+    "en": "Aarti and Prasad",
+    "hi": "आरती और प्रसाद"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which day is best?",
+     "hi": "कौन सा दिन सबसे अच्छा है?",
+     "ta": "எந்த நாள் சிறந்தது?",
+     "te": "ఏ రోజు ఉత్తమం?",
+     "kn": "ಯಾವ ದಿನ ಉತ್ತಮ?",
+     "ml": "ഏത് ദിവസമാണ് ഏറ്റവും നല്ലത്?"
+    },
+    "a": {
+     "en": "Ekadashi and Thursdays.",
+     "hi": "एकादशी और गुरुवार।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can a Satyanarayan katha be added?",
+     "hi": "क्या सत्यनारायण कथा जोड़ सकते हैं?"
+    },
+    "a": {
+     "en": "Yes, or book the Satyanarayan Puja directly.",
+     "hi": "हाँ, या सीधे सत्यनारायण पूजा बुक करें।"
+    }
+   }
+  ]
+ },
+ "vishnu-sahasranama-homa": {
+  "name": {
+   "en": "Vishnu Sahasranama Homa",
+   "hi": "विष्णु सहस्रनाम होम",
+   "ta": "விஷ்ணு சகஸ்ரநாம ஹோமம்",
+   "te": "విష్ణు సహస్రనామ హోమం",
+   "kn": "ವಿಷ್ಣು ಸಹಸ್ರನಾಮ ಹೋಮ",
+   "ml": "വിഷ്ണു സഹസ്രനാമ ഹോമം"
+  },
+  "short": {
+   "en": "A homa with the thousand names of Lord Vishnu.",
+   "hi": "भगवान विष्णु के हज़ार नामों से होम।"
+  },
+  "about": [
+   {
+    "en": "The Vishnu Sahasranama, taught by Bhishma to Yudhishthira in the Mahabharata, praises Lord Vishnu through a thousand names. In this homa an ahuti is offered with each name. Families do it on Ekadashi, Vaikuntha Ekadashi, birthdays and for peace in the home.",
+    "hi": "महाभारत में भीष्म द्वारा युधिष्ठिर को सिखाया गया विष्णु सहस्रनाम भगवान विष्णु की हज़ार नामों से स्तुति है। इस होम में हर नाम के साथ एक आहुति दी जाती है। परिवार इसे एकादशी, वैकुंठ एकादशी, जन्मदिन और घर की शांति के लिए करते हैं।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Vishnu puja with tulsi.",
+    "hi": "तुलसी से विष्णु पूजा।"
+   },
+   {
+    "en": "An ahuti with each of the thousand names.",
+    "hi": "हज़ार नामों में हर नाम के साथ आहुति।"
+   },
+   {
+    "en": "Purnahuti and aarti.",
+    "hi": "पूर्णाहुति और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vishnu Puja",
+    "hi": "विष्णु पूजा",
+    "ta": "விஷ்ணு பூஜை",
+    "te": "విష్ణు పూజ",
+    "kn": "ವಿಷ್ಣು ಪೂಜೆ",
+    "ml": "വിഷ്ണു പൂജ"
+   },
+   {
+    "en": "Sahasranama Archana",
+    "hi": "सहस्रनाम अर्चना"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "How long does it take?",
+     "hi": "इसमें कितना समय लगता है?",
+     "ta": "இதற்கு எவ்வளவு நேரம் ஆகும்?",
+     "te": "దీనికి ఎంత సమయం పడుతుంది?",
+     "kn": "ಇದಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಬೇಕು?",
+     "ml": "ഇതിന് എത്ര സമയമെടുക്കും?"
+    },
+    "a": {
+     "en": "About three to four hours.",
+     "hi": "लगभग तीन से चार घंटे।"
+    }
+   },
+   {
+    "q": {
+     "en": "Can the family recite along?",
+     "hi": "क्या परिवार साथ पढ़ सकता है?"
+    },
+    "a": {
+     "en": "Yes, many families recite with the pandit.",
+     "hi": "हाँ, कई परिवार पंडित जी के साथ पढ़ते हैं।"
+    }
+   }
+  ]
+ },
+ "vishwakarma-puja": {
+  "name": {
+   "en": "Vishwakarma Puja",
+   "hi": "विश्वकर्मा पूजा",
+   "ta": "விஸ்வகர்மா பூஜை",
+   "te": "విశ్వకర్మ పూజ",
+   "kn": "ವಿಶ್ವಕರ್ಮ ಪೂಜೆ",
+   "ml": "വിശ്വകർമ പൂജ"
+  },
+  "short": {
+   "en": "Puja of the divine architect, with tools and machines.",
+   "hi": "दिव्य शिल्पी की पूजा, औज़ारों और मशीनों के साथ।"
+  },
+  "about": [
+   {
+    "en": "Lord Vishwakarma is the divine architect and engineer who built the gods' cities and weapons. On Vishwakarma Puja, around 17 September, factories, workshops and offices clean and worship their tools and machines, praying for safe and skilled work through the year.",
+    "hi": "भगवान विश्वकर्मा दिव्य वास्तुकार और अभियंता हैं जिन्होंने देवताओं के नगर और अस्त्र बनाए। विश्वकर्मा पूजा पर, लगभग 17 सितंबर को, कारख़ाने, वर्कशॉप और दफ़्तर अपने औज़ार और मशीनें साफ़ कर पूजते हैं, साल भर सुरक्षित और कुशल काम की प्रार्थना के साथ।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Vishwakarma puja.",
+    "hi": "विश्वकर्मा पूजा।"
+   },
+   {
+    "en": "Puja of tools and machines.",
+    "hi": "औज़ारों और मशीनों की पूजा।"
+   },
+   {
+    "en": "Havan, aarti and prasad.",
+    "hi": "हवन, आरती और प्रसाद।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Vishwakarma Puja",
+    "hi": "विश्वकर्मा पूजा",
+    "ta": "விஸ்வகர்மா பூஜை",
+    "te": "విశ్వకర్మ పూజ",
+    "kn": "ವಿಶ್ವಕರ್ಮ ಪೂಜೆ",
+    "ml": "വിശ്വകർമ പൂജ"
+   },
+   {
+    "en": "Machine Puja",
+    "hi": "मशीन पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be done at a factory?",
+     "hi": "क्या फ़ैक्टरी में हो सकती है?"
+    },
+    "a": {
+     "en": "Yes, that is where it is most often done.",
+     "hi": "हाँ, यह सबसे अधिक वहीं होती है।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is the date fixed?",
+     "hi": "क्या तारीख़ तय है?"
+    },
+    "a": {
+     "en": "It is usually 17 September, by the solar calendar.",
+     "hi": "आमतौर पर 17 सितंबर, सौर पंचांग के अनुसार।"
+    }
+   }
+  ]
+ },
+ "vyapar-vriddhi-puja": {
+  "name": {
+   "en": "Vyapar Vriddhi Puja",
+   "hi": "व्यापार वृद्धि पूजा",
+   "ta": "வியாபார விருத்தி பூஜை",
+   "te": "వ్యాపార వృద్ధి పూజ",
+   "kn": "ವ್ಯಾಪಾರ ವೃದ್ಧಿ ಪೂಜೆ",
+   "ml": "വ്യാപാര വൃദ്ധി പൂജ"
+  },
+  "short": {
+   "en": "A puja for a business, prayed for steady growth.",
+   "hi": "व्यापार के लिए पूजा, निरंतर वृद्धि की प्रार्थना।"
+  },
+  "about": [
+   {
+    "en": "Business owners traditionally hold a Vyapar Vriddhi Puja at the shop or office, worshipping Ganesh, Lakshmi and Kuber and placing a yantra at the cash counter, with a havan. It is a prayer for steady, honest growth, and a way to begin a new financial year or a new phase. No puja can promise profits.",
+    "hi": "व्यापारी परंपरा से दुकान या दफ़्तर में व्यापार वृद्धि पूजा करवाते हैं, गणेश, लक्ष्मी और कुबेर की पूजा और कैश काउंटर पर यंत्र स्थापना, हवन के साथ। यह निरंतर, ईमानदार वृद्धि की प्रार्थना है, और नए वित्त वर्ष या नए दौर की शुरुआत का तरीका। कोई पूजा लाभ का वादा नहीं कर सकती।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the business name.",
+    "hi": "व्यापार के नाम से संकल्प।"
+   },
+   {
+    "en": "Ganesh, Lakshmi and Kuber puja.",
+    "hi": "गणेश, लक्ष्मी और कुबेर पूजा।"
+   },
+   {
+    "en": "Yantra sthapana at the cash counter.",
+    "hi": "कैश काउंटर पर यंत्र स्थापना।"
+   },
+   {
+    "en": "Havan and aarti.",
+    "hi": "हवन और आरती।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Lakshmi Kuber Puja",
+    "hi": "लक्ष्मी कुबेर पूजा"
+   },
+   {
+    "en": "Yantra Sthapana",
+    "hi": "यंत्र स्थापना"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Will it increase my sales?",
+     "hi": "क्या इससे बिक्री बढ़ेगी?"
+    },
+    "a": {
+     "en": "No puja can promise that. It is a traditional prayer for the business.",
+     "hi": "कोई पूजा इसका वादा नहीं कर सकती। यह व्यापार के लिए पारंपरिक प्रार्थना है।"
+    }
+   },
+   {
+    "q": {
+     "en": "When is it usually done?",
+     "hi": "यह आमतौर पर कब होती है?"
+    },
+    "a": {
+     "en": "At the start of the financial year, on Akshaya Tritiya or Diwali, or any Thursday.",
+     "hi": "वित्त वर्ष की शुरुआत, अक्षय तृतीया या दिवाली, या किसी भी गुरुवार।"
+    }
+   }
+  ]
+ },
+ "ashwini-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Ashwini Nakshatra Shanti Homa",
+   "hi": "अश्विनी नक्षत्र शांति होम",
+   "ta": "அசுவினி நட்சத்திர சாந்தி ஹோமம்",
+   "te": "అశ్విని నక్షత్ర శాంతి హోమం",
+   "kn": "ಅಶ್ವಿನಿ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "അശ്വതി നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Ashwini nakshatra, ruled by Ketu.",
+   "hi": "अश्विनी नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह केतु।"
+  },
+  "about": [
+   {
+    "en": "Ashwini is one of the 27 nakshatras. Its deity is the Ashwini Kumars and its ruling planet is Ketu. In this homa both are worshipped and the Ashwini nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Ashwini.",
+    "hi": "अश्विनी 27 नक्षत्रों में से एक है। इसके देवता अश्विनी कुमार और स्वामी ग्रह केतु हैं। इस होम में दोनों की पूजा होती है और अश्विनी नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के अश्विनी की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of the Ashwini Kumars and Ketu.",
+    "hi": "अश्विनी कुमार और केतु की पूजा।"
+   },
+   {
+    "en": "Ashwini nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ अश्विनी नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Ashwini homa be done?",
+     "hi": "अश्विनी नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Ashwini, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा अश्विनी नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Ashwini?",
+     "hi": "कैसे पता करें कि मेरा जन्म अश्विनी नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "bharani-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Bharani Nakshatra Shanti Homa",
+   "hi": "भरणी नक्षत्र शांति होम",
+   "ta": "பரணி நட்சத்திர சாந்தி ஹோமம்",
+   "te": "భరణి నక్షత్ర శాంతి హోమం",
+   "kn": "ಭರಣಿ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ഭരണി നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Bharani nakshatra, ruled by Shukra.",
+   "hi": "भरणी नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह शुक्र।"
+  },
+  "about": [
+   {
+    "en": "Bharani is one of the 27 nakshatras. Its deity is Yama and its ruling planet is Shukra. In this homa both are worshipped and the Bharani nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Bharani.",
+    "hi": "भरणी 27 नक्षत्रों में से एक है। इसके देवता यम और स्वामी ग्रह शुक्र हैं। इस होम में दोनों की पूजा होती है और भरणी नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के भरणी की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Yama and Shukra.",
+    "hi": "यम और शुक्र की पूजा।"
+   },
+   {
+    "en": "Bharani nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ भरणी नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Bharani homa be done?",
+     "hi": "भरणी नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Bharani, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा भरणी नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Bharani?",
+     "hi": "कैसे पता करें कि मेरा जन्म भरणी नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "krittika-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Krittika Nakshatra Shanti Homa",
+   "hi": "कृत्तिका नक्षत्र शांति होम",
+   "ta": "கார்த்திகை நட்சத்திர சாந்தி ஹோமம்",
+   "te": "కృత్తిక నక్షత్ర శాంతి హోమం",
+   "kn": "ಕೃತ್ತಿಕಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "കാർത്തിക നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Krittika nakshatra, ruled by Surya.",
+   "hi": "कृत्तिका नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह सूर्य।"
+  },
+  "about": [
+   {
+    "en": "Krittika is one of the 27 nakshatras. Its deity is Agni and its ruling planet is Surya. In this homa both are worshipped and the Krittika nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Krittika.",
+    "hi": "कृत्तिका 27 नक्षत्रों में से एक है। इसके देवता अग्नि और स्वामी ग्रह सूर्य हैं। इस होम में दोनों की पूजा होती है और कृत्तिका नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के कृत्तिका की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Agni and Surya.",
+    "hi": "अग्नि और सूर्य की पूजा।"
+   },
+   {
+    "en": "Krittika nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ कृत्तिका नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Krittika homa be done?",
+     "hi": "कृत्तिका नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Krittika, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा कृत्तिका नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Krittika?",
+     "hi": "कैसे पता करें कि मेरा जन्म कृत्तिका नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "rohini-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Rohini Nakshatra Shanti Homa",
+   "hi": "रोहिणी नक्षत्र शांति होम",
+   "ta": "ரோகிணி நட்சத்திர சாந்தி ஹோமம்",
+   "te": "రోహిణి నక్షత్ర శాంతి హోమం",
+   "kn": "ರೋಹಿಣಿ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "രോഹിണി നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Rohini nakshatra, ruled by Chandra.",
+   "hi": "रोहिणी नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह चंद्र।"
+  },
+  "about": [
+   {
+    "en": "Rohini is one of the 27 nakshatras. Its deity is Brahma and its ruling planet is Chandra. In this homa both are worshipped and the Rohini nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Rohini.",
+    "hi": "रोहिणी 27 नक्षत्रों में से एक है। इसके देवता ब्रह्मा और स्वामी ग्रह चंद्र हैं। इस होम में दोनों की पूजा होती है और रोहिणी नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के रोहिणी की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Brahma and Chandra.",
+    "hi": "ब्रह्मा और चंद्र की पूजा।"
+   },
+   {
+    "en": "Rohini nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ रोहिणी नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Rohini homa be done?",
+     "hi": "रोहिणी नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Rohini, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा रोहिणी नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Rohini?",
+     "hi": "कैसे पता करें कि मेरा जन्म रोहिणी नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "mrigashira-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Mrigashira Nakshatra Shanti Homa",
+   "hi": "मृगशिरा नक्षत्र शांति होम",
+   "ta": "மிருகசீரிடம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "మృగశిర నక్షత్ర శాంతి హోమం",
+   "kn": "ಮೃಗಶಿರಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "മകയിരം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Mrigashira nakshatra, ruled by Mangal.",
+   "hi": "मृगशिरा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह मंगल।"
+  },
+  "about": [
+   {
+    "en": "Mrigashira is one of the 27 nakshatras. Its deity is Soma and its ruling planet is Mangal. In this homa both are worshipped and the Mrigashira nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Mrigashira.",
+    "hi": "मृगशिरा 27 नक्षत्रों में से एक है। इसके देवता सोम और स्वामी ग्रह मंगल हैं। इस होम में दोनों की पूजा होती है और मृगशिरा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के मृगशिरा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Soma and Mangal.",
+    "hi": "सोम और मंगल की पूजा।"
+   },
+   {
+    "en": "Mrigashira nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ मृगशिरा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Mrigashira homa be done?",
+     "hi": "मृगशिरा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Mrigashira, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा मृगशिरा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Mrigashira?",
+     "hi": "कैसे पता करें कि मेरा जन्म मृगशिरा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "ardra-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Ardra Nakshatra Shanti Homa",
+   "hi": "आर्द्रा नक्षत्र शांति होम",
+   "ta": "திருவாதிரை நட்சத்திர சாந்தி ஹோமம்",
+   "te": "ఆర్ద్ర నక్షత్ర శాంతి హోమం",
+   "kn": "ಆರ್ದ್ರಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "തിരുവാതിര നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Ardra nakshatra, ruled by Rahu.",
+   "hi": "आर्द्रा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह राहु।"
+  },
+  "about": [
+   {
+    "en": "Ardra is one of the 27 nakshatras. Its deity is Rudra and its ruling planet is Rahu. In this homa both are worshipped and the Ardra nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Ardra.",
+    "hi": "आर्द्रा 27 नक्षत्रों में से एक है। इसके देवता रुद्र और स्वामी ग्रह राहु हैं। इस होम में दोनों की पूजा होती है और आर्द्रा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के आर्द्रा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Rudra and Rahu.",
+    "hi": "रुद्र और राहु की पूजा।"
+   },
+   {
+    "en": "Ardra nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ आर्द्रा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Ardra homa be done?",
+     "hi": "आर्द्रा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Ardra, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा आर्द्रा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Ardra?",
+     "hi": "कैसे पता करें कि मेरा जन्म आर्द्रा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "punarvasu-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Punarvasu Nakshatra Shanti Homa",
+   "hi": "पुनर्वसु नक्षत्र शांति होम",
+   "ta": "புனர்பூசம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "పునర్వసు నక్షత్ర శాంతి హోమం",
+   "kn": "ಪುನರ್ವಸು ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "പുണർതം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Punarvasu nakshatra, ruled by Guru.",
+   "hi": "पुनर्वसु नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह गुरु।"
+  },
+  "about": [
+   {
+    "en": "Punarvasu is one of the 27 nakshatras. Its deity is Aditi and its ruling planet is Guru. In this homa both are worshipped and the Punarvasu nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Punarvasu.",
+    "hi": "पुनर्वसु 27 नक्षत्रों में से एक है। इसके देवता अदिति और स्वामी ग्रह गुरु हैं। इस होम में दोनों की पूजा होती है और पुनर्वसु नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के पुनर्वसु की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Aditi and Guru.",
+    "hi": "अदिति और गुरु की पूजा।"
+   },
+   {
+    "en": "Punarvasu nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ पुनर्वसु नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Punarvasu homa be done?",
+     "hi": "पुनर्वसु नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Punarvasu, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा पुनर्वसु नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Punarvasu?",
+     "hi": "कैसे पता करें कि मेरा जन्म पुनर्वसु नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "pushya-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Pushya Nakshatra Shanti Homa",
+   "hi": "पुष्य नक्षत्र शांति होम",
+   "ta": "பூசம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "పుష్యమి నక్షత్ర శాంతి హోమం",
+   "kn": "ಪುಷ್ಯ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "പൂയം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Pushya nakshatra, ruled by Shani.",
+   "hi": "पुष्य नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह शनि।"
+  },
+  "about": [
+   {
+    "en": "Pushya is one of the 27 nakshatras. Its deity is Brihaspati and its ruling planet is Shani. In this homa both are worshipped and the Pushya nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Pushya.",
+    "hi": "पुष्य 27 नक्षत्रों में से एक है। इसके देवता बृहस्पति और स्वामी ग्रह शनि हैं। इस होम में दोनों की पूजा होती है और पुष्य नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के पुष्य की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Brihaspati and Shani.",
+    "hi": "बृहस्पति और शनि की पूजा।"
+   },
+   {
+    "en": "Pushya nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ पुष्य नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Pushya homa be done?",
+     "hi": "पुष्य नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Pushya, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा पुष्य नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Pushya?",
+     "hi": "कैसे पता करें कि मेरा जन्म पुष्य नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "ashlesha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Ashlesha Nakshatra Shanti Homa",
+   "hi": "आश्लेषा नक्षत्र शांति होम",
+   "ta": "ஆயில்யம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "ఆశ్లేష నక్షత్ర శాంతి హోమం",
+   "kn": "ಆಶ್ಲೇಷಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ആയില്യം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Ashlesha nakshatra, ruled by Budh.",
+   "hi": "आश्लेषा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह बुध।"
+  },
+  "about": [
+   {
+    "en": "Ashlesha is one of the 27 nakshatras. Its deity is the Nagas and its ruling planet is Budh. In this homa both are worshipped and the Ashlesha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Ashlesha.",
+    "hi": "आश्लेषा 27 नक्षत्रों में से एक है। इसके देवता नाग देवता और स्वामी ग्रह बुध हैं। इस होम में दोनों की पूजा होती है और आश्लेषा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के आश्लेषा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of the Nagas and Budh.",
+    "hi": "नाग देवता और बुध की पूजा।"
+   },
+   {
+    "en": "Ashlesha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ आश्लेषा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Ashlesha homa be done?",
+     "hi": "आश्लेषा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Ashlesha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा आश्लेषा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Ashlesha?",
+     "hi": "कैसे पता करें कि मेरा जन्म आश्लेषा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "magha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Magha Nakshatra Shanti Homa",
+   "hi": "मघा नक्षत्र शांति होम",
+   "ta": "மகம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "మఖ నక్షత్ర శాంతి హోమం",
+   "kn": "ಮಘಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "മകം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Magha nakshatra, ruled by Ketu.",
+   "hi": "मघा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह केतु।"
+  },
+  "about": [
+   {
+    "en": "Magha is one of the 27 nakshatras. Its deity is the Pitrs and its ruling planet is Ketu. In this homa both are worshipped and the Magha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Magha.",
+    "hi": "मघा 27 नक्षत्रों में से एक है। इसके देवता पितृ और स्वामी ग्रह केतु हैं। इस होम में दोनों की पूजा होती है और मघा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के मघा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of the Pitrs and Ketu.",
+    "hi": "पितृ और केतु की पूजा।"
+   },
+   {
+    "en": "Magha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ मघा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Magha homa be done?",
+     "hi": "मघा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Magha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा मघा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Magha?",
+     "hi": "कैसे पता करें कि मेरा जन्म मघा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "purva-phalguni-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Purva Phalguni Nakshatra Shanti Homa",
+   "hi": "पूर्वा फाल्गुनी नक्षत्र शांति होम",
+   "ta": "பூரம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "పుబ్బ నక్షత్ర శాంతి హోమం",
+   "kn": "ಪೂರ್ವ ಫಲ್ಗುಣಿ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "പൂരം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Purva Phalguni nakshatra, ruled by Shukra.",
+   "hi": "पूर्वा फाल्गुनी नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह शुक्र।"
+  },
+  "about": [
+   {
+    "en": "Purva Phalguni is one of the 27 nakshatras. Its deity is Bhaga and its ruling planet is Shukra. In this homa both are worshipped and the Purva Phalguni nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Purva Phalguni.",
+    "hi": "पूर्वा फाल्गुनी 27 नक्षत्रों में से एक है। इसके देवता भग और स्वामी ग्रह शुक्र हैं। इस होम में दोनों की पूजा होती है और पूर्वा फाल्गुनी नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के पूर्वा फाल्गुनी की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Bhaga and Shukra.",
+    "hi": "भग और शुक्र की पूजा।"
+   },
+   {
+    "en": "Purva Phalguni nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ पूर्वा फाल्गुनी नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Purva Phalguni homa be done?",
+     "hi": "पूर्वा फाल्गुनी नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Purva Phalguni, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा पूर्वा फाल्गुनी नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Purva Phalguni?",
+     "hi": "कैसे पता करें कि मेरा जन्म पूर्वा फाल्गुनी नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "uttara-phalguni-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Uttara Phalguni Nakshatra Shanti Homa",
+   "hi": "उत्तरा फाल्गुनी नक्षत्र शांति होम",
+   "ta": "உத்திரம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "ఉత్తర నక్షత్ర శాంతి హోమం",
+   "kn": "ಉತ್ತರ ಫಲ್ಗುಣಿ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ഉത്രം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Uttara Phalguni nakshatra, ruled by Surya.",
+   "hi": "उत्तरा फाल्गुनी नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह सूर्य।"
+  },
+  "about": [
+   {
+    "en": "Uttara Phalguni is one of the 27 nakshatras. Its deity is Aryaman and its ruling planet is Surya. In this homa both are worshipped and the Uttara Phalguni nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Uttara Phalguni.",
+    "hi": "उत्तरा फाल्गुनी 27 नक्षत्रों में से एक है। इसके देवता अर्यमा और स्वामी ग्रह सूर्य हैं। इस होम में दोनों की पूजा होती है और उत्तरा फाल्गुनी नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के उत्तरा फाल्गुनी की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Aryaman and Surya.",
+    "hi": "अर्यमा और सूर्य की पूजा।"
+   },
+   {
+    "en": "Uttara Phalguni nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ उत्तरा फाल्गुनी नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Uttara Phalguni homa be done?",
+     "hi": "उत्तरा फाल्गुनी नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Uttara Phalguni, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा उत्तरा फाल्गुनी नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Uttara Phalguni?",
+     "hi": "कैसे पता करें कि मेरा जन्म उत्तरा फाल्गुनी नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "hasta-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Hasta Nakshatra Shanti Homa",
+   "hi": "हस्त नक्षत्र शांति होम",
+   "ta": "அஸ்தம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "హస్త నక్షత్ర శాంతి హోమం",
+   "kn": "ಹಸ್ತ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "അത്തം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Hasta nakshatra, ruled by Chandra.",
+   "hi": "हस्त नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह चंद्र।"
+  },
+  "about": [
+   {
+    "en": "Hasta is one of the 27 nakshatras. Its deity is Savitur and its ruling planet is Chandra. In this homa both are worshipped and the Hasta nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Hasta.",
+    "hi": "हस्त 27 नक्षत्रों में से एक है। इसके देवता सविता और स्वामी ग्रह चंद्र हैं। इस होम में दोनों की पूजा होती है और हस्त नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के हस्त की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Savitur and Chandra.",
+    "hi": "सविता और चंद्र की पूजा।"
+   },
+   {
+    "en": "Hasta nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ हस्त नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Hasta homa be done?",
+     "hi": "हस्त नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Hasta, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा हस्त नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Hasta?",
+     "hi": "कैसे पता करें कि मेरा जन्म हस्त नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "chitra-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Chitra Nakshatra Shanti Homa",
+   "hi": "चित्रा नक्षत्र शांति होम",
+   "ta": "சித்திரை நட்சத்திர சாந்தி ஹோமம்",
+   "te": "చిత్త నక్షత్ర శాంతి హోమం",
+   "kn": "ಚಿತ್ರಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ചിത്തിര നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Chitra nakshatra, ruled by Mangal.",
+   "hi": "चित्रा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह मंगल।"
+  },
+  "about": [
+   {
+    "en": "Chitra is one of the 27 nakshatras. Its deity is Tvashtr and its ruling planet is Mangal. In this homa both are worshipped and the Chitra nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Chitra.",
+    "hi": "चित्रा 27 नक्षत्रों में से एक है। इसके देवता त्वष्टा और स्वामी ग्रह मंगल हैं। इस होम में दोनों की पूजा होती है और चित्रा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के चित्रा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Tvashtr and Mangal.",
+    "hi": "त्वष्टा और मंगल की पूजा।"
+   },
+   {
+    "en": "Chitra nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ चित्रा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Chitra homa be done?",
+     "hi": "चित्रा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Chitra, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा चित्रा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Chitra?",
+     "hi": "कैसे पता करें कि मेरा जन्म चित्रा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "swati-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Swati Nakshatra Shanti Homa",
+   "hi": "स्वाति नक्षत्र शांति होम",
+   "ta": "சுவாதி நட்சத்திர சாந்தி ஹோமம்",
+   "te": "స్వాతి నక్షత్ర శాంతి హోమం",
+   "kn": "ಸ್ವಾತಿ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ചോതി നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Swati nakshatra, ruled by Rahu.",
+   "hi": "स्वाति नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह राहु।"
+  },
+  "about": [
+   {
+    "en": "Swati is one of the 27 nakshatras. Its deity is Vayu and its ruling planet is Rahu. In this homa both are worshipped and the Swati nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Swati.",
+    "hi": "स्वाति 27 नक्षत्रों में से एक है। इसके देवता वायु और स्वामी ग्रह राहु हैं। इस होम में दोनों की पूजा होती है और स्वाति नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के स्वाति की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Vayu and Rahu.",
+    "hi": "वायु और राहु की पूजा।"
+   },
+   {
+    "en": "Swati nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ स्वाति नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Swati homa be done?",
+     "hi": "स्वाति नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Swati, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा स्वाति नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Swati?",
+     "hi": "कैसे पता करें कि मेरा जन्म स्वाति नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "vishakha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Vishakha Nakshatra Shanti Homa",
+   "hi": "विशाखा नक्षत्र शांति होम",
+   "ta": "விசாகம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "విశాఖ నక్షత్ర శాంతి హోమం",
+   "kn": "ವಿಶಾಖಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "വിശാഖം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Vishakha nakshatra, ruled by Guru.",
+   "hi": "विशाखा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह गुरु।"
+  },
+  "about": [
+   {
+    "en": "Vishakha is one of the 27 nakshatras. Its deity is Indra and Agni and its ruling planet is Guru. In this homa both are worshipped and the Vishakha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Vishakha.",
+    "hi": "विशाखा 27 नक्षत्रों में से एक है। इसके देवता इंद्र और अग्नि और स्वामी ग्रह गुरु हैं। इस होम में दोनों की पूजा होती है और विशाखा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के विशाखा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Indra and Agni and Guru.",
+    "hi": "इंद्र और अग्नि और गुरु की पूजा।"
+   },
+   {
+    "en": "Vishakha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ विशाखा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Vishakha homa be done?",
+     "hi": "विशाखा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Vishakha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा विशाखा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Vishakha?",
+     "hi": "कैसे पता करें कि मेरा जन्म विशाखा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "anuradha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Anuradha Nakshatra Shanti Homa",
+   "hi": "अनुराधा नक्षत्र शांति होम",
+   "ta": "அனுஷம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "అనూరాధ నక్షత్ర శాంతి హోమం",
+   "kn": "ಅನುರಾಧಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "അനിഴം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Anuradha nakshatra, ruled by Shani.",
+   "hi": "अनुराधा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह शनि।"
+  },
+  "about": [
+   {
+    "en": "Anuradha is one of the 27 nakshatras. Its deity is Mitra and its ruling planet is Shani. In this homa both are worshipped and the Anuradha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Anuradha.",
+    "hi": "अनुराधा 27 नक्षत्रों में से एक है। इसके देवता मित्र और स्वामी ग्रह शनि हैं। इस होम में दोनों की पूजा होती है और अनुराधा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के अनुराधा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Mitra and Shani.",
+    "hi": "मित्र और शनि की पूजा।"
+   },
+   {
+    "en": "Anuradha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ अनुराधा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Anuradha homa be done?",
+     "hi": "अनुराधा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Anuradha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा अनुराधा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Anuradha?",
+     "hi": "कैसे पता करें कि मेरा जन्म अनुराधा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "jyestha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Jyestha Nakshatra Shanti Homa",
+   "hi": "ज्येष्ठा नक्षत्र शांति होम",
+   "ta": "கேட்டை நட்சத்திர சாந்தி ஹோமம்",
+   "te": "జ్యేష్ఠ నక్షత్ర శాంతి హోమం",
+   "kn": "ಜ್ಯೇಷ್ಠಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "തൃക്കേട്ട നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Jyestha nakshatra, ruled by Budh.",
+   "hi": "ज्येष्ठा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह बुध।"
+  },
+  "about": [
+   {
+    "en": "Jyestha is one of the 27 nakshatras. Its deity is Indra and its ruling planet is Budh. In this homa both are worshipped and the Jyestha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Jyestha.",
+    "hi": "ज्येष्ठा 27 नक्षत्रों में से एक है। इसके देवता इंद्र और स्वामी ग्रह बुध हैं। इस होम में दोनों की पूजा होती है और ज्येष्ठा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के ज्येष्ठा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Indra and Budh.",
+    "hi": "इंद्र और बुध की पूजा।"
+   },
+   {
+    "en": "Jyestha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ ज्येष्ठा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Jyestha homa be done?",
+     "hi": "ज्येष्ठा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Jyestha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा ज्येष्ठा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Jyestha?",
+     "hi": "कैसे पता करें कि मेरा जन्म ज्येष्ठा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "moola-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Moola Nakshatra Shanti Homa",
+   "hi": "मूल नक्षत्र शांति होम",
+   "ta": "மூலம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "మూల నక్షత్ర శాంతి హోమం",
+   "kn": "ಮೂಲಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "മൂലം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Moola nakshatra, ruled by Ketu.",
+   "hi": "मूल नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह केतु।"
+  },
+  "about": [
+   {
+    "en": "Moola is one of the 27 nakshatras. Its deity is Nirriti and its ruling planet is Ketu. In this homa both are worshipped and the Moola nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Moola.",
+    "hi": "मूल 27 नक्षत्रों में से एक है। इसके देवता निऋति और स्वामी ग्रह केतु हैं। इस होम में दोनों की पूजा होती है और मूल नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के मूल की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Nirriti and Ketu.",
+    "hi": "निऋति और केतु की पूजा।"
+   },
+   {
+    "en": "Moola nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ मूल नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Moola homa be done?",
+     "hi": "मूल नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Moola, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा मूल नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Moola?",
+     "hi": "कैसे पता करें कि मेरा जन्म मूल नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "purva-ashadha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Purva Ashadha Nakshatra Shanti Homa",
+   "hi": "पूर्वाषाढ़ा नक्षत्र शांति होम",
+   "ta": "பூராடம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "పూర్వాషాఢ నక్షత్ర శాంతి హోమం",
+   "kn": "ಪೂರ್ವಾಷಾಢಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "പൂരാടം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Purva Ashadha nakshatra, ruled by Shukra.",
+   "hi": "पूर्वाषाढ़ा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह शुक्र।"
+  },
+  "about": [
+   {
+    "en": "Purva Ashadha is one of the 27 nakshatras. Its deity is Apas, the waters and its ruling planet is Shukra. In this homa both are worshipped and the Purva Ashadha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Purva Ashadha.",
+    "hi": "पूर्वाषाढ़ा 27 नक्षत्रों में से एक है। इसके देवता आपः (जल देवता) और स्वामी ग्रह शुक्र हैं। इस होम में दोनों की पूजा होती है और पूर्वाषाढ़ा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के पूर्वाषाढ़ा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Apas, the waters and Shukra.",
+    "hi": "आपः (जल देवता) और शुक्र की पूजा।"
+   },
+   {
+    "en": "Purva Ashadha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ पूर्वाषाढ़ा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Purva Ashadha homa be done?",
+     "hi": "पूर्वाषाढ़ा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Purva Ashadha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा पूर्वाषाढ़ा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Purva Ashadha?",
+     "hi": "कैसे पता करें कि मेरा जन्म पूर्वाषाढ़ा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "uttara-ashadha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Uttara Ashadha Nakshatra Shanti Homa",
+   "hi": "उत्तराषाढ़ा नक्षत्र शांति होम",
+   "ta": "உத்திராடம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "ఉత్తరాషాఢ నక్షత్ర శాంతి హోమం",
+   "kn": "ಉತ್ತರಾಷಾಢಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ഉത്രാടം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Uttara Ashadha nakshatra, ruled by Surya.",
+   "hi": "उत्तराषाढ़ा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह सूर्य।"
+  },
+  "about": [
+   {
+    "en": "Uttara Ashadha is one of the 27 nakshatras. Its deity is the Vishvadevas and its ruling planet is Surya. In this homa both are worshipped and the Uttara Ashadha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Uttara Ashadha.",
+    "hi": "उत्तराषाढ़ा 27 नक्षत्रों में से एक है। इसके देवता विश्वेदेव और स्वामी ग्रह सूर्य हैं। इस होम में दोनों की पूजा होती है और उत्तराषाढ़ा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के उत्तराषाढ़ा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of the Vishvadevas and Surya.",
+    "hi": "विश्वेदेव और सूर्य की पूजा।"
+   },
+   {
+    "en": "Uttara Ashadha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ उत्तराषाढ़ा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Uttara Ashadha homa be done?",
+     "hi": "उत्तराषाढ़ा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Uttara Ashadha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा उत्तराषाढ़ा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Uttara Ashadha?",
+     "hi": "कैसे पता करें कि मेरा जन्म उत्तराषाढ़ा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "shravana-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Shravana Nakshatra Shanti Homa",
+   "hi": "श्रवण नक्षत्र शांति होम",
+   "ta": "திருவோணம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "శ్రవణం నక్షత్ర శాంతి హోమం",
+   "kn": "ಶ್ರವಣ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "തിരുവോണം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Shravana nakshatra, ruled by Chandra.",
+   "hi": "श्रवण नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह चंद्र।"
+  },
+  "about": [
+   {
+    "en": "Shravana is one of the 27 nakshatras. Its deity is Vishnu and its ruling planet is Chandra. In this homa both are worshipped and the Shravana nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Shravana.",
+    "hi": "श्रवण 27 नक्षत्रों में से एक है। इसके देवता विष्णु और स्वामी ग्रह चंद्र हैं। इस होम में दोनों की पूजा होती है और श्रवण नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के श्रवण की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Vishnu and Chandra.",
+    "hi": "विष्णु और चंद्र की पूजा।"
+   },
+   {
+    "en": "Shravana nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ श्रवण नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Shravana homa be done?",
+     "hi": "श्रवण नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Shravana, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा श्रवण नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Shravana?",
+     "hi": "कैसे पता करें कि मेरा जन्म श्रवण नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "dhanishtha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Dhanishtha Nakshatra Shanti Homa",
+   "hi": "धनिष्ठा नक्षत्र शांति होम",
+   "ta": "அவிட்டம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "ధనిష్ఠ నక్షత్ర శాంతి హోమం",
+   "kn": "ಧನಿಷ್ಠಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "അവിട്ടം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Dhanishtha nakshatra, ruled by Mangal.",
+   "hi": "धनिष्ठा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह मंगल।"
+  },
+  "about": [
+   {
+    "en": "Dhanishtha is one of the 27 nakshatras. Its deity is the Ashta Vasus and its ruling planet is Mangal. In this homa both are worshipped and the Dhanishtha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Dhanishtha.",
+    "hi": "धनिष्ठा 27 नक्षत्रों में से एक है। इसके देवता अष्ट वसु और स्वामी ग्रह मंगल हैं। इस होम में दोनों की पूजा होती है और धनिष्ठा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के धनिष्ठा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of the Ashta Vasus and Mangal.",
+    "hi": "अष्ट वसु और मंगल की पूजा।"
+   },
+   {
+    "en": "Dhanishtha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ धनिष्ठा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Dhanishtha homa be done?",
+     "hi": "धनिष्ठा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Dhanishtha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा धनिष्ठा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Dhanishtha?",
+     "hi": "कैसे पता करें कि मेरा जन्म धनिष्ठा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "shatabhisha-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Shatabhisha Nakshatra Shanti Homa",
+   "hi": "शतभिषा नक्षत्र शांति होम",
+   "ta": "சதயம் நட்சத்திர சாந்தி ஹோமம்",
+   "te": "శతభిషం నక్షత్ర శాంతి హోమం",
+   "kn": "ಶತಭಿಷಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ചതയം നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Shatabhisha nakshatra, ruled by Rahu.",
+   "hi": "शतभिषा नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह राहु।"
+  },
+  "about": [
+   {
+    "en": "Shatabhisha is one of the 27 nakshatras. Its deity is Varuna and its ruling planet is Rahu. In this homa both are worshipped and the Shatabhisha nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Shatabhisha.",
+    "hi": "शतभिषा 27 नक्षत्रों में से एक है। इसके देवता वरुण और स्वामी ग्रह राहु हैं। इस होम में दोनों की पूजा होती है और शतभिषा नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के शतभिषा की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Varuna and Rahu.",
+    "hi": "वरुण और राहु की पूजा।"
+   },
+   {
+    "en": "Shatabhisha nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ शतभिषा नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Shatabhisha homa be done?",
+     "hi": "शतभिषा नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Shatabhisha, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा शतभिषा नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Shatabhisha?",
+     "hi": "कैसे पता करें कि मेरा जन्म शतभिषा नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "purva-bhadrapada-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Purva Bhadrapada Nakshatra Shanti Homa",
+   "hi": "पूर्वा भाद्रपद नक्षत्र शांति होम",
+   "ta": "பூரட்டாதி நட்சத்திர சாந்தி ஹோமம்",
+   "te": "పూర్వాభాద్ర నక్షత్ర శాంతి హోమం",
+   "kn": "ಪೂರ್ವಾಭಾದ್ರಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "പൂരുരുട്ടാതി നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Purva Bhadrapada nakshatra, ruled by Guru.",
+   "hi": "पूर्वा भाद्रपद नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह गुरु।"
+  },
+  "about": [
+   {
+    "en": "Purva Bhadrapada is one of the 27 nakshatras. Its deity is Aja Ekapada and its ruling planet is Guru. In this homa both are worshipped and the Purva Bhadrapada nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Purva Bhadrapada.",
+    "hi": "पूर्वा भाद्रपद 27 नक्षत्रों में से एक है। इसके देवता अज एकपाद और स्वामी ग्रह गुरु हैं। इस होम में दोनों की पूजा होती है और पूर्वा भाद्रपद नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के पूर्वा भाद्रपद की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Aja Ekapada and Guru.",
+    "hi": "अज एकपाद और गुरु की पूजा।"
+   },
+   {
+    "en": "Purva Bhadrapada nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ पूर्वा भाद्रपद नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Purva Bhadrapada homa be done?",
+     "hi": "पूर्वा भाद्रपद नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Purva Bhadrapada, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा पूर्वा भाद्रपद नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Purva Bhadrapada?",
+     "hi": "कैसे पता करें कि मेरा जन्म पूर्वा भाद्रपद नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "uttara-bhadrapada-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Uttara Bhadrapada Nakshatra Shanti Homa",
+   "hi": "उत्तरा भाद्रपद नक्षत्र शांति होम",
+   "ta": "உத்திரட்டாதி நட்சத்திர சாந்தி ஹோமம்",
+   "te": "ఉత్తరాభాద్ర నక్షత్ర శాంతి హోమం",
+   "kn": "ಉತ್ತರಾಭಾದ್ರಾ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "ഉത്രട്ടാതി നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Uttara Bhadrapada nakshatra, ruled by Shani.",
+   "hi": "उत्तरा भाद्रपद नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह शनि।"
+  },
+  "about": [
+   {
+    "en": "Uttara Bhadrapada is one of the 27 nakshatras. Its deity is Ahir Budhnya and its ruling planet is Shani. In this homa both are worshipped and the Uttara Bhadrapada nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Uttara Bhadrapada.",
+    "hi": "उत्तरा भाद्रपद 27 नक्षत्रों में से एक है। इसके देवता अहिर्बुध्न्य और स्वामी ग्रह शनि हैं। इस होम में दोनों की पूजा होती है और उत्तरा भाद्रपद नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के उत्तरा भाद्रपद की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Ahir Budhnya and Shani.",
+    "hi": "अहिर्बुध्न्य और शनि की पूजा।"
+   },
+   {
+    "en": "Uttara Bhadrapada nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ उत्तरा भाद्रपद नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Uttara Bhadrapada homa be done?",
+     "hi": "उत्तरा भाद्रपद नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Uttara Bhadrapada, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा उत्तरा भाद्रपद नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Uttara Bhadrapada?",
+     "hi": "कैसे पता करें कि मेरा जन्म उत्तरा भाद्रपद नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
+    }
+   }
+  ]
+ },
+ "revati-nakshatra-shanti-homa": {
+  "name": {
+   "en": "Revati Nakshatra Shanti Homa",
+   "hi": "रेवती नक्षत्र शांति होम",
+   "ta": "ரேவதி நட்சத்திர சாந்தி ஹோமம்",
+   "te": "రేవతి నక్షత్ర శాంతి హోమం",
+   "kn": "ರೇವತಿ ನಕ್ಷತ್ರ ಶಾಂತಿ ಹೋಮ",
+   "ml": "രേവതി നക്ഷത്ര ശാന്തി ഹോമം"
+  },
+  "short": {
+   "en": "Shanti homa for those born in Revati nakshatra, ruled by Budh.",
+   "hi": "रेवती नक्षत्र में जन्मे लोगों के लिए शांति होम, स्वामी ग्रह बुध।"
+  },
+  "about": [
+   {
+    "en": "Revati is one of the 27 nakshatras. Its deity is Pushan and its ruling planet is Budh. In this homa both are worshipped and the Revati nakshatra mantra is offered into the fire. It is traditionally done on the day of one's birth nakshatra, or when an astrologer suggests a shanti for Revati.",
+    "hi": "रेवती 27 नक्षत्रों में से एक है। इसके देवता पूषा और स्वामी ग्रह बुध हैं। इस होम में दोनों की पूजा होती है और रेवती नक्षत्र का मंत्र अग्नि में अर्पित होता है। यह परंपरा से जन्म नक्षत्र के दिन, या ज्योतिषी के रेवती की शांति सुझाने पर किया जाता है।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp with the name and birth nakshatra.",
+    "hi": "नाम और जन्म नक्षत्र से संकल्प।"
+   },
+   {
+    "en": "Ganesh puja and Navagraha puja.",
+    "hi": "गणेश पूजा और नवग्रह पूजा।"
+   },
+   {
+    "en": "Puja of Pushan and Budh.",
+    "hi": "पूषा और बुध की पूजा।"
+   },
+   {
+    "en": "Revati nakshatra mantra with ahutis, then purnahuti.",
+    "hi": "आहुतियों के साथ रेवती नक्षत्र मंत्र, फिर पूर्णाहुति।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Nakshatra Devata Puja",
+    "hi": "नक्षत्र देवता पूजा"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "When should the Revati homa be done?",
+     "hi": "रेवती नक्षत्र होम कब करना चाहिए?"
+    },
+    "a": {
+     "en": "On a day the Moon is in Revati, especially your nakshatra birthday. Pandit Ji will give the date.",
+     "hi": "जिस दिन चंद्रमा रेवती नक्षत्र में हो, ख़ासकर नक्षत्र के अनुसार आपके जन्मदिन पर। पंडित जी तिथि बता देंगे।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I was born in Revati?",
+     "hi": "कैसे पता करें कि मेरा जन्म रेवती नक्षत्र में हुआ?"
+    },
+    "a": {
+     "en": "From your date, time and place of birth. Share them when booking and Pandit Ji will check.",
+     "hi": "जन्म की तारीख़, समय और स्थान से। बुकिंग में दे दें, पंडित जी देख लेंगे।"
     }
    }
   ]
