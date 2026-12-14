@@ -168,7 +168,6 @@ const PujaBooking = ({ navigation, route }) => {
     // A friend's share code (Share Astrowani, get a gift). Optional. The server decides
     // whether it counts (a NEW customer's first booking); nothing is promised here.
     friendCode: route?.params?.referralCode || '',
-    agree: false,
   });
   const set = (patch) => {
     setD((prev) => ({ ...prev, ...patch }));
@@ -207,8 +206,6 @@ const PujaBooking = ({ navigation, route }) => {
     return d.country ? !!(countryObj && countryObj.live) : null;
   };
 
-  const chosenPujaName = () => (d.puja === 'other' ? d.otherPuja : pujaName(pujaObj, language));
-
   function validate(s) {
     const e = {};
     if (s === 0) {
@@ -230,7 +227,6 @@ const PujaBooking = ({ navigation, route }) => {
         if (!d.country) e.country = t('puja.errCountry');
         if (!d.abroadCity.trim()) e.abroadCity = t('puja.errAbroadCity');
       }
-      if (!d.agree) e.agree = t('puja.errAgree');
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -490,32 +486,6 @@ const PujaBooking = ({ navigation, route }) => {
     </>
   );
 
-  const summary = () => {
-    const when = d.panditDecides ? t('puja.panditSuggests') : prettyDate(d.date, language);
-    const rows = [
-      [t('puja.sumPuja'), `${chosenPujaName()} · ${d.samagri === 'with' ? t('puja.withSamagri') : t('puja.withoutSamagri')}`, 0],
-      [t('puja.sumWhen'), `${when} · ${t(`puja.slot_${d.slot}`)}`, 1],
-      [t('puja.sumLanguage'), t(`puja.lang_${d.language}`), 1],
-    ];
-    return (
-      <View style={styles.summary}>
-        <View style={styles.secHead}>
-          <View style={styles.secIcon}><MCIcon name="clipboard-check-outline" size={moderateScale(17)} color={MAROON} /></View>
-          <Text style={styles.secTitle}>{t('puja.summaryTitle')}</Text>
-        </View>
-        {rows.map(([k, v, s]) => (
-          <View key={k} style={styles.sumRow}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.sumKey}>{k}</Text>
-              <Text style={styles.sumVal}>{v}</Text>
-            </View>
-            <TouchableOpacity onPress={() => setStep(s)}><Text style={styles.link}>{t('puja.edit')}</Text></TouchableOpacity>
-          </View>
-        ))}
-      </View>
-    );
-  };
-
   const soonBox = () => {
     const photo = d.mode === 'home' ? CITY_PHOTOS[d.city]?.image : COUNTRY_PHOTOS[d.country]?.image;
     return (
@@ -603,19 +573,9 @@ const PujaBooking = ({ navigation, route }) => {
           </Section>
         ) : null}
 
-        {open === true ? (
-          <>
-            <Section icon="gift-outline" title={t('puja.friendCode')}>
-              {input('friendCode', { placeholder: t('puja.friendCodePlaceholder'), maxLength: 16, autoCapitalize: 'characters', autoCorrect: false })}
-            </Section>
-            {summary()}
-            <TouchableOpacity activeOpacity={0.85} style={[styles.check, styles.agreeRow]} onPress={() => set({ agree: !d.agree })}>
-              <Icon name={d.agree ? 'check-box' : 'check-box-outline-blank'} size={moderateScale(22)} color={errors.agree ? '#c62828' : MAROON} />
-              <Text style={styles.checkTxt}>{t('puja.agree')}</Text>
-            </TouchableOpacity>
-            <Err msg={errors.agree} />
-          </>
-        ) : null}
+        {/* Kept simple on purpose (owner, 2026-12-14): name, place, address, done. No
+            friend's-code box, no booking summary and no "I agree" tick here. A code that
+            came in through a shared link (route referralCode) is still sent. */}
         {errors.form ? <Text style={[styles.err, styles.formErr]}>{errors.form}</Text> : null}
       </>
     );
@@ -842,7 +802,6 @@ const styles = StyleSheet.create({
   chipTxt: { fontSize: moderateScale(13), fontFamily: 'Lato-Bold', color: INK },
   chipTxtOn: { color: '#fff4e6' },
   check: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(14) },
-  agreeRow: { marginTop: verticalScale(4), paddingHorizontal: scale(4) },
   checkTxt: { flex: 1, marginLeft: scale(8), fontSize: moderateScale(13.5), fontFamily: 'Lato-Regular', color: INK, lineHeight: moderateScale(19) },
 
   phoneRow: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(12) },
@@ -887,10 +846,6 @@ const styles = StyleSheet.create({
   },
   notifyTxt: { marginLeft: scale(6), color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(14) },
 
-  summary: { backgroundColor: '#fff', borderRadius: moderateScale(18), padding: scale(16), marginBottom: verticalScale(12), ...CARD_SHADOW },
-  sumRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: verticalScale(9), borderTopWidth: 1, borderTopColor: 'rgba(89,42,25,0.07)' },
-  sumKey: { fontSize: moderateScale(12), fontFamily: 'Lato-Regular', color: SOFT },
-  sumVal: { marginTop: verticalScale(2), fontSize: moderateScale(14), fontFamily: 'Lato-Bold', color: INK },
   link: { color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(13.5) },
 
   trustRow: { flexDirection: 'row', marginTop: verticalScale(10), paddingHorizontal: scale(4) },
