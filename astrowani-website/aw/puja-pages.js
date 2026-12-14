@@ -92,8 +92,14 @@ const photoTitle = (ph) => `Photo: ${ph.author}, ${ph.license}, via Wikimedia Co
 // PJ_SHOW_SLOTS=1 to draw a labelled box in each empty spot instead (preview only, never
 // commit pages built that way).
 const SHOW_SLOTS = process.env.PJ_SHOW_SLOTS === '1';
+// Spots with no file of their own use a puja photo (aw/make-puja-photos.js).
+const STORY_FROM_PUJA = {
+  satyanarayan: 'satyanarayan-puja/1', 'griha-pravesh': 'griha-pravesh-puja/1', rudrabhishek: 'rudrabhishek-puja/1',
+  home: 'griha-pravesh-puja/3', 'puja-done': 'griha-pravesh-puja/5',
+};
 function storySlot(name, cls) {
-  const rel = `assets/puja-story/${name}.webp`;
+  let rel = `assets/puja-story/${name}.webp`;
+  if (!fs.existsSync(path.join(ROOT, rel)) && STORY_FROM_PUJA[name]) rel = `assets/pujas/${STORY_FROM_PUJA[name]}-640.webp`;
   if (fs.existsSync(path.join(ROOT, rel))) return `<img class="${cls}" src="${versioned(rel)}" alt="" loading="lazy" decoding="async">`;
   return SHOW_SLOTS ? `<span class="${cls} pj-slot">${name}</span>` : '';
 }
@@ -277,7 +283,7 @@ function helpFloat() {
 function pujaCard(p, city) {
   const href = city ? pujaCityFile(p, city) : pujaFile(p);
   return `      <a class="pj-card" href="${href}" data-pj-search="${esc((p.name + ' ' + p.hi + ' ' + p.short).toLowerCase())}">
-        <div class="pj-card-om" aria-hidden="true">ॐ</div>
+        ${PUJA_PHOTOS[p.slug] ? `<div class="pj-card-photo">${pujaImg(p, 1, `sizes="(max-width: 560px) 92vw, 320px" alt="${esc(p.name)}" loading="lazy"`)}</div>` : '<div class="pj-card-om" aria-hidden="true">ॐ</div>'}
         <div class="pj-card-body">
           <div class="pj-card-cat">${esc(C.CATEGORIES[p.category])}</div>
           <div class="pj-card-title">${esc(p.name)}</div>
@@ -357,6 +363,35 @@ const PHOTOS = require('./puja-city-photos.js');
 const COUNTRY_PHOTOS = require('./puja-country-photos.js');
 const STEP_PHOTOS = require('./puja-step-photos.js');
 const { versioned } = require('./version-images.js');
+// The owner's own photos of each puja (aw/make-puja-photos.js), the same set the app shows.
+const PUJA_PHOTOS = require('./puja-photos.js');
+const STEP_ALT = { start: 'the start of the puja', ritual: 'the main ritual', end: 'the end of the puja' };
+const photoAlt = (p, kind, i) => (kind === 'main' ? (i === 0 ? p.name : `${p.name} with the family`) : `${p.name}: ${STEP_ALT[kind]}`);
+const pujaImg = (p, n, attrs) => {
+  const big = `assets/pujas/${p.slug}/${n}.webp`;
+  const small = `assets/pujas/${p.slug}/${n}-640.webp`;
+  return `<img src="${versioned(small)}" srcset="${versioned(small)} 640w, ${versioned(big)} 1200w" ${attrs} width="1200" height="800" decoding="async">`;
+};
+
+// Photos of the puja, swiped or stepped with the arrows (wired in aw/puja-ui.js). The
+// next photo peeks in at the edge so it reads as more than one picture, as in the app.
+function pujaGallery(p) {
+  const kinds = PUJA_PHOTOS[p.slug];
+  if (!kinds) return '';
+  const arrow = (d) => svg(d);
+  const slides = kinds.map((k, i) => `<figure class="pj-gallery-slide">${pujaImg(p, i + 1, `sizes="(max-width: 860px) 88vw, 700px" alt="${esc(photoAlt(p, k, i))}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}`)}</figure>`).join('');
+  return `<div class="band pj-gallery-band">
+  <div class="block">
+    <div class="pj-gallery" data-pj-gallery>
+      <div class="pj-gallery-track" data-pj-gallery-track tabindex="0" aria-label="Photos of ${esc(p.name)}">${slides}</div>
+      <button type="button" class="pj-gallery-btn is-prev" data-pj-gallery-step="-1" aria-label="Previous photo" disabled>${arrow('<path d="M15 18l-6-6 6-6"/>')}</button>
+      <button type="button" class="pj-gallery-btn is-next" data-pj-gallery-step="1" aria-label="Next photo">${arrow('<path d="M9 18l6-6-6-6"/>')}</button>
+      <div class="pj-gallery-count" aria-hidden="true"><b data-pj-gallery-n>1</b> / ${kinds.length}</div>
+    </div>
+    <div class="pj-gallery-dots" aria-hidden="true">${kinds.map((_, i) => `<span${i ? '' : ' class="is-on"'}></span>`).join('')}</div>
+  </div>
+</div>`;
+}
 
 // City lists as photo cards (owner, 2026-12-12). items: [city, href]. The photos are free
 // licence (aw/puja-city-photos.js) and CC BY / BY-SA need a visible credit, so each grid
@@ -562,6 +597,7 @@ function pujaPage(p) {
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [p.name]], `${p.name}: book a pandit`, `${p.short} Performed with the full vidhi at your home by a verified pandit.`,
     bookBox({ puja: p.slug }, 'Book now'))}
+${pujaGallery(p)}
 ${pujaInfo(p)}
 ${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug })}
@@ -599,6 +635,7 @@ function pujaCityPage(p, c) {
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name, cityFile(c)], [p.name]], `${p.name} in ${c.name}`, `Book a verified pandit for ${p.name} at your home in ${c.name}. Choose your language and muhurat, and pay after the puja.`,
     bookBox({ puja: p.slug, city: c.slug }, `Book in ${c.name}`))}
+${pujaGallery(p)}
 ${local}
 ${pujaInfo(p, c.name)}
 ${reviewsSlot(p)}

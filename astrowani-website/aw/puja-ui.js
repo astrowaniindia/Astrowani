@@ -174,7 +174,44 @@ function wireReviews() {
     .catch(() => {});
 }
 
+// The photo strip on a puja page (aw/puja-pages.js pujaGallery): arrows, count and dots
+// follow the swipe; the arrows step one photo.
+function wireGallery() {
+  document.querySelectorAll('[data-pj-gallery]').forEach((g) => {
+    const track = g.querySelector('[data-pj-gallery-track]');
+    const slides = [...track.children];
+    const n = g.querySelector('[data-pj-gallery-n]');
+    const dots = [...(g.parentElement.querySelector('.pj-gallery-dots') || g).children].filter((d) => d.tagName === 'SPAN');
+    const prev = g.querySelector('[data-pj-gallery-step="-1"]');
+    const next = g.querySelector('[data-pj-gallery-step="1"]');
+    let at = 0;
+    const show = () => {
+      const left = track.scrollLeft;
+      let best = 0;
+      slides.forEach((s, i) => { if (Math.abs(s.offsetLeft - track.offsetLeft - left) < Math.abs(slides[best].offsetLeft - track.offsetLeft - left)) best = i; });
+      at = best;
+      if (n) n.textContent = String(at + 1);
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === at));
+      if (prev) prev.disabled = at === 0;
+      if (next) next.disabled = at === slides.length - 1;
+    };
+    const go = (i) => {
+      const s = slides[Math.max(0, Math.min(slides.length - 1, i))];
+      track.scrollTo({ left: s.offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    let t;
+    track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(show, 60); }, { passive: true });
+    g.querySelectorAll('[data-pj-gallery-step]').forEach((b) => b.addEventListener('click', () => go(at + Number(b.dataset.pjGalleryStep))));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+    });
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  });
+}
+
 fitHero();
+wireGallery();
 wireReviews();
 wireSamagri();
 wireBookPopup();

@@ -1315,3 +1315,33 @@ body:has(#pj-mine, #pj-book, #aw-account) .pj-header { min-height: 0; padding-to
 .pj-proof-item { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #000; object-fit: cover; }
 .pj-proof-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: contain; }
+
+/* A puja's photos (aw/puja-pages.js pujaGallery). The next photo peeks in at the edge. */
+.pj-card-photo { aspect-ratio: 3 / 2; overflow: hidden; background: var(--maroon); }
+.pj-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.pj-card:hover .pj-card-photo img { transform: scale(1.04); }
+.pj-gallery-band { padding-top: 36px; padding-bottom: 8px; }
+.pj-gallery { position: relative; }
+.pj-gallery-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  border-radius: 22px; outline-offset: 4px; }
+.pj-gallery-track::-webkit-scrollbar { display: none; }
+.pj-gallery-slide { flex: 0 0 88%; margin: 0; scroll-snap-align: start; border-radius: 22px; overflow: hidden; background: var(--maroon); }
+.pj-gallery-slide img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.pj-gallery-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%;
+  border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  background: rgba(255, 250, 244, .94); color: var(--maroon); box-shadow: 0 8px 22px -8px rgba(0,0,0,.45); transition: opacity .2s ease; }
+.pj-gallery-btn.is-prev { left: 12px; }
+.pj-gallery-btn.is-next { right: 12px; }
+.pj-gallery-btn:disabled { opacity: 0; pointer-events: none; }
+.pj-gallery-count { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 999px; font-size: 13px;
+  color: #fff; background: rgba(38, 15, 7, .62); pointer-events: none; }
+.pj-gallery-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
+.pj-gallery-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--border-soft); cursor: pointer; transition: width .2s ease, background .2s ease; }
+.pj-gallery-dots span.is-on { width: 22px; border-radius: 4px; background: var(--gold-deep); }
+@media (max-width: 560px) {
+  .pj-gallery-band { padding-top: 22px; }
+  .pj-gallery-btn { width: 38px; height: 38px; }
+  .pj-gallery-btn.is-prev { left: 8px; }
+  .pj-gallery-btn.is-next { right: 8px; }
+}
+@media (min-width: 861px) { .pj-gallery-slide { flex-basis: 62%; } }
