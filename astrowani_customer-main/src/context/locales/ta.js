@@ -2003,6 +2003,18 @@ const ta = {
   'live.slowModeOn': 'மெதுவான முறை: {{seconds}} வினாடிக்கு ஒரு கருத்து',
   'live.upcoming': 'வரவிருக்கும் நேரலைகள்',
   'live.followToBeReminded': 'நினைவூட்டல் பெற பின்தொடருங்கள்',
+  // Puja page "why" heading and the Astrology | Pujas switch tip.
+  'puja.whyDoneTitle': 'இது ஏன் செய்யப்படுகிறது',
+  'tour.pujasTitle': 'புதியது: பண்டிதரை புக் செய்யுங்கள்',
+  'tour.pujasBody': 'வீட்டில் எந்தப் பூஜைக்கும் சரிபார்க்கப்பட்ட பண்டிதரை புக் செய்ய பூஜைகள் என்பதைத் தட்டவும்.',
+  'tour.astroTitle': 'மீண்டும் ஜோதிடர்களுக்கு',
+  'tour.astroBody': 'ஜோதிடருடன் சாட் அல்லது அழைப்புக்கு எப்போது வேண்டுமானாலும் ஜோதிடம் என்பதைத் தட்டவும்.',
+  'tour.gotIt': 'சரி',
+  'tour.showPujas': 'பூஜைகளைக் காட்டு',
+  'tour.showAstrology': 'ஜோதிடத்திற்குச் செல்',
+  // Puja page photo arrows.
+  'puja.prevPhoto': 'முந்தைய புகைப்படம்',
+  'puja.nextPhoto': 'அடுத்த புகைப்படம்',
 };
 
 export default ta;

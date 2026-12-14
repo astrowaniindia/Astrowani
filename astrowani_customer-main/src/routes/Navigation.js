@@ -428,12 +428,8 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
         <Stack.Screen
           name="PujaDetail"
           component={PujaDetail}
-          options={{
-            title: navTitle('Book a Pandit', t),
-            headerStyle: { backgroundColor: COLORS.AstroMaroon },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontSize: moderateScale(18) },
-          }}
+          // The page draws its own back button over the photo gallery.
+          options={{ headerShown: false }}
         />
         <Stack.Screen
           name="MyPujas"
@@ -1173,6 +1169,8 @@ function HomeStack({ navigation }) {
         component={Home}
         options={{
           header: () => <CustomHeader title="Astrowani" showLanguage={true} sideToggle />,
+          // Maroon, not the stack's cream, so nothing light can show at the bar's edge.
+          contentStyle: { backgroundColor: COLORS.AstroMaroon },
         }}
       />
       <Stack.Screen

@@ -2003,6 +2003,18 @@ const kn = {
   'live.slowModeOn': 'ನಿಧಾನ ಮೋಡ್: ಪ್ರತಿ {{seconds}} ಸೆಕೆಂಡಿಗೆ ಒಂದು ಕಾಮೆಂಟ್',
   'live.upcoming': 'ಮುಂಬರುವ ಲೈವ್‌ಗಳು',
   'live.followToBeReminded': 'ನೆನಪಿಸಲು ಫಾಲೋ ಮಾಡಿ',
+  // Puja page "why" heading and the Astrology | Pujas switch tip.
+  'puja.whyDoneTitle': 'ಇದನ್ನು ಏಕೆ ಮಾಡಲಾಗುತ್ತದೆ',
+  'tour.pujasTitle': 'ಹೊಸದು: ಪಂಡಿತರನ್ನು ಬುಕ್ ಮಾಡಿ',
+  'tour.pujasBody': 'ಮನೆಯಲ್ಲಿ ಯಾವುದೇ ಪೂಜೆಗೆ ಪರಿಶೀಲಿತ ಪಂಡಿತರನ್ನು ಬುಕ್ ಮಾಡಲು ಪೂಜೆಗಳು ಟ್ಯಾಪ್ ಮಾಡಿ.',
+  'tour.astroTitle': 'ಮತ್ತೆ ಜ್ಯೋತಿಷಿಗಳಿಗೆ',
+  'tour.astroBody': 'ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಚಾಟ್ ಅಥವಾ ಕರೆಗಾಗಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಜ್ಯೋತಿಷ್ಯ ಟ್ಯಾಪ್ ಮಾಡಿ.',
+  'tour.gotIt': 'ಸರಿ',
+  'tour.showPujas': 'ಪೂಜೆಗಳನ್ನು ತೋರಿಸಿ',
+  'tour.showAstrology': 'ಜ್ಯೋತಿಷ್ಯಕ್ಕೆ ಹೋಗಿ',
+  // Puja page photo arrows.
+  'puja.prevPhoto': 'ಹಿಂದಿನ ಫೋಟೋ',
+  'puja.nextPhoto': 'ಮುಂದಿನ ಫೋಟೋ',
 };
 
 export default kn;

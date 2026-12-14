@@ -103,7 +103,7 @@ import { DIGITAL_PURCHASES_ENABLED } from '../../utils/payments';
 import { REQUEST_RING_TIMEOUT_MS } from '../../utils/requestTimeouts';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
-import { useHomeMode } from '../../utils/homeMode';
+import { useHomeMode, setSideTipBlocked } from '../../utils/homeMode';
 import PujaHome from '../Puja/PujaHome';
 
 // The Om that sits either side of the thought of the day on the dark header. One
@@ -1475,6 +1475,8 @@ const Home = ({navigation}) => {
   // "Astrology | Pujas": the switch in the top bar (components/SideToggle.js, read
   // through utils/homeMode.js). Switching sides starts the new side from the top.
   const homeMode = useHomeMode();
+  // The one-time tip on the Astrology | Pujas switch waits while the free-call popup is up.
+  useEffect(() => { setSideTipBlocked(freeCallVisible); }, [freeCallVisible]);
   const homeScrollRef = useRef(null);
   useEffect(() => {
     try { homeScrollRef.current?.scrollTo?.({ y: 0, animated: false }); } catch (_) { /* not mounted yet */ }
@@ -1767,7 +1769,11 @@ const Home = ({navigation}) => {
   };
 
   return (
-    <View style={{flex: 1, backgroundColor: COLORS.AstroMaroon}}>
+    // marginTop -3 / paddingTop 3: the stack leaves a few-pixel gap between the top bar
+    // and this screen (measured 2026-12-14: bar ends 298, screen starts 301 on a 1080px
+    // Android), and the cream behind showed as a thin line. Reaching up under the bar
+    // covers it; the padding keeps the content exactly where it was.
+    <View style={{flex: 1, backgroundColor: COLORS.AstroMaroon, marginTop: -3, paddingTop: 3}}>
       <Animated.ScrollView
         ref={homeScrollRef}
         style={{flex: 1}}
@@ -2421,7 +2427,7 @@ const Home = ({navigation}) => {
       />
 
       <FreeCallGiftBubble
-        visible={!!freeCall?.enabled && !!freeCall?.eligible && !freeCallVisible}
+        visible={homeMode !== 'puja' && !!freeCall?.enabled && !!freeCall?.eligible && !freeCallVisible}
         label={t('freeCall.giftHint')}
         liftStyle={giftLiftStyle}
         onPress={() => {

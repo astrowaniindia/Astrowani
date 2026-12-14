@@ -57,3 +57,25 @@ export function useHomeMode() {
   }, []);
   return mode;
 }
+
+// ── the one-time switch tip (components/SideToggle.js) ─────────────────────────────
+// Home holds the tip back while one of its own popups (the free-call offer) is open, so
+// two popups never stack on a first launch.
+let tipBlocked = false;
+const blockListeners = new Set();
+
+export function setSideTipBlocked(blocked) {
+  if (tipBlocked === !!blocked) return;
+  tipBlocked = !!blocked;
+  blockListeners.forEach((fn) => fn(tipBlocked));
+}
+
+export function useSideTipBlocked() {
+  const [blocked, setBlocked] = useState(tipBlocked);
+  useEffect(() => {
+    blockListeners.add(setBlocked);
+    setBlocked(tipBlocked);
+    return () => { blockListeners.delete(setBlocked); };
+  }, []);
+  return blocked;
+}

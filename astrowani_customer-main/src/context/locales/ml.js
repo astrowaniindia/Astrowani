@@ -2003,6 +2003,18 @@ const ml = {
   'live.slowModeOn': 'സ്ലോ മോഡ്: ഓരോ {{seconds}} സെക്കൻഡിലും ഒരു കമന്റ്',
   'live.upcoming': 'വരാനിരിക്കുന്ന ലൈവുകൾ',
   'live.followToBeReminded': 'ഓർമ്മപ്പെടുത്തലിനായി ഫോളോ ചെയ്യുക',
+  // Puja page "why" heading and the Astrology | Pujas switch tip.
+  'puja.whyDoneTitle': 'ഇത് എന്തിന് ചെയ്യുന്നു',
+  'tour.pujasTitle': 'പുതിയത്: പണ്ഡിറ്റിനെ ബുക്ക് ചെയ്യൂ',
+  'tour.pujasBody': 'വീട്ടിൽ ഏത് പൂജയ്ക്കും പരിശോധിച്ച പണ്ഡിറ്റിനെ ബുക്ക് ചെയ്യാൻ പൂജകൾ ടാപ്പ് ചെയ്യുക.',
+  'tour.astroTitle': 'വീണ്ടും ജ്യോതിഷികളിലേക്ക്',
+  'tour.astroBody': 'ജ്യോതിഷിയുമായി ചാറ്റ് ചെയ്യാനോ വിളിക്കാനോ എപ്പോൾ വേണമെങ്കിലും ജ്യോതിഷം ടാപ്പ് ചെയ്യുക.',
+  'tour.gotIt': 'ശരി',
+  'tour.showPujas': 'പൂജകൾ കാണിക്കുക',
+  'tour.showAstrology': 'ജ്യോതിഷത്തിലേക്ക് പോകുക',
+  // Puja page photo arrows.
+  'puja.prevPhoto': 'മുൻപത്തെ ഫോട്ടോ',
+  'puja.nextPhoto': 'അടുത്ത ഫോട്ടോ',
 };
 
 export default ml;
