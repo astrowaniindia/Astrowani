@@ -129,3 +129,28 @@ export async function maybeAskForNotificationsOnHome() {
     // A permission nudge must never break Home.
   }
 }
+
+/**
+ * Owner's decision 2026-12-14: ask for notifications the moment the customer taps
+ * Continue after typing their number (Login screen and the sign-up popup). Until now
+ * nothing asked new customers at all in instant free-call mode, and 535 sign-ups in a
+ * week ended up with notifications off without ever seeing the dialog.
+ *
+ * Not awaited by callers: the OTP is requested at the same time, so the dialog never
+ * delays the SMS. Asked once only: a second ask after a "Don't allow" is the last one
+ * Android allows, so a retry of Continue must not spend it.
+ */
+export async function askNotificationsOnContinue(source) {
+  try {
+    if (Platform.OS === 'android' && Platform.Version < 33) return; // no runtime permission
+    if (Platform.OS === 'android') {
+      if (await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS)) return;
+    } else {
+      const st = await messaging().hasPermission();
+      if (st !== messaging.AuthorizationStatus.NOT_DETERMINED) return;
+    }
+    if (await AsyncStorage.getItem(ASKED_KEY)) return;
+    captureEvent('login_notif_prompt_shown', { source });
+    await requestUserPermission();
+  } catch (_) { /* never block sign-in */ }
+}

@@ -60,6 +60,7 @@ import { apiFailureReason } from '../utils/apiFailureReason';
 import { getAcquisition } from '../utils/acquisition';
 import { DEVICE_PLATFORM } from '../utils/devicePlatform';
 import { sanitizePhoneInput } from '../utils/phoneInput';
+import { askNotificationsOnContinue } from '../utils/homeNotifyPrompt';
 import { LEGAL_LINKS } from '../config/legal';
 import openExternalUrl from '../utils/openExternalUrl';
 
@@ -202,6 +203,8 @@ export default function SignupGatePopup({ visible, onDone }) {
     busyRef.current = true;
     setBusy(true);
     captureEvent('signup_gate_phone_submitted');
+    // Ask for notifications now, alongside the OTP request (not awaited).
+    askNotificationsOnContinue('signup_gate');
     const toOtp = (seconds) => {
       setCode('');
       otpRef.current?.clear?.();
