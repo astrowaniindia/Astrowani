@@ -28,7 +28,7 @@ const CATEGORIES = ['home', 'festival', 'shiva', 'hanuman', 'dosha', 'sanskar'];
 const PujaHome = ({ navigation }) => {
   const { t, language } = useContext(LanguageContext);
   // Square photo tiles, two per row (aspectRatio on a %-wide Image did not hold on Android).
-  const tileW = (useWindowDimensions().width - scale(28)) * 0.482;
+  const tileW = (useWindowDimensions().width - scale(40)) * 0.473;
   const [catalog, setCatalog] = useState(FALLBACK);
   const [cat, setCat] = useState('');
   const [q, setQ] = useState('');
@@ -111,6 +111,7 @@ const PujaHome = ({ navigation }) => {
       {/* Above the pujas, with no open/coming-soon label (owner, 2026-12-14): tapping a city
           is what tells you. Open goes to booking, not yet opens the Notify me sheet. */}
       {/* ── cities ─────────────────────────────────────────────────────────── */}
+      <View style={styles.citiesGap} />
       <Title>{t('puja.citiesTitle')}</Title>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hScroll}>
         {[...cities].sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).map((c) => (
@@ -306,20 +307,20 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: CREAM, paddingBottom: verticalScale(30) },
 
   hero: {
-    backgroundColor: MAROON, paddingHorizontal: scale(16), paddingTop: verticalScale(12), paddingBottom: verticalScale(18),
+    backgroundColor: MAROON, paddingHorizontal: scale(20), paddingTop: verticalScale(20), paddingBottom: verticalScale(26),
     borderBottomLeftRadius: moderateScale(24), borderBottomRightRadius: moderateScale(24),
   },
   heroTop: { flexDirection: 'row', alignItems: 'center' },
-  heroTitle: { flex: 1, color: '#fff4e6', fontSize: moderateScale(21), fontFamily: 'Lato-Bold', lineHeight: moderateScale(27) },
+  heroTitle: { flex: 1, color: '#fff4e6', fontSize: moderateScale(21), fontFamily: 'Lato-Bold', lineHeight: moderateScale(29) },
   search: {
-    flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(14), backgroundColor: '#fff8ee',
+    flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(20), backgroundColor: '#fff8ee',
     borderRadius: moderateScale(26), paddingHorizontal: scale(14), paddingVertical: verticalScale(1),
   },
   searchInput: {
     flex: 1, marginLeft: scale(8), paddingVertical: verticalScale(10), fontSize: moderateScale(14.5),
     fontFamily: 'Lato-Bold', color: MAROON,
   },
-  badges: { flexDirection: 'row', marginTop: verticalScale(14) },
+  badges: { flexDirection: 'row', marginTop: verticalScale(20) },
   badge: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: scale(3) },
   badgeTxt: { flexShrink: 1, marginLeft: scale(5), color: '#fff4e6', fontSize: moderateScale(11.5), fontFamily: 'Lato-Bold' },
   myPujas: {
@@ -330,31 +331,32 @@ const styles = StyleSheet.create({
   myPujasTxt: { marginLeft: scale(5), color: GOLD, fontFamily: 'Lato-Bold', fontSize: moderateScale(12.5) },
 
   title: {
-    marginTop: verticalScale(4), marginBottom: verticalScale(12), marginHorizontal: scale(18), textAlign: 'center',
+    marginTop: verticalScale(4), marginBottom: verticalScale(16), marginHorizontal: scale(20), textAlign: 'center',
     color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(20), lineHeight: moderateScale(27),
   },
   titleLight: { color: '#fff4e6' },
+  citiesGap: { height: verticalScale(24) },
 
-  filters: { paddingHorizontal: scale(14), paddingTop: verticalScale(16), paddingBottom: verticalScale(4) },
+  filters: { paddingHorizontal: scale(20), paddingTop: verticalScale(30), paddingBottom: verticalScale(4) },
   filter: {
     flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(89,42,25,0.2)', borderRadius: moderateScale(20),
-    backgroundColor: '#fff', paddingHorizontal: scale(12), paddingVertical: verticalScale(7), marginRight: scale(8),
+    backgroundColor: '#fff', paddingHorizontal: scale(14), paddingVertical: verticalScale(8), marginRight: scale(10),
   },
   filterOn: { backgroundColor: MAROON, borderColor: MAROON },
   filterTxt: { marginLeft: scale(5), color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(13) },
   filterTxtOn: { color: '#fff4e6' },
 
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: scale(14), marginTop: verticalScale(12) },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: scale(20), marginTop: verticalScale(20) },
   tile: {
-    width: '48.2%', marginBottom: verticalScale(12), backgroundColor: '#fff', borderRadius: moderateScale(16), overflow: 'hidden',
+    width: '47.3%', marginBottom: verticalScale(20), backgroundColor: '#fff', borderRadius: moderateScale(16), overflow: 'hidden',
     shadowColor: '#592a19', shadowOpacity: 0.1, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2,
   },
   tileImg: { width: '100%' },
   tileBlank: { backgroundColor: MAROON, alignItems: 'center', justifyContent: 'center' },
-  tileBody: { paddingHorizontal: scale(10), paddingTop: verticalScale(8), paddingBottom: verticalScale(10) },
+  tileBody: { paddingHorizontal: scale(12), paddingTop: verticalScale(11), paddingBottom: verticalScale(14) },
   tileName: { color: INK, fontFamily: 'Lato-Bold', fontSize: moderateScale(14.5), lineHeight: moderateScale(19) },
-  tileAlt: { marginTop: verticalScale(1), color: SOFT, fontFamily: 'Lato-Regular', fontSize: moderateScale(12) },
-  tileFoot: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(6) },
+  tileAlt: { marginTop: verticalScale(3), color: SOFT, fontFamily: 'Lato-Regular', fontSize: moderateScale(12) },
+  tileFoot: { flexDirection: 'row', alignItems: 'center', marginTop: verticalScale(9) },
   tileHours: { marginLeft: scale(4), flexShrink: 1, color: SOFT, fontFamily: 'Lato-Regular', fontSize: moderateScale(11.5) },
   otherTile: {
     alignItems: 'center', justifyContent: 'center', minHeight: verticalScale(180), backgroundColor: '#fbf1e4',
@@ -368,11 +370,11 @@ const styles = StyleSheet.create({
   emptyBox: { alignItems: 'center', paddingVertical: verticalScale(6) },
   emptyTxt: { color: SOFT, fontFamily: 'Lato-Regular', fontSize: moderateScale(13.5), textAlign: 'center' },
 
-  band: { marginTop: verticalScale(14), paddingVertical: verticalScale(4) },
-  bandTint: { backgroundColor: '#f8ead9', paddingBottom: verticalScale(18) },
-  bandDark: { backgroundColor: MAROON, paddingTop: verticalScale(22), paddingBottom: verticalScale(22) },
-  hScroll: { paddingHorizontal: scale(14), paddingBottom: verticalScale(4) },
-  hScrollTight: { paddingHorizontal: scale(14), marginTop: verticalScale(14) },
+  band: { marginTop: verticalScale(26), paddingVertical: verticalScale(8) },
+  bandTint: { backgroundColor: '#f8ead9', paddingTop: verticalScale(22), paddingBottom: verticalScale(24) },
+  bandDark: { backgroundColor: MAROON, paddingTop: verticalScale(28), paddingBottom: verticalScale(28) },
+  hScroll: { paddingHorizontal: scale(20), paddingBottom: verticalScale(4) },
+  hScrollTight: { paddingHorizontal: scale(20), marginTop: verticalScale(14) },
 
   step: {
     width: scale(190), marginRight: scale(12), backgroundColor: '#fff', borderRadius: moderateScale(16), overflow: 'hidden',
@@ -387,14 +389,14 @@ const styles = StyleSheet.create({
   stepNumTxt: { color: MAROON, fontFamily: 'Lato-Bold', fontSize: moderateScale(12) },
   stepTitle: { marginTop: verticalScale(6), color: INK, fontFamily: 'Lato-Bold', fontSize: moderateScale(14.5), lineHeight: moderateScale(19) },
 
-  city: { width: scale(150), height: verticalScale(110), marginRight: scale(10), borderRadius: moderateScale(14), overflow: 'hidden' },
+  city: { width: scale(150), height: verticalScale(110), marginRight: scale(12), borderRadius: moderateScale(14), overflow: 'hidden' },
   cityImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
   imgBlank: { backgroundColor: '#d8c2b5' },
   cityShade: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(40,14,6,0.35)' },
   cityName: { position: 'absolute', left: scale(10), bottom: verticalScale(8), color: '#fff', fontFamily: 'Lato-Bold', fontSize: moderateScale(16) },
 
   trust: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: scale(10) },
-  trustItem: { width: '50%', padding: scale(8), alignItems: 'center' },
+  trustItem: { width: '50%', padding: scale(12), alignItems: 'center' },
   trustIcon: {
     width: moderateScale(46), height: moderateScale(46), borderRadius: moderateScale(23), backgroundColor: GOLD,
     alignItems: 'center', justifyContent: 'center',
@@ -412,7 +414,7 @@ const styles = StyleSheet.create({
 
   faqs: { marginHorizontal: scale(14) },
   faq: { backgroundColor: '#fff', borderWidth: 1, borderColor: 'rgba(89,42,25,0.12)', borderRadius: moderateScale(12) },
-  faqGap: { marginTop: verticalScale(8) },
+  faqGap: { marginTop: verticalScale(10) },
   faqQ: { flexDirection: 'row', alignItems: 'center', padding: scale(12) },
   faqQTxt: { flex: 1, marginRight: scale(6), color: INK, fontFamily: 'Lato-Bold', fontSize: moderateScale(14) },
   faqA: {
@@ -421,7 +423,7 @@ const styles = StyleSheet.create({
   },
 
   cta: {
-    marginTop: verticalScale(22), marginHorizontal: scale(14), padding: scale(18), borderRadius: moderateScale(18),
+    marginTop: verticalScale(30), marginHorizontal: scale(20), padding: scale(20), borderRadius: moderateScale(18),
     backgroundColor: MAROON, alignItems: 'center',
   },
   ctaTitle: { color: '#fff4e6', fontFamily: 'Lato-Bold', fontSize: moderateScale(19), textAlign: 'center' },
