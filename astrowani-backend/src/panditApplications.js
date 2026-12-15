@@ -63,12 +63,12 @@ function validateApplication(body) {
     if (!(experience >= 0 && experience <= 80)) return fail('Please enter your years of experience as a number.', 'experienceYears');
   }
   const cities = pickFrom(b.cities, CITY_SLUGS, 40);
-  const otherCities = str(b.otherCities, 200);
+  // Places from the search box on the form, joined by "; " (2026-12-15: any number of them).
+  const otherCities = str(b.otherCities, 1000);
   const onlineOk = b.onlineOk === true;
   if (!cities.length && !otherCities && !onlineOk) return fail('Choose at least one city you can go to, or online puja.', 'cities');
   const pujas = pickFrom(b.pujas, PUJA_SLUGS, 300);
   const otherPujas = str(b.otherPujas, 300);
-  if (!pujas.length && !otherPujas) return fail('Choose the pujas you can perform.', 'pujas');
   return {
     row: {
       full_name: fullName, gothra, jaati, languages, experience_years: experience,
@@ -119,8 +119,7 @@ async function emailTeam(app, isNew) {
 <li><b>Name:</b> ${esc(app.full_name)}</li>
 <li><b>Mobile:</b> ${esc(app.phone || '')}</li>
 <li><b>Cities:</b> ${esc(places)}</li>
-<li><b>Pujas:</b> ${esc(app.pujas.length)} chosen${app.other_pujas ? `, plus: ${esc(app.other_pujas)}` : ''}</li>
-<li><b>Languages:</b> ${esc(app.languages.join(', '))}</li>
+${app.pujas.length || app.other_pujas ? `<li><b>Pujas:</b> ${esc(app.pujas.length)} chosen${app.other_pujas ? `, plus: ${esc(app.other_pujas)}` : ''}</li>\n` : ''}<li><b>Languages:</b> ${esc(app.languages.join(', '))}</li>
 </ul>
 <p><a href="${ADMIN_URL}">Open Pandit Applications in the admin</a></p>`,
     });

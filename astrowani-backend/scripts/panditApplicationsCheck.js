@@ -40,13 +40,15 @@ async function main() {
   for (const [field, patch] of [
     ['fullName', { fullName: '' }], ['fullName', { fullName: 'Ram <b>' }], ['gothra', { gothra: '' }],
     ['jaati', { jaati: ' ' }], ['languages', { languages: [] }], ['experienceYears', { experienceYears: 'abc' }],
-    ['cities', { cities: [], otherCities: '', onlineOk: false }], ['pujas', { pujas: ['x'], otherPujas: '' }],
+    ['cities', { cities: [], otherCities: '', onlineOk: false }],
   ]) {
     const r = validateApplication({ ...good, ...patch });
     ok(r.error && r.error.field === field, `a bad ${field} is refused on ${field}`);
   }
   ok(validateApplication({ ...good, cities: [], otherCities: '', onlineOk: true }).row, 'online only is enough for cities');
-  ok(validateApplication({ ...good, pujas: [], otherPujas: 'Bhoomi pujan' }).row, 'other pujas alone is enough');
+  { const many = Array.from({ length: 25 }, (_, i) => `Town ${i}, Rajasthan`).join('; ');
+    const r = validateApplication({ ...good, otherCities: many }); ok(r.row && r.row.other_cities === many, 'many added places are kept whole (2026-12-15)'); }
+  ok(validateApplication({ ...good, pujas: [], otherPujas: '' }).row, 'pujas are optional (2026-12-15: removed from the form)');
   ok(validateApplication({ ...good, fullName: 'राम शर्मा' }).row, 'a Hindi name passes');
 
   const png = await sharp({ create: { width: 900, height: 600, channels: 3, background: '#a33' } }).png().toBuffer();
