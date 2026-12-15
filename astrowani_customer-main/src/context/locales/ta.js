@@ -961,6 +961,8 @@ const ta = {
   'wallet.offerFootnote': 'இந்தத் தொகை அல்லது அதற்கு மேல் போனஸ் பொருந்தும், அது உடனே உங்கள் வாலட்டில் சேரும்.',
   'wallet.offerUnlocked': '₹{{bonus}} கூடுதல் கிடைத்தது!',
   'wallet.offerUnlockedSub': '₹{{pay}} செலுத்துங்கள் → ₹{{total}} பெறுங்கள்',
+  'wallet.offerApplied': 'சலுகை பொருந்தியது!',
+  'wallet.offerAppliedSub': '₹{{bonus}} கூடுதல் உங்கள் வாலட்டில் சேர்க்கப்படும்',
   'wallet.offerEndsToday': 'இன்று முடிகிறது',
   'wallet.offerEndsHours': '{{count}} மணி நேரத்தில் முடிகிறது',
   'wallet.offerEndsTomorrow': 'நாளை முடிகிறது',

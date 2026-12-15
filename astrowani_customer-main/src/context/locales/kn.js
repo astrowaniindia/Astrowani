@@ -961,6 +961,8 @@ const kn = {
   'wallet.offerFootnote': 'ಈ ಮೊತ್ತ ಅಥವಾ ಹೆಚ್ಚಿನದಕ್ಕೆ ಬೋನಸ್ ಅನ್ವಯಿಸುತ್ತದೆ ಮತ್ತು ತಕ್ಷಣ ನಿಮ್ಮ ವಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.',
   'wallet.offerUnlocked': '₹{{bonus}} ಹೆಚ್ಚುವರಿ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ!',
   'wallet.offerUnlockedSub': '₹{{pay}} ಪಾವತಿಸಿ → ₹{{total}} ಪಡೆಯಿರಿ',
+  'wallet.offerApplied': 'ಆಫರ್ ಅನ್ವಯಿಸಲಾಗಿದೆ!',
+  'wallet.offerAppliedSub': '₹{{bonus}} ಹೆಚ್ಚುವರಿ ನಿಮ್ಮ ವಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ',
   'wallet.offerEndsToday': 'ಇಂದು ಕೊನೆಗೊಳ್ಳುತ್ತದೆ',
   'wallet.offerEndsHours': '{{count}} ಗಂಟೆಯಲ್ಲಿ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ',
   'wallet.offerEndsTomorrow': 'ನಾಳೆ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ',

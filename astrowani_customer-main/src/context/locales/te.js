@@ -961,6 +961,8 @@ const te = {
   'wallet.offerFootnote': 'ఈ మొత్తానికి లేదా అంతకంటే ఎక్కువకు బోనస్ వర్తిస్తుంది, అది వెంటనే మీ వాలెట్‌లో జమ అవుతుంది.',
   'wallet.offerUnlocked': '₹{{bonus}} అదనంగా అన్‌లాక్ అయింది!',
   'wallet.offerUnlockedSub': '₹{{pay}} చెల్లించండి → ₹{{total}} పొందండి',
+  'wallet.offerApplied': 'ఆఫర్ వర్తించింది!',
+  'wallet.offerAppliedSub': '₹{{bonus}} అదనంగా మీ వాలెట్‌లో జమ అవుతుంది',
   'wallet.offerEndsToday': 'ఈరోజే ముగుస్తుంది',
   'wallet.offerEndsHours': '{{count}} గం.లో ముగుస్తుంది',
   'wallet.offerEndsTomorrow': 'రేపు ముగుస్తుంది',

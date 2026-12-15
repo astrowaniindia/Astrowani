@@ -961,6 +961,8 @@ const ml = {
   'wallet.offerFootnote': 'ഈ തുകയ്ക്കോ അതിൽ കൂടുതലോ ബോണസ് ബാധകമാണ്, അത് ഉടൻ നിങ്ങളുടെ വാലറ്റിലെത്തും.',
   'wallet.offerUnlocked': '₹{{bonus}} അധികം ലഭിച്ചു!',
   'wallet.offerUnlockedSub': '₹{{pay}} അടയ്ക്കൂ → ₹{{total}} നേടൂ',
+  'wallet.offerApplied': 'ഓഫർ പ്രയോഗിച്ചു!',
+  'wallet.offerAppliedSub': '₹{{bonus}} അധികം നിങ്ങളുടെ വാലറ്റിൽ ചേർക്കും',
   'wallet.offerEndsToday': 'ഇന്ന് അവസാനിക്കും',
   'wallet.offerEndsHours': '{{count}} മണിക്കൂറിൽ അവസാനിക്കും',
   'wallet.offerEndsTomorrow': 'നാളെ അവസാനിക്കും',
