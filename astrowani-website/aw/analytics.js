@@ -1,6 +1,6 @@
-import { getUser, onAuthChange } from './session.js?v=131';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=131';
-import { initGoogleTag, reportConversion } from './google-tag.js?v=131';
+import { getUser, onAuthChange } from './session.js?v=132';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=132';
+import { initGoogleTag, reportConversion } from './google-tag.js?v=132';
 
 /**
  * Product analytics for the website: PostHog, the SAME PROJECT as both apps.

@@ -12,8 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=131';
-import { T } from './i18n.js?v=131';
+import { searchPujas } from './puja-search.js?v=132';
+import { T } from './i18n.js?v=132';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -359,6 +359,37 @@ function wireGallery() {
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
     });
     dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    // Drag to swipe with a mouse or trackpad (owner, 2026-12-16: "I want to swipe the image").
+    // A finger already scrolls the track natively, so only a mouse pointer is handled here.
+    // While dragging, snapping is off so the photo follows the hand; on release it settles on
+    // the next or previous photo once the drag passed 40px, otherwise back where it was.
+    track.querySelectorAll('img').forEach((im) => { im.draggable = false; });
+    let drag = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft, from: at, moved: false };
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+      try { track.setPointerCapture(e.pointerId); } catch (_) { /* no live pointer */ }
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 4) { drag.moved = true; track.classList.add('is-dragging'); }
+      track.scrollLeft = drag.left - dx;
+    });
+    const end = (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const from = drag.from;
+      drag = null;
+      track.classList.remove('is-dragging');
+      track.style.scrollBehavior = '';
+      go(Math.abs(dx) > 40 ? from + (dx < 0 ? 1 : -1) : from);
+      setTimeout(() => { track.style.scrollSnapType = ''; }, 450);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
   });
 }
 

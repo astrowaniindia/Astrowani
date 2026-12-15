@@ -76,6 +76,25 @@ const ICON = {
 };
 const svg = (d, stroke = 'currentColor') => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
+// On a single puja's page there is no brown header block (owner, 2026-12-16: "it doesn't
+// look good ... the same thing happening everywhere"): the photos open the page and this
+// light section under them carries the breadcrumb, the one H1, the line about the puja and
+// the samagri choice + Book button.
+// Under the Book row: a pointer down to the puja's own details (owner, 2026-12-16: so the
+// person scrolls down to understand what the puja is and how it is performed).
+const aboutLink = (p) => `<a class="pj-about-link" href="#about-puja"><b>What is ${esc(p.name)}?</b><span>See how it is performed, what is included and what decides the price</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>`;
+
+function pujaIntro(crumbs, h1, lead, extra = '') {
+  const trail = crumbs.map(([t, href]) => (href ? `<a href="${href}">${esc(t)}</a>` : `<span>${esc(t)}</span>`)).join(' · ');
+  return `<div class="band pj-intro-band">
+  <div class="block pj-intro">
+    <div class="pj-intro-crumb">${trail}</div>
+    <h1 class="serif">${esc(h1)}</h1>
+    <p>${esc(lead)}</p>${extra}
+  </div>
+</div>`;
+}
+
 function header(crumbs, h1, lead, extra = '') {
   const trail = crumbs.map(([t, href]) => (href ? `<a href="${href}" style="color:var(--gold);">${esc(t)}</a>` : esc(t))).join(' · ');
   return `<div class="page-header pj-header">
@@ -139,7 +158,19 @@ const AP_IC = {
 };
 const apIc = (name, cls = 'pj-ap-ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${AP_IC[name]}</svg>`;
 
-function phoneScreen(n) {
+// p = the puja the phone books. A puja's own page passes itself, so the phone on Kaal Sarp
+// Dosh Puja books Kaal Sarp Dosh Puja (owner, 2026-12-16); everywhere else it shows
+// Griha Pravesh, the most booked one.
+function phonePuja(p) {
+  if (!p) return { thumb: storySlot('griha-pravesh', 'pj-ap-thumb'), name: 'Griha Pravesh Puja', hi: 'गृह प्रवेश पूजा', time: '2 to 4 hours' };
+  const r = !PUJA_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug].photos[0];
+  const src = photoKinds(p) ? (r ? r.small : versioned(`assets/pujas/${p.slug}/1-640.webp`)) : null;
+  const thumb = src ? `<img class="pj-ap-thumb" src="${src}" alt="" loading="lazy" decoding="async">` : '<span class="pj-ap-thumb pj-ap-thumb-om">ॐ</span>';
+  return { thumb, name: esc(p.name), hi: esc(p.hi || ''), time: durationParts(p.hours)[0] };
+}
+
+function phoneScreen(n, p) {
+  const pp = phonePuja(p);
   const a = (d, html, cls = '') => `<div class="pj-a${cls ? ' ' + cls : ''}" style="--d:${d}">${html}</div>`;
   const bar = (title) => `<div class="pj-ap-bar">${apIc('back')}<span>${title}</span></div>`;
   const steps = (on) => `<div class="pj-ap-steps">${['1. Puja', '2. When', '3. Address'].map((t, i) =>
@@ -155,7 +186,7 @@ function phoneScreen(n) {
   const screens = {
     1: `${bar('Book a Pandit')}${steps(1)}
       <div class="pj-ap-body">
-      ${a(0, `${head('hand', 'Which puja?')}<div class="pj-ap-puja">${storySlot('griha-pravesh', 'pj-ap-thumb')}<span><b>Griha Pravesh Puja</b><small>गृह प्रवेश पूजा</small><small>${apIc('clock')}<span>2 to 4 hours</span></small></span><em>Change</em></div>`, 'pj-ap-card')}
+      ${a(0, `${head('hand', 'Which puja?')}<div class="pj-ap-puja">${pp.thumb}<span><b>${pp.name}</b>${pp.hi ? `<small>${pp.hi}</small>` : ''}<small>${apIc('clock')}<span>${pp.time}</span></small></span><em>Change</em></div>`, 'pj-ap-card')}
       ${a(1, `${head('place', 'Where should the puja happen?')}<div class="pj-ap-tiles">${tile('home', 'At home', 'Pandit Ji comes to you', 1.3)}${tile('video', 'Online', 'On a video call', null)}</div>`, 'pj-ap-card')}
       ${a(2, `${head('basket', 'Samagri (puja materials)')}<div class="pj-ap-tiles">${tile('basket', 'Without samagri', 'I will arrange it', null)}${tile('hand', 'With samagri', 'Pandit Ji brings it', 2)}</div>`, 'pj-ap-card')}
       </div>
@@ -203,7 +234,7 @@ const HOW_STEPS = [
 // are one row, "Step N" and its title above each of three phones, and every phone plays
 // its screen by itself, over and over (aw/puja-ui.js wireStepRow). On a phone all three
 // steps show as buttons in one row above ONE phone that plays step 1, 2, 3 in turn.
-function howItWorksRow() {
+function howItWorksRow(p) {
   return `<div class="band">
   <div class="block" style="max-width:1160px;">
     <div style="text-align:center;"><div class="eyebrow">How it works</div>
@@ -212,7 +243,7 @@ function howItWorksRow() {
 ${HOW_STEPS.map(([, t, d], i) => `      <div class="pj-steprow-item${i === 0 ? ' is-active' : ''}">
         <button type="button" class="pj-steprow-head"><span class="pj-step-label">Step ${i + 1}</span><span class="pj-step-title">${t}</span><i class="pj-steprow-bar"></i></button>
         <div class="pj-step-desc">${d}</div>
-        <div class="pj-phone" aria-hidden="true"><div class="pj-phone-screen">${phoneScreen(i + 1).replace('class="pj-screen ', 'class="pj-screen is-on ')}</div></div>
+        <div class="pj-phone" aria-hidden="true"><div class="pj-phone-screen">${phoneScreen(i + 1, p).replace('class="pj-screen ', 'class="pj-screen is-on ')}</div></div>
       </div>`).join('\n')}
     </div>
   </div>
@@ -417,7 +448,7 @@ function costBand(p, q) {
 
 function pujaInfo(p, cityName) {
   const where = cityName ? ` in ${cityName}` : '';
-  return `<div class="band">
+  return `<div class="band" id="about-puja">
   <div class="block pj-info">
     <div>
       <h2 class="serif section-title" style="margin-bottom:18px;">What is ${esc(p.name)}?</h2>
@@ -791,20 +822,20 @@ ${helpFloat()}`;
 
 function pujaPage(p) {
   const main = `<main id="content">
-${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [p.name]], `${p.name}: book a pandit`, `${p.short} Performed with the full vidhi at your home by a verified pandit.`,
-    bookBox({ puja: p.slug }, 'Book now'))}
 ${pujaGallery(p)}
+${pujaIntro([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [p.name]], `${p.name}: book a pandit`, `${p.short} Performed with the full vidhi at your home by a verified pandit.`,
+    bookBox({ puja: p.slug }, 'Book now') + aboutLink(p))}
+${howItWorksRow(p)}
 ${pujaInfo(p)}
 ${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug })}
-${howItWorksRow()}
 ${cityCards(`${p.name} in your city`, C.CITIES.map((c) => [c, p.more && !c.live ? cityFile(c) : pujaCityFile(p, c)]))}
 ${trustBand()}
 ${faqBand(`${p.name} questions`, p.faqs)}
 ${ctaBand(`Book your ${p.name}`, 'Send a request in two minutes. Our team will call you to confirm the pandit, date and price.', bookHref({ puja: p.slug }), 'Book a pandit')}
 </main>
 ${helpFloat()}`;
-  return { file: pujaFile(p), title: `${p.name}: Book a Pandit Online | Astrowani`, desc: `Book a verified pandit for ${p.name} at your home, with or without samagri. Choose your language and muhurat. No advance: the price is agreed on the call and you pay after the puja.`, main, noindex: false, pj: { page: 'puja', puja: p.slug } };
+  return { file: pujaFile(p), title: `${p.name}: Book a Pandit Online | Astrowani`, desc: `Book a verified pandit for ${p.name} at your home, with or without samagri. Choose your language and muhurat. No advance: the price is agreed on the call and you pay after the puja.`, main, noindex: false, noToggle: true, pj: { page: 'puja', puja: p.slug } };
 }
 
 function pujaCityPage(p, c) {
@@ -825,14 +856,14 @@ function pujaCityPage(p, c) {
   </div>
 </div>`;
   const main = `<main id="content">
-${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name, cityFile(c)], [p.name]], `${p.name} in ${c.name}`, `Book a verified pandit for ${p.name} at your home in ${c.name}. Choose your language and muhurat, and pay after the puja.`,
-    bookBox({ puja: p.slug, city: c.slug }, `Book in ${c.name}`))}
 ${pujaGallery(p)}
+${pujaIntro([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name, cityFile(c)], [p.name]], `${p.name} in ${c.name}`, `Book a verified pandit for ${p.name} at your home in ${c.name}. Choose your language and muhurat, and pay after the puja.`,
+    bookBox({ puja: p.slug, city: c.slug }, `Book in ${c.name}`) + aboutLink(p))}
+${howItWorksRow(p)}
 ${local}
 ${pujaInfo(p, c.name)}
 ${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug, city: c.slug })}
-${howItWorksRow()}
 ${chipLinks(`Other pujas in ${c.name}`, others.map((x) => [x.name, c.live || !x.more ? pujaCityFile(x, c) : pujaFile(x)]))}
 ${faqBand(`${p.name} in ${c.name}: questions`, [
     c.live ? [`How do I book a pandit for ${p.name} in ${c.name}?`, `Tap Book now and send the request with your address in ${c.name}. Our team calls you back to confirm the pandit, the date and the price.`]
@@ -843,7 +874,7 @@ ${faqBand(`${p.name} in ${c.name}: questions`, [
 ${ctaBand(`Book ${p.name} in ${c.name}`, 'It takes two minutes, and nothing is paid until the puja is done.', bookHref({ puja: p.slug, city: c.slug }), 'Book a pandit')}
 </main>
 ${helpFloat()}`;
-  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main: photoHeader(c.live ? main : closeBooking(main, { kind: 'city', ...c }), 'city', c.slug), noindex: !c.live, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: !!c.live } };
+  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main: photoHeader(c.live ? main : closeBooking(main, { kind: 'city', ...c }), 'city', c.slug), noindex: !c.live, noToggle: true, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: !!c.live } };
 }
 
 function cityPage(c) {
@@ -1160,6 +1191,8 @@ if (require.main === module) {
     const heroRe = /<div class="page-header pj-header[^"]*"[^>]*>/;
     const tog = top.match(/[ \t]*<!-- SIDE-TOGGLE:START -->[\s\S]*?<!-- SIDE-TOGGLE:END -->\r?\n?/);
     const heroTag = main.match(heroRe);
+    // A puja page has no hero at all (pujaIntro) and no switch either (owner, 2026-12-16).
+    if (tog && !heroTag && pg.noToggle) top2 = top.replace(tog[0], '');
     if (tog && heroTag) {
       top2 = top.replace(tog[0], '');
       // The pandit page is for pandits, not families, so it has no Astrology | Pujas switch

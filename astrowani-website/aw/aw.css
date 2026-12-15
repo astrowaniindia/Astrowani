@@ -1332,6 +1332,9 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
 .pj-gallery-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   border-radius: 22px; outline-offset: 4px; }
 .pj-gallery-track::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) { .pj-gallery-track { cursor: grab; } }
+.pj-gallery-track.is-dragging { cursor: grabbing; user-select: none; }
+.pj-gallery-slide img { -webkit-user-drag: none; user-select: none; }
 /* Each photo is shown whole, never cropped (owner, 2026-12-15). A photo narrower or wider
    than the frame sits over a blurred copy of itself (--bg, set on the slide). */
 .pj-gallery-slide { position: relative; flex: 0 0 88%; margin: 0; scroll-snap-align: start; border-radius: 22px; overflow: hidden;
@@ -1646,3 +1649,26 @@ body:has(.pj-photo-hero, .pjj-hero) #site-nav .logo-mark { border-radius: 0; box
   .pj-steprow-item.is-active .pj-phone { visibility: visible; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .pj-steprow-bar { animation: none !important; } }
+
+/* A puja page's title block, under its photos (aw/puja-pages.js pujaIntro). */
+.pj-intro-band { padding-top: 22px; padding-bottom: 30px; }
+.pj-intro { max-width: 760px; text-align: center; }
+.pj-intro-crumb { font-size: 13px; font-weight: 700; color: var(--ink-faint); letter-spacing: .3px; margin-bottom: 10px; }
+.pj-intro-crumb a { color: var(--gold-deep); text-decoration: none; }
+.pj-intro-crumb a:hover { text-decoration: underline; }
+.pj-intro h1 { margin: 0; font-size: 38px; font-weight: 400; line-height: 1.2; color: var(--maroon); }
+.pj-intro p { margin: 12px auto 0; max-width: 580px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+.pj-intro .pj-toggle-hero { background: color-mix(in srgb, var(--maroon) 9%, #fff); }
+.pj-intro .pj-toggle-hero .pj-toggle-btn { color: var(--maroon); }
+.pj-intro .pj-toggle-hero .pj-toggle-btn.is-on { background: var(--maroon); color: var(--cream); }
+@media (max-width: 560px) { .pj-intro h1 { font-size: 29px; } .pj-intro p { font-size: 15px; } .pj-intro-band { padding-top: 16px; } }
+.pj-ap-thumb-om { display: grid; place-items: center; background: var(--maroon); color: var(--gold); font-size: 22px; }
+/* "What is X? See how it is performed" under a puja page's Book row (pujaIntro). */
+#about-puja { scroll-margin-top: 80px; }
+.pj-about-link { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 26px; color: var(--maroon); text-decoration: none; }
+.pj-about-link b { font-size: 16px; font-weight: 700; }
+.pj-about-link span { font-size: 14px; color: var(--ink-soft); max-width: 420px; line-height: 1.5; }
+.pj-about-link svg { width: 22px; height: 22px; margin-top: 6px; fill: none; stroke: var(--gold-deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: pjNudge 1.8s ease-in-out infinite; }
+.pj-about-link:hover b { text-decoration: underline; }
+@keyframes pjNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .pj-about-link svg { animation: none; } }
