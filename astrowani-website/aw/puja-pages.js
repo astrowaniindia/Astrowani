@@ -113,34 +113,84 @@ function storySlot(name, cls) {
   return SHOW_SLOTS ? `<span class="${cls} pj-slot">${name}</span>` : '';
 }
 
+// The phone in "Book a pandit in 4 steps" shows the APP's own four screens, with the app's
+// own wording (owner, 2026-12-16: "exactly as our app do it"): the booking form's
+// "1. Puja" and "2. When" steps, "Your request has been sent", and My Pujas. Strings are
+// the app's (astrowani_customer-main LanguageContext puja.*), so Hindi comes from the same
+// place. Each screen builds in piece by piece (.pj-a, --d) when it comes into view, then the
+// choices are made on it (--sd delays), the same scroll animation as before.
+const AP_IC = {
+  back: '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>',
+  fwd: '<path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>',
+  home: '<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>',
+  video: '<path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>',
+  place: '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>',
+  basket: '<path d="M17.21 9l-4.38-6.56a1 1 0 0 0-1.66 0L6.79 9H2a1 1 0 0 0-.96 1.27l2.54 9.27A2 2 0 0 0 5.5 21h13a2 2 0 0 0 1.93-1.46l2.54-9.27L23 10a1 1 0 0 0-1-1h-4.79zM9 9l3-4.4L15 9H9zm3 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>',
+  hand: '<path d="M12.5 3.2c.6-.9 2-.6 2 .5v6.6l2.3-3.6c.6-.9 1.9-.5 1.9.5 0 .2 0 .4-.1.5l-3.6 7.4V21h-3v-6.3L12.5 3.2zM11.5 3.2c-.6-.9-2-.6-2 .5v6.6L7.2 6.7c-.6-.9-1.9-.5-1.9.5 0 .2 0 .4.1.5l3.6 7.4V21h3v-6.3L11.5 3.2z"/>',
+  event: '<path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>',
+  clock: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>',
+  sun: '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/>',
+  chev: '<path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>',
+  check: '<path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>',
+  person: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>',
+  rupee: '<path d="M13.66 7c-.56-1.18-1.76-2-3.16-2H6V3h12v2h-3.26c.48.58.84 1.26 1.05 2H18v2h-2.02c-.25 2.8-2.61 5-5.48 5h-.73l6.73 7h-2.77L7 14v-2h3.5c1.76 0 3.22-1.3 3.46-3H6V7h7.66z"/>',
+  gift: '<path d="M20 6h-2.18c.11-.31.18-.65.18-1a3 3 0 0 0-5.5-1.65l-.5.67-.5-.68A3 3 0 0 0 6 5c0 .35.07.69.18 1H4a2 2 0 0 0-1.99 2L2 19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-5-2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM9 4a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 12 7.4l3.38 4.6L17 10.83 14.92 8H20v6z"/>',
+  star: '<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>',
+};
+const apIc = (name, cls = 'pj-ap-ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${AP_IC[name]}</svg>`;
+
 function phoneScreen(n) {
   const a = (d, html, cls = '') => `<div class="pj-a${cls ? ' ' + cls : ''}" style="--d:${d}">${html}</div>`;
+  const bar = (title) => `<div class="pj-ap-bar">${apIc('back')}<span>${title}</span></div>`;
+  const steps = (on) => `<div class="pj-ap-steps">${['1. Puja', '2. When', '3. Address'].map((t, i) =>
+    `<div class="pj-ap-stp${i < on ? ' on' : ''}"><i${i === on - 1 && on > 1 ? ' class="pj-ap-fill"' : ''}></i><span>${t}</span></div>`).join('')}</div>`;
+  const head = (icon, t) => `<div class="pj-ap-head"><span class="pj-ap-hic">${apIc(icon)}</span><span>${t}</span></div>`;
+  // A choice tile. sel = the delay (s) at which it becomes the chosen one, null = stays unchosen.
+  const tile = (icon, t, sub, sel) => `<div class="pj-ap-tile${sel != null ? ' pj-ap-sel' : ''}"${sel != null ? ` style="--sd:${sel}s"` : ''}>
+          <span class="pj-ap-tic">${apIc(icon)}</span><span class="pj-ap-radio">${sel != null ? apIc('check', 'pj-ap-tick') : ''}</span>
+          <b>${t}</b><small>${sub}</small></div>`;
+  const slot = (icon, t, sel) => `<div class="pj-ap-slot${sel != null ? ' pj-ap-sel' : ''}"${sel != null ? ` style="--sd:${sel}s"` : ''}>${apIc(icon)}<span>${t}</span></div>`;
+  const tl = (t, sub, at) => `<div class="pj-ap-tl"><span class="pj-ap-dot">${at != null ? `<b style="--td:${at}s">${apIc('check')}</b>` : ''}</span><span><b>${t}</b><small>${sub}</small></span></div>`;
+  const line = (icon, t) => `<div class="pj-ap-line">${apIc(icon)}<span>${t}</span></div>`;
   const screens = {
-    1: `<div class="pj-scr-head">Book a Pandit</div>
-      ${a(0, 'Search a puja', 'pj-scr-search')}
-      ${a(1, `${storySlot('satyanarayan', 'pj-scr-thumb')}<span>Satyanarayan Puja</span>`, 'pj-scr-row')}
-      ${a(2, `${storySlot('griha-pravesh', 'pj-scr-thumb')}<span>Griha Pravesh Puja</span><span class="pj-scr-pickmark">Selected</span>`, 'pj-scr-row pj-scr-pick')}
-      ${a(3, `${storySlot('rudrabhishek', 'pj-scr-thumb')}<span>Rudrabhishek</span>`, 'pj-scr-row')}
-      ${a(6, 'Continue', 'pj-scr-btn')}`,
-    2: `<div class="pj-scr-head">Your puja details</div>
-      ${storySlot('home', 'pj-scr-banner')}
-      ${a(0, '<small>Date</small><b>Pandit Ji picks the muhurat</b>', 'pj-scr-field')}
-      ${a(1, '<small>Language</small><b>Hindi</b>', 'pj-scr-field')}
-      ${a(2, '<small>Address</small><b class="pj-scr-type">House 12, Sector 18, Noida</b>', 'pj-scr-field')}
-      <div class="pj-scr-btn pj-scr-swap"><span class="pj-scr-swap-a">Send request</span><span class="pj-scr-swap-b">Request sent</span></div>`,
-    3: `${a(0, `${storySlot('team', 'pj-scr-avatar')}<span><b>Astrowani team</b><small>Calling to confirm your puja</small></span>`, 'pj-scr-call')}
-      <div class="pj-scr-head">Your booking</div>
-      ${a(2, 'Request received', 'pj-scr-tl')}
-      ${a(3, `<span>Pandit Ji assigned</span>${storySlot('pandit', 'pj-scr-avatar')}`, 'pj-scr-tl')}
-      ${a(4, 'Date and time confirmed', 'pj-scr-tl')}
-      ${a(5, 'Pandit Ji arrives at your home', 'pj-scr-tl pj-scr-tl-now')}`,
-    4: `${storySlot('puja-done', 'pj-scr-banner')}
-      ${a(0, 'Puja complete', 'pj-scr-done')}
-      ${a(1, 'Payment<b>Pay after the puja</b>', 'pj-scr-sum')}
-      ${a(2, 'Pay Pandit Ji<b>Cash or UPI</b>', 'pj-scr-sum')}
-      ${a(3, 'No advance. You pay only after the puja is done.', 'pj-scr-note')}`,
+    1: `${bar('Book a Pandit')}${steps(1)}
+      <div class="pj-ap-body">
+      ${a(0, `${head('hand', 'Which puja?')}<div class="pj-ap-puja">${storySlot('griha-pravesh', 'pj-ap-thumb')}<span><b>Griha Pravesh Puja</b><small>गृह प्रवेश पूजा</small><small>${apIc('clock')}<span>2 to 4 hours</span></small></span><em>Change</em></div>`, 'pj-ap-card')}
+      ${a(1, `${head('place', 'Where should the puja happen?')}<div class="pj-ap-tiles">${tile('home', 'At home', 'Pandit Ji comes to you', 1.3)}${tile('video', 'Online', 'On a video call', null)}</div>`, 'pj-ap-card')}
+      ${a(2, `${head('basket', 'Samagri (puja materials)')}<div class="pj-ap-tiles">${tile('basket', 'Without samagri', 'I will arrange it', null)}${tile('hand', 'With samagri', 'Pandit Ji brings it', 2)}</div>`, 'pj-ap-card')}
+      </div>
+      ${a(4, `<span>Continue</span>${apIc('fwd')}`, 'pj-ap-btn')}`,
+    2: `${bar('Book a Pandit')}${steps(2)}
+      <div class="pj-ap-body">
+      ${a(0, `${head('event', 'Puja date')}<div class="pj-ap-date"><span class="pj-ap-hic">${apIc('event')}</span><span>Choose a date</span>${apIc('chev')}</div>
+        <div class="pj-ap-cbrow"><span class="pj-ap-cb">${apIc('check', 'pj-ap-tick')}</span><span>Let Pandit Ji decide the muhurat (auspicious date and time)</span></div>`, 'pj-ap-card')}
+      ${a(1, `${head('clock', 'Time of day')}<div class="pj-ap-slots">${slot('sun', 'Morning (6 am to 12 pm)', null)}${slot('sun', 'Afternoon (12 to 4 pm)', null)}${slot('sun', 'Evening (4 to 9 pm)', null)}${slot('clock', 'Any time / as per muhurat', 1.9)}</div>`, 'pj-ap-card')}
+      </div>
+      ${a(3, `<span class="pj-ap-backbtn">${apIc('back')}</span><span class="pj-ap-btn"><span>Continue</span>${apIc('fwd')}</span>`, 'pj-ap-foot')}`,
+    3: `${bar('Book a Pandit')}
+      <div class="pj-ap-body pj-ap-sent">
+      <div class="pj-ap-ok">${apIc('check')}</div>
+      ${a(0, 'Your request has been sent', 'pj-ap-title')}
+      ${a(1, '<span>Booking number</span> <b>PJ-PD6F7C</b>', 'pj-ap-ref')}
+      ${a(2, `${tl('Request received', 'Just now', 0.9)}${tl('Our team calls you', 'Usually within 30 to 40 minutes, 8 am to 9 pm', 1.5)}${tl('Pandit assigned and confirmed', 'Name, date and final price agreed with you', 2.1)}${tl('Puja performed', 'Pay Pandit Ji after the puja', 2.7)}`, 'pj-ap-card pj-ap-tlcard')}
+      ${a(3, 'Nothing has been charged. Keep your phone nearby: our team will call you.', 'pj-ap-note')}
+      ${a(4, '<span class="pj-ap-btn2">See my bookings</span><span class="pj-ap-btn">Done</span>', 'pj-ap-two')}
+      </div>`,
+    4: `${bar('My Pujas')}
+      <div class="pj-ap-body">
+      ${a(0, `<div class="pj-ap-refhead">${apIc('gift')}<b>Share Astrowani, get a gift</b></div><div class="pj-ap-code"><span>Your code</span><b>S7BDPU5</b></div><span class="pj-ap-wa">Share on WhatsApp</span>`, 'pj-ap-card pj-ap-refcard')}
+      ${a(0.5, 'Book another puja', 'pj-ap-btn pj-ap-btn-c')}
+      ${a(1, `<div class="pj-ap-bk"><b>Griha Pravesh Puja</b><span class="pj-ap-chip"><span class="pj-ap-chip-a">Pandit assigned</span><span class="pj-ap-chip-b">Completed</span></span></div>
+        <small class="pj-ap-refline"><span>Booking number</span> PJ-PD6F7C</small>
+        ${line('event', 'Sun, 20 Dec, 2026')}${line('place', 'Vaishali Nagar, Jaipur')}${line('person', 'Pandit Ji: Ramesh Sharma')}${line('rupee', 'Agreed price: ₹3100')}
+        <div class="pj-ap-rate"><span>How was your puja?</span><span class="pj-ap-stars">${[0, 1, 2, 3, 4].map((k) => `<i style="--td:${(2.2 + k * 0.18).toFixed(2)}s">${apIc('star')}</i>`).join('')}</span></div>`, 'pj-ap-card')}
+      ${a(2, `<div class="pj-ap-bk"><b>Satyanarayan Puja</b><span class="pj-ap-chip pj-ap-chip-req">Requested</span></div>
+        <small class="pj-ap-refline"><span>Booking number</span> PJ-T4LPDL</small>
+        ${line('place', 'Malviya Nagar, Jaipur')}
+        <small class="pj-ap-hint">Our team will call you soon to confirm the details.</small>`, 'pj-ap-card')}
+      </div>`,
   };
-  return `<div class="pj-screen" data-screen="${n}">${screens[n]}</div>`;
+  return `<div class="pj-screen pj-app" data-screen="${n}">${screens[n]}</div>`;
 }
 
 function howItWorks() {
@@ -163,7 +213,7 @@ function howItWorks() {
       <div class="pj-story-steps">
 ${steps.map(([, t, d], i) => `        <div class="pj-story-step${i === 0 ? ' is-active' : ''}" data-step="${i + 1}">
           ${photo(i)}
-          <div class="pj-mini" aria-hidden="true"><div class="pj-phone-screen">${phoneScreen(i + 1).replace('class="pj-screen"', 'class="pj-screen is-on"')}</div></div>
+          <div class="pj-mini" aria-hidden="true"><div class="pj-phone-screen">${phoneScreen(i + 1).replace('class="pj-screen ', 'class="pj-screen is-on ')}</div></div>
           <div class="pj-step-label">Step ${i + 1}</div>
           <div class="pj-step-title">${t}</div>
           <div class="pj-step-desc">${d}</div>
@@ -171,7 +221,7 @@ ${steps.map(([, t, d], i) => `        <div class="pj-story-step${i === 0 ? ' is-
       </div>
       <div class="pj-story-phone" aria-hidden="true">
         <div class="pj-phone"><div class="pj-phone-screen">
-${[1, 2, 3, 4].map((n) => '          ' + (n === 1 ? phoneScreen(n).replace('class="pj-screen"', 'class="pj-screen is-on"') : phoneScreen(n))).join('\n')}
+${[1, 2, 3, 4].map((n) => '          ' + (n === 1 ? phoneScreen(n).replace('class="pj-screen ', 'class="pj-screen is-on ') : phoneScreen(n))).join('\n')}
         </div></div>
         <div class="pj-phone-dots">${[1, 2, 3, 4].map((n) => `<span${n === 1 ? ' class="on"' : ''}></span>`).join('')}</div>
       </div>
