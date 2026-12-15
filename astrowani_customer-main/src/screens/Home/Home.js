@@ -103,6 +103,7 @@ import { DIGITAL_PURCHASES_ENABLED } from '../../utils/payments';
 import { REQUEST_RING_TIMEOUT_MS } from '../../utils/requestTimeouts';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
+import { REVIEW_PAGE, readReviewPage, reviewKey } from '../../utils/reviewPages';
 
 // The Om that sits either side of the thought of the day on the dark header. One
 // source, rendered twice — the pair is symmetrical, so there is nothing to keep in step.
@@ -324,6 +325,13 @@ const Home = ({navigation}) => {
   const [astrologerToShow, setAstrologerToShow] = useState(() => getHomeMemory(HOME_KEYS.astrologers) || null);
   const [errorReview, setErrorReview] = useState(null);
   const [loadingReview, setLoadingReview] = useState(() => !getHomeMemory(HOME_KEYS.reviews));
+  // "What Our Clients Say" pages in REVIEW_PAGE at a time (owner, 2026-12-15:
+  // every review, not only five). Refs, not state, so the scroll handler reads
+  // the current values without re-rendering the whole Home screen per page.
+  const reviewsNextOffsetRef = useRef(0);
+  const reviewsHasMoreRef = useRef(false);
+  const reviewsLoadingMoreRef = useRef(false);
+  const [loadingMoreReviews, setLoadingMoreReviews] = useState(false);
   const [liveAstro, setLiveAstro] = useState(() => getHomeMemory(HOME_KEYS.live) || []);
   // The greeting is chosen once per Home mount from the prepared list, so it is on
   // screen from the first frame and doesn't swap a moment later.
@@ -1306,19 +1314,18 @@ const Home = ({navigation}) => {
         if (!token) throw new Error('Token not found');
 
         const response = await Instance.get(
-          '/api/reviews/astrologers/reviews',
+          `/api/reviews/astrologers/reviews?limit=${REVIEW_PAGE}&offset=0`,
           {
             headers: {Authorization: `Bearer ${token}`},
           }
         );
 
-        const sortedReviews = response.data.sort((a, b) => b.rating - a.rating);
+        const page = readReviewPage(response.data);
+        reviewsNextOffsetRef.current = page.nextOffset;
+        reviewsHasMoreRef.current = page.hasMore;
 
-        const topReviews =
-          sortedReviews.length >= 5 ? sortedReviews.slice(0, 5) : sortedReviews;
-
-        setTopRatedReviews(topReviews);
-        saveHomeData(HOME_KEYS.reviews, topReviews);
+        setTopRatedReviews(page.items);
+        saveHomeData(HOME_KEYS.reviews, page.items);
       } catch (err) {
         if (!cached) setErrorReview(err.message);
       } finally {
@@ -1722,6 +1729,35 @@ const Home = ({navigation}) => {
     hours = hours % 12 || 12;
     return `${day}/${month}/${year} at ${hours}:${minutes} ${ampm}`;
   };
+
+  // Next page of reviews when the row is scrolled near its end. Guarded by a ref
+  // set BEFORE the await, so a fling that fires onEndReached twice loads once.
+  const loadMoreReviews = useCallback(async () => {
+    if (!reviewsHasMoreRef.current || reviewsLoadingMoreRef.current) return;
+    reviewsLoadingMoreRef.current = true;
+    setLoadingMoreReviews(true);
+    try {
+      const token = await AsyncStorage.getItem('token');
+      const response = await Instance.get(
+        `/api/reviews/astrologers/reviews?limit=${REVIEW_PAGE}&offset=${reviewsNextOffsetRef.current}`,
+        token ? {headers: {Authorization: `Bearer ${token}`}} : undefined,
+      );
+      const page = readReviewPage(response.data);
+      reviewsNextOffsetRef.current = page.nextOffset;
+      reviewsHasMoreRef.current = page.hasMore;
+      if (page.items.length) {
+        setTopRatedReviews((prev) => {
+          const seen = new Set((prev || []).map(reviewKey));
+          return [...(prev || []), ...page.items.filter((r) => !seen.has(reviewKey(r)))];
+        });
+      }
+    } catch (_) {
+      // A failed page leaves what is already shown; the next scroll retries.
+    } finally {
+      reviewsLoadingMoreRef.current = false;
+      setLoadingMoreReviews(false);
+    }
+  }, []);
 
   const renderReviewList = ({item}) => {
     return (
@@ -2187,7 +2223,16 @@ const Home = ({navigation}) => {
               <FlatList
                 data={topRatedReviews}
                 renderItem={renderReviewList}
-                keyExtractor={(item, index) => index.toString()}
+                keyExtractor={(item, index) => reviewKey(item) || index.toString()}
+                onEndReached={loadMoreReviews}
+                onEndReachedThreshold={0.6}
+                ListFooterComponent={
+                  loadingMoreReviews ? (
+                    <View style={{justifyContent: 'center', paddingHorizontal: scale(16)}}>
+                      <ActivityIndicator color={COLORS.AstroGold} />
+                    </View>
+                  ) : null
+                }
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 removeClippedSubviews={false}
