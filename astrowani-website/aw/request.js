@@ -1,6 +1,6 @@
-import { api, ApiError } from './api.js?v=122';
-import { RING_TIMEOUT_MS, REQUEST_POLL_MS } from './config.js?v=122';
-import { getSocket, joinPersonalRoom } from './socket.js?v=122';
+import { api, ApiError } from './api.js?v=124';
+import { RING_TIMEOUT_MS, REQUEST_POLL_MS } from './config.js?v=124';
+import { getSocket, joinPersonalRoom } from './socket.js?v=124';
 
 /**
  * Ask an astrologer for a consultation and wait for them to pick up.

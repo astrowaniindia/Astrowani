@@ -7,11 +7,11 @@
 // in. No popup, no second page. A pandit who is already signed in sees their number as
 // verified, and an application they already sent is filled back in.
 
-import { api, ApiError } from './api.js?v=122';
-import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=122';
-import { track } from './analytics.js?v=122';
-import { T } from './i18n.js?v=122';
-import { editPhoto, loadSource } from './photo-editor.js?v=122';
+import { api, ApiError } from './api.js?v=124';
+import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=124';
+import { track } from './analytics.js?v=124';
+import { T } from './i18n.js?v=124';
+import { editPhoto, loadSource } from './photo-editor.js?v=124';
 
 const RESEND_SECONDS = 30;
 
@@ -21,7 +21,7 @@ export function initPanditJoin(form) {
   // cream under it (owner, 2026-12-16).
   const hero = document.querySelector('.pj-header');
   if (hero) {
-    const fit = () => hero.style.setProperty('--pj-hero-top', `${Math.round(hero.getBoundingClientRect().top + window.scrollY)}px`);
+    const fit = () => { const nav = document.getElementById('site-nav'); hero.style.setProperty('--pj-nav-h', `${nav ? Math.round(nav.getBoundingClientRect().height) : 0}px`); hero.style.setProperty('--pj-hero-top', `${Math.round(hero.getBoundingClientRect().top + window.scrollY)}px`); };
     fit();
     window.addEventListener('resize', fit, { passive: true });
   }

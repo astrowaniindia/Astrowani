@@ -1467,3 +1467,12 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
  withHeroPhoto). On a phone the header is narrow, so show the kalash and lamp side. */
 .pj-photo-hero { background-color: var(--maroon); background-size: cover; background-position: center; }
 @media (max-width: 760px) { .pj-photo-hero { background-position: 14% center; box-shadow: inset 0 0 0 100vmax rgba(38, 15, 7, .4); } }
+/* A photo header runs up under the menu (owner, 2026-12-16: "search for a better nav bar").
+   The usual pattern for a menu over a full-width photo: clear at the top so photo and menu
+   read as one picture, the normal solid brown bar once scrolled (script.js adds
+   .nav-scrolled after 40px). Colours unchanged. The photo's own gradient darkens its top
+   so the menu text stays readable; --pj-nav-h is the menu's height, measured by
+   aw/puja-ui.js and aw/pandit-join.js. */
+body:has(.pj-photo-hero, .pjj-hero) #site-nav:not(.nav-scrolled) { background: transparent; border-bottom-color: transparent; box-shadow: none; }
+body:has(.pj-photo-hero, .pjj-hero) #site-nav { transition: background-color .3s ease, border-color .3s ease, box-shadow .35s ease; }
+.pj-photo-hero, .pjj-hero { margin-top: calc(-1 * var(--pj-nav-h, 0px)); padding-top: calc(36px + var(--pj-nav-h, 0px)); }

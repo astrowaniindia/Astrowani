@@ -669,7 +669,7 @@ const seeAllButton = () => `<div class="pj-seeall"><button type="button" class="
 // Pandit). The photos keep their middle empty and dark, so the heading sits on it. Lightly
 // shaded so the photo stays visible; phones add a little more shade (aw.css .pj-photo-hero).
 function withHeroPhoto(main, rel) {
-  return main.replace('<div class="page-header pj-header">', `<div class="page-header pj-header pj-photo-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.30) 0%,rgba(38,15,7,.38) 60%,rgba(38,15,7,.82) 100%),url('${versioned(rel)}')">`);
+  return main.replace('<div class="page-header pj-header">', `<div class="page-header pj-header pj-photo-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.66) 0%,rgba(38,15,7,.30) 17%,rgba(38,15,7,.38) 60%,rgba(38,15,7,.82) 100%),url('${versioned(rel)}')">`);
 }
 
 function hubPage() {
@@ -1019,7 +1019,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
     desc: 'Pandits can join Astrowani to perform pujas for families in their city or online. Fill in one short form and our team will call you.',
     // The photo of a pandit with a family behind the heading (owner, 2026-12-16). The
     // middle of the photo is empty maroon, so the title sits on it; phones show the pandit.
-    main: main.replace('<div class="page-header pj-header">', `<div class="page-header pj-header pj-cs-hero pjj-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.30) 0%,rgba(38,15,7,.38) 60%,rgba(38,15,7,.82) 100%),url('${versioned('assets/pandit-join-hero.webp')}')">`),
+    main: main.replace('<div class="page-header pj-header">', `<div class="page-header pj-header pj-cs-hero pjj-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.66) 0%,rgba(38,15,7,.30) 17%,rgba(38,15,7,.38) 60%,rgba(38,15,7,.82) 100%),url('${versioned('assets/pandit-join-hero.webp')}')">`),
     pj: { page: 'pandit_join' }, noToggle: true,
   };
 }

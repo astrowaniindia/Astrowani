@@ -12,8 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=122';
-import { T } from './i18n.js?v=122';
+import { searchPujas } from './puja-search.js?v=124';
+import { T } from './i18n.js?v=124';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -177,7 +177,7 @@ function wireBookPopup() {
 function fitHero() {
   const hero = document.querySelector('.pj-header');
   if (!hero) return;
-  const set = () => hero.style.setProperty('--pj-hero-top', `${Math.round(hero.getBoundingClientRect().top + window.scrollY)}px`);
+  const set = () => { const nav = document.getElementById('site-nav'); hero.style.setProperty('--pj-nav-h', `${nav ? Math.round(nav.getBoundingClientRect().height) : 0}px`); hero.style.setProperty('--pj-hero-top', `${Math.round(hero.getBoundingClientRect().top + window.scrollY)}px`); };
   set();
   window.addEventListener('resize', set, { passive: true });
 }
