@@ -302,7 +302,8 @@ const Wallet = ({navigation, route}) => {
     const slab = (activeOffer.slabs || [])
       .slice()
       .sort((a, b) => b.minAmount - a.minAmount)
-      .find((s) => amt >= s.minAmount);
+      // exactAmounts: only the pack amount itself earns the bonus (₹101, not ₹102).
+      .find((s) => (activeOffer.exactAmounts ? amt === s.minAmount : amt >= s.minAmount));
     if (!slab) return 0;
     let b = slab.type === 'percent' ? (amt * Math.min(slab.value, 100)) / 100 : slab.value;
     if (slab.maxBonus > 0) b = Math.min(b, slab.maxBonus);
@@ -685,9 +686,11 @@ const Wallet = ({navigation, route}) => {
                   );
                 })}
               </View>
-              {/* Says out loud that the tiers are thresholds. Without it, someone topping
-                  up ₹90 and seeing ₹115 land has to guess whether they were short-changed. */}
-              <Text style={styles.offerFootnote}>{t('wallet.offerFootnote')}</Text>
+              {/* Says out loud how the tiers work: exact amounts only, or "this amount or
+                  more". Without it, someone typing ₹102 has to guess why no bonus came. */}
+              <Text style={styles.offerFootnote}>
+                {t(activeOffer?.exactAmounts ? 'wallet.offerFootnoteExact' : 'wallet.offerFootnote')}
+              </Text>
             </>
           )}
 

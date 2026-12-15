@@ -959,6 +959,7 @@ const ml = {
   'wallet.offerPay': '₹{{amount}} അടയ്ക്കൂ',
   'wallet.offerGet': '₹{{amount}} നേടൂ',
   'wallet.offerFootnote': 'ഈ തുകയ്ക്കോ അതിൽ കൂടുതലോ ബോണസ് ബാധകമാണ്, അത് ഉടൻ നിങ്ങളുടെ വാലറ്റിലെത്തും.',
+  'wallet.offerFootnoteExact': 'ഈ കൃത്യമായ തുകകൾക്ക് മാത്രമേ ബോണസ് ബാധകമാകൂ, അത് ഉടൻ നിങ്ങളുടെ വാലറ്റിലെത്തും.',
   'wallet.offerUnlocked': '₹{{bonus}} അധികം ലഭിച്ചു!',
   'wallet.offerUnlockedSub': '₹{{pay}} അടയ്ക്കൂ → ₹{{total}} നേടൂ',
   'wallet.offerApplied': 'ഓഫർ പ്രയോഗിച്ചു!',

@@ -959,6 +959,7 @@ const te = {
   'wallet.offerPay': '₹{{amount}} చెల్లించండి',
   'wallet.offerGet': '₹{{amount}} పొందండి',
   'wallet.offerFootnote': 'ఈ మొత్తానికి లేదా అంతకంటే ఎక్కువకు బోనస్ వర్తిస్తుంది, అది వెంటనే మీ వాలెట్‌లో జమ అవుతుంది.',
+  'wallet.offerFootnoteExact': 'ఈ ఖచ్చితమైన మొత్తాలకు మాత్రమే బోనస్ వర్తిస్తుంది, అది వెంటనే మీ వాలెట్‌లో జమ అవుతుంది.',
   'wallet.offerUnlocked': '₹{{bonus}} అదనంగా అన్‌లాక్ అయింది!',
   'wallet.offerUnlockedSub': '₹{{pay}} చెల్లించండి → ₹{{total}} పొందండి',
   'wallet.offerApplied': 'ఆఫర్ వర్తించింది!',

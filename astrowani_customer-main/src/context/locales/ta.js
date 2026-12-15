@@ -959,6 +959,7 @@ const ta = {
   'wallet.offerPay': '₹{{amount}} செலுத்துங்கள்',
   'wallet.offerGet': '₹{{amount}} பெறுங்கள்',
   'wallet.offerFootnote': 'இந்தத் தொகை அல்லது அதற்கு மேல் போனஸ் பொருந்தும், அது உடனே உங்கள் வாலட்டில் சேரும்.',
+  'wallet.offerFootnoteExact': 'இந்தச் சரியான தொகைகளுக்கு மட்டுமே போனஸ் பொருந்தும், அது உடனே உங்கள் வாலட்டில் சேரும்.',
   'wallet.offerUnlocked': '₹{{bonus}} கூடுதல் கிடைத்தது!',
   'wallet.offerUnlockedSub': '₹{{pay}} செலுத்துங்கள் → ₹{{total}} பெறுங்கள்',
   'wallet.offerApplied': 'சலுகை பொருந்தியது!',

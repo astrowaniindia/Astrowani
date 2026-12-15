@@ -959,6 +959,7 @@ const kn = {
   'wallet.offerPay': '₹{{amount}} ಪಾವತಿಸಿ',
   'wallet.offerGet': '₹{{amount}} ಪಡೆಯಿರಿ',
   'wallet.offerFootnote': 'ಈ ಮೊತ್ತ ಅಥವಾ ಹೆಚ್ಚಿನದಕ್ಕೆ ಬೋನಸ್ ಅನ್ವಯಿಸುತ್ತದೆ ಮತ್ತು ತಕ್ಷಣ ನಿಮ್ಮ ವಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.',
+  'wallet.offerFootnoteExact': 'ಬೋನಸ್ ಈ ನಿಖರ ಮೊತ್ತಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ ಮತ್ತು ತಕ್ಷಣ ನಿಮ್ಮ ವಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.',
   'wallet.offerUnlocked': '₹{{bonus}} ಹೆಚ್ಚುವರಿ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ!',
   'wallet.offerUnlockedSub': '₹{{pay}} ಪಾವತಿಸಿ → ₹{{total}} ಪಡೆಯಿರಿ',
   'wallet.offerApplied': 'ಆಫರ್ ಅನ್ವಯಿಸಲಾಗಿದೆ!',
