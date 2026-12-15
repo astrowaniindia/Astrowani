@@ -399,9 +399,12 @@ function webpSize(file) {
   return [1200, 1200];
 }
 
+// The blurred backdrop is a url() inside a CSS variable, and a url() there is resolved
+// against the stylesheet that USES it (aw/aw.css), not the page: a page-relative path
+// became /aw/assets/... and 404ed. So a local photo is written from the site root.
 const slideBg = (p, n) => {
   const r = !PUJA_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug] && REMOTE_PHOTOS[p.slug].photos[n - 1];
-  return r ? r.small : versioned(`assets/pujas/${p.slug}/${n}-640.webp`);
+  return r ? r.small : '/' + versioned(`assets/pujas/${p.slug}/${n}-640.webp`);
 };
 
 // Photos of the puja, swiped or stepped with the arrows (wired in aw/puja-ui.js). The
