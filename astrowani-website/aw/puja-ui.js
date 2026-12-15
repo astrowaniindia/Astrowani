@@ -9,6 +9,11 @@
  *   - the "How it works" scroll story, which switches the phone screen step by step.
  */
 
+// The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
+// "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
+// app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
+import { searchPujas } from './puja-search.js?v=100';
+
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
   if (!btns.length) return;
@@ -34,12 +39,23 @@ function wireHubFilter() {
   const empty = document.querySelector('[data-pj-empty]');
   const filters = [...document.querySelectorAll('[data-pj-cat]')];
   let cat = '';
+  // Each card as the search sees it: its slug (from the link), its name and its words.
+  const items = [...grid.querySelectorAll('.pj-card')].map((card) => ({
+    card,
+    slug: (card.getAttribute('href') || '').split('/').pop().replace(/\.html.*$/, ''),
+    name: (card.querySelector('.pj-card-title')?.textContent || '').trim(),
+    text: card.dataset.pjSearch || '',
+  }));
   const apply = () => {
-    const q = (input?.value || '').trim().toLowerCase();
+    const q = (input?.value || '').trim();
+    // Best match first: matches are ranked with CSS order, which leaves the DOM alone.
+    const rank = new Map();
+    if (q) searchPujas(items, q, (it) => `${it.name} ${it.text}`).forEach((it, i) => rank.set(it, i));
     let shown = 0;
-    grid.querySelectorAll('.pj-card').forEach((card) => {
-      const ok = (!cat || card.dataset.pjCatkey === cat) && (!q || card.dataset.pjSearch.includes(q));
-      card.hidden = !ok;
+    items.forEach((it) => {
+      const ok = (!cat || it.card.dataset.pjCatkey === cat) && (!q || rank.has(it));
+      it.card.hidden = !ok;
+      it.card.style.order = q && rank.has(it) ? String(rank.get(it)) : '';
       if (ok) shown++;
     });
     if (empty) empty.hidden = shown > 0;

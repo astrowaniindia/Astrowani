@@ -189,7 +189,7 @@ function newReference() {
   return 'PJ-' + Array.from(bytes, (x) => A[x % A.length]).join('');
 }
 
-const PUBLIC_COLUMNS = 'id, reference, puja_slug, other_puja, samagri, mode, language, preferred_date, pandit_decides, time_slot, city_name, locality, status, pandit_name, final_price, created_at';
+const PUBLIC_COLUMNS = 'id, reference, customer_name, puja_slug, other_puja, samagri, mode, language, preferred_date, pandit_decides, time_slot, city_name, locality, status, pandit_name, final_price, created_at';
 
 module.exports = function registerPujaBookingRoutes(app) {
   // The "nobody has called yet" reminder (only on the production process).

@@ -41,7 +41,7 @@ import { moderateScale, scale, verticalScale } from '../../utils/Scaling';
 import { LanguageContext } from '../../context/LanguageContext';
 import DateTimePicker from '../../components/ThemedDateTimePicker';
 import { captureEvent } from '../../utils/Analytics';
-import { getPujaCatalog, createPujaBooking, joinPujaWaitlist } from '../../api/PujaApi';
+import { getPujaCatalog, createPujaBooking, joinPujaWaitlist, listMyPujaBookings } from '../../api/PujaApi';
 import FALLBACK from './pujaCatalogFallback';
 import PUJA_IMAGES from './pujaPictures';
 import FastImage from 'react-native-fast-image';
@@ -187,8 +187,16 @@ const PujaBooking = ({ navigation, route }) => {
       try {
         const u = JSON.parse((await AsyncStorage.getItem('userData')) || 'null');
         if (!alive || !u) return;
-        if (u.name) setD((prev) => (prev.name ? prev : { ...prev, name: String(u.name) }));
         setPhone(String(u.phoneNumber || u.mobile || u.phone || ''));
+        // An account with no name carries the placeholder "User", which is not a name
+        // to send to the team. Use the name from the customer's last puja booking
+        // instead (for example one made on the website), or leave the field empty.
+        let name = String(u.name || '').trim();
+        if (!name || name.toLowerCase() === 'user') {
+          const last = (await listMyPujaBookings().catch(() => []))[0];
+          name = String(last?.customer_name || '').trim();
+        }
+        if (alive && name) setD((prev) => (prev.name ? prev : { ...prev, name }));
       } catch (_) {
         // no stored profile: the name field simply starts empty
       }

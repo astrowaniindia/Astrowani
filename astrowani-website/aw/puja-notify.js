@@ -6,12 +6,12 @@
  * puja_waitlist for that place: POST /api/puja/waitlist. Saving twice is fine. A signed-in
  * visitor who already asked sees "Done" straight away (GET /api/puja/waitlist/me).
  */
-import { api } from './api.js?v=99';
-import { requireSignIn } from './auth.js?v=99';
-import { isSignedIn } from './session.js?v=99';
-import { toast } from './ui.js?v=99';
-import { T } from './i18n.js?v=99';
-import { track } from './analytics.js?v=99';
+import { api } from './api.js?v=100';
+import { requireSignIn } from './auth.js?v=100';
+import { isSignedIn } from './session.js?v=100';
+import { toast } from './ui.js?v=100';
+import { T } from './i18n.js?v=100';
+import { track } from './analytics.js?v=100';
 
 function markDone(btn) {
   btn.hidden = true;

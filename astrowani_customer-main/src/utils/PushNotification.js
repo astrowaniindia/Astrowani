@@ -441,6 +441,11 @@ export function handleNotificationTap(remoteMessage) {
     }
   } else if (type === 'voice_note') {
     navigate('VoiceNotes');
+  } else if (type === 'puja_update' || type === 'puja_referral') {
+    // Book a Pandit progress (pandit assigned, confirmed, ...) and puja referral gifts.
+    // Both are about a puja booking, and My Pujas is where bookings are listed. Routed by
+    // type rather than a deep link so rows written before this screen existed also land.
+    navigate('MyPujas');
   } else if (type === 'report_delivered' || type === 'order_update') {
     // 'order_update' is the shipped / out-for-delivery / delivered / cancelled push sent
     // from the admin Orders page (adminRoutes.js STATUS_PUSH). Same destination as a
