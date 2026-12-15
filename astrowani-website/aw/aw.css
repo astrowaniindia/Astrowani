@@ -1597,3 +1597,15 @@ body:has(.pj-photo-hero, .pjj-hero) #site-nav .logo-mark { border-radius: 0; box
 .pj-ap-code { display: flex; justify-content: space-between; align-items: center; margin: 7px 0; padding: 6px 9px; border: 1.2px dashed #5c2a1d; border-radius: 9px; font-size: 10px; color: #7a6a62; }
 .pj-ap-code b { font-size: 13px; letter-spacing: 2px; color: #3a2318; font-weight: 600; }
 .pj-ap-wa { display: block; text-align: center; padding: 7px; border-radius: 99px; background: #25a244; color: #fff; font-weight: 700; font-size: 10.5px; }
+
+/* Puja search suggestions (aw/puja-ui.js wireHubFilter): up to 5 matches under the box. */
+.pj-suggest { position: absolute; left: 14px; right: 14px; top: calc(100% + 8px); z-index: 30; text-align: left;
+  background: #fffaf4; border-radius: 18px; padding: 6px; box-shadow: 0 22px 44px -16px rgba(0,0,0,.55); border: 1px solid rgba(89,42,25,.12); }
+.pj-suggest[hidden] { display: none; }
+.pj-suggest-item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; color: var(--maroon); text-decoration: none; }
+.pj-suggest-item img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: #f1e3d6; }
+.pj-suggest-item span { display: flex; flex-direction: column; min-width: 0; }
+.pj-suggest-item b { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.pj-suggest-item small { font-size: 12px; color: #8a766c; }
+.pj-suggest-item:hover, .pj-suggest-item.is-on { background: #fbeee0; }
+.pj-suggest-none { padding: 12px 14px; font-size: 14px; color: #7a6a62; }

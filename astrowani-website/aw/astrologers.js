@@ -1,5 +1,5 @@
-import { api } from './api.js?v=128';
-import { getSocket } from './socket.js?v=128';
+import { api } from './api.js?v=129';
+import { getSocket } from './socket.js?v=129';
 
 /**
  * The live astrologer roster.

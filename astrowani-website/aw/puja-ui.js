@@ -12,8 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=128';
-import { T } from './i18n.js?v=128';
+import { searchPujas } from './puja-search.js?v=129';
+import { T } from './i18n.js?v=129';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -84,10 +84,81 @@ function wireHubFilter() {
     }
     apply();
   });
-  // The puja list sits below the 4 steps and the cities (owner, 2026-12-16), so the hero
-  // search is far from its results: Enter / the phone keyboard's Go takes you to them.
-  input?.closest('form')?.addEventListener('submit', (e) => {
+  // Suggestions under the search box (owner, 2026-12-16): only once something is typed,
+  // the 5 best matches (fewer if fewer match), each opening that puja's page. The list
+  // further down still filters too. Same forgiving search as the list.
+  const form = input?.closest('form');
+  let box = null, picks = [], at = -1;
+  if (form) {
+    box = document.createElement('div');
+    box.className = 'pj-suggest';
+    box.id = 'pj-suggest';
+    box.setAttribute('role', 'listbox');
+    box.hidden = true;
+    form.appendChild(box);
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('aria-controls', 'pj-suggest');
+    input.setAttribute('aria-autocomplete', 'list');
+  }
+  const close = () => { if (box) { box.hidden = true; at = -1; input.setAttribute('aria-expanded', 'false'); } };
+  const mark = (i) => {
+    at = i;
+    [...box.children].forEach((el, k) => el.classList.toggle('is-on', k === i));
+  };
+  const suggest = () => {
+    if (!box) return;
+    const q = input.value.trim();
+    if (!q) { close(); return; }
+    picks = searchPujas(items, q, (it) => `${it.name} ${it.text}`).slice(0, 5);
+    box.innerHTML = '';
+    if (!picks.length) {
+      const none = document.createElement('div');
+      none.className = 'pj-suggest-none';
+      none.textContent = T('No puja matches that search.');
+      box.appendChild(none);
+    }
+    picks.forEach((it, i) => {
+      const a = document.createElement('a');
+      a.className = 'pj-suggest-item';
+      a.href = it.card.getAttribute('href');
+      a.setAttribute('role', 'option');
+      const img = it.card.querySelector('.pj-card-photo img');
+      if (img) {
+        const t = document.createElement('img');
+        t.src = img.getAttribute('src');
+        t.alt = '';
+        t.width = 44; t.height = 44;
+        a.appendChild(t);
+      }
+      const txt = document.createElement('span');
+      const nm = document.createElement('b');
+      nm.textContent = it.name;
+      const cat = document.createElement('small');
+      cat.textContent = (it.card.querySelector('.pj-card-cat')?.textContent || '').trim();
+      txt.append(nm, cat);
+      a.appendChild(txt);
+      a.addEventListener('mousemove', () => mark(i));
+      box.appendChild(a);
+    });
+    at = -1;
+    box.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  };
+  input?.addEventListener('input', suggest);
+  input?.addEventListener('focus', suggest);
+  input?.addEventListener('keydown', (e) => {
+    if (!box || box.hidden || !picks.length) { if (e.key === 'Escape') close(); return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); mark((at + 1) % picks.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mark(at <= 0 ? picks.length - 1 : at - 1); }
+    else if (e.key === 'Escape') close();
+  });
+  document.addEventListener('pointerdown', (e) => { if (form && !form.contains(e.target)) close(); });
+  // Enter / the phone keyboard's Go: the highlighted suggestion opens; otherwise it goes to
+  // the list, which sits below the 3 steps and the cities and is far from the search box.
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (at >= 0 && picks[at]) { location.href = picks[at].card.href; return; }
+    close();
     input.blur();
     grid.closest('.band')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
