@@ -12,8 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=129';
-import { T } from './i18n.js?v=129';
+import { searchPujas } from './puja-search.js?v=130';
+import { T } from './i18n.js?v=130';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -203,6 +203,28 @@ function wireStory() {
 // another, then backspaces and moves on (owner, 2026-12-13). Five that pandit-booking
 // sites list most often, all of them pages here. It pauses while the box is focused or
 // has text, and with reduced motion the original placeholder simply stays.
+// The row of three phones on a puja page: each phone replays its screen every few seconds,
+// by itself, while the row is on screen (no scrolling needed). Re-adding is-on restarts the
+// screen's CSS animations (aw.css). Still, with no replays, for reduced motion.
+function wireStepRow() {
+  const rows = [...document.querySelectorAll('.pj-steprow')];
+  if (!rows.length || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const CYCLE = 6000;
+  rows.forEach((row) => {
+    const screens = [...row.querySelectorAll('.pj-screen')];
+    let timer = null;
+    const replay = () => screens.forEach((sc) => {
+      sc.classList.remove('is-on');
+      void sc.offsetWidth;
+      sc.classList.add('is-on');
+    });
+    const start = () => { if (!timer) { replay(); timer = setInterval(replay, CYCLE); } };
+    const stop = () => { clearInterval(timer); timer = null; };
+    if (!('IntersectionObserver' in window)) { start(); return; }
+    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.15 }).observe(row);
+  });
+}
+
 const TYPED_PUJAS = {
   en: { prefix: 'Search ', names: ['Satyanarayan Puja', 'Griha Pravesh Puja', 'Rudrabhishek Puja', 'Lakshmi Puja', 'Vastu Shanti Puja'] },
   hi: { prefix: 'खोजें: ', names: ['सत्यनारायण पूजा', 'गृह प्रवेश पूजा', 'रुद्राभिषेक पूजा', 'लक्ष्मी पूजा', 'वास्तु शांति पूजा'] },
@@ -328,3 +350,4 @@ wireBookPopup();
 wireHubFilter();
 wireTypingPlaceholder();
 wireStory();
+wireStepRow();

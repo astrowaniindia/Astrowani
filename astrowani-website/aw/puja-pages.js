@@ -193,12 +193,35 @@ function phoneScreen(n) {
   return `<div class="pj-screen pj-app" data-screen="${n}">${screens[n]}</div>`;
 }
 
+const HOW_STEPS = [
+  [ICON.pick, 'Choose your puja', 'Pick the puja, and whether Pandit Ji should bring the samagri.'],
+  [ICON.phone, 'Request a pandit', 'Tell us the date, your language and the address. It takes about two minutes.'],
+  [ICON.flame, 'Pandit Ji performs it', 'Our team calls to confirm, and a verified pandit performs the full vidhi at your home.'],
+];
+
+// On a single puja's page (owner, 2026-12-16) the 3 steps are not the scroll story: they
+// are one row, "Step N" and its title above each of three phones, and every phone plays
+// its screen by itself, over and over (aw/puja-ui.js wireStepRow). On a phone the row
+// scrolls sideways.
+function howItWorksRow() {
+  return `<div class="band">
+  <div class="block" style="max-width:1160px;">
+    <div style="text-align:center;"><div class="eyebrow">How it works</div>
+    <h2 class="serif section-title" style="margin-bottom:10px;">Book a pandit in 3 steps</h2></div>
+    <div class="pj-steprow">
+${HOW_STEPS.map(([, t, d], i) => `      <div class="pj-steprow-item">
+        <div class="pj-step-label">Step ${i + 1}</div>
+        <div class="pj-step-title">${t}</div>
+        <div class="pj-step-desc">${d}</div>
+        <div class="pj-phone" aria-hidden="true"><div class="pj-phone-screen">${phoneScreen(i + 1).replace('class="pj-screen ', 'class="pj-screen is-on ')}</div></div>
+      </div>`).join('\n')}
+    </div>
+  </div>
+</div>`;
+}
+
 function howItWorks() {
-  const steps = [
-    [ICON.pick, 'Choose your puja', 'Pick the puja, and whether Pandit Ji should bring the samagri.'],
-    [ICON.phone, 'Request a pandit', 'Tell us the date, your language and the address. It takes about two minutes.'],
-    [ICON.flame, 'Pandit Ji performs it', 'Our team calls to confirm, and a verified pandit performs the full vidhi at your home.'],
-  ];
+  const steps = HOW_STEPS;
   const photo = (i) => {
     const ph = STEP_PHOTOS[i + 1];
     // The credit the CC BY / BY-SA licence asks for rides on the hover title (photoTitle).
@@ -775,7 +798,7 @@ ${pujaGallery(p)}
 ${pujaInfo(p)}
 ${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug })}
-${howItWorks()}
+${howItWorksRow()}
 ${cityCards(`${p.name} in your city`, C.CITIES.map((c) => [c, p.more && !c.live ? cityFile(c) : pujaCityFile(p, c)]))}
 ${trustBand()}
 ${faqBand(`${p.name} questions`, p.faqs)}
@@ -810,7 +833,7 @@ ${local}
 ${pujaInfo(p, c.name)}
 ${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug, city: c.slug })}
-${howItWorks()}
+${howItWorksRow()}
 ${chipLinks(`Other pujas in ${c.name}`, others.map((x) => [x.name, c.live || !x.more ? pujaCityFile(x, c) : pujaFile(x)]))}
 ${faqBand(`${p.name} in ${c.name}: questions`, [
     c.live ? [`How do I book a pandit for ${p.name} in ${c.name}?`, `Tap Book now and send the request with your address in ${c.name}. Our team calls you back to confirm the pandit, the date and the price.`]
