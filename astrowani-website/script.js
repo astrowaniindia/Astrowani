@@ -349,7 +349,7 @@ function injectNavDropdowns() {
 // this covers the nav, the homepage hero, and the new tool pages' headers; it is a real,
 // working start, not full-site coverage yet.
 const ASTROWANI_I18N_DICT = {
-  'Book a Pandit': 'पंडित बुक करें', 'All Pujas': 'सभी पूजाएं', 'My Puja Bookings': 'मेरी पूजा बुकिंग',
+  'Book a Pandit': 'पंडित बुक करें', 'All Pujas': 'सभी पूजाएं', 'My Puja Bookings': 'मेरी पूजा बुकिंग', 'Join as a Pandit': 'पंडित के रूप में जुड़ें',
   'Consultations': 'परामर्श', 'Horoscope': 'राशिफल', 'Free Services': 'मुफ़्त सेवाएं',
   'Calculators': 'कैलकुलेटर', 'Panchang': 'पंचांग', 'Blog': 'ब्लॉग', 'Wani Shop': 'वणी शॉप',
   'Astrologers': 'ज्योतिषी', 'Marriage': 'विवाह', 'Services': 'सेवाएं',

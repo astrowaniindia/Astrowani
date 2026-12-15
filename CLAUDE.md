@@ -5747,3 +5747,26 @@ Routes are one path segment each: `/puja-web-<screen>` and `/puja-app-<screen>`.
   removes them). Removing the source filter makes 7 checks fail. All ten screens were read
   in a browser with test bookings. **App changes need an Android build or OTA to report
   anything; the website changes need a website deploy.**
+
+### EZ2. Join as a Pandit (pandit registration on the website)
+
+`pandit-registration.html` (EN + HI, built by `aw/puja-pages.js` `panditJoinPage()`, script
+`aw/pandit-join.js`), linked from the Book a Pandit menu and the hub. Reviewed in
+Admin -> Astrowani Puja Bookings -> **Pandit Applications** (`pages/PanditApplications.jsx`).
+Backend `src/panditApplications.js`; table `pandit_applications` + private bucket
+`pandit-photos` (`sql/pandit_applications.sql`, **APPLIED 2026-12-15**).
+
+- **ONE page, no steps and no popup** (owner). The mobile box is also the OTP box: "Get OTP"
+  turns the same input into the code field, and six digits check themselves.
+- Asks: mobile (verified, never typed into the application), full name, photo, gothra,
+  jaati, years of experience, languages, cities from the catalogue + other cities + online,
+  pujas from the 181 in the catalogue (search, select all per group) + other pujas, about.
+- One application per account. The pandit can change it while it is `new`; once the team
+  marks it contacted/approved/rejected it is locked (409).
+- **Gothra and jaati are shown only in the admin**, and left out of the team email. The
+  photo is re-encoded by sharp (no location data) and stored privately; links are signed
+  for an hour.
+- Verified: `node --env-file=.env scripts/panditApplicationsCheck.js` 47/47 against the live
+  DB and storage (synthetic QA number 9123450004, removed after). Breaking the puja filter
+  and the lock gives 4 failures. Driven in a browser with an OTP stub that sends no SMS.
+- Nothing about it is in the astrologer app; an approved pandit is still added by the team.

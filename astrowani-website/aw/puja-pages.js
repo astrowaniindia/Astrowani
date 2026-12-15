@@ -615,6 +615,7 @@ ${trustBand()}
 ${compareTable()}
 ${soonBand()}
 ${abroadBand()}
+${ctaBand('Are you a pandit?', 'Join Astrowani and perform pujas for families in your city, or online. Fill in one short form and our team will call you.', 'pandit-registration.html', 'Join as a Pandit')}
 ${faqBand('Booking a pandit: your questions', [
     ['Do I have to pay online to book?', 'No. Booking is free. Our team calls you to confirm the pandit and the final price, and you pay the pandit after the puja is complete.'],
     ['How soon will someone call me?', 'Our team calls you after you send a request, usually within 30 to 40 minutes between 8 am and 9 pm.'],
@@ -848,8 +849,105 @@ function pjAttrs(pj) {
   return out;
 }
 
+// "Join as a Pandit" (owner, 2026-12-15): ONE page, no steps and no popup, so a pandit
+// fills it in one go. The mobile box takes the OTP in the same box once it is sent.
+// The lists below are written into the page (not drawn by script) so the Hindi build
+// translates them; aw/pandit-join.js wires the page and sends it to
+// POST /api/pandit/applications. Reviewed in Admin -> Pandit Applications.
+function panditJoinPage() {
+  const chip = (name, value, label) => `<label class="pjj-chip"><input type="checkbox" name="${name}" value="${esc(value)}"><span>${esc(label)}</span></label>`;
+  const langs = C.LANGUAGES.map((l) => chip('languages', l, l)).join('');
+  const cities = C.CITIES.map((c) => chip('cities', c.slug, c.name)).join('');
+  const groups = Object.entries(C.CATEGORIES).map(([key, label]) => {
+    const list = C.PUJAS.filter((p) => p.category === key);
+    if (!list.length) return '';
+    return `<fieldset class="pjj-group" data-group="${key}">
+      <legend><span>${esc(label)}</span> <button type="button" class="pjb-link" data-act="all" data-group="${key}">Select all</button></legend>
+      <div class="pjj-chips">${list.map((p) => chip('pujas', p.slug, p.name)).join('')}</div>
+    </fieldset>`;
+  }).join('');
+  const main = `<main id="content">
+${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join as a Pandit']], 'Join Astrowani as a Pandit', 'Perform pujas for families who book through Astrowani. Fill in this one page, and our team will call you.')}
+<div class="band">
+  <form class="block pjj" id="pj-join" novalidate>
+    <noscript><p class="pj-p">This form needs JavaScript. Please enable it.</p></noscript>
+    <div class="pjj-status" data-pjj-status hidden></div>
+
+    <section class="pjj-card">
+      <h2 class="serif">About you</h2>
+      <div class="pjb-field" data-field="phone">
+        <span class="pjb-label">Mobile number</span>
+        <div class="pjb-phone" data-pjj-phone>
+          <span class="pjb-cc" data-pjj-cc>+91</span>
+          <input class="pjb-input" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="98765 43210">
+          <button type="button" class="pjb-otp-btn" data-act="otp">Get OTP</button>
+        </div>
+        <span class="pjb-hint" data-pjj-phone-hint>We send a one-time code to check the number. Our team calls you on it.</span>
+      </div>
+      <label class="pjb-field" data-field="fullName"><span class="pjb-label">Full name</span>
+        <input class="pjb-input" name="fullName" autocomplete="name" maxlength="80" placeholder="Pandit Ramesh Sharma"></label>
+      <div class="pjb-field" data-field="photo"><span class="pjb-label">Your photo</span>
+        <div class="pjj-photo">
+          <img data-pjj-photo alt="" hidden>
+          <label class="pjb-btn pjb-btn-ghost pjj-photo-btn"><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" hidden><span data-pjj-photo-label>Choose a photo</span></label>
+        </div>
+        <span class="pjb-hint">A clear photo of your face. Families see it when you are assigned to their puja.</span></div>
+      <div class="pjb-two">
+        <label class="pjb-field" data-field="gothra"><span class="pjb-label">Gothra</span>
+          <input class="pjb-input" name="gothra" maxlength="40" placeholder="Bharadwaj"></label>
+        <label class="pjb-field" data-field="jaati"><span class="pjb-label">Jaati</span>
+          <input class="pjb-input" name="jaati" maxlength="60" placeholder="Gaur Brahmin"></label>
+      </div>
+      <label class="pjb-field" data-field="experienceYears"><span class="pjb-label">Years of experience</span>
+        <input class="pjb-input" name="experienceYears" type="number" inputmode="numeric" min="0" max="80" placeholder="10"></label>
+      <div class="pjb-field" data-field="languages"><span class="pjb-label">Languages you perform pujas in</span>
+        <div class="pjj-chips">${langs}</div></div>
+    </section>
+
+    <section class="pjj-card">
+      <h2 class="serif">Where you can go</h2>
+      <div class="pjb-field" data-field="cities"><span class="pjb-label">Cities you can go to for a puja</span>
+        <div class="pjj-chips">${cities}</div></div>
+      <label class="pjb-field"><span class="pjb-label">Other cities or towns</span>
+        <input class="pjb-input" name="otherCities" maxlength="200" placeholder="Ajmer, Kota"></label>
+      <label class="pjb-check"><input type="checkbox" name="onlineOk"> <span>I can also do pujas online, on a video call</span></label>
+    </section>
+
+    <section class="pjj-card">
+      <h2 class="serif">Pujas you can perform</h2>
+      <div class="pjb-field" data-field="pujas">
+        <input class="pjb-input pjj-search" type="search" data-pjj-search placeholder="Search pujas" aria-label="Search pujas">
+        <span class="pjb-hint" data-pjj-count>No pujas chosen yet.</span>
+      </div>
+      ${groups}
+      <label class="pjb-field"><span class="pjb-label">Any other pujas you perform</span>
+        <input class="pjb-input" name="otherPujas" maxlength="300" placeholder="Not in the list above"></label>
+      <label class="pjb-field"><span class="pjb-label">About you (optional)</span>
+        <textarea class="pjb-input" name="about" maxlength="600" rows="3" placeholder="Where you studied, temples you serve at, anything families should know"></textarea></label>
+    </section>
+
+    <div class="pjj-submit">
+      <span class="pjb-err" data-pjj-err hidden></span>
+      <button type="submit" class="pjb-btn pjb-btn-gold" data-pjj-submit>Send my application</button>
+      <p class="pjb-hint">Joining is free. Our team checks every application and calls you.</p>
+    </div>
+  </form>
+</div>
+</main>
+<script type="module">
+  import { initPanditJoin } from './aw/pandit-join.js?v=${V}';
+  initPanditJoin(document.getElementById('pj-join'));
+</script>`;
+  return {
+    file: 'pandit-registration.html',
+    title: 'Join as a Pandit | Astrowani',
+    desc: 'Pandits can join Astrowani to perform pujas for families in their city or online. Fill in one short form and our team will call you.',
+    main, pj: { page: 'pandit_join' },
+  };
+}
+
 function allPages() {
-  const out = [hubPage(), bookPage(), myPujasPage(), accountPage()];
+  const out = [hubPage(), bookPage(), myPujasPage(), accountPage(), panditJoinPage()];
   for (const p of C.PUJAS) out.push(pujaPage(p));
   for (const c of C.CITIES) {
     out.push(cityPage(c));

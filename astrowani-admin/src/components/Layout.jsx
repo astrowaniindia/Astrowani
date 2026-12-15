@@ -186,6 +186,7 @@ const ALL_GROUPS = [
       { to: '/puja-referrals', label: 'Referral Gifts' },
       { to: '/puja-reviews', label: 'Reviews' },
       { to: '/puja-waitlist', label: 'City Waitlist' },
+      { to: '/pandit-applications', label: 'Pandit Applications' },
       // Also under Consultations & Live, on purpose (owner, 2026-12-15): it is reached
       // from both places.
       { to: '/live-aarti', label: 'Live Aarti & Pooja' },

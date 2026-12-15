@@ -56,6 +56,7 @@
    for everything this stylesheet owns. */
 .aw-overlay [hidden],
 .aw-screen [hidden],
+.pjj [hidden],
 [hidden].aw-screen-main,
 [hidden].aw-call-live,
 [hidden].aw-stage { display: none !important; }
@@ -1352,3 +1353,30 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
   .pj-gallery-btn.is-next { right: 8px; }
 }
 @media (min-width: 861px) { .pj-gallery-slide { flex-basis: 62%; } }
+
+/* Join as a Pandit (pandit-registration.html, aw/pandit-join.js): one page, three cards. */
+.pjj { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+.pjj-card { background: var(--paper); border: 1px solid var(--border-soft); border-radius: 18px; padding: 22px 22px 8px; }
+.pjj-card h2 { font-size: 22px; color: var(--maroon); margin: 0 0 16px; }
+.pjj-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pjj-chip { position: relative; display: inline-flex; cursor: pointer; }
+.pjj-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.pjj-chip span { display: inline-block; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--border-soft); font-size: 14px; color: var(--ink-soft); background: color-mix(in srgb, var(--cream) 55%, #fff 45%); }
+.pjj-chip input:checked + span { border-color: var(--maroon); background: var(--maroon); color: var(--gold); font-weight: 700; }
+.pjj-chip input:focus-visible + span { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+.pjj-chip[hidden] { display: none; }
+.pjj-group { border: 0; padding: 0; margin: 0 0 18px; }
+.pjj-group[hidden] { display: none; }
+.pjj-group legend { display: flex; gap: 12px; align-items: baseline; font-weight: 800; color: var(--maroon); font-size: 14.5px; margin-bottom: 9px; padding: 0; }
+.pjj-photo { display: flex; align-items: center; gap: 14px; }
+.pjj-photo img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.pjj-photo-btn { display: inline-block; }
+.pjj-code { letter-spacing: .45em; font-weight: 800; }
+.pjb-otp-btn.pjj-ok { background: #1b5e20; color: #fff; opacity: 1; }
+.pjj-resend:disabled { color: var(--ink-faint); text-decoration: none; }
+.pjj-search { margin-bottom: 4px; }
+.pjj-submit { display: grid; gap: 10px; justify-items: stretch; text-align: center; }
+.pjj-submit .pjb-btn-gold { max-width: none; margin: 0; }
+.pjj-status { padding: 14px 16px; border-radius: 14px; font-weight: 700; background: color-mix(in srgb, #2e7d32 9%, transparent); border: 1px solid color-mix(in srgb, #2e7d32 28%, transparent); color: #1b5e20; }
+.pjj-status[data-state="rejected"] { background: color-mix(in srgb, var(--gold) 14%, transparent); border-color: var(--border-soft); color: var(--ink-soft); }
+@media (max-width: 560px) { .pjj-card { padding: 18px 16px 4px; } .pjj .pjb-two { grid-template-columns: 1fr; } }

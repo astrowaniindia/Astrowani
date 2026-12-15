@@ -1208,6 +1208,7 @@ require('./src/acquisitionRoutes')(app);
 // sources and app installs from the site. Reuses postHogRoutes' ENV_FILTER/runHogQL.
 require('./src/websiteAnalyticsRoutes')(app);
 require('./src/pujaAnalyticsRoutes')(app); // Admin -> Puja Analytics: Website / App, never mixed
+require('./src/panditApplications')(app); // Join as a Pandit (website) + Admin -> Pandit Applications
 
 // Notification management (admin broadcast/personal send + history)
 require('./src/notificationRoutes')(app);

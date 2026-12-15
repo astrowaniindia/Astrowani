@@ -280,7 +280,7 @@ const PUJA_RUNTIME_LABELS = (() => {
     // …and every string literal in the two scripts themselves (step names,
     // statuses, button labels), several of which also appear in markup.
     // script.js is here for the nav it builds at runtime ("Book a Pandit").
-    ...['puja-booking.js', 'puja-notify.js', 'my-pujas.js', 'account-page.js', '../script.js'].flatMap((f) =>
+    ...['puja-booking.js', 'puja-notify.js', 'my-pujas.js', 'account-page.js', 'pandit-join.js', '../script.js'].flatMap((f) =>
       [...fs.readFileSync(path.join(__dirname, f), 'utf8').matchAll(/'((?:[^'\\\n]|\\.)+)'|"((?:[^"\\\n]|\\.)+)"/g)].map((m) => m[1] || m[2])),
   ]);
 })();

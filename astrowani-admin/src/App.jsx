@@ -24,6 +24,7 @@ import CallRecordings from './pages/CallRecordings';
 import VoiceNotes from './pages/VoiceNotes';
 import OfferGuard from './pages/OfferGuard';
 import PujaBookings from './pages/PujaBookings';
+import PanditApplications from './pages/PanditApplications';
 import PujaOverview from './pages/puja-analytics/Overview';
 import PujaFunnel from './pages/puja-analytics/Funnel';
 import PujaPujas from './pages/puja-analytics/Pujas';
@@ -96,6 +97,7 @@ export default function App() {
         <Route path="puja-referrals" element={<PujaBookings key="referrals" view="referrals" />} />
         <Route path="puja-reviews" element={<PujaBookings key="reviews" view="reviews" />} />
         <Route path="puja-waitlist" element={<PujaBookings key="waitlist" view="waitlist" />} />
+        <Route path="pandit-applications" element={<PanditApplications />} />
         {/* Puja Analytics: Website and App, never mixed (src/pages/puja-analytics/). */}
         <Route path="puja-web-overview" element={<PujaOverview key="web-overview" surface="website" />} />
         <Route path="puja-web-funnel" element={<PujaFunnel key="web-funnel" surface="website" />} />
