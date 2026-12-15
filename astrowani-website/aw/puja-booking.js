@@ -1,10 +1,10 @@
-import { api, ApiError } from './api.js?v=118';
-import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=118';
-import { createOverlay, esc } from './ui.js?v=118';
-import { track, firstVisit, adClick } from './analytics.js?v=118';
-import { CATALOG } from './puja-catalog.js?v=118';
-import { T, fmtDate } from './i18n.js?v=118';
-import { notifyMe } from './puja-notify.js?v=118';
+import { api, ApiError } from './api.js?v=120';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=120';
+import { createOverlay, esc } from './ui.js?v=120';
+import { track, firstVisit, adClick } from './analytics.js?v=120';
+import { CATALOG } from './puja-catalog.js?v=120';
+import { T, fmtDate } from './i18n.js?v=120';
+import { notifyMe } from './puja-notify.js?v=120';
 
 /**
  * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page

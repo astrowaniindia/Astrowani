@@ -7,15 +7,24 @@
 // in. No popup, no second page. A pandit who is already signed in sees their number as
 // verified, and an application they already sent is filled back in.
 
-import { api, ApiError } from './api.js?v=118';
-import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=118';
-import { track } from './analytics.js?v=118';
-import { T } from './i18n.js?v=118';
-import { editPhoto, loadSource } from './photo-editor.js?v=118';
+import { api, ApiError } from './api.js?v=120';
+import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=120';
+import { track } from './analytics.js?v=120';
+import { T } from './i18n.js?v=120';
+import { editPhoto, loadSource } from './photo-editor.js?v=120';
 
 const RESEND_SECONDS = 30;
 
 export function initPanditJoin(form) {
+  // The brown header fills the first screen (aw.css .pj-header). Measure where it starts,
+  // as aw/puja-ui.js does on the other puja pages, or the guessed 120px leaves a strip of
+  // cream under it (owner, 2026-12-16).
+  const hero = document.querySelector('.pj-header');
+  if (hero) {
+    const fit = () => hero.style.setProperty('--pj-hero-top', `${Math.round(hero.getBoundingClientRect().top + window.scrollY)}px`);
+    fit();
+    window.addEventListener('resize', fit, { passive: true });
+  }
   if (!form) return;
   const $ = (sel) => form.querySelector(sel);
   const $$ = (sel) => [...form.querySelectorAll(sel)];
