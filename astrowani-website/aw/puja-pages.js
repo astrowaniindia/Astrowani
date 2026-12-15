@@ -934,7 +934,8 @@ function panditJoinPage() {
   const langs = C.LANGUAGES.map((l) => chip('languages', l, l)).join('');
   const cities = C.CITIES.map((c) => chip('cities', c.slug, c.name)).join('');
   const main = `<main id="content">
-${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join as a Pandit']], 'Join Astrowani as a Pandit', 'Perform pujas for families who book through Astrowani. Fill in this one page, and our team will call you.')}
+${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join as a Pandit']], 'Join Astrowani as a Pandit', 'Perform pujas for families who book through Astrowani. Fill in this one page, and our team will call you.', `
+  <div class="pj-cs-actions"><a class="btn-gold" href="#pj-join">Join now</a></div>`)}
 <div class="band">
   <form class="block pjj" id="pj-join" novalidate>
     <noscript><p class="pj-p">This form needs JavaScript. Please enable it.</p></noscript>
@@ -1012,7 +1013,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
     // The photo of a pandit with a family behind the heading (owner, 2026-12-16). The
     // middle of the photo is empty maroon, so the title sits on it; phones show the pandit.
     main: main.replace('<div class="page-header pj-header">', `<div class="page-header pj-header pj-cs-hero pjj-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.30) 0%,rgba(38,15,7,.38) 60%,rgba(38,15,7,.82) 100%),url('${versioned('assets/pandit-join-hero.webp')}')">`),
-    pj: { page: 'pandit_join' },
+    pj: { page: 'pandit_join' }, noToggle: true,
   };
 }
 
@@ -1083,7 +1084,9 @@ if (require.main === module) {
     const heroTag = main.match(heroRe);
     if (tog && heroTag) {
       top2 = top.replace(tog[0], '');
-      main = main.replace(heroTag[0], `${heroTag[0]}\n  ${tog[0].trim()}`);
+      // The pandit page is for pandits, not families, so it has no Astrology | Pujas switch
+      // (owner, 2026-12-16); its header has a "Join now" button instead.
+      if (!pg.noToggle) main = main.replace(heroTag[0], `${heroTag[0]}\n  ${tog[0].trim()}`);
     }
     let html = top2 + main + eol + eol + chromeBottom;
     // data-section="puja": pujas are run as a separate business from astrology, so the
