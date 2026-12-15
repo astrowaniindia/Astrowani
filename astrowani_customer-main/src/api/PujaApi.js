@@ -63,7 +63,7 @@ export async function listMyPujaBookings() {
 }
 
 /** "Notify me" for a city or country that is not open yet. */
-export async function joinPujaWaitlist({ kind, place, placeName, puja, source: 'app' }) {
+export async function joinPujaWaitlist({ kind, place, placeName, puja }) {
   try {
     const res = await Instance.post('/api/puja/waitlist', { kind, place, placeName, puja }, await authHeader());
     return res?.data;
