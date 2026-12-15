@@ -1,13 +1,13 @@
-import { api } from './api.js?v=114';
-import { getSocket, joinSessionWithRetry } from './socket.js?v=114';
-import { toast, esc, confirmDialog } from './ui.js?v=114';
-import { isSignedIn } from './session.js?v=114';
-import { requireSignIn } from './auth.js?v=114';
-import { fetchBalance, ensureFunds } from './wallet.js?v=114';
-import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=114';
-import { requestConsultation, RequestClosed } from './request.js?v=114';
-import { trackViewportHeight, keepAwake, ensureAudioPlays } from './mobile.js?v=114';
-import { track } from './analytics.js?v=114';
+import { api } from './api.js?v=117';
+import { getSocket, joinSessionWithRetry } from './socket.js?v=117';
+import { toast, esc, confirmDialog } from './ui.js?v=117';
+import { isSignedIn } from './session.js?v=117';
+import { requireSignIn } from './auth.js?v=117';
+import { fetchBalance, ensureFunds } from './wallet.js?v=117';
+import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=117';
+import { requestConsultation, RequestClosed } from './request.js?v=117';
+import { trackViewportHeight, keepAwake, ensureAudioPlays } from './mobile.js?v=117';
+import { track } from './analytics.js?v=117';
 
 /**
  * call.html: the voice / video consultation screen.

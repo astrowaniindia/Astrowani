@@ -7,13 +7,13 @@
 // in. No popup, no second page. A pandit who is already signed in sees their number as
 // verified, and an application they already sent is filled back in.
 
-import { api, ApiError } from './api.js?v=114';
-import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=114';
-import { track } from './analytics.js?v=114';
-import { T } from './i18n.js?v=114';
+import { api, ApiError } from './api.js?v=117';
+import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=117';
+import { track } from './analytics.js?v=117';
+import { T } from './i18n.js?v=117';
+import { editPhoto, loadSource } from './photo-editor.js?v=117';
 
 const RESEND_SECONDS = 30;
-const PHOTO_EDGE = 1000;
 
 export function initPanditJoin(form) {
   if (!form) return;
@@ -195,20 +195,48 @@ export function initPanditJoin(form) {
   const photoInput = $('[name="photo"]');
   const photoImg = $('[data-pjj-photo]');
   const photoLabel = $('[data-pjj-photo-label]');
+  const photoEdit = $('[data-pjj-photo-edit]');
+  // The original the pandit chose, kept so "Edit photo" can crop it again from scratch
+  // rather than re-cropping an already cropped picture.
+  let photoSource = null;
+  async function openEditor() {
+    const result = await editPhoto(photoSource);
+    if (!result) return false;
+    photoData = result;
+    photoImg.src = result;
+    photoImg.hidden = false;
+    photoEdit.hidden = false;
+    photoLabel.textContent = T('Change photo');
+    return true;
+  }
+  // Choosing a photo opens the editor straight away: crop is a must (owner, 2026-12-16).
   photoInput.addEventListener('change', async () => {
     const file = photoInput.files && photoInput.files[0];
+    photoInput.value = '';
     if (!file) return;
     fieldError('photo', '');
+    let src;
     try {
-      photoData = await shrink(file);
-      photoImg.src = photoData;
-      photoImg.hidden = false;
-      photoLabel.textContent = T('Change photo');
+      if (!/^image\//.test(file.type)) throw new Error('not an image');
+      src = await loadSource(file);
     } catch (_) {
-      photoData = null;
       fieldError('photo', T('That file is not a photo we can open. Please choose another.'));
+      return;
     }
-    photoInput.value = '';
+    const before = photoSource;
+    photoSource = src;
+    if (!(await openEditor())) photoSource = before;
+  });
+  photoEdit.addEventListener('click', async () => {
+    fieldError('photo', '');
+    if (!photoSource) {
+      // The photo saved with an earlier application, read back from our storage.
+      try { photoSource = await loadSource(photoImg.src); } catch (_) {
+        fieldError('photo', T('This photo cannot be edited here. Please choose it again with Change photo.'));
+        return;
+      }
+    }
+    openEditor();
   });
 
   // ── other places: search any city, town or village, add as many as needed ──
@@ -358,8 +386,8 @@ export function initPanditJoin(form) {
     if (mode !== 'verified') return ['phone', mode === 'otp' ? T('Please enter the OTP sent to your number.') : T('Please verify your mobile number first.')];
     if (v.fullName.length < 2) return ['fullName', T('Please enter your full name.')];
     if (!photoData && !hasSavedPhoto) return ['photo', T('Please add a clear photo of yourself.')];
-    if (v.gothra.length < 2) return ['gothra', T('Please enter your gothra.')];
     if (v.jaati.length < 2) return ['jaati', T('Please enter your jaati.')];
+    if (v.gothra.length < 2) return ['gothra', T('Please enter your gothra.')];
     if (!v.languages.length) return ['languages', T('Choose at least one language you perform pujas in.')];
     if (!v.cities.length && !v.otherCities && !v.onlineOk) return ['cities', T('Choose at least one city you can go to, or online puja.')];
     return null;
@@ -377,7 +405,7 @@ export function initPanditJoin(form) {
       const on = new Set(list || []);
       $$(`[name="${name}"]`).forEach((b) => { b.checked = on.has(b.value); });
     }
-    if (a.photoUrl) { photoImg.src = a.photoUrl; photoImg.hidden = false; photoLabel.textContent = T('Change photo'); hasSavedPhoto = true; }
+    if (a.photoUrl) { photoImg.src = a.photoUrl; photoImg.hidden = false; photoLabel.textContent = T('Change photo'); photoEdit.hidden = false; hasSavedPhoto = true; }
   }
 
   function showStatus(a) {
@@ -446,24 +474,3 @@ export function initPanditJoin(form) {
   onAuthChange(() => { if (isSignedIn() && mode !== 'verified') { showVerified(); loadMine(); } });
 }
 
-// A phone photo is often 4-8 MB. Shrink it here so the upload is small and quick.
-async function shrink(file) {
-  if (!/^image\//.test(file.type)) throw new Error('not an image');
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise((resolve, reject) => {
-      const i = new Image();
-      i.onload = () => resolve(i);
-      i.onerror = reject;
-      i.src = url;
-    });
-    const scale = Math.min(1, PHOTO_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(img.naturalWidth * scale);
-    canvas.height = Math.round(img.naturalHeight * scale);
-    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL('image/jpeg', 0.85);
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}

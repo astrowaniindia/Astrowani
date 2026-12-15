@@ -957,13 +957,14 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
         <div class="pjj-photo">
           <img data-pjj-photo alt="" hidden>
           <label class="pjb-btn pjb-btn-ghost pjj-photo-btn"><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" hidden><span data-pjj-photo-label>Choose a photo</span></label>
+          <button type="button" class="pjb-btn pjb-btn-ghost pjj-photo-edit" data-pjj-photo-edit hidden>Edit photo</button>
         </div>
         <span class="pjb-hint">A clear photo of your face. Families see it when you are assigned to their puja.</span></div>
       <div class="pjb-two">
-        <label class="pjb-field" data-field="gothra"><span class="pjb-label">Gothra</span>
-          <input class="pjb-input" name="gothra" maxlength="40" placeholder="Bharadwaj"></label>
         <label class="pjb-field" data-field="jaati"><span class="pjb-label">Jaati</span>
           <input class="pjb-input" name="jaati" maxlength="60" placeholder="Gaur Brahmin"></label>
+        <label class="pjb-field" data-field="gothra"><span class="pjb-label">Gothra</span>
+          <input class="pjb-input" name="gothra" maxlength="40" placeholder="Bharadwaj"></label>
       </div>
       <label class="pjb-field" data-field="experienceYears"><span class="pjb-label">Years of experience</span>
         <input class="pjb-input" name="experienceYears" type="number" inputmode="numeric" min="0" max="80" placeholder="10"></label>
@@ -972,7 +973,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
     </section>
 
     <section class="pjj-card">
-      <h2 class="serif">Where you can go</h2>
+      <h2 class="serif">Where you can go (offline)</h2>
       <div class="pjb-field" data-field="cities"><span class="pjb-label">Major cities you can go to for a puja</span>
         <div class="pjj-chips">${cities}</div></div>
       <div class="pjb-field pjj-places-field" data-field="otherCities"><span class="pjb-label">Other places you can go to</span>
@@ -983,7 +984,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
           <ul class="pjj-place-list" data-pjj-place-list role="listbox" hidden></ul>
         </div>
         <input type="hidden" name="otherCities"></div>
-      <label class="pjb-check"><input type="checkbox" name="onlineOk"> <span>I can also do pujas online, on a video call</span></label>
+      <label class="pjb-check"><input type="checkbox" name="onlineOk"> <span>Also, I can do pujas online, on a video call</span></label>
     </section>
 
     <section class="pjj-card">

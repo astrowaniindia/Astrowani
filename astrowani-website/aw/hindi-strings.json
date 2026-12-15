@@ -2855,5 +2855,16 @@
   "Search a place": "जगह खोजें",
   "Add \"{place}\" as typed": "\"{place}\" जैसा लिखा है वैसा जोड़ें",
   "You can add up to {n} places.": "आप {n} जगहें तक जोड़ सकते हैं।",
-  "Anything else": "कुछ और"
+  "Anything else": "कुछ और",
+  "Where you can go (offline)": "आप कहाँ जा सकते हैं (ऑफ़लाइन)",
+  "Also, I can do pujas online, on a video call": "साथ ही, मैं वीडियो कॉल पर ऑनलाइन पूजा भी करा सकता हूँ",
+  "Edit photo": "फ़ोटो एडिट करें",
+  "Edit your photo": "अपनी फ़ोटो एडिट करें",
+  "Drag to move. Zoom so your face fits inside the circle.": "खिसकाने के लिए खींचें। ज़ूम करके अपना चेहरा गोले के अंदर लाएं।",
+  "Zoom": "ज़ूम",
+  "Rotate": "घुमाएं",
+  "Mirror": "उल्टा करें",
+  "Reset": "पहले जैसा करें",
+  "Use this photo": "यही फ़ोटो लगाएं",
+  "This photo cannot be edited here. Please choose it again with Change photo.": "यह फ़ोटो यहां एडिट नहीं हो सकती। कृपया \"फ़ोटो बदलें\" से इसे दोबारा चुनें।"
 }
