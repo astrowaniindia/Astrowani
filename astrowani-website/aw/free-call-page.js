@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=117';
-import { esc } from './ui.js?v=117';
-import { isSignedIn, onAuthChange } from './session.js?v=117';
-import { requireSignIn } from './auth.js?v=117';
-import { track } from './analytics.js?v=117';
+import { api, ApiError } from './api.js?v=118';
+import { esc } from './ui.js?v=118';
+import { isSignedIn, onAuthChange } from './session.js?v=118';
+import { requireSignIn } from './auth.js?v=118';
+import { track } from './analytics.js?v=118';
 
 /**
  * free-call.html: the free intro call, on the website.

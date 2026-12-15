@@ -3,7 +3,7 @@
 // square with the circle drawn over it: what is inside the circle is what families see.
 // Drag (mouse or finger) moves the photo, the slider, the mouse wheel or two fingers zoom.
 // Everything happens on this device; the result is one square JPEG.
-import { T } from './i18n.js?v=117';
+import { T } from './i18n.js?v=118';
 
 const OUT = 800; // pixels on each side of the saved photo
 const MAX_SRC = 2400; // a bigger original is scaled down first, to keep phones fast

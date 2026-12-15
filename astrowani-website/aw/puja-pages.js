@@ -1009,7 +1009,10 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
     file: 'pandit-registration.html',
     title: 'Join as a Pandit | Astrowani',
     desc: 'Pandits can join Astrowani to perform pujas for families in their city or online. Fill in one short form and our team will call you.',
-    main, pj: { page: 'pandit_join' },
+    // The photo of a pandit with a family behind the heading (owner, 2026-12-16). The
+    // middle of the photo is empty maroon, so the title sits on it; phones show the pandit.
+    main: main.replace('<div class="page-header pj-header">', `<div class="page-header pj-header pj-cs-hero pjj-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.30) 0%,rgba(38,15,7,.38) 60%,rgba(38,15,7,.82) 100%),url('${versioned('assets/pandit-join-hero.webp')}')">`),
+    pj: { page: 'pandit_join' },
   };
 }
 
