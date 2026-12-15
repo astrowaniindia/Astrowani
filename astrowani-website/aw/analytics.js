@@ -1,5 +1,5 @@
-import { getUser, onAuthChange } from './session.js?v=101';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=101';
+import { getUser, onAuthChange } from './session.js?v=102';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=102';
 
 /**
  * Product analytics for the website: PostHog, the SAME PROJECT as both apps.
@@ -157,7 +157,7 @@ function whenIdle(fn) {
 export function track(name, props) {
   if (!name) return;
   try {
-    const clean = sanitiseProps(props);
+    const clean = sanitiseProps({ ...pujaProps(), ...(props || {}) });
     if (posthog) posthog.capture(name, clean);
     else if (queue.length < QUEUE_LIMIT) queue.push([name, clean]);
   } catch (_) {}
@@ -166,6 +166,23 @@ export function track(name, props) {
 /** The page itself. Called by initAnalytics(); call it again only on a real SPA-style change. */
 export function trackPageview(extra) {
   track('$pageview', { ...pageProps(), ...(extra || {}) });
+}
+
+// On a puja page (aw/puja-pages.js writes these onto <body>): which kind of page, which
+// puja, which city or country, and whether booking is open there. Every event sent from
+// a puja page carries them, so the admin's Puja Analytics can split anything by puja
+// and city without each call site having to remember.
+function pujaProps() {
+  try {
+    const d = document.body && document.body.dataset;
+    if (!d || d.section !== 'puja') return {};
+    const out = { business: 'puja' };
+    if (d.pjPage) out.puja_page = d.pjPage;
+    if (d.pjPuja) out.puja = d.pjPuja;
+    if (d.pjPlace) out.puja_place = d.pjPlace;
+    if (d.pjOpen) out.puja_place_open = d.pjOpen === '1';
+    return out;
+  } catch (_) { return {}; }
 }
 
 function pageProps() {
@@ -250,6 +267,7 @@ function cssSelector(el) {
 
 function pageType() {
   const k = pageKey();
+  try { if (document.body && document.body.dataset.section === 'puja') return 'puja'; } catch (_) {}
   if (k === 'home') return 'home';
   if (k === '404') return 'not_found';
   if (k === 'blog_article' || k === 'blog') return 'blog';
@@ -458,6 +476,49 @@ export function identifyFromSession() {
 }
 
 /** Called once per page from bootScreen(). */
+// ── First visit (where a booking came from) ───────────────────────────────────
+// A puja is rarely booked on the day somebody first lands, so the booking carries the
+// FIRST visit's campaign tags and landing page, kept here for 90 days, not this
+// visit's (src/pujaBookingRoutes.js stores them on the booking). A later visit that
+// came from a campaign replaces a first visit that had none: the ad is the better
+// answer to "what brought them". Only labels and our own paths, nothing personal.
+const FIRST_VISIT_KEY = 'aw_first_visit';
+const FIRST_VISIT_DAYS = 90;
+
+function rememberFirstVisit() {
+  try {
+    const now = sourceProps();
+    const campaign = !!(now.utm_source || now.utm_campaign || now.ad_click);
+    let prev = null;
+    try { prev = JSON.parse(localStorage.getItem(FIRST_VISIT_KEY) || 'null'); } catch (_) {}
+    const fresh = prev && prev.at && Date.now() - Date.parse(prev.at) < FIRST_VISIT_DAYS * 86400000;
+    const prevCampaign = fresh && !!(prev.utm_source || prev.utm_campaign || prev.ad_click);
+    if (fresh && (prevCampaign || !campaign)) return;
+    localStorage.setItem(FIRST_VISIT_KEY, JSON.stringify({ ...now, landing_page: safePath(), at: new Date().toISOString() }));
+  } catch (_) {}
+}
+
+/** The stored first visit, shaped for a booking request. Empty when there is none. */
+export function firstVisit() {
+  try {
+    const v = JSON.parse(localStorage.getItem(FIRST_VISIT_KEY) || 'null');
+    if (!v || !v.at) return {};
+    if (Date.now() - Date.parse(v.at) > FIRST_VISIT_DAYS * 86400000) return {};
+    const w = window.innerWidth || 0;
+    return {
+      utmSource: v.utm_source || (v.ad_click ? v.ad_click : null),
+      utmMedium: v.utm_medium || (v.ad_click ? 'cpc' : null),
+      utmCampaign: v.utm_campaign || null,
+      utmContent: v.utm_content || null,
+      utmTerm: v.utm_term || null,
+      referrerHost: v.came_from || null,
+      landingPage: v.landing_page || null,
+      firstVisitAt: v.at,
+      deviceClass: w && w < 600 ? 'phone' : w && w < 1024 ? 'tablet' : 'desktop',
+    };
+  } catch (_) { return {}; }
+}
+
 export function initAnalytics() {
   // The admin's click map loads real pages with ?aw_heatmap=1 inside its own
   // frame; an admin looking at a page must never be counted as a visitor.
@@ -479,6 +540,7 @@ export function initAnalytics() {
     // Queued now, sent as soon as the SDK is up. Doing it this way rather than
     // waiting for the load means a visitor who leaves during the idle window is
     // still counted, which is most of a bounce rate.
+    rememberFirstVisit();
     trackPageview(sourceProps());
 
     wireDelegatedClicks();

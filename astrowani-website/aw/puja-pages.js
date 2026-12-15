@@ -622,7 +622,7 @@ ${faqBand('Booking a pandit: your questions', [
 ${ctaBand('Ready to book your puja?', 'Choose a puja and send a request. Our team will call you back to confirm.', bookHref({}), 'Book a pandit now')}
 </main>
 ${helpFloat()}`;
-  return { file: 'book-pandit.html', title: 'Book a Pandit Online for Puja at Home | Astrowani', desc: 'Book a verified pandit for Griha Pravesh, Satyanarayan Katha, Rudrabhishek and 10+ more pujas at your home. Choose language and muhurat. Pay after the puja.', main, noindex: false };
+  return { file: 'book-pandit.html', title: 'Book a Pandit Online for Puja at Home | Astrowani', desc: 'Book a verified pandit for Griha Pravesh, Satyanarayan Katha, Rudrabhishek and 10+ more pujas at your home. Choose language and muhurat. Pay after the puja.', main, noindex: false, pj: { page: 'hub' } };
 }
 
 function pujaPage(p) {
@@ -641,12 +641,12 @@ ${faqBand(`${p.name} questions`, p.faqs)}
 ${ctaBand(`Book your ${p.name}`, 'Send a request in two minutes. Our team will call you to confirm the pandit, date and price.', bookHref({ puja: p.slug }), 'Book a pandit')}
 </main>
 ${helpFloat()}`;
-  return { file: pujaFile(p), title: `${p.name}: Book a Pandit Online | Astrowani`, desc: `Book a verified pandit for ${p.name} at your home, with or without samagri. Choose your language and muhurat. No advance: the price is agreed on the call and you pay after the puja.`, main, noindex: false };
+  return { file: pujaFile(p), title: `${p.name}: Book a Pandit Online | Astrowani`, desc: `Book a verified pandit for ${p.name} at your home, with or without samagri. Choose your language and muhurat. No advance: the price is agreed on the call and you pay after the puja.`, main, noindex: false, pj: { page: 'puja', puja: p.slug } };
 }
 
 function pujaCityPage(p, c) {
   if (!c.live) {
-    return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking for ${p.name} in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'city', ...c }, p), noindex: true };
+    return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking for ${p.name} in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'city', ...c }, p), noindex: true, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: false } };
   }
   const others = C.PUJAS.filter((x) => x.slug !== p.slug).slice(0, 8);
   const local = `<div class="band band-tint">
@@ -682,12 +682,12 @@ ${faqBand(`${p.name} in ${c.name}: questions`, [
 ${ctaBand(`Book ${p.name} in ${c.name}`, 'It takes two minutes, and nothing is paid until the puja is done.', bookHref({ puja: p.slug, city: c.slug }), 'Book a pandit')}
 </main>
 ${helpFloat()}`;
-  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main, noindex: !c.live };
+  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main, noindex: !c.live, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: !!c.live } };
 }
 
 function cityPage(c) {
   if (!c.live) {
-    return { file: cityFile(c), title: `Book a Pandit in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens. Meanwhile, talk to an astrologer now.`, main: comingSoonMain({ kind: 'city', ...c }), noindex: true };
+    return { file: cityFile(c), title: `Book a Pandit in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens. Meanwhile, talk to an astrologer now.`, main: comingSoonMain({ kind: 'city', ...c }), noindex: true, pj: { page: 'city', city: c.slug, open: false } };
   }
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name]], `Book a pandit in ${c.name}`, `Verified pandits for every puja at your home in ${c.name}, ${c.state}. Choose your language, pick a muhurat, pay after the puja.`,
@@ -729,12 +729,12 @@ ${faqBand(`Booking a pandit in ${c.name}`, [
 ${ctaBand(`Book a pandit in ${c.name}`, 'Choose a puja and send a request. Our team will call you back.', bookHref({ city: c.slug }), 'Book now')}
 </main>
 ${helpFloat()}`;
-  return { file: cityFile(c), title: `Book a Pandit in ${c.name} for Puja at Home | Astrowani`, desc: `Book a verified pandit in ${c.name} for Griha Pravesh, Satyanarayan, Rudrabhishek and more. Pandits in ${c.languages.slice(0, 2).join(' and ')}. Pay after the puja.`, main, noindex: !c.live };
+  return { file: cityFile(c), title: `Book a Pandit in ${c.name} for Puja at Home | Astrowani`, desc: `Book a verified pandit in ${c.name} for Griha Pravesh, Satyanarayan, Rudrabhishek and more. Pandits in ${c.languages.slice(0, 2).join(' and ')}. Pay after the puja.`, main, noindex: !c.live, pj: { page: 'city', city: c.slug, open: !!c.live } };
 }
 
 function countryPage(k) {
   if (!k.live) {
-    return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Coming Soon | Astrowani`, desc: `Live online puja for families in ${k.the} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'country', ...k }), noindex: true };
+    return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Coming Soon | Astrowani`, desc: `Live online puja for families in ${k.the} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'country', ...k }), noindex: true, pj: { page: 'country', city: k.slug, open: false } };
   }
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [k.name]], `Online puja for families in ${k.name}`, `A pandit in India performs the puja live over a video call, with you and your family taking part from ${k.the}.`,
@@ -776,7 +776,7 @@ ${faqBand(`Online puja from ${k.name}: questions`, [
 ${ctaBand(`Book an online puja from ${k.name}`, 'Send a request and our team will contact you to fix the time.', bookHref({ country: k.slug, mode: 'online' }), 'Book online puja')}
 </main>
 ${helpFloat()}`;
-  return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Book a Pandit | Astrowani`, desc: `Book a pandit in India to perform your puja live over video, for families in ${k.the}. Scheduled in your local time. Pay after the puja.`, main, noindex: !k.live };
+  return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Book a Pandit | Astrowani`, desc: `Book a pandit in India to perform your puja live over video, for families in ${k.the}. Scheduled in your local time. Pay after the puja.`, main, noindex: !k.live, pj: { page: 'country', city: k.slug, open: !!k.live } };
 }
 
 // The two screens. Their content is filled in by aw/puja-booking.js and
@@ -795,7 +795,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Booki
   import { initBooking } from './aw/puja-booking.js?v=${V}';
   initBooking(document.getElementById('pj-book'));
 </script>`;
-  return { file: 'book-puja.html', title: 'Book a Pandit | Astrowani', desc: 'Book a pandit for your puja.', main, noindex: true };
+  return { file: 'book-puja.html', title: 'Book a Pandit | Astrowani', desc: 'Book a pandit for your puja.', main, noindex: true, pj: { page: 'book' } };
 }
 
 function myPujasPage() {
@@ -811,7 +811,7 @@ ${header([['Home', 'index.html'], ['My puja bookings']], 'My puja bookings', 'Ev
   import { initMyPujas } from './aw/my-pujas.js?v=${V}';
   initMyPujas(document.getElementById('pj-mine'));
 </script>`;
-  return { file: 'my-pujas.html', title: 'My Puja Bookings | Astrowani', desc: 'Your puja bookings.', main, noindex: true };
+  return { file: 'my-pujas.html', title: 'My Puja Bookings | Astrowani', desc: 'Your puja bookings.', main, noindex: true, pj: { page: 'my_pujas' } };
 }
 
 // The customer's account (owner, 2026-12-13): profile, saved addresses and shortcuts
@@ -830,7 +830,19 @@ ${header([['Home', 'index.html'], ['My account']], 'My account', 'Your profile, 
   import { initAccount } from './aw/account-page.js?v=${V}';
   initAccount(document.getElementById('aw-account'));
 </script>`;
-  return { file: 'account.html', title: 'My Account | Astrowani', desc: 'Your Astrowani account.', main, noindex: true };
+  return { file: 'account.html', title: 'My Account | Astrowani', desc: 'Your Astrowani account.', main, noindex: true, pj: { page: 'account' } };
+}
+
+// What analytics needs to know about each page (aw/analytics.js reads these off <body>):
+// which kind of puja page it is, which puja, which city or country, and whether that
+// place is open for booking or only shows Coming soon.
+function pjAttrs(pj) {
+  if (!pj) return '';
+  let out = ` data-pj-page="${pj.page}"`;
+  if (pj.puja) out += ` data-pj-puja="${pj.puja}"`;
+  if (pj.city) out += ` data-pj-place="${pj.city}"`;
+  if (pj.open !== undefined) out += ` data-pj-open="${pj.open ? 1 : 0}"`;
+  return out;
 }
 
 function allPages() {
@@ -905,7 +917,7 @@ if (require.main === module) {
     let html = top2 + main + eol + eol + chromeBottom;
     // data-section="puja": pujas are run as a separate business from astrology, so the
     // astrology free-call promo (script.js awPromoAllowedHere) stays off these pages.
-    html = html.replace('<body>', `<body data-section="puja">\n${MARK}`);
+    html = html.replace('<body>', `<body data-section="puja"${pjAttrs(pg.pj)}>\n${MARK}`);
     html = html.split('\r\n').join('\n').split('\n').join(eol).split(eol + eol + eol).join(eol + eol);
     const out = path.join(ROOT, pg.file);
     if (fs.existsSync(out) && !fs.readFileSync(out, 'utf8').includes(MARK)) {

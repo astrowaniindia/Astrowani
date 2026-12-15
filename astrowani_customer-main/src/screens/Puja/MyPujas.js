@@ -122,12 +122,12 @@ const Proof = ({ items, t, onOpenPhoto }) => {
       <View style={styles.proofGrid}>
         {items.map((x) => (x.kind === 'video' ? (
           <TouchableOpacity key={x.id || x.url} style={[styles.proofItem, styles.proofVideo]} activeOpacity={0.85}
-            onPress={() => Linking.openURL(x.url).catch(() => say(t('puja.errGeneric')))}>
+            onPress={() => { captureEvent('puja_proof_opened', { kind: 'video', surface: 'app' }); Linking.openURL(x.url).catch(() => say(t('puja.errGeneric'))); }}>
             <Icon name="play-circle-filled" size={moderateScale(34)} color="#fff" />
             <Text style={styles.proofVideoTxt}>{t('puja.playVideo')}</Text>
           </TouchableOpacity>
         ) : (
-          <TouchableOpacity key={x.id || x.url} activeOpacity={0.85} onPress={() => onOpenPhoto(x.url)}>
+          <TouchableOpacity key={x.id || x.url} activeOpacity={0.85} onPress={() => { captureEvent('puja_proof_opened', { kind: 'photo', surface: 'app' }); onOpenPhoto(x.url); }}>
             <Image source={{ uri: x.url }} style={styles.proofItem} resizeMode="cover" accessibilityLabel={t('puja.proofPhoto')} />
           </TouchableOpacity>
         )))}
@@ -218,6 +218,7 @@ const MyPujas = ({ navigation }) => {
       const [c, list] = await Promise.all([getPujaCatalog(), listMyPujaBookings()]);
       setCatalog(c);
       setRows(list);
+      captureEvent('my_pujas_viewed', { bookings: (list || []).length, with_photos: (list || []).filter((b) => (b.proof || []).length).length, to_rate: (list || []).filter((b) => b.status === 'completed' && !b.review).length, surface: 'app' });
       setError('');
     } catch (err) {
       setError(err?.message || t('puja.errGeneric'));

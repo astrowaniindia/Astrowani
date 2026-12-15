@@ -5709,3 +5709,41 @@ RESUMES it. Until now `busyStatus.js` made a live astrologer busy, so cards show
   IncomingRequestCard itself.
 - Verified: `node scripts/testLivePause.js` 24/24 offline (fails 3 when the flag is ignored).
   **Not exercised on a device**, and the camera hand-over between live and call is the risky part.
+
+---
+
+## Subsystem added 2026-12-15: Puja Analytics, website and app kept apart (EZ)
+
+Owner's rule: **the website and the app are never mixed.** Two sidebar sections in the admin,
+"Puja Analytics: Website" and "Puja Analytics: App", each with the same five screens
+(Overview, Booking Funnel, Pujas & Cities, Where They Came From, Customers & Ratings).
+Routes are one path segment each: `/puja-web-<screen>` and `/puja-app-<screen>`.
+
+- **Backend** `src/pujaAnalyticsRoutes.js`: `GET /api/admin/puja-analytics/:surface/:screen`,
+  `?days=` or `?from=&to=` (IST). Database numbers filter `puja_bookings.source` and
+  `puja_waitlist.source`; PostHog numbers filter `app = 'website'` or `app = 'customer'`
+  plus `ENV_FILTER`. Excluded customers are dropped. Each card fails alone (`errors`).
+- **`sql/puja_analytics.sql`, APPLIED 2026-12-15:** attribution columns on `puja_bookings`
+  (`utm_*`, `referrer_host`, `landing_page`, `first_visit_at`, `device_class`), a CHECK that
+  `source` is `website|app`, `puja_waitlist.source`, and a trigger that stamps
+  `assigned_at / confirmed_at / completed_at / cancelled_at` on every status change.
+- **Where a website booking came from is the FIRST visit** (90 days, `aw_first_visit` in
+  localStorage, `aw/analytics.js firstVisit()`), not the visit that booked. A later campaign
+  visit replaces a first visit that had none. Validated server-side by
+  `pujaBookingRoutes.attributionFrom`; an app booking never carries website tags (its source
+  is `customers.acquisition_source`).
+- **Every event on a puja page carries `business: 'puja'`, `puja_page`, `puja`,
+  `puja_place`, `puja_place_open`**, read off `<body data-pj-*>` that `aw/puja-pages.js`
+  writes. `pageType()` returns `'puja'` there.
+- New events, website and app alike: `puja_booking_step`, `puja_booking_closed` (left
+  without booking, with the step), `puja_booking_error` (field names only),
+  `puja_booking_failed`, `my_pujas_viewed`, `puja_proof_opened`, `puja_rated`,
+  `puja_referral_share`. App steps are puja / when / where; website steps are details /
+  puja / address.
+- The funnel compares people with people and bookings with bookings; one customer can send
+  several requests, so mixing them gives figures over 100%.
+- Verified: `node --env-file=.env scripts/pujaAnalyticsCheck.js` 46/46 against the live DB and
+  PostHog (adds one website and one app booking, asserts each moved ONLY its own surface,
+  removes them). Removing the source filter makes 7 checks fail. All ten screens were read
+  in a browser with test bookings. **App changes need an Android build or OTA to report
+  anything; the website changes need a website deploy.**

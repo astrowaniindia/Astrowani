@@ -24,6 +24,11 @@ import CallRecordings from './pages/CallRecordings';
 import VoiceNotes from './pages/VoiceNotes';
 import OfferGuard from './pages/OfferGuard';
 import PujaBookings from './pages/PujaBookings';
+import PujaOverview from './pages/puja-analytics/Overview';
+import PujaFunnel from './pages/puja-analytics/Funnel';
+import PujaPujas from './pages/puja-analytics/Pujas';
+import PujaSources from './pages/puja-analytics/Sources';
+import PujaCustomers from './pages/puja-analytics/Customers';
 import RechargeOffers from './pages/RechargeOffers';
 import Missed from './pages/Missed';
 import Withdrawals from './pages/Withdrawals';
@@ -91,6 +96,17 @@ export default function App() {
         <Route path="puja-referrals" element={<PujaBookings key="referrals" view="referrals" />} />
         <Route path="puja-reviews" element={<PujaBookings key="reviews" view="reviews" />} />
         <Route path="puja-waitlist" element={<PujaBookings key="waitlist" view="waitlist" />} />
+        {/* Puja Analytics: Website and App, never mixed (src/pages/puja-analytics/). */}
+        <Route path="puja-web-overview" element={<PujaOverview key="web-overview" surface="website" />} />
+        <Route path="puja-web-funnel" element={<PujaFunnel key="web-funnel" surface="website" />} />
+        <Route path="puja-web-pujas" element={<PujaPujas key="web-pujas" surface="website" />} />
+        <Route path="puja-web-sources" element={<PujaSources key="web-sources" surface="website" />} />
+        <Route path="puja-web-customers" element={<PujaCustomers key="web-customers" surface="website" />} />
+        <Route path="puja-app-overview" element={<PujaOverview key="app-overview" surface="app" />} />
+        <Route path="puja-app-funnel" element={<PujaFunnel key="app-funnel" surface="app" />} />
+        <Route path="puja-app-pujas" element={<PujaPujas key="app-pujas" surface="app" />} />
+        <Route path="puja-app-sources" element={<PujaSources key="app-sources" surface="app" />} />
+        <Route path="puja-app-customers" element={<PujaCustomers key="app-customers" surface="app" />} />
         <Route path="recharge-offers" element={<RechargeOffers />} />
         <Route path="missed" element={<Missed />} />
         <Route path="notifications" element={<Notifications />} />

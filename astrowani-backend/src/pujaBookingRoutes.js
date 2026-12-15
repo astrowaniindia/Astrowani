@@ -182,6 +182,34 @@ function validateWaitlist(body) {
   return { row: { place_kind: kind, place_slug: slug, place_name: placeName, puja_slug: puja ? puja.slug : null } };
 }
 
+/**
+ * Where the customer first came from, as the website remembers it (aw/analytics.js
+ * firstVisit): campaign tags, the site that sent them, the first page, when, and the
+ * screen size. Labels only, each trimmed and checked, never trusted for anything but a
+ * report. An app booking is always a phone; where an app customer came from is read
+ * from customers.acquisition_source by the analytics instead (src/pujaAnalyticsRoutes.js).
+ * Pure, tested offline.
+ */
+function attributionFrom(body, source) {
+  const b = body || {};
+  const label = (v, max) => { const t = str(v, max); return t && /^[\w .:/@+-]+$/.test(t) ? t : null; };
+  const out = {
+    utm_source: label(b.utmSource, 100),
+    utm_medium: label(b.utmMedium, 100),
+    utm_campaign: label(b.utmCampaign, 100),
+    utm_content: label(b.utmContent, 100),
+    utm_term: label(b.utmTerm, 100),
+    referrer_host: label(b.referrerHost, 100),
+    landing_page: typeof b.landingPage === 'string' && /^\/[\w./-]{0,199}$/.test(b.landingPage) ? b.landingPage : null,
+    first_visit_at: null,
+    device_class: source === 'app' ? 'phone' : (['phone', 'tablet', 'desktop'].includes(b.deviceClass) ? b.deviceClass : null),
+  };
+  const t = Date.parse(b.firstVisitAt);
+  if (Number.isFinite(t) && t <= Date.now() + 60000 && t > Date.now() - 400 * 86400000) out.first_visit_at = new Date(t).toISOString();
+  if (source === 'app') { for (const k of Object.keys(out)) if (k !== 'device_class') out[k] = null; }
+  return out;
+}
+
 function newReference() {
   // No 0/O/1/I: it is read out over the phone.
   const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -222,7 +250,7 @@ module.exports = function registerPujaBookingRoutes(app) {
     const { data: cust } = await db.from('customers').select('mobile').eq('id', customerId).maybeSingle();
     // The app sends source 'app'; anything else (the website, an old page) is 'website'.
     const source = req.body && req.body.source === 'app' ? 'app' : 'website';
-    const insert = { ...row, customer_id: customerId, customer_phone: cust ? cust.mobile : null, reference: newReference(), source };
+    const insert = { ...row, customer_id: customerId, customer_phone: cust ? cust.mobile : null, reference: newReference(), source, ...attributionFrom(req.body, source) };
 
     let { data, error: iErr } = await db.from('puja_bookings').insert([insert]).select(PUBLIC_COLUMNS).single();
     // A reference collision is ~1 in 10^9; retry once with a fresh one.
@@ -303,7 +331,7 @@ module.exports = function registerPujaBookingRoutes(app) {
     if (error) return res.status(400).json({ success: false, message: error });
     // One row per customer per place: a second tap is a success, not a duplicate.
     const { error: e } = await db.from('puja_waitlist')
-      .upsert([{ ...row, customer_id: customerId }], { onConflict: 'customer_id,place_kind,place_slug', ignoreDuplicates: true });
+      .upsert([{ ...row, customer_id: customerId, source: req.body && req.body.source === 'app' ? 'app' : 'website' }], { onConflict: 'customer_id,place_kind,place_slug', ignoreDuplicates: true });
     if (e) throw e;
     res.json({ success: true, place: row.place_name });
   }));
@@ -364,3 +392,4 @@ module.exports = function registerPujaBookingRoutes(app) {
 module.exports.validateBooking = validateBooking;
 module.exports.validateWaitlist = validateWaitlist;
 module.exports.newReference = newReference;
+module.exports.attributionFrom = attributionFrom;

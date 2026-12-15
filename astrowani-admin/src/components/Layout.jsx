@@ -191,6 +191,36 @@ const ALL_GROUPS = [
       { to: '/live-aarti', label: 'Live Aarti & Pooja' },
     ],
   },
+  {
+    // Puja analytics for the WEBSITE only (owner, 2026-12-15: website and app are never
+    // mixed, each has its own section). Screens: src/pages/puja-analytics/, data:
+    // astrowani-backend/src/pujaAnalyticsRoutes.js.
+    id: 'puja-analytics-web',
+    workspace: 'puja',
+    theme: 'puja',
+    title: 'Puja Analytics: Website',
+    items: [
+      { to: '/puja-web-overview', label: 'Overview' },
+      { to: '/puja-web-funnel', label: 'Booking Funnel' },
+      { to: '/puja-web-pujas', label: 'Pujas & Cities' },
+      { to: '/puja-web-sources', label: 'Where They Came From' },
+      { to: '/puja-web-customers', label: 'Customers & Ratings' },
+    ],
+  },
+  {
+    // Puja analytics for the CUSTOMER APP only. Same five screens, app data only.
+    id: 'puja-analytics-app',
+    workspace: 'puja',
+    theme: 'puja',
+    title: 'Puja Analytics: App',
+    items: [
+      { to: '/puja-app-overview', label: 'Overview' },
+      { to: '/puja-app-funnel', label: 'Booking Funnel' },
+      { to: '/puja-app-pujas', label: 'Pujas & Cities' },
+      { to: '/puja-app-sources', label: 'Where They Came From' },
+      { to: '/puja-app-customers', label: 'Customers & Ratings' },
+    ],
+  },
 ];
 
 export default function Layout() {
@@ -217,7 +247,7 @@ export default function Layout() {
     }
 
     if (activeWorkspace !== 'all') {
-      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye' || g.id === 'payments' || g.id === 'puja');
+      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye' || g.id === 'payments' || g.id === 'puja' || g.id === 'puja-analytics-web' || g.id === 'puja-analytics-app');
     }
 
     return groups;

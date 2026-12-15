@@ -1,10 +1,10 @@
-import { api, ApiError } from './api.js?v=101';
-import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=101';
-import { createOverlay, esc } from './ui.js?v=101';
-import { track } from './analytics.js?v=101';
-import { CATALOG } from './puja-catalog.js?v=101';
-import { T, fmtDate } from './i18n.js?v=101';
-import { notifyMe } from './puja-notify.js?v=101';
+import { api, ApiError } from './api.js?v=102';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=102';
+import { createOverlay, esc } from './ui.js?v=102';
+import { track, firstVisit } from './analytics.js?v=102';
+import { CATALOG } from './puja-catalog.js?v=102';
+import { T, fmtDate } from './i18n.js?v=102';
+import { notifyMe } from './puja-notify.js?v=102';
 
 /**
  * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page
@@ -173,9 +173,19 @@ function mount(host, { intent, close }) {
   const onKey = (e) => { if (e.key === 'Escape') shut(); };
   if (popup) document.addEventListener('keydown', onKey);
 
-  track('puja_booking_opened', { puja: d.puja || 'none', city: d.city || '', mode: d.mode, surface: popup ? 'popup' : 'page' });
+  track('puja_booking_opened', { puja: d.puja || 'none', city: d.city || '', mode: d.mode, step: d.step + 1, surface: popup ? 'popup' : 'page' });
+  // The three steps by name, for the admin's drop-off chart (Puja Analytics, Website).
+  const STEP_NAMES = ['details', 'puja', 'address'];
+  let lastStepTracked = -1;
+  function trackStep() {
+    if (d.step === lastStepTracked) return;
+    lastStepTracked = d.step;
+    track('puja_booking_step', { step: d.step + 1, step_name: STEP_NAMES[d.step], puja: d.puja || 'none', mode: d.mode, surface: popup ? 'popup' : 'page' });
+  }
+  trackStep();
 
   function shut() {
+    if (!done) track('puja_booking_closed', { step: d.step + 1, step_name: STEP_NAMES[d.step], puja: d.puja || 'none', mode: d.mode, surface: popup ? 'popup' : 'page' });
     clearInterval(timer);
     document.removeEventListener('keydown', onKey);
     if (typeof unsubscribe === 'function') unsubscribe();
@@ -527,6 +537,8 @@ function mount(host, { intent, close }) {
     const c = cityBySlug(d.city);
     return {
       referralCode: referralCode(),
+      // Where this customer first came from (aw/analytics.js firstVisit), saved on the booking.
+      ...firstVisit(),
       pujaSlug: d.puja,
       otherPuja: d.puja === 'other' ? d.otherPuja : null,
       samagri: d.samagri === 'with',
@@ -569,6 +581,7 @@ function mount(host, { intent, close }) {
       render();
     } catch (e) {
       busy = false;
+      track('puja_booking_failed', { code: (e && e.code) || (e instanceof ApiError ? 'api' : 'network'), step: 3, puja: d.puja || 'none', mode: d.mode, surface: popup ? 'popup' : 'page' });
       errors = { form: e instanceof ApiError ? e.message : T('Could not send your request. Please try again.') };
       render();
     }
@@ -578,6 +591,7 @@ function mount(host, { intent, close }) {
     readForm();
     errors = {};
     set({ step });
+    trackStep();
     render();
     host.querySelector('.pjb-body')?.scrollTo?.({ top: 0 });
     if (!popup) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -643,6 +657,7 @@ function mount(host, { intent, close }) {
       readForm();
       errors = validate(d.step);
       if (Object.keys(errors).length) {
+        track('puja_booking_error', { step: d.step + 1, step_name: STEP_NAMES[d.step], fields: Object.keys(errors).sort().join(',').slice(0, 100), surface: popup ? 'popup' : 'page' });
         if (errors.phone) otp.error = errors.phone;
         render();
         host.querySelector('.has-err')?.scrollIntoView({ behavior: 'smooth', block: 'center' });

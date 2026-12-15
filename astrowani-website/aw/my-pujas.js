@@ -1,9 +1,10 @@
-import { api, ApiError } from './api.js?v=101';
-import { requireSignIn } from './auth.js?v=101';
-import { isSignedIn, onAuthChange } from './session.js?v=101';
-import { esc, toast } from './ui.js?v=101';
-import { CATALOG } from './puja-catalog.js?v=101';
-import { T, fmtDate } from './i18n.js?v=101';
+import { api, ApiError } from './api.js?v=102';
+import { requireSignIn } from './auth.js?v=102';
+import { isSignedIn, onAuthChange } from './session.js?v=102';
+import { esc, toast } from './ui.js?v=102';
+import { CATALOG } from './puja-catalog.js?v=102';
+import { T, fmtDate } from './i18n.js?v=102';
+import { track } from './analytics.js?v=102';
 
 /**
  * my-pujas.html: every puja the signed-in customer has requested, newest first,
@@ -140,6 +141,7 @@ export function initMyPujas(root) {
       ]);
       const list = res.bookings || [];
       lastList = list;
+      track('my_pujas_viewed', { bookings: list.length, with_photos: list.filter((b) => (b.proof || []).length).length, to_rate: list.filter((b) => b.status === 'completed' && !b.review).length, surface: 'website' });
       root.innerHTML = referCard(refer) + (list.length
         ? `<div class="pj-mine-top"><a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book another puja')}</a></div>${list.map(card).join('')}`
         : `<div class="aw-card" style="text-align:center;">
@@ -170,6 +172,7 @@ export function initMyPujas(root) {
       if (b) b.review = res.review;
       editing.delete(id);
       picked.delete(id);
+      track('puja_rated', { rating, with_comment: !!form.comment.value.trim(), changed: !!(b && b.review && editing.has(id)), surface: 'website' });
       toast(T('Thank you for rating your puja.'));
       rerender();
     } catch (err) {
@@ -178,7 +181,12 @@ export function initMyPujas(root) {
     }
   });
 
+  // Photos the team shared: opening one counts as seeing the proof (puja_proof_opened).
+  root.addEventListener('play', (e) => { if (e.target.matches && e.target.matches('video.pj-proof-item')) track('puja_proof_opened', { kind: 'video', surface: 'website' }); }, true);
+
   root.addEventListener('click', async (e) => {
+    if (e.target.closest('a.pj-proof-item')) track('puja_proof_opened', { kind: 'photo', surface: 'website' });
+    if (e.target.closest('.pj-ref-actions a[href^="https://wa.me"]')) { track('puja_referral_share', { channel: 'whatsapp', surface: 'website' }); return; }
     const star = e.target.closest('[data-star]');
     if (star) {
       const form = star.closest('form[data-rate]');
@@ -196,6 +204,7 @@ export function initMyPujas(root) {
     const ref = e.target.closest('[data-ref]');
     if (!ref) return;
     const link = ref.dataset.link;
+    track('puja_referral_share', { channel: ref.dataset.ref === 'share' ? 'system' : 'copy', surface: 'website' });
     if (ref.dataset.ref === 'share') {
       try { await navigator.share({ title: 'Astrowani', text: shareText(link) }); } catch (_) { /* closed */ }
       return;

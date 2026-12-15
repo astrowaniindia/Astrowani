@@ -18,7 +18,7 @@
 // pujas, white section cards with an icon each, option cards instead of plain chips,
 // city photo cards, and a photo card for "coming soon". As on the puja home, the
 // city cards carry no open/soon label: choosing the city is what tells you.
-import React, { useContext, useEffect, useMemo, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -205,6 +205,24 @@ const PujaBooking = ({ navigation, route }) => {
     return () => { alive = false; };
   }, [route?.params?.pujaSlug]);
 
+  // Each step reached, and where a booking was left unfinished, for the admin's
+  // Puja Analytics (App). Refs, so leaving the screen reports the step it was on.
+  const STEP_NAMES = ['puja', 'when', 'where'];
+  const stepRef = useRef(0);
+  const doneRef = useRef(false);
+  const pujaRef = useRef(null);
+  pujaRef.current = d.puja || null;
+  useEffect(() => {
+    stepRef.current = step;
+    captureEvent('puja_booking_step', { step: step + 1, step_name: STEP_NAMES[step], puja: pujaRef.current || 'none', surface: 'app' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
+  useEffect(() => { doneRef.current = !!done; }, [done]);
+  useEffect(() => () => {
+    if (!doneRef.current) captureEvent('puja_booking_closed', { step: stepRef.current + 1, step_name: STEP_NAMES[stepRef.current], puja: pujaRef.current || 'none', surface: 'app' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const cityObj = useMemo(() => (catalog.cities || []).find((c) => c.slug === d.city), [catalog, d.city]);
   const countryObj = useMemo(() => (catalog.countries || []).find((c) => c.slug === d.country), [catalog, d.country]);
   // The bundled list as a fallback, as on the puja page, so a puja opened from its page
@@ -241,6 +259,7 @@ const PujaBooking = ({ navigation, route }) => {
       }
     }
     setErrors(e);
+    if (Object.keys(e).length) captureEvent('puja_booking_error', { step: s + 1, step_name: STEP_NAMES[s], fields: Object.keys(e).sort().join(','), surface: 'app' });
     return Object.keys(e).length === 0;
   }
 
