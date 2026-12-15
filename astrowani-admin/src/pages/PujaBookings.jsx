@@ -226,7 +226,7 @@ function Waitlist() {
       {rows && rows.length > 0 && (
         <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
           <table>
-            <thead><tr><th>Place</th><th>Type</th><th>Waiting</th><th>Already told</th><th>Pujas asked for</th><th>Latest</th></tr></thead>
+            <thead><tr><th>Place</th><th>Type</th><th>Waiting</th><th>Already told</th><th>From website / app</th><th>Pujas asked for</th><th>Latest</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={`${r.kind}:${r.slug}:${r.name}`}>
@@ -234,6 +234,7 @@ function Waitlist() {
                   <td>{r.kind === 'country' ? 'Online, abroad' : 'City'}</td>
                   <td><b>{r.waiting}</b></td>
                   <td>{r.notified}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}><SourceTag source="website" /> {r.website || 0} &nbsp; <SourceTag source="app" /> {r.app || 0}</td>
                   <td className="muted">{Object.entries(r.pujas).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${k.replace(/-/g, ' ')} (${n})`).join(', ') || '-'}</td>
                   <td className="muted">{r.latest ? new Date(r.latest).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}</td>
                 </tr>
@@ -258,7 +259,7 @@ function ReferralGifts() {
     client.get('/api/admin/puja-referrals', { params: status ? { status } : {} })
       .then((r) => setRows(r.data.referrals))
       .catch((e) => setError(e.response?.data?.message || e.message || 'Failed to load.'));
-  }, [status]);
+  }, [status, source]);
   useEffect(() => { load(); }, [load]);
 
   const markSent = async (r) => {
@@ -316,16 +317,39 @@ function ReferralGifts() {
 // Bookings section (App.jsx passes `view`), so there are no tabs on the page itself.
 const TITLES = { bookings: 'Puja Bookings', referrals: 'Referral Gifts', reviews: 'Puja Reviews', waitlist: 'City Waitlist' };
 
+// Where a booking came from: the website or the Astrowani app (owner, 2026-12-15). Both
+// sit in one list; the tag tells them apart at a glance. puja_bookings.source is set by the
+// server from what sent it, and a database check allows only these two values.
+const SOURCE = { website: { l: 'Website', c: '#1d6fb8' }, app: { l: 'App', c: '#7c4dcc' } };
+export function SourceTag({ source }) {
+  const s = SOURCE[source] || { l: source || 'Unknown', c: '#718096' };
+  return <span title={`Booked on the ${s.l.toLowerCase()}`} style={{ display: 'inline-block', padding: '2px 9px', borderRadius: 6, fontSize: 12, fontWeight: 800, color: '#fff', background: s.c, verticalAlign: 'middle', letterSpacing: '.02em' }}>{s.l}</span>;
+}
+
+// A website booking also records where the visitor first came from (aw/analytics.js firstVisit).
+function cameFrom(b) {
+  if (b.source !== 'website') return null;
+  const parts = [];
+  if (b.utm_source) parts.push([b.utm_source, b.utm_medium].filter(Boolean).join(' / ') + (b.utm_campaign ? ` (${b.utm_campaign})` : ''));
+  else if (b.referrer_host) parts.push(b.referrer_host);
+  else if (b.first_visit_at) parts.push('typed the address or a bookmark');
+  if (b.landing_page) parts.push(`first page ${b.landing_page}`);
+  if (b.device_class) parts.push(b.device_class);
+  return parts.length ? parts.join(' · ') : null;
+}
+
 export default function PujaBookings({ view = 'bookings' }) {
   const [rows, setRows] = useState(null);
   const [pujas, setPujas] = useState({});
   const [status, setStatus] = useState('requested');
+  const [source, setSource] = useState('');
+  const [counts, setCounts] = useState(null);
   const [error, setError] = useState('');
 
   const load = useCallback(() => {
     setError('');
-    client.get('/api/admin/puja-bookings', { params: status ? { status } : {} })
-      .then((r) => { setRows(r.data.bookings); setPujas(Object.fromEntries((r.data.catalog?.pujas || []).map((p) => [p.slug, p.name]))); })
+    client.get('/api/admin/puja-bookings', { params: { ...(status ? { status } : {}), ...(source ? { source } : {}) } })
+      .then((r) => { setRows(r.data.bookings); setCounts(r.data.sourceCounts || null); setPujas(Object.fromEntries((r.data.catalog?.pujas || []).map((p) => [p.slug, p.name]))); })
       .catch((e) => setError(e.response?.status === 503
         ? 'Puja booking is not live yet: run sql/puja_bookings.sql in the Supabase SQL editor to switch it on.'
         : (e.response?.data?.message || e.message || 'Failed to load.')));
@@ -348,6 +372,14 @@ export default function PujaBookings({ view = 'bookings' }) {
         <button className={`btn ${status === '' ? '' : 'secondary'}`} onClick={() => setStatus('')}>All</button>
         {STATUS.map(([k, l]) => <button key={k} className={`btn ${status === k ? '' : 'secondary'}`} onClick={() => setStatus(k)}>{l}</button>)}
       </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 14 }}>
+        <span className="muted" style={{ fontSize: 13 }}>Came from:</span>
+        {[['', 'Website and app'], ['website', 'Website'], ['app', 'App']].map(([k, l]) => (
+          <button key={k || 'all'} className={`btn ${source === k ? '' : 'secondary'}`} onClick={() => setSource(k)}>
+            {l}{counts ? ` (${k ? counts[k] : counts.website + counts.app})` : ''}
+          </button>
+        ))}
+      </div>
       {error && <div className="card" style={{ color: '#c0392b' }}>{error}</div>}
       {!error && !rows && <div className="muted">Loading…</div>}
       {rows && rows.length === 0 && <div className="card muted">No bookings here.</div>}
@@ -359,7 +391,7 @@ export default function PujaBookings({ view = 'bookings' }) {
                 {pujas[b.puja_slug] || b.other_puja || b.puja_slug}
                 <span className="muted" style={{ fontWeight: 400 }}> · {b.samagri ? 'with samagri' : 'without samagri'}</span>
               </div>
-              <div className="muted">{b.reference} · {new Date(b.created_at).toLocaleString()}</div>
+              <div className="muted"><SourceTag source={b.source} /> {b.reference} · {new Date(b.created_at).toLocaleString()}</div>
             </div>
             <span style={{ background: LABEL[b.status]?.c, color: '#fff', borderRadius: 999, padding: '4px 12px', fontSize: 12, fontWeight: 700, alignSelf: 'flex-start' }}>{LABEL[b.status]?.l}</span>
           </div>
@@ -371,6 +403,7 @@ export default function PujaBookings({ view = 'bookings' }) {
           </div>
           {b.notes && <div className="muted" style={{ marginTop: 8 }}>Customer note: {b.notes}</div>}
           {b.referral_code && <div className="muted" style={{ marginTop: 4 }}>Came through referral code {b.referral_code}</div>}
+          {cameFrom(b) && <div className="muted" style={{ marginTop: 4 }}>Website visitor came from: {cameFrom(b)}</div>}
           <Editor b={b} onSaved={replace} />
           {(b.status === 'completed' || b.proof_shared_at) && <Proof b={b} />}
         </div>

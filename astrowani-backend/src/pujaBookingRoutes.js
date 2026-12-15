@@ -284,9 +284,18 @@ module.exports = function registerPujaBookingRoutes(app) {
     let q = db.from('puja_bookings').select('*').order('created_at', { ascending: false }).limit(500);
     if (STATUSES.includes(req.query.status)) q = q.eq('status', req.query.status);
     if (req.query.city && /^[a-z-]{2,40}$/.test(req.query.city)) q = q.eq('city_slug', req.query.city);
-    const { data, error } = await q;
+    // Website and app bookings sit in one list, each tagged with where it came from (owner,
+    // 2026-12-15); ?source= narrows it to one. The counts follow the status filter.
+    const source = ['website', 'app'].includes(req.query.source) ? req.query.source : null;
+    if (source) q = q.eq('source', source);
+    const countFor = (src) => {
+      let c = db.from('puja_bookings').select('id', { count: 'exact', head: true }).eq('source', src);
+      if (STATUSES.includes(req.query.status)) c = c.eq('status', req.query.status);
+      return c;
+    };
+    const [{ data, error }, web, appC] = await Promise.all([q, countFor('website'), countFor('app')]);
     if (error) throw error;
-    res.json({ success: true, bookings: data || [], catalog: { pujas: CATALOG.pujas.map(({ slug, name }) => ({ slug, name })), cities: CATALOG.cities } });
+    res.json({ success: true, bookings: data || [], sourceCounts: { website: web.count || 0, app: appC.count || 0 }, catalog: { pujas: CATALOG.pujas.map(({ slug, name }) => ({ slug, name })), cities: CATALOG.cities } });
   }));
 
   app.patch('/api/admin/puja-bookings/:id', requireAdmin, h(async (req, res) => {
@@ -350,7 +359,7 @@ module.exports = function registerPujaBookingRoutes(app) {
     const rows = [];
     for (let from = 0; ; from += 1000) {
       const { data, error } = await db.from('puja_waitlist')
-        .select('place_kind, place_slug, place_name, puja_slug, created_at, notified_at')
+        .select('place_kind, place_slug, place_name, puja_slug, created_at, notified_at, source')
         .order('created_at', { ascending: true }).range(from, from + 999);
       if (error) throw error;
       rows.push(...(data || []));
@@ -360,8 +369,9 @@ module.exports = function registerPujaBookingRoutes(app) {
     for (const r of rows) {
       // 'other' cities are counted by the name people typed, not as one bucket.
       const key = `${r.place_kind}:${r.place_slug === 'other' ? 'other:' + String(r.place_name || '').toLowerCase() : r.place_slug}`;
-      const g = by.get(key) || { kind: r.place_kind, slug: r.place_slug, name: r.place_name, waiting: 0, notified: 0, latest: null, pujas: {} };
+      const g = by.get(key) || { kind: r.place_kind, slug: r.place_slug, name: r.place_name, waiting: 0, notified: 0, latest: null, pujas: {}, website: 0, app: 0 };
       if (r.notified_at) g.notified++; else g.waiting++;
+      if (r.source === 'app') g.app++; else g.website++;
       g.latest = r.created_at;
       if (r.puja_slug) g.pujas[r.puja_slug] = (g.pujas[r.puja_slug] || 0) + 1;
       by.set(key, g);
