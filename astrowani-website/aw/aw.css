@@ -1424,3 +1424,8 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
 .pj-seeall { text-align: center; margin-top: 26px; }
 .pj-seeall-btn { cursor: pointer; font: inherit; font-weight: 700; font-size: 15px; padding: 12px 28px; border-radius: 999px; border: 1.5px solid var(--gold); background: transparent; color: var(--maroon, #592a19); }
 .pj-seeall-btn:hover { background: rgba(255, 215, 0, .14); }
+
+/* Join as a Pandit: the pujas chosen so far, above the search (2026-12-15). */
+.pjj-picked { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pjj-picked-item { cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(255, 215, 0, .16); color: var(--maroon, #592a19); }
+.pjj-picked-item:hover { background: rgba(255, 215, 0, .3); }

@@ -938,7 +938,7 @@ function panditJoinPage() {
     if (!list.length) return '';
     return `<fieldset class="pjj-group" data-group="${key}">
       <legend><span>${esc(label)}</span> <button type="button" class="pjb-link" data-act="all" data-group="${key}">Select all</button></legend>
-      <div class="pjj-chips">${list.map((p) => chip('pujas', p.slug, p.name)).join('')}</div>
+      <div class="pjj-chips">${list.map((p) => chip('pujas', p.slug, p.name).replace('<label class="pjj-chip"', `<label class="pjj-chip" data-pjj-text="${esc(`${p.name} ${p.hi || ''}`)}"`)).join('')}</div>
     </fieldset>`;
   }).join('');
   const main = `<main id="content">
@@ -991,8 +991,11 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
     <section class="pjj-card">
       <h2 class="serif">Pujas you can perform</h2>
       <div class="pjb-field" data-field="pujas">
-        <input class="pjb-input pjj-search" type="search" data-pjj-search placeholder="Search pujas" aria-label="Search pujas">
+        <span class="pjb-hint">Search in English or Hindi. Spelling mistakes are fine. Tap a puja to choose it, tap again to remove it.</span>
+        <input class="pjb-input pjj-search" type="search" data-pjj-search placeholder="Search pujas, e.g. satyanarayan, गृह प्रवेश" aria-label="Search pujas">
         <span class="pjb-hint" data-pjj-count>No pujas chosen yet.</span>
+        <div class="pjj-picked" data-pjj-picked hidden></div>
+        <p class="pjb-hint" data-pjj-none hidden>No puja matches that. Check the spelling, or write it under "Any other pujas you perform" below.</p>
       </div>
       ${groups}
       <label class="pjb-field"><span class="pjb-label">Any other pujas you perform</span>

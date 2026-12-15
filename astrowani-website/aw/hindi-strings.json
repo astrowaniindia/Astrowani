@@ -2842,5 +2842,10 @@
   "See all 181 pujas": "सभी 181 पूजाएं देखें",
   "See all {n} pujas": "सभी {n} पूजाएं देखें",
   "Show popular pujas only": "सिर्फ़ लोकप्रिय पूजाएं दिखाएं",
-  "Hawa Mahal": "हवा महल"
+  "Hawa Mahal": "हवा महल",
+  "Search in English or Hindi. Spelling mistakes are fine. Tap a puja to choose it, tap again to remove it.": "अंग्रेज़ी या हिंदी में खोजें। स्पेलिंग में गलती हो तो भी चलेगा। पूजा चुनने के लिए उस पर टैप करें, हटाने के लिए दोबारा टैप करें।",
+  "Search pujas, e.g. satyanarayan, गृह प्रवेश": "पूजा खोजें, जैसे सत्यनारायण, गृह प्रवेश",
+  "No puja matches that. Check the spelling, or write it under \"Any other pujas you perform\" below.": "इससे कोई पूजा नहीं मिली। स्पेलिंग देख लें, या नीचे \"कोई और पूजा जो आप कराते हैं\" में लिख दें।",
+  "Remove {name}": "{name} हटाएं",
+  "1 puja chosen": "1 पूजा चुनी गई"
 }

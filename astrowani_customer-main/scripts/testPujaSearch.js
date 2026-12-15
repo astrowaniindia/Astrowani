@@ -51,10 +51,49 @@ const cases = [
   ['narayan nagbali', 'narayan-nagbali-puja'], ['tehravi', 'teharavi-puja'], ['vat savitri', 'vat-savitri-puja'], ['kuber', 'kuber-puja'],
 ];
 
+// Misspelt Hindi and English, as pandits type them on the "Join as a Pandit" form
+// (owner, 2026-12-15). The wanted puja must be in the first three results: that form
+// shows every match, so it only has to be near the top, not first.
+const nearTop = [
+  ['सत्यनारायन', 'satyanarayan-puja'], ['सतयनारायण', 'satyanarayan-puja'], ['सत्यनारायण कथा', 'satyanarayan-puja'],
+  ['ग्रह प्रवेश', 'griha-pravesh-puja'], ['ग्रहप्रवेश', 'griha-pravesh-puja'], ['गृहप्रवेस', 'griha-pravesh-puja'],
+  ['गृह परवेश', 'griha-pravesh-puja'], ['रुद्राभिषेक', 'rudrabhishek-puja'], ['रूद्राभिषेक', 'rudrabhishek-puja'],
+  ['रुद्राभिसेक', 'rudrabhishek-puja'], ['रुद्र अभिषेक', 'rudrabhishek-puja'], ['महामृत्युंजय', 'mahamrityunjay-jaap'],
+  ['महामृत्युंजय जाप', 'mahamrityunjay-jaap'], ['महा मृतयुंजय', 'mahamrityunjay-jaap'], ['मृत्युन्जय', 'mahamrityunjay-jaap'],
+  ['सुंदरकांड', 'sunderkand-path'], ['सुन्दरकाण्ड', 'sunderkand-path'], ['सुंदर कांड', 'sunderkand-path'],
+  ['नवग्रह शांति', 'navgrah-shanti-puja'], ['नवगृह शान्ति', 'navgrah-shanti-puja'], ['काल सर्प', 'kaal-sarp-dosh-puja'],
+  ['कालसर्प दोष', 'kaal-sarp-dosh-puja'], ['काल सरप', 'kaal-sarp-dosh-puja'], ['मंगल दोष', 'mangal-dosh-puja'],
+  ['मांगलिक', 'mangal-dosh-puja'], ['विवाह', 'vivah-puja'], ['बिवाह', 'vivah-puja'],
+  ['शादी', 'vivah-puja'], ['मुंडन', 'mundan-sanskar'], ['मुण्डन', 'mundan-sanskar'],
+  ['नामकरण', 'namkaran-sanskar'], ['नामकरन', 'namkaran-sanskar'], ['गणेश', 'ganesh-puja'],
+  ['गनेश', 'ganesh-puja'], ['गणपति', 'ganesh-puja'], ['लक्ष्मी', 'lakshmi-puja'],
+  ['लछमी', 'lakshmi-puja'], ['लक्समी', 'lakshmi-puja'], ['वास्तु शांति', 'vastu-shanti-puja'],
+  ['वास्तू', 'vastu-shanti-puja'], ['बास्तु', 'vastu-shanti-puja'], ['भूमि पूजन', 'bhoomi-puja'],
+  ['भूमी पूजन', 'bhoomi-puja'], ['हनुमान', 'hanuman-puja'], ['शनि', 'shani-puja'],
+  ['सनि', 'shani-puja'], ['शनी पूजा', 'shani-puja'], ['दुर्गा सप्तशती', 'durga-saptashati-path'],
+  ['दुरगा सप्तसती', 'durga-saptashati-path'], ['पितृ दोष', 'pitru-dosh-nivaran-puja'], ['पित्र दोष', 'pitru-dosh-nivaran-puja'],
+  ['पिंड दान', 'pind-daan'], ['जनेऊ', 'upanayan-sanskar'], ['अखंड रामायण', 'akhand-ramayan-path'],
+  ['satyanarayn', 'satyanarayan-puja'], ['sathyanarayan', 'satyanarayan-puja'], ['grahpravesh', 'griha-pravesh-puja'],
+  ['griha parvesh', 'griha-pravesh-puja'], ['rudhrabhishek', 'rudrabhishek-puja'], ['maha mritunjay', 'mahamrityunjay-jaap'],
+  ['sundrkand', 'sunderkand-path'], ['navgrha', 'navgrah-shanti-puja'], ['kalsrap', 'kaal-sarp-dosh-puja'],
+  ['mangl dosh', 'mangal-dosh-puja'], ['vivha', 'vivah-puja'], ['mundn', 'mundan-sanskar'],
+  ['namkarn', 'namkaran-sanskar'], ['ganes', 'ganesh-puja'], ['laxmee', 'lakshmi-puja'],
+  ['vastu santi', 'vastu-shanti-puja'], ['bhumi poojan', 'bhoomi-puja'], ['hanuman chalisa', 'hanuman-chalisa-path'],
+  ['durga saptshati', 'durga-saptashati-path'], ['pitra dosh', 'pitru-dosh-nivaran-puja'], ['pind dan', 'pind-daan'],
+  ['akhand ramayn', 'akhand-ramayan-path'], ['navratri pooja', 'navratri-puja'], ['shani dev', 'shani-puja'],
+  ['rahu ketu', 'rahu-ketu-puja'], ['kaal bhairav', 'kaal-bhairav-homa'], ['sat', 'satyanarayan-puja'],
+  ['gri', 'griha-pravesh-puja'], ['rud', 'rudrabhishek-puja'], ['सत्य', 'satyanarayan-puja'],
+  ['गृ', 'griha-pravesh-puja'], ['रुद्र', 'rudrabhishek-puja'],
+];
+
 let fail = 0;
 for (const [q, want] of cases) {
   const got = searchPujas(pujas, q, textFor).map((p) => p.slug);
   if (got[0] !== want) { fail++; console.log(`FAIL "${q}" -> ${got.slice(0, 3).join(', ') || '(nothing)'}  wanted ${want}`); }
+}
+for (const [q, want] of nearTop) {
+  const got = searchPujas(pujas, q, textFor).map((p) => p.slug);
+  if (!got.slice(0, 3).includes(want)) { fail++; console.log(`FAIL "${q}" -> ${got.slice(0, 3).join(', ') || '(nothing)'}  wanted ${want} in the top 3`); }
 }
 // Nonsense must not match, and an empty query must return everything.
 for (const q of ['xyzzy', 'qwerty', 'bitcoin']) {
@@ -63,6 +102,6 @@ for (const q of ['xyzzy', 'qwerty', 'bitcoin']) {
 }
 if (searchPujas(pujas, '', textFor).length !== pujas.length) { fail++; console.log('FAIL empty query should list all'); }
 if (searchPujas(pujas, 'pooja', textFor).length !== pujas.length) { fail++; console.log('FAIL "pooja" alone should list all'); }
-const total = cases.length + 5;
+const total = cases.length + nearTop.length + 5;
 console.log(`${total - fail}/${total} passed`);
 process.exit(fail ? 1 : 0);

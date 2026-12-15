@@ -7,10 +7,11 @@
 // in. No popup, no second page. A pandit who is already signed in sees their number as
 // verified, and an application they already sent is filled back in.
 
-import { api, ApiError } from './api.js?v=109';
-import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=109';
-import { track } from './analytics.js?v=109';
-import { T } from './i18n.js?v=109';
+import { api, ApiError } from './api.js?v=111';
+import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=111';
+import { track } from './analytics.js?v=111';
+import { T } from './i18n.js?v=111';
+import { searchPujas } from './puja-search.js?v=111';
 
 const RESEND_SECONDS = 30;
 const PHOTO_EDGE = 1000;
@@ -214,22 +215,58 @@ export function initPanditJoin(form) {
   // ── pujas: search, select all, count ──────────────────────────────────────
   const search = $('[data-pjj-search]');
   const count = $('[data-pjj-count]');
+  const picked = $('[data-pjj-picked]');
+  const none = $('[data-pjj-none]');
+  // Every puja chip as the search sees it: its slug, its name, and its Hindi name.
+  // The search forgives misspelt English and Hindi (aw/puja-search.js, the same one the
+  // booking pages and the app use), because pandits type the way they speak (owner,
+  // 2026-12-15: "with grammatical errors, in Hindi also").
+  const chips = $$('.pjj-chip[data-pjj-text]').map((chip) => {
+    const input = chip.querySelector('input');
+    return { chip, input, slug: input.value, name: chip.querySelector('span').textContent.trim(), text: chip.dataset.pjjText };
+  });
+  // The chosen pujas, always in view above the list, so a pandit can keep searching and
+  // see (and undo) everything picked so far.
   function updateCount() {
-    const n = $$('[name="pujas"]:checked').length;
-    count.textContent = n ? T('{n} pujas chosen', { n }) : T('No pujas chosen yet.');
+    const on = chips.filter((c) => c.input.checked);
+    count.textContent = on.length === 1 ? T('1 puja chosen') : on.length ? T('{n} pujas chosen', { n: on.length }) : T('No pujas chosen yet.');
+    picked.hidden = !on.length;
+    picked.innerHTML = '';
+    for (const c of on) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pjj-picked-item';
+      b.dataset.slug = c.slug;
+      b.textContent = `${c.name} ×`;
+      b.setAttribute('aria-label', T('Remove {name}', { name: c.name }));
+      picked.append(b);
+    }
   }
+  picked.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-slug]');
+    const c = b && chips.find((x) => x.slug === b.dataset.slug);
+    if (!c) return;
+    c.input.checked = false;
+    updateCount();
+  });
   form.addEventListener('change', (e) => { if (e.target.name === 'pujas') updateCount(); });
   search.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
-    for (const g of $$('.pjj-group')) {
-      let shown = 0;
-      for (const c of g.querySelectorAll('.pjj-chip')) {
-        const hit = !q || c.textContent.toLowerCase().includes(q) || c.querySelector('input').value.includes(q.replace(/\s+/g, '-'));
-        c.hidden = !hit;
-        if (hit) shown++;
-      }
-      g.hidden = !shown;
+    const q = search.value.trim();
+    // Best match first inside each group (CSS order), non-matches hidden.
+    const rank = new Map();
+    if (q) searchPujas(chips, q, (c) => c.text).forEach((c, i) => rank.set(c, i));
+    for (const c of chips) {
+      const hit = !q || rank.has(c);
+      c.chip.hidden = !hit;
+      c.chip.style.order = q && hit ? String(rank.get(c)) : '';
     }
+    let any = false;
+    for (const g of $$('.pjj-group')) {
+      const shown = [...g.querySelectorAll('.pjj-chip')].some((c) => !c.hidden);
+      g.hidden = !shown;
+      if (shown) any = true;
+    }
+    none.hidden = !q || any;
   });
   form.addEventListener('click', (e) => {
     const all = e.target.closest('[data-act="all"]');
