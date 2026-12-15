@@ -1,10 +1,10 @@
-import { api, ApiError } from './api.js?v=100';
-import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=100';
-import { createOverlay, esc } from './ui.js?v=100';
-import { track } from './analytics.js?v=100';
-import { CATALOG } from './puja-catalog.js?v=100';
-import { T, fmtDate } from './i18n.js?v=100';
-import { notifyMe } from './puja-notify.js?v=100';
+import { api, ApiError } from './api.js?v=101';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=101';
+import { createOverlay, esc } from './ui.js?v=101';
+import { track } from './analytics.js?v=101';
+import { CATALOG } from './puja-catalog.js?v=101';
+import { T, fmtDate } from './i18n.js?v=101';
+import { notifyMe } from './puja-notify.js?v=101';
 
 /**
  * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page
@@ -80,7 +80,7 @@ function initialDraft(intent) {
     language: 'Hindi',
     puja: '',
     otherPuja: '',
-    samagri: 'without',
+    samagri: 'with',
     mode: 'home',
     date: '',
     panditDecides: false,
@@ -453,6 +453,8 @@ function mount(host, { intent, close }) {
     }
   }
 
+  let continueAfterVerify = false;
+
   async function verifyOtp(code) {
     if (busy) return;
     readForm();
@@ -472,9 +474,11 @@ function mount(host, { intent, close }) {
       // signIn fires onAuthChange, which re-renders with the verified number.
       signIn(res.token, { id: res.user?.id, phoneNumber: res.user?.phoneNumber || body.phoneNumber, name: d.name || res.user?.name || '' });
       render();
+      if (continueAfterVerify) { continueAfterVerify = false; host.querySelector('[data-act="next"]')?.click(); return; }
       if (!d.name) focusFirst('input[name="name"]');
     } catch (e) {
       busy = false;
+      continueAfterVerify = false;
       otp.error = e instanceof ApiError ? e.message : T('Could not verify that OTP.');
       track('login_failed', { stage: 'otp_verify', surface: 'puja_booking' });
       render();
@@ -591,7 +595,7 @@ function mount(host, { intent, close }) {
       render();
       return;
     }
-    if (['puja', 'samagri', 'panditDecides', 'city', 'country'].includes(n)) {
+    if (['puja', 'samagri', 'panditDecides', 'date', 'city', 'country'].includes(n)) {
       delete errors[n === 'panditDecides' ? 'date' : n];
       render();
     } else if (n === 'agree' && errors.agree && e.target.checked) {
@@ -633,7 +637,9 @@ function mount(host, { intent, close }) {
       });
     }
     else if (act === 'next') {
-      if (busy) return;
+      // Continue pressed while the OTP is still being checked: carry on as soon as
+      // it is, instead of swallowing the tap (it used to need a second Continue).
+      if (busy) { if (d.step === 0) continueAfterVerify = true; return; }
       readForm();
       errors = validate(d.step);
       if (Object.keys(errors).length) {

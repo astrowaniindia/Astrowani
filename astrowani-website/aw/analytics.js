@@ -1,5 +1,5 @@
-import { getUser, onAuthChange } from './session.js?v=100';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=100';
+import { getUser, onAuthChange } from './session.js?v=101';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=101';
 
 /**
  * Product analytics for the website: PostHog, the SAME PROJECT as both apps.

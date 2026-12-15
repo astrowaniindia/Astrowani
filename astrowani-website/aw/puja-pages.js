@@ -310,10 +310,10 @@ function pujaCard(p, city) {
 function bookBox(q, label) {
   return `<div class="pj-bookbox">
     <div class="pj-toggle pj-toggle-hero" role="radiogroup" aria-label="Samagri">
-      <button type="button" class="pj-toggle-btn" data-pj-samagri="with" role="radio" aria-checked="false">With samagri</button>
-      <button type="button" class="pj-toggle-btn is-on" data-pj-samagri="without" role="radio" aria-checked="true">Without samagri</button>
+      <button type="button" class="pj-toggle-btn is-on" data-pj-samagri="with" role="radio" aria-checked="true">With samagri</button>
+      <button type="button" class="pj-toggle-btn" data-pj-samagri="without" role="radio" aria-checked="false">Without samagri</button>
     </div>
-    <a class="btn-gold magnetic" data-pj-book href="${bookHref({ ...q, samagri: 'without' })}">${esc(label)}</a>
+    <a class="btn-gold magnetic" data-pj-book href="${bookHref({ ...q, samagri: 'with' })}">${esc(label)}</a>
   </div>`;
 }
 
@@ -338,7 +338,7 @@ function costBand(p, q) {
         <li><b>Price on the call</b><span>Our team tells you the full amount before anything is fixed.</span></li>
         <li><b>Pay after the puja</b><span>Cash or UPI to Pandit Ji once it is done.</span></li>
       </ol>
-      <a class="aw-btn aw-btn-gold aw-btn-block" data-pj-book href="${bookHref({ ...q, samagri: 'without' })}">Book ${esc(p.name)}</a>
+      <a class="aw-btn aw-btn-gold aw-btn-block" data-pj-book href="${bookHref({ ...q, samagri: 'with' })}">Book ${esc(p.name)}</a>
     </aside>
   </div>
 </div>`;

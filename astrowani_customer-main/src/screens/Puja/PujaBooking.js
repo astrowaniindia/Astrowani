@@ -150,7 +150,7 @@ const PujaBooking = ({ navigation, route }) => {
     otherPuja: '',
     // The puja home's city and country cards open booking with the place already chosen.
     mode: route?.params?.mode === 'online' ? 'online' : 'home',
-    samagri: 'without',
+    samagri: 'with',
     date: '',
     panditDecides: false,
     slot: 'any',

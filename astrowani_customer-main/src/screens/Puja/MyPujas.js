@@ -39,6 +39,15 @@ const REF_STATUS = {
   void: ['puja.refVoid', '#8a766c'],
 };
 
+// 3100 -> "3,100", 125000 -> "1,25,000" (Indian grouping, as the admin shows it).
+// Done by hand: Intl number formatting is not dependable on every Android build.
+function rupees(n) {
+  const [whole, frac] = String(Math.round(Number(n) * 100) / 100).split('.');
+  const last3 = whole.slice(-3);
+  const rest = whole.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+  return (rest ? `${rest},${last3}` : last3) + (frac ? `.${frac}` : '');
+}
+
 function say(msg) {
   if (Platform.OS === 'android') ToastAndroid.show(msg, ToastAndroid.SHORT);
   else Alert.alert(msg);
@@ -252,7 +261,7 @@ const MyPujas = ({ navigation }) => {
           <View style={styles.line}><Icon name="person" size={moderateScale(15)} color={COLORS.AstroMaroon} /><Text style={styles.lineTxt}>{t('puja.panditName', { name: b.pandit_name })}</Text></View>
         ) : null}
         {b.final_price != null ? (
-          <View style={styles.line}><Icon name="currency-rupee" size={moderateScale(15)} color={COLORS.AstroMaroon} /><Text style={styles.lineTxt}>{t('puja.agreedPrice', { price: b.final_price })}</Text></View>
+          <View style={styles.line}><Icon name="currency-rupee" size={moderateScale(15)} color={COLORS.AstroMaroon} /><Text style={styles.lineTxt}>{t('puja.agreedPrice', { price: rupees(b.final_price) })}</Text></View>
         ) : null}
         {b.status === 'requested' ? <Text style={styles.hint}>{t('puja.requestedHint')}</Text> : null}
         <Proof items={b.proof} t={t} onOpenPhoto={setPhoto} />
