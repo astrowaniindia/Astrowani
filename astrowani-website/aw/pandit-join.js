@@ -7,11 +7,10 @@
 // in. No popup, no second page. A pandit who is already signed in sees their number as
 // verified, and an application they already sent is filled back in.
 
-import { api, ApiError } from './api.js?v=111';
-import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=111';
-import { track } from './analytics.js?v=111';
-import { T } from './i18n.js?v=111';
-import { searchPujas } from './puja-search.js?v=111';
+import { api, ApiError } from './api.js?v=114';
+import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=114';
+import { track } from './analytics.js?v=114';
+import { T } from './i18n.js?v=114';
 
 const RESEND_SECONDS = 30;
 const PHOTO_EDGE = 1000;
@@ -212,69 +211,109 @@ export function initPanditJoin(form) {
     photoInput.value = '';
   });
 
-  // ── pujas: search, select all, count ──────────────────────────────────────
-  const search = $('[data-pjj-search]');
-  const count = $('[data-pjj-count]');
-  const picked = $('[data-pjj-picked]');
-  const none = $('[data-pjj-none]');
-  // Every puja chip as the search sees it: its slug, its name, and its Hindi name.
-  // The search forgives misspelt English and Hindi (aw/puja-search.js, the same one the
-  // booking pages and the app use), because pandits type the way they speak (owner,
-  // 2026-12-15: "with grammatical errors, in Hindi also").
-  const chips = $$('.pjj-chip[data-pjj-text]').map((chip) => {
-    const input = chip.querySelector('input');
-    return { chip, input, slug: input.value, name: chip.querySelector('span').textContent.trim(), text: chip.dataset.pjjText };
-  });
-  // The chosen pujas, always in view above the list, so a pandit can keep searching and
-  // see (and undo) everything picked so far.
-  function updateCount() {
-    const on = chips.filter((c) => c.input.checked);
-    count.textContent = on.length === 1 ? T('1 puja chosen') : on.length ? T('{n} pujas chosen', { n: on.length }) : T('No pujas chosen yet.');
-    picked.hidden = !on.length;
-    picked.innerHTML = '';
-    for (const c of on) {
+  // ── other places: search any city, town or village, add as many as needed ──
+  // Owner, 2026-12-15: the chips are only the major cities, so a pandit in Jodhpur
+  // must be able to add Jodhpur, and more than one place. Same lookup as the app's
+  // birth place (Open-Meteo geocoding: no key, no billing; Google Places was denied
+  // there for want of billing). Stored as one text field, places joined by "; ".
+  const PLACE_URL = 'https://geocoding-api.open-meteo.com/v1/search';
+  const MAX_PLACES = 25;
+  const placesBox = $('[data-pjj-places]');
+  const placeQ = $('[data-pjj-place-q]');
+  const placeList = $('[data-pjj-place-list]');
+  const placesInput = $('[name="otherCities"]');
+  let places = [];
+  let placeTimer = 0;
+  let placeSeq = 0;
+  function renderPlaces() {
+    placesInput.value = places.join('; ');
+    placesBox.hidden = !places.length;
+    placesBox.innerHTML = '';
+    places.forEach((p, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pjj-picked-item';
-      b.dataset.slug = c.slug;
-      b.textContent = `${c.name} ×`;
-      b.setAttribute('aria-label', T('Remove {name}', { name: c.name }));
-      picked.append(b);
-    }
+      b.dataset.i = String(i);
+      b.textContent = `${p} ×`;
+      b.setAttribute('aria-label', T('Remove {name}', { name: p }));
+      placesBox.append(b);
+    });
   }
-  picked.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-slug]');
-    const c = b && chips.find((x) => x.slug === b.dataset.slug);
-    if (!c) return;
-    c.input.checked = false;
-    updateCount();
-  });
-  form.addEventListener('change', (e) => { if (e.target.name === 'pujas') updateCount(); });
-  search.addEventListener('input', () => {
-    const q = search.value.trim();
-    // Best match first inside each group (CSS order), non-matches hidden.
-    const rank = new Map();
-    if (q) searchPujas(chips, q, (c) => c.text).forEach((c, i) => rank.set(c, i));
-    for (const c of chips) {
-      const hit = !q || rank.has(c);
-      c.chip.hidden = !hit;
-      c.chip.style.order = q && hit ? String(rank.get(c)) : '';
+  function addPlace(label) {
+    const p = String(label || '').replace(/[;\s]+/g, ' ').trim().slice(0, 60);
+    if (!p) return;
+    if (places.length >= MAX_PLACES) { toastPlace(T('You can add up to {n} places.', { n: MAX_PLACES })); return; }
+    if (!places.some((x) => x.toLowerCase() === p.toLowerCase())) places.push(p);
+    renderPlaces();
+    placeQ.value = '';
+    closePlaceList();
+    placeQ.focus();
+  }
+  function toastPlace(msg) {
+    placeList.innerHTML = '';
+    const li = document.createElement('li');
+    li.className = 'pjj-place-note';
+    li.textContent = msg;
+    placeList.append(li);
+    placeList.hidden = false;
+  }
+  function closePlaceList() { placeList.hidden = true; placeList.innerHTML = ''; }
+  function showPlaces(q, results) {
+    placeList.innerHTML = '';
+    for (const label of results) {
+      const li = document.createElement('li');
+      li.className = 'pjj-place-opt';
+      li.setAttribute('role', 'option');
+      li.dataset.label = label;
+      li.textContent = label;
+      placeList.append(li);
     }
-    let any = false;
-    for (const g of $$('.pjj-group')) {
-      const shown = [...g.querySelectorAll('.pjj-chip')].some((c) => !c.hidden);
-      g.hidden = !shown;
-      if (shown) any = true;
-    }
-    none.hidden = !q || any;
+    // The lookup misses small villages: whatever was typed can always be added as it is.
+    const typed = document.createElement('li');
+    typed.className = 'pjj-place-opt pjj-place-typed';
+    typed.setAttribute('role', 'option');
+    typed.dataset.label = q;
+    typed.textContent = T('Add "{place}" as typed', { place: q });
+    placeList.append(typed);
+    placeList.hidden = false;
+  }
+  async function lookUp(q) {
+    const seq = ++placeSeq;
+    let results = [];
+    try {
+      const res = await fetch(`${PLACE_URL}?name=${encodeURIComponent(q)}&count=8&language=en&format=json`);
+      const json = res.ok ? await res.json() : {};
+      const rows = Array.isArray(json.results) ? json.results : [];
+      rows.sort((a, b) => (b.country_code === 'IN') - (a.country_code === 'IN'));
+      results = [...new Set(rows.map((r) => [r.name, r.admin1, r.country_code === 'IN' ? '' : r.country].filter(Boolean).join(', ')))];
+    } catch { /* offline: the typed option below still works */ }
+    if (seq !== placeSeq || placeQ.value.trim() !== q) return;
+    showPlaces(q, results);
+  }
+  placeQ.addEventListener('input', () => {
+    clearTimeout(placeTimer);
+    const q = placeQ.value.trim();
+    if (q.length < 2) { closePlaceList(); return; }
+    placeTimer = setTimeout(() => lookUp(q), 300);
   });
-  form.addEventListener('click', (e) => {
-    const all = e.target.closest('[data-act="all"]');
-    if (!all) return;
-    const boxes = [...form.querySelectorAll(`.pjj-group[data-group="${all.dataset.group}"] input[name="pujas"]`)].filter((b) => !b.closest('.pjj-chip').hidden);
-    const on = boxes.some((b) => !b.checked);
-    boxes.forEach((b) => { b.checked = on; });
-    updateCount();
+  placeQ.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const first = placeList.hidden ? null : placeList.querySelector('.pjj-place-opt');
+      addPlace(first ? first.dataset.label : placeQ.value);
+    } else if (e.key === 'Escape') closePlaceList();
+  });
+  placeList.addEventListener('mousedown', (e) => e.preventDefault());
+  placeList.addEventListener('click', (e) => {
+    const opt = e.target.closest('.pjj-place-opt');
+    if (opt) addPlace(opt.dataset.label);
+  });
+  placeQ.addEventListener('blur', () => setTimeout(closePlaceList, 150));
+  placesBox.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    places.splice(Number(b.dataset.i), 1);
+    renderPlaces();
   });
 
   // ── errors ────────────────────────────────────────────────────────────────
@@ -310,7 +349,7 @@ export function initPanditJoin(form) {
       fullName: text('fullName'), gothra: text('gothra'), jaati: text('jaati'),
       experienceYears: text('experienceYears'), languages: values('languages'),
       cities: values('cities'), otherCities: text('otherCities'), onlineOk: $('[name="onlineOk"]').checked,
-      pujas: values('pujas'), otherPujas: text('otherPujas'), about: text('about'),
+      about: text('about'),
     };
   }
 
@@ -323,7 +362,6 @@ export function initPanditJoin(form) {
     if (v.jaati.length < 2) return ['jaati', T('Please enter your jaati.')];
     if (!v.languages.length) return ['languages', T('Choose at least one language you perform pujas in.')];
     if (!v.cities.length && !v.otherCities && !v.onlineOk) return ['cities', T('Choose at least one city you can go to, or online puja.')];
-    if (!v.pujas.length && !v.otherPujas) return ['pujas', T('Choose the pujas you can perform.')];
     return null;
   }
 
@@ -331,14 +369,15 @@ export function initPanditJoin(form) {
     const set = (name, v) => { const el = $(`[name="${name}"]`); if (el && v != null) el.value = v; };
     set('fullName', a.full_name); set('gothra', a.gothra); set('jaati', a.jaati);
     set('experienceYears', a.experience_years); set('otherCities', a.other_cities);
-    set('otherPujas', a.other_pujas); set('about', a.about);
+    set('about', a.about);
+    places = String(a.other_cities || '').split(';').map((p) => p.trim()).filter(Boolean);
+    renderPlaces();
     $('[name="onlineOk"]').checked = !!a.online_ok;
-    for (const [name, list] of [['languages', a.languages], ['cities', a.cities], ['pujas', a.pujas]]) {
+    for (const [name, list] of [['languages', a.languages], ['cities', a.cities]]) {
       const on = new Set(list || []);
       $$(`[name="${name}"]`).forEach((b) => { b.checked = on.has(b.value); });
     }
     if (a.photoUrl) { photoImg.src = a.photoUrl; photoImg.hidden = false; photoLabel.textContent = T('Change photo'); hasSavedPhoto = true; }
-    updateCount();
   }
 
   function showStatus(a) {
@@ -382,7 +421,7 @@ export function initPanditJoin(form) {
       if (photoData) body.photo = photoData;
       const res = await api.post('/api/pandit/applications', body);
       track('pandit_join_submitted', {
-        cities: v.cities.length, pujas: v.pujas.length, languages: v.languages.length,
+        cities: v.cities.length, languages: v.languages.length,
         online: v.onlineOk, updated: hasSavedPhoto,
       });
       photoData = null;

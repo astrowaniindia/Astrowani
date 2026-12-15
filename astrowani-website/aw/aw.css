@@ -1429,3 +1429,13 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
 .pjj-picked { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .pjj-picked-item { cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(255, 215, 0, .16); color: var(--maroon, #592a19); }
 .pjj-picked-item:hover { background: rgba(255, 215, 0, .3); }
+
+/* Join as a Pandit: search any place and add it (2026-12-15). */
+.pjj-places-field .pjj-picked { margin: 4px 0 8px; }
+.pjj-place-search { position: relative; }
+.pjj-place-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--border-soft); border-radius: 12px; box-shadow: 0 10px 28px rgba(60, 30, 15, .16); max-height: 300px; overflow-y: auto; }
+.pjj-place-opt { padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 14.5px; color: var(--ink, #3b2416); }
+.pjj-place-opt:hover { background: rgba(255, 215, 0, .18); }
+.pjj-place-typed { color: var(--maroon, #592a19); font-weight: 600; border-top: 1px solid var(--border-soft); margin-top: 4px; }
+.pjj-place-typed:first-child { border-top: 0; margin-top: 0; }
+.pjj-place-note { padding: 9px 12px; font-size: 14px; color: var(--ink-soft); }

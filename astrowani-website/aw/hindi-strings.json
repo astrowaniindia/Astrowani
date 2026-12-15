@@ -2847,5 +2847,13 @@
   "Search pujas, e.g. satyanarayan, गृह प्रवेश": "पूजा खोजें, जैसे सत्यनारायण, गृह प्रवेश",
   "No puja matches that. Check the spelling, or write it under \"Any other pujas you perform\" below.": "इससे कोई पूजा नहीं मिली। स्पेलिंग देख लें, या नीचे \"कोई और पूजा जो आप कराते हैं\" में लिख दें।",
   "Remove {name}": "{name} हटाएं",
-  "1 puja chosen": "1 पूजा चुनी गई"
+  "1 puja chosen": "1 पूजा चुनी गई",
+  "Major cities you can go to for a puja": "बड़े शहर जहां आप पूजा कराने जा सकते हैं",
+  "Other places you can go to": "और जगहें जहां आप जा सकते हैं",
+  "Not in the list above? Search your city, town or village and add it. You can add as many places as you want.": "आपकी जगह ऊपर की सूची में नहीं है? अपना शहर, कस्बा या गांव खोजकर जोड़ें। आप जितनी चाहें उतनी जगहें जोड़ सकते हैं।",
+  "Search a place, e.g. Jodhpur": "जगह खोजें, जैसे जोधपुर",
+  "Search a place": "जगह खोजें",
+  "Add \"{place}\" as typed": "\"{place}\" जैसा लिखा है वैसा जोड़ें",
+  "You can add up to {n} places.": "आप {n} जगहें तक जोड़ सकते हैं।",
+  "Anything else": "कुछ और"
 }

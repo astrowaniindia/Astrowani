@@ -933,14 +933,6 @@ function panditJoinPage() {
   const chip = (name, value, label) => `<label class="pjj-chip"><input type="checkbox" name="${name}" value="${esc(value)}"><span>${esc(label)}</span></label>`;
   const langs = C.LANGUAGES.map((l) => chip('languages', l, l)).join('');
   const cities = C.CITIES.map((c) => chip('cities', c.slug, c.name)).join('');
-  const groups = Object.entries(C.CATEGORIES).map(([key, label]) => {
-    const list = C.PUJAS.filter((p) => p.category === key);
-    if (!list.length) return '';
-    return `<fieldset class="pjj-group" data-group="${key}">
-      <legend><span>${esc(label)}</span> <button type="button" class="pjb-link" data-act="all" data-group="${key}">Select all</button></legend>
-      <div class="pjj-chips">${list.map((p) => chip('pujas', p.slug, p.name).replace('<label class="pjj-chip"', `<label class="pjj-chip" data-pjj-text="${esc(`${p.name} ${p.hi || ''}`)}"`)).join('')}</div>
-    </fieldset>`;
-  }).join('');
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join as a Pandit']], 'Join Astrowani as a Pandit', 'Perform pujas for families who book through Astrowani. Fill in this one page, and our team will call you.')}
 <div class="band">
@@ -981,25 +973,21 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
 
     <section class="pjj-card">
       <h2 class="serif">Where you can go</h2>
-      <div class="pjb-field" data-field="cities"><span class="pjb-label">Cities you can go to for a puja</span>
+      <div class="pjb-field" data-field="cities"><span class="pjb-label">Major cities you can go to for a puja</span>
         <div class="pjj-chips">${cities}</div></div>
-      <label class="pjb-field"><span class="pjb-label">Other cities or towns</span>
-        <input class="pjb-input" name="otherCities" maxlength="200" placeholder="Ajmer, Kota"></label>
+      <div class="pjb-field pjj-places-field" data-field="otherCities"><span class="pjb-label">Other places you can go to</span>
+        <span class="pjb-hint">Not in the list above? Search your city, town or village and add it. You can add as many places as you want.</span>
+        <div class="pjj-picked" data-pjj-places hidden></div>
+        <div class="pjj-place-search">
+          <input class="pjb-input" type="search" data-pjj-place-q placeholder="Search a place, e.g. Jodhpur" aria-label="Search a place" autocomplete="off">
+          <ul class="pjj-place-list" data-pjj-place-list role="listbox" hidden></ul>
+        </div>
+        <input type="hidden" name="otherCities"></div>
       <label class="pjb-check"><input type="checkbox" name="onlineOk"> <span>I can also do pujas online, on a video call</span></label>
     </section>
 
     <section class="pjj-card">
-      <h2 class="serif">Pujas you can perform</h2>
-      <div class="pjb-field" data-field="pujas">
-        <span class="pjb-hint">Search in English or Hindi. Spelling mistakes are fine. Tap a puja to choose it, tap again to remove it.</span>
-        <input class="pjb-input pjj-search" type="search" data-pjj-search placeholder="Search pujas, e.g. satyanarayan, गृह प्रवेश" aria-label="Search pujas">
-        <span class="pjb-hint" data-pjj-count>No pujas chosen yet.</span>
-        <div class="pjj-picked" data-pjj-picked hidden></div>
-        <p class="pjb-hint" data-pjj-none hidden>No puja matches that. Check the spelling, or write it under "Any other pujas you perform" below.</p>
-      </div>
-      ${groups}
-      <label class="pjb-field"><span class="pjb-label">Any other pujas you perform</span>
-        <input class="pjb-input" name="otherPujas" maxlength="300" placeholder="Not in the list above"></label>
+      <h2 class="serif">Anything else</h2>
       <label class="pjb-field"><span class="pjb-label">About you (optional)</span>
         <textarea class="pjb-input" name="about" maxlength="600" rows="3" placeholder="Where you studied, temples you serve at, anything families should know"></textarea></label>
     </section>
