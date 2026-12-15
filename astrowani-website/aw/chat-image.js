@@ -1,5 +1,5 @@
-import { api, ApiError } from './api.js?v=130';
-import { toast } from './ui.js?v=130';
+import { api, ApiError } from './api.js?v=131';
+import { toast } from './ui.js?v=131';
 import {
   ASPECTS,
   BRUSHES,
@@ -16,7 +16,7 @@ import {
   orientedToCanvas,
   rotateEditsClockwise,
   shouldKeepPoint,
-} from './chat-image-geometry.js?v=130';
+} from './chat-image-geometry.js?v=131';
 
 /**
  * Attaching a photo to a website chat: pick, crop, draw, write, send.

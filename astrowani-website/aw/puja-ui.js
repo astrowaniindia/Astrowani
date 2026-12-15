@@ -12,8 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=130';
-import { T } from './i18n.js?v=130';
+import { searchPujas } from './puja-search.js?v=131';
+import { T } from './i18n.js?v=131';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -208,20 +208,40 @@ function wireStory() {
 // screen's CSS animations (aw.css). Still, with no replays, for reduced motion.
 function wireStepRow() {
   const rows = [...document.querySelectorAll('.pj-steprow')];
-  if (!rows.length || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  if (!rows.length) return;
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const narrow = window.matchMedia?.('(max-width: 900px)');
   const CYCLE = 6000;
+  const replay = (sc) => { sc.classList.remove('is-on'); void sc.offsetWidth; sc.classList.add('is-on'); };
   rows.forEach((row) => {
-    const screens = [...row.querySelectorAll('.pj-screen')];
-    let timer = null;
-    const replay = () => screens.forEach((sc) => {
-      sc.classList.remove('is-on');
-      void sc.offsetWidth;
-      sc.classList.add('is-on');
-    });
-    const start = () => { if (!timer) { replay(); timer = setInterval(replay, CYCLE); } };
+    const items = [...row.querySelectorAll('.pj-steprow-item')];
+    const screens = items.map((it) => it.querySelector('.pj-screen'));
+    let timer = null, at = 0, visible = false;
+    // Phone: one step at a time, in turn. Desktop: all three replay together.
+    const show = (n) => {
+      at = n;
+      items.forEach((it, k) => it.classList.toggle('is-active', k === n));
+      // restart the filling bar on the active step button
+      const bar = items[n].querySelector('.pj-steprow-bar');
+      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      if (screens[n]) replay(screens[n]);
+    };
+    const tick = () => {
+      if (narrow?.matches) show((at + 1) % items.length);
+      else screens.forEach((sc) => sc && replay(sc));
+    };
+    const start = () => {
+      if (timer || still) return;
+      if (narrow?.matches) show(at); else screens.forEach((sc) => sc && replay(sc));
+      timer = setInterval(tick, CYCLE);
+    };
     const stop = () => { clearInterval(timer); timer = null; };
-    if (!('IntersectionObserver' in window)) { start(); return; }
-    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.15 }).observe(row);
+    items.forEach((it, k) => it.querySelector('.pj-steprow-head')?.addEventListener('click', () => {
+      if (!narrow?.matches) return;
+      stop(); show(k); if (visible && !still) timer = setInterval(tick, CYCLE);
+    }));
+    if (still || !('IntersectionObserver' in window)) { if (!still) start(); return; }
+    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; visible ? start() : stop(); }), { threshold: 0.15 }).observe(row);
   });
 }
 

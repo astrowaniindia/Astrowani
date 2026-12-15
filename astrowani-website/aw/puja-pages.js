@@ -201,17 +201,16 @@ const HOW_STEPS = [
 
 // On a single puja's page (owner, 2026-12-16) the 3 steps are not the scroll story: they
 // are one row, "Step N" and its title above each of three phones, and every phone plays
-// its screen by itself, over and over (aw/puja-ui.js wireStepRow). On a phone the row
-// scrolls sideways.
+// its screen by itself, over and over (aw/puja-ui.js wireStepRow). On a phone all three
+// steps show as buttons in one row above ONE phone that plays step 1, 2, 3 in turn.
 function howItWorksRow() {
   return `<div class="band">
   <div class="block" style="max-width:1160px;">
     <div style="text-align:center;"><div class="eyebrow">How it works</div>
     <h2 class="serif section-title" style="margin-bottom:10px;">Book a pandit in 3 steps</h2></div>
     <div class="pj-steprow">
-${HOW_STEPS.map(([, t, d], i) => `      <div class="pj-steprow-item">
-        <div class="pj-step-label">Step ${i + 1}</div>
-        <div class="pj-step-title">${t}</div>
+${HOW_STEPS.map(([, t, d], i) => `      <div class="pj-steprow-item${i === 0 ? ' is-active' : ''}">
+        <button type="button" class="pj-steprow-head"><span class="pj-step-label">Step ${i + 1}</span><span class="pj-step-title">${t}</span><i class="pj-steprow-bar"></i></button>
         <div class="pj-step-desc">${d}</div>
         <div class="pj-phone" aria-hidden="true"><div class="pj-phone-screen">${phoneScreen(i + 1).replace('class="pj-screen ', 'class="pj-screen is-on ')}</div></div>
       </div>`).join('\n')}

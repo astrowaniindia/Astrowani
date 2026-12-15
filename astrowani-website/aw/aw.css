@@ -1614,11 +1614,35 @@ body:has(.pj-photo-hero, .pjj-hero) #site-nav .logo-mark { border-radius: 0; box
    each looping its screen (aw/puja-ui.js wireStepRow). Sideways scroll on a phone. */
 .pj-steprow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
 .pj-steprow-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.pj-steprow-item .pj-step-title { font-size: 22px; line-height: 1.2; }
+.pj-steprow-head { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: default; }
+.pj-steprow-head .pj-step-label { display: block; }
+.pj-steprow-item .pj-step-title { display: block; font-size: 22px; line-height: 1.2; }
+.pj-steprow-bar { display: none; }
 .pj-steprow-item .pj-step-desc { font-size: 14.5px; max-width: 300px; margin: 8px auto 18px; min-height: 3.4em; }
 .pj-steprow .pj-phone { flex: none; }
+.pj-steprow .pj-screen { text-align: left; }
+/* Phone: the three steps as buttons in one row, the active one's text, then ONE phone that
+   plays the steps in turn (aw/puja-ui.js wireStepRow). The items are display:contents so
+   their parts can sit in a shared grid. */
+@keyframes pjStepBar { from { transform: scaleX(0); } }
 @media (max-width: 900px) {
-  .pj-steprow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; margin: 24px -20px 0; padding: 0 20px 10px; scrollbar-width: none; }
-  .pj-steprow::-webkit-scrollbar { display: none; }
-  .pj-steprow-item { flex: 0 0 290px; scroll-snap-align: center; }
+  .pj-steprow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+  .pj-steprow-item { display: contents; }
+  .pj-steprow-item:nth-child(1) .pj-steprow-head { grid-column: 1; }
+  .pj-steprow-item:nth-child(2) .pj-steprow-head { grid-column: 2; }
+  .pj-steprow-item:nth-child(3) .pj-steprow-head { grid-column: 3; }
+  .pj-steprow-head { grid-row: 1; position: relative; overflow: hidden; justify-content: flex-start; gap: 2px; padding: 10px 6px 12px; border-radius: 14px; cursor: pointer;
+    background: #fff8ee; border: 1.5px solid rgba(89,42,25,.14); transition: background .3s, border-color .3s; }
+  .pj-steprow-head .pj-step-label { font-size: 10.5px; margin: 0; }
+  .pj-steprow-item .pj-steprow-head .pj-step-title { font-size: 13.5px; line-height: 1.2; }
+  .pj-steprow-bar { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+  .pj-steprow-item.is-active .pj-steprow-head { background: var(--maroon); border-color: var(--maroon); color: var(--cream); }
+  .pj-steprow-item.is-active .pj-steprow-head .pj-step-label { color: var(--gold); }
+  .pj-steprow-item.is-active .pj-steprow-head .pj-step-title { color: var(--cream); }
+  .pj-steprow-item.is-active .pj-steprow-bar { transform: none; animation: pjStepBar 6s linear both; }
+  .pj-steprow-item .pj-step-desc { grid-row: 2; grid-column: 1 / -1; display: none; margin: 12px auto 16px; min-height: 0; }
+  .pj-steprow-item.is-active .pj-step-desc { display: block; }
+  .pj-steprow .pj-phone { grid-row: 3; grid-column: 1 / -1; justify-self: center; visibility: hidden; opacity: 0; transition: opacity .35s; }
+  .pj-steprow-item.is-active .pj-phone { visibility: visible; opacity: 1; }
 }
+@media (prefers-reduced-motion: reduce) { .pj-steprow-bar { animation: none !important; } }
