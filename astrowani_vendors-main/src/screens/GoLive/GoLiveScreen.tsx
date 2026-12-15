@@ -34,6 +34,7 @@ import ReportCustomerSheet from '../../components/ReportCustomerSheet';
 import { showStatusPopup } from '../../components/StatusPopup';
 import {showOngoingSession, hideOngoingSession} from '../../utils/ongoingSession';
 import {getIceServers} from '../../utils/iceServers';
+import {switchCamera} from '../../utils/switchCamera';
 import {useFocusEffect} from '@react-navigation/native';
 import IncomingRequestCard from '../../components/IncomingRequestCard';
 import {registerLive, currentIncoming, subscribeIncoming} from '../../utils/liveControl';
@@ -507,7 +508,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
 
   const flipCamera = () => {
     const vt = localStreamRef.current?.getVideoTracks?.();
-    if (vt && vt.length) { try { (vt[0] as any)._switchCamera(); } catch (_) {} }
+    if (vt && vt.length) { switchCamera(vt[0], '[Vendor/Live]'); }
   };
 
   return (
