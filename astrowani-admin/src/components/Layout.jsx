@@ -224,13 +224,15 @@ export default function Layout() {
   }, [activeWorkspace, search]);
 
   const currentItem = useMemo(() => {
+    // The LONGEST matching path wins, so /live-aarti is not taken for /live.
+    let best = null;
     for (const g of ALL_GROUPS) {
-      const match = g.items.find((item) =>
-        item.end ? location.pathname === item.to : location.pathname.startsWith(item.to) && item.to !== '/'
-      );
-      if (match) return { group: g.title, label: match.label };
+      for (const item of g.items) {
+        const hit = item.end ? location.pathname === item.to : location.pathname.startsWith(item.to) && item.to !== '/';
+        if (hit && (!best || item.to.length > best.to.length)) best = { group: g.title, label: item.label, to: item.to };
+      }
     }
-    return { group: 'Executive Center', label: 'Dashboard' };
+    return best || { group: 'Executive Center', label: 'Dashboard' };
   }, [location.pathname]);
 
   return (

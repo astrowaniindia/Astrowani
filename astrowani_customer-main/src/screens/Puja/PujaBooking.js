@@ -199,7 +199,10 @@ const PujaBooking = ({ navigation, route }) => {
 
   const cityObj = useMemo(() => (catalog.cities || []).find((c) => c.slug === d.city), [catalog, d.city]);
   const countryObj = useMemo(() => (catalog.countries || []).find((c) => c.slug === d.country), [catalog, d.country]);
-  const pujaObj = useMemo(() => (catalog.pujas || []).find((p) => p.slug === d.puja), [catalog, d.puja]);
+  // The bundled list as a fallback, as on the puja page, so a puja opened from its page
+  // still shows as chosen when the server's list is older than the app's.
+  const pujaObj = useMemo(() => (catalog.pujas || []).find((p) => p.slug === d.puja)
+    || (FALLBACK.pujas || []).find((p) => p.slug === d.puja), [catalog, d.puja]);
 
   // null: no place chosen yet; true: bookable; false: coming soon.
   const placeOpen = () => {

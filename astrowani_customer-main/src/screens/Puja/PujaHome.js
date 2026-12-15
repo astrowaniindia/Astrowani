@@ -76,6 +76,8 @@ const PujaHome = ({ navigation }) => {
   };
 
   const cities = catalog.cities || [];
+  // Only the categories that have pujas in this catalogue, so a chip never opens an empty list.
+  const categories = useMemo(() => CATEGORIES.filter((c) => (catalog.pujas || []).some((p) => p.category === c)), [catalog]);
   const countries = catalog.countries || [];
 
   return (
@@ -133,7 +135,7 @@ const PujaHome = ({ navigation }) => {
 
       {/* ── pujas ──────────────────────────────────────────────────────────── */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
-        {['', ...CATEGORIES].map((c) => {
+        {['', ...categories].map((c) => {
           const on = cat === c;
           return (
             <TouchableOpacity key={c || 'all'} style={[styles.filter, on && styles.filterOn]} activeOpacity={0.85} onPress={() => setCat(c)}>

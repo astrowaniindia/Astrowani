@@ -18,13 +18,14 @@ import { LanguageContext } from '../../context/LanguageContext';
 import { getPujaCatalog, getPujaReviews } from '../../api/PujaApi';
 import { captureEvent } from '../../utils/Analytics';
 import FALLBACK from './pujaCatalogFallback';
-
-const SHEET_OVERLAP = verticalScale(20);
 import PUJA_DETAILS from './pujaDetails';
 import PUJA_IMAGES from './pujaPictures';
 import FastImage from 'react-native-fast-image';
 import PUJA_WHY from './pujaWhy';
 import { CATEGORY_ICON, pujaName, pujaAltName, hoursText, pick, monthYear, GOLD, CREAM } from './pujaHelpers';
+
+// The part of the photo the rounded sheet below covers.
+const SHEET_OVERLAP = verticalScale(20);
 
 export const stars = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
 
