@@ -198,7 +198,6 @@ function howItWorks() {
     [ICON.pick, 'Choose your puja', 'Pick the puja, and whether Pandit Ji should bring the samagri.'],
     [ICON.phone, 'Request a pandit', 'Tell us the date, your language and the address. It takes about two minutes.'],
     [ICON.flame, 'Pandit Ji performs it', 'Our team calls to confirm, and a verified pandit performs the full vidhi at your home.'],
-    [ICON.bless, 'Pay after the puja', 'Nothing is paid online. You pay the pandit once the puja is complete.'],
   ];
   const photo = (i) => {
     const ph = STEP_PHOTOS[i + 1];
@@ -208,7 +207,7 @@ function howItWorks() {
   return `<div class="band">
   <div class="block" style="max-width:1100px;">
     <div style="text-align:center;"><div class="eyebrow">How it works</div>
-    <h2 class="serif section-title" style="margin-bottom:10px;">Book a pandit in 4 steps</h2></div>
+    <h2 class="serif section-title" style="margin-bottom:10px;">Book a pandit in 3 steps</h2></div>
     <div class="pj-story">
       <div class="pj-story-steps">
 ${steps.map(([, t, d], i) => `        <div class="pj-story-step${i === 0 ? ' is-active' : ''}" data-step="${i + 1}">
@@ -221,9 +220,9 @@ ${steps.map(([, t, d], i) => `        <div class="pj-story-step${i === 0 ? ' is-
       </div>
       <div class="pj-story-phone" aria-hidden="true">
         <div class="pj-phone"><div class="pj-phone-screen">
-${[1, 2, 3, 4].map((n) => '          ' + (n === 1 ? phoneScreen(n).replace('class="pj-screen ', 'class="pj-screen is-on ') : phoneScreen(n))).join('\n')}
+${[1, 2, 3].map((n) => '          ' + (n === 1 ? phoneScreen(n).replace('class="pj-screen ', 'class="pj-screen is-on ') : phoneScreen(n))).join('\n')}
         </div></div>
-        <div class="pj-phone-dots">${[1, 2, 3, 4].map((n) => `<span${n === 1 ? ' class="on"' : ''}></span>`).join('')}</div>
+        <div class="pj-phone-dots">${[1, 2, 3].map((n) => `<span${n === 1 ? ' class="on"' : ''}></span>`).join('')}</div>
       </div>
     </div>
   </div>
