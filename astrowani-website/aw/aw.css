@@ -1476,3 +1476,5 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
 body:has(.pj-photo-hero, .pjj-hero) #site-nav:not(.nav-scrolled) { background: transparent; border-bottom-color: transparent; box-shadow: none; }
 body:has(.pj-photo-hero, .pjj-hero) #site-nav { transition: background-color .3s ease, border-color .3s ease, box-shadow .35s ease; }
 .pj-photo-hero, .pjj-hero { margin-top: calc(-1 * var(--pj-nav-h, 0px)); padding-top: calc(36px + var(--pj-nav-h, 0px)); }
+/* The clear logo on photo pages needs no round crop or disc shadow. */
+body:has(.pj-photo-hero, .pjj-hero) #site-nav .logo-mark { border-radius: 0; box-shadow: none; }

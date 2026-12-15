@@ -1096,6 +1096,12 @@ if (require.main === module) {
       if (!pg.noToggle) main = main.replace(heroTag[0], `${heroTag[0]}\n  ${tog[0].trim()}`);
     }
     let html = top2 + main + eol + eol + chromeBottom;
+    // Over a photo header the menu is clear at the top, and the logo's own brown square
+    // showed as a dull disc on the photo (owner, 2026-12-16). Those pages use the same logo
+    // with its brown removed (assets/logo-mark-clear.png); it looks the same on solid brown.
+    if (/pj-photo-hero|pjj-hero/.test(main)) {
+      html = html.replace(/(<img[^>]*class="logo-mark"[^>]*src=")assets\/logo-240\.jpg(?:\?h=[0-9a-f]+)?"/, `$1${versioned('assets/logo-mark-clear.png')}"`);
+    }
     // data-section="puja": pujas are run as a separate business from astrology, so the
     // astrology free-call promo (script.js awPromoAllowedHere) stays off these pages.
     html = html.replace('<body>', `<body data-section="puja"${pjAttrs(pg.pj)}>\n${MARK}`);
