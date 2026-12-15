@@ -12,8 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=126';
-import { T } from './i18n.js?v=126';
+import { searchPujas } from './puja-search.js?v=127';
+import { T } from './i18n.js?v=127';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -83,6 +83,13 @@ function wireHubFilter() {
       filters.forEach((f) => f.classList.toggle('is-on', f.dataset.pjCat === ''));
     }
     apply();
+  });
+  // The puja list sits below the 4 steps and the cities (owner, 2026-12-16), so the hero
+  // search is far from its results: Enter / the phone keyboard's Go takes you to them.
+  input?.closest('form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    input.blur();
+    grid.closest('.band')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   filters.forEach((f) => f.addEventListener('click', () => {
     cat = f.dataset.pjCat;

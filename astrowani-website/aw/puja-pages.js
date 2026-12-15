@@ -736,6 +736,8 @@ function hubPage() {
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit']], 'Book a pandit for any puja', 'Verified pandits for Griha Pravesh, Satyanarayan Katha, Rudrabhishek and more, at your home, in your language. No payment upfront.', search)}
 
+${howItWorks()}
+${cityCards('Book a pandit in your city', [...C.CITIES].sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).map((c) => [c, cityFile(c)]))}
 <div class="band">
   <div class="block" style="max-width:1160px;">
     <div style="text-align:center;"><div class="eyebrow">Popular pujas</div>
@@ -749,8 +751,6 @@ ${rankedCards((p) => pujaCard(p), (p) => ` data-pj-catkey="${p.category}"`)}
   </div>
 </div>
 
-${howItWorks()}
-${cityCards('Book a pandit in your city', [...C.CITIES].sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).map((c) => [c, cityFile(c)]))}
 ${trustBand()}
 ${compareTable()}
 ${abroadBand()}
