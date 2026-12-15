@@ -35,6 +35,7 @@ import ImageEditorModal from '../components/chatImage/ImageEditorModal';
 import AttachSourceSheet from '../components/chatImage/AttachSourceSheet';
 import {pickChatImage, imageErrorKey} from '../utils/chatImage';
 import {showStatusPopup} from '../components/StatusPopup';
+import { captureEvent } from '../utils/Analytics';
 
 // Only while a human is involved — see the customer screen for the reasoning.
 const POLL_MS = 6000;
@@ -201,10 +202,12 @@ export default function Support({navigation}) {
     try {
       const id = await ensureConversation();
       await Instance.post(`/api/support/conversations/${id}/messages`, {body}, await auth());
+      captureEvent('support_message_sent', {quick_reply: bodyText != null});
       await loadThread(id);
       // Ask now, while they are waiting on us — once per conversation.
       maybeAskForSupportNotifications(id);
     } catch (e) {
+      captureEvent('support_message_failed', {code: e?.response?.data?.code || String(e?.response?.status || 'network')});
       setMessages(prev => [...prev, {id: `err-${Date.now()}`, sender: 'system', body: failureLine(e)}]);
     } finally {
       setThinking(false);
@@ -236,6 +239,7 @@ export default function Support({navigation}) {
         caption: caption || '',
       }, {...(await auth()), timeout: 60000});
       if (!res?.data?.success) throw Object.assign(new Error('failed'), {code: res?.data?.code});
+      captureEvent('support_photo_sent', {has_caption: !!caption});
       setEditorSource(null);
       await loadThread(id);
       maybeAskForSupportNotifications(id);
@@ -253,6 +257,7 @@ export default function Support({navigation}) {
     try {
       const id = await ensureConversation();
       await Instance.post(`/api/support/conversations/${id}/escalate`, {}, await auth());
+      captureEvent('support_escalated');
       await loadThread(id);
       maybeAskForSupportNotifications(id);
     } catch (e) {

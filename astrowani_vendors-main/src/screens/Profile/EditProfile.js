@@ -24,6 +24,7 @@ import Instance from '../../api/ApiCall';
 import { LanguageContext } from '../../context/LanguageContext';
 
 import showToast from '../../utils/showToast';
+import { captureEvent } from '../../utils/Analytics';
 export default function EditProfile() {
   const Navigation=useNavigation()
   // Aliased: this screen already has its own `language` state (the spoken-languages
@@ -250,6 +251,11 @@ export default function EditProfile() {
       );
 
       if (res.data?.success) {
+        captureEvent('profile_saved', {
+          charges_locked: !!res.data?.chargesLocked,
+          photo_changed: !!(profileImage && profileImage.startsWith('data:')),
+          payout_details: !!(bankAccountNumber.trim() || upiId.trim()),
+        });
         if (res.data?.chargesLocked) {
           Alert.alert(t('editProfile.updatedTitle'), t('editProfile.chargesLockedBody'));
         } else {

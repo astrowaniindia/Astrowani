@@ -255,7 +255,7 @@ function howItWorks() {
   const photo = (i) => {
     const ph = STEP_PHOTOS[i + 1];
     // The credit the CC BY / BY-SA licence asks for rides on the hover title (photoTitle).
-    return ph ? `<div class="pj-story-photo"><img src="${versioned(`assets/puja-steps/step-${i + 1}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.alt)}" title="${esc(photoTitle(ph))}"></div>` : '';
+    return ph ? `<div class="pj-story-photo"><img src="${versioned(`assets/puja-steps/step-${i + 1}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.alt)}"${ph.own ? '' : ` title="${esc(photoTitle(ph))}"`}></div>` : '';
   };
   return `<div class="band">
   <div class="block" style="max-width:1100px;">

@@ -1,6 +1,7 @@
-import { getUser, onAuthChange } from './session.js?v=132';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=132';
-import { initGoogleTag, reportConversion } from './google-tag.js?v=132';
+import { getUser, onAuthChange } from './session.js?v=133';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=133';
+import { initGoogleTag, reportConversion } from './google-tag.js?v=133';
+import { BACKEND_URL } from './config.js?v=133';
 
 /**
  * Product analytics for the website: PostHog, the SAME PROJECT as both apps.
@@ -99,7 +100,7 @@ function load() {
   if (posthog || loading) return loading;
   // The filename carries the version, so this import needs no ?v= and
   // aw/bump-version.js deliberately does not rewrite it.
-  loading = import('./vendor/posthog-1.438.12.js')
+  loading = import('./vendor/posthog-full-1.438.12.js')
     .then((module) => {
       const client = module.posthog || module.default;
       client.init(POSTHOG_KEY, {
@@ -111,7 +112,19 @@ function load() {
         // We send $pageview ourselves, after the page name is known.
         capture_pageview: false,
         capture_pageleave: true,
+        // Recording is started by maybeRecord() below, only when the admin's website
+        // switch is on and this visit falls inside the admin's rate (owner, 2026-12-16).
         disable_session_recording: true,
+        // Nothing on our own pages is masked: what a customer types, their wallet and
+        // every screen around a payment are recorded (owner's call, 2026-12-16). The one
+        // place a PIN or card number is typed is Razorpay's checkout, which runs on
+        // Razorpay's own site inside a frame; a browser never lets our page record inside
+        // it, and recordCrossOriginIframes stays off, so that box shows empty in a replay.
+        session_recording: {
+          maskAllInputs: false,
+          maskTextSelector: null,
+          recordCrossOriginIframes: false,
+        },
         disable_surveys: true,
         // No /decide call: no feature flags, no surveys, and: with the
         // no-external build: nothing fetched from us-assets.i.posthog.com. The
@@ -131,6 +144,7 @@ function load() {
       posthog = client;
       identifyFromSession();
       flushQueue();
+      maybeRecord(client);
       return client;
     })
     .catch((err) => {
@@ -139,6 +153,39 @@ function load() {
       return null;
     });
   return loading;
+}
+
+// ── Session replay ─────────────────────────────────────────────────────────────
+//
+// Off unless the admin switches the WEBSITE on (admin → Analytics → Session replay),
+// separately from the two apps. One decision per browser tab session, kept in
+// sessionStorage, so a visitor picked for recording is recorded on every page of that
+// visit rather than on a random subset of them. Every recording carries app: 'website'
+// (registered above), which is what keeps website replays apart from the apps' in PostHog.
+const REPLAY_KEY = 'aw_replay';
+async function maybeRecord(client) {
+  try {
+    let pick = sessionStorage.getItem(REPLAY_KEY);
+    if (pick === null) {
+      const res = await fetch(`${BACKEND_URL}/api/web/replay-config`, { credentials: 'omit' });
+      const cfg = res.ok ? await res.json() : { enabled: false, sampleRate: 0 };
+      pick = cfg.enabled && Math.random() < Number(cfg.sampleRate || 0) ? '1' : '0';
+      sessionStorage.setItem(REPLAY_KEY, pick);
+    }
+    if (pick !== '1') return;
+    // Our own copy of the recorder; it registers itself where the SDK looks for it.
+    await import('./vendor/posthog-recorder-1.438.12.js');
+    // The SDK records only once PostHog's remote settings say replay is on, and this site
+    // never fetches them (advanced_disable_flags). Hand the recorder that setting through
+    // the SDK's own hook instead; '/s/' is PostHog's standard upload path. Without this
+    // the status sits at "awaiting_config" and nothing is ever recorded (measured).
+    if (client.sessionRecording && typeof client.sessionRecording.onRemoteConfig === 'function') {
+      client.sessionRecording.onRemoteConfig({ ok: true, config: { sessionRecording: { endpoint: '/s/' } } });
+    }
+    client.startSessionRecording(true);
+  } catch (err) {
+    console.warn('[aw/analytics] session replay did not start:', err && err.message);
+  }
 }
 
 function whenIdle(fn) {

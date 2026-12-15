@@ -32,6 +32,7 @@ import { COLORS } from '../../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../../utils/Scaling';
 
 import { LanguageContext } from '../../context/LanguageContext';
+import { captureEvent } from '../../utils/Analytics';
 // Slot instants are always shown in IST, the offer's business timezone — the same
 // clock time the customer was shown when they booked, regardless of the phone's
 // own timezone.
@@ -107,9 +108,11 @@ const FreeCalls = () => {
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (!res.data?.success || !res.data.sessionId) {
+        captureEvent('free_call_booking_start_failed', { reason: 'refused' });
         Alert.alert(t('freeCalls.startFailed'), res.data?.message || t('common.tryAgain'));
         return;
       }
+      captureEvent('free_call_booking_started');
       const minutes = res.data.durationMinutes || item.durationMinutes || 7;
       navigation.navigate('AudioCall', {
         sessionId: res.data.sessionId,
@@ -119,6 +122,7 @@ const FreeCalls = () => {
         freeCallSeconds: minutes * 60,
       });
     } catch (e) {
+      captureEvent('free_call_booking_start_failed', { reason: e?.response?.data?.code || String(e?.response?.status || 'network') });
       // The server refuses for reasons the astrologer can act on (the customer is
       // already on another call, they themselves are mid-session), so show what it
       // said rather than a generic failure.
@@ -149,6 +153,7 @@ const FreeCalls = () => {
                 { status },
                 { headers: { Authorization: `Bearer ${token}` } },
               );
+              captureEvent('free_call_booking_marked', { status });
               setBookings((prev) => prev.map((b) => (b.id === item.id ? { ...b, status } : b)));
             } catch (e) {
               Alert.alert(t('freeCalls.updateFailed'), e.response?.data?.message || e.message);

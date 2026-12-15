@@ -30,6 +30,7 @@ import { COLORS } from '../../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../../utils/Scaling';
 import { LanguageContext } from '../../context/LanguageContext';
 import { showStatusPopup } from '../../components/StatusPopup';
+import { captureEvent } from '../../utils/Analytics';
 
 // Mirrors the backend's WITHDRAWAL_TDS_PERCENT.
 const TDS_PERCENT = 10;
@@ -61,6 +62,7 @@ export default function WithdrawReview({ navigation, route }) {
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (res.data?.success) {
+        captureEvent('withdrawal_requested', { amount: gross });
         // `replace`, not `navigate`: the request has been sent, so the back
         // gesture must not land back on a confirm button that would send it again.
         // The server's own figures are passed along in preference to the local
@@ -73,12 +75,14 @@ export default function WithdrawReview({ navigation, route }) {
         });
         return;
       }
+      captureEvent('withdrawal_failed', { amount: gross, reason: 'refused' });
       showStatusPopup({
         variant: 'error',
         title: t('wallet.withdrawFailed'),
         message: res.data?.message || t('common.tryAgain'),
       });
     } catch (e) {
+      captureEvent('withdrawal_failed', { amount: gross, reason: e?.response?.data?.code || String(e?.response?.status || 'network') });
       // The backend's own message is preferred — it carries the real reason
       // (below the minimum, payout details missing, withdrawals temporarily
       // unavailable), all of which are more useful than a generic failure.

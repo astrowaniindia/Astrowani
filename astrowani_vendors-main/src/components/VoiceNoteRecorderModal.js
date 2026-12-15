@@ -22,6 +22,7 @@ import Instance from '../api/ApiCall';
 import { COLORS } from '../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../utils/Scaling';
 import { LanguageContext } from '../context/LanguageContext';
+import { captureEvent } from '../utils/Analytics';
 
 const audioRecorderPlayer = new AudioRecorderPlayer();
 
@@ -124,10 +125,12 @@ const VoiceNoteRecorderModal = ({ target, onClose, onSent }) => {
         { headers: { Authorization: `Bearer ${token}` } },
       );
 
+      captureEvent('voice_note_sent', { duration_seconds: durationSeconds });
       Alert.alert(t('customers.voiceSentTitle'), t('customers.voiceSentBody', { name: target.name }));
       onSent?.({ audioUrl, durationSeconds });
       close();
     } catch (e) {
+      captureEvent('voice_note_failed', { code: e?.response?.data?.code || String(e?.response?.status || 'network') });
       Alert.alert(t('customers.sendFailed'), e.response?.data?.message || e.message || t('common.tryAgain'));
     } finally {
       setSending(false);

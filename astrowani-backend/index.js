@@ -1252,6 +1252,8 @@ require('./src/uploadRoutes')(app);
 // three articles a day and cannot commit to the website's git-deployed directory.
 // See src/blogSitemap.js for why a sitemap matters disproportionately here.
 require('./src/blogSitemap')(app, supabase);
+// Website session replay switch + rate (admin → Analytics). See src/webReplayConfig.js.
+require('./src/webReplayConfig')(app, supabase);
 require('./src/videoRoutes').register(app, supabase);
 
 // Remedies commerce — saved addresses, multi-item cart checkout (Razorpay + wallet),

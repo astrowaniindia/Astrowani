@@ -284,7 +284,14 @@ const HomeScreen = () => {
 
   // Add an incoming request to the queue, de-duped by requestId/roomId (the same request
   // can arrive via both the socket fast-path and the Supabase Realtime INSERT).
+  const trackedRequestsRef = useRef(new Set());
   const enqueuePopup = (item) => {
+    // Counted once per request, outside the state updater (which may run twice).
+    const trackKey = item?.requestId || item?.roomId;
+    if (trackKey && !trackedRequestsRef.current.has(trackKey)) {
+      trackedRequestsRef.current.add(trackKey);
+      captureEvent('request_received', { call_type: item.callType || 'chat', is_free: !!item.isFreeCall });
+    }
     setPopupQueue((prev) => {
       const exists = prev.some(
         (p) =>
@@ -421,6 +428,7 @@ const HomeScreen = () => {
         return !matches;
       });
       if (next.length !== prev.length) {
+        captureEvent('request_cancelled_by_customer', { count: prev.length - next.length });
         showToast(t('home.callerCancelled'));
       }
       return next;
@@ -703,6 +711,7 @@ const HomeScreen = () => {
       return true;
     } catch (e) {
       console.log('[availability] toggle failed —', e?.message);
+      if (track) captureEvent('availability_toggle_failed', { field, enabled: !!status });
       return false;
     }
   };

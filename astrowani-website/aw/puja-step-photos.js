@@ -1,30 +1,19 @@
 // One photo per "How it works" step (aw/puja-pages.js howItWorks), keyed by step number.
-// From Wikimedia Commons under free licences, cropped to 16:10, credited on the page.
-// Files are assets/puja-steps/step-<n>.webp.
+// Steps 1 to 3 are Astrowani's own photos (owner, 2026-12-16), so they carry no credit
+// (own: true). Any other entry came from Wikimedia Commons under a free licence and is
+// credited on the page. Files are assets/puja-steps/step-<n>.webp, 16:10.
 module.exports = {
   "1": {
-    "alt": "A decorated puja thali with diyas",
-    "file": "Hindu pooja thali.jpg",
-    "author": "suketdedhia",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Hindu_pooja_thali.jpg"
+    "alt": "A brass puja thali with a lit diya, marigolds, kumkum and haldi",
+    "own": true
   },
   "2": {
-    "alt": "A woman at home talking on a phone",
-    "file": "Tamil rural woman with a mobile phone facility.jpg",
-    "author": "Ammalu",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tamil_rural_woman_with_a_mobile_phone_facility.jpg"
+    "alt": "A woman at home talking on the phone, with a puja thali beside her",
+    "own": true
   },
   "3": {
-    "alt": "A pandit performing a puja at a family home",
-    "file": "Homa or Yajna at a rural village home during puja.jpg",
-    "author": "Prititunna",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Homa_or_Yajna_at_a_rural_village_home_during_puja.jpg"
+    "alt": "A pandit performing a puja for a family at their home",
+    "own": true
   },
   "4": {
     "alt": "A woman with folded hands after a puja",

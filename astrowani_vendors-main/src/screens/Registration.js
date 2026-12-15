@@ -23,6 +23,7 @@ import { supabase } from '../api/SupabaseClient';
 import Instance from '../api/ApiCall';
 import { getFCMToken } from '../utils/Firebase';
 import { sanitizePhoneInput } from '../utils/phoneInput';
+import { captureEvent } from '../utils/Analytics';
 
 const Registration = ({ navigation }) => {
   const { t } = React.useContext(LanguageContext);
@@ -185,9 +186,11 @@ const Registration = ({ navigation }) => {
         return;
       }
 
+      captureEvent('signup_otp_sent');
       navigation.navigate('VerifyOtp', verifyParams);
     } catch (error) {
       const data = error?.response?.data;
+      captureEvent('signup_failed', { code: data?.code || String(error?.response?.status || 'network') });
       if (data?.code === 'OTP_THROTTLED' && data?.codeStillValid && verifyParams) {
         // See Login.js: a live code exists for this number, so carry on to the
         // OTP screen instead of dead-ending the signup here.

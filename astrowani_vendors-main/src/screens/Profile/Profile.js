@@ -102,6 +102,7 @@ export default function Profile({ navigation }) {
 
   const handleLogout = async () => {
     try {
+      captureEvent('logged_out');
       await AsyncStorage.clear();
       navigation.replace('Login');
     } catch (error) {
