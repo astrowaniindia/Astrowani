@@ -1,7 +1,7 @@
-import { esc, toast } from './ui.js?v=121';
-import { isSignedIn, getUser, signOut, onAuthChange } from './session.js?v=121';
-import { requireSignIn } from './auth.js?v=121';
-import { fetchBalance, fetchTransactions, startRecharge, onWalletChange, cachedBalance } from './wallet.js?v=121';
+import { esc, toast } from './ui.js?v=122';
+import { isSignedIn, getUser, signOut, onAuthChange } from './session.js?v=122';
+import { requireSignIn } from './auth.js?v=122';
+import { fetchBalance, fetchTransactions, startRecharge, onWalletChange, cachedBalance } from './wallet.js?v=122';
 
 /**
  * wallet.html: balance, add money, and the full transaction history.

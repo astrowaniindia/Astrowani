@@ -1463,3 +1463,7 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
 @media (max-width: 760px) { .pjj-hero { background-position: 86% center; box-shadow: inset 0 0 0 100vmax rgba(38, 15, 7, .38); } }
 /* "Join now" in the header jumps here; keep the first heading clear of the menu bar. */
 #pj-join { scroll-margin-top: 96px; }
+/* A photo behind the Book a Pandit header (2026-12-16; set inline by aw/puja-pages.js
+ withHeroPhoto). On a phone the header is narrow, so show the kalash and lamp side. */
+.pj-photo-hero { background-color: var(--maroon); background-size: cover; background-position: center; }
+@media (max-width: 760px) { .pj-photo-hero { background-position: 14% center; box-shadow: inset 0 0 0 100vmax rgba(38, 15, 7, .4); } }

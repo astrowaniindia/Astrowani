@@ -665,6 +665,13 @@ function rankedCards(cardFor, extra = () => '') {
 }
 const seeAllButton = () => `<div class="pj-seeall"><button type="button" class="pj-seeall-btn" data-pj-seeall data-count="${C.PUJAS.length}">See all ${C.PUJAS.length} pujas</button></div>`;
 
+// A photo behind a page's brown header (owner, 2026-12-16: Book a Pandit and Join as a
+// Pandit). The photos keep their middle empty and dark, so the heading sits on it. Lightly
+// shaded so the photo stays visible; phones add a little more shade (aw.css .pj-photo-hero).
+function withHeroPhoto(main, rel) {
+  return main.replace('<div class="page-header pj-header">', `<div class="page-header pj-header pj-photo-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.30) 0%,rgba(38,15,7,.38) 60%,rgba(38,15,7,.82) 100%),url('${versioned(rel)}')">`);
+}
+
 function hubPage() {
   const cats = Object.entries(C.CATEGORIES);
   const filters = `<div class="pj-filters" role="tablist">
@@ -708,7 +715,7 @@ ${faqBand('Booking a pandit: your questions', [
 ${ctaBand('Ready to book your puja?', 'Choose a puja and send a request. Our team will call you back to confirm.', bookHref({}), 'Book a pandit now')}
 </main>
 ${helpFloat()}`;
-  return { file: 'book-pandit.html', title: 'Book a Pandit Online for Puja at Home | Astrowani', desc: 'Book a verified pandit for Griha Pravesh, Satyanarayan Katha, Rudrabhishek and 10+ more pujas at your home. Choose language and muhurat. Pay after the puja.', main, noindex: false, pj: { page: 'hub' } };
+  return { file: 'book-pandit.html', title: 'Book a Pandit Online for Puja at Home | Astrowani', desc: 'Book a verified pandit for Griha Pravesh, Satyanarayan Katha, Rudrabhishek and 10+ more pujas at your home. Choose language and muhurat. Pay after the puja.', main: withHeroPhoto(main, 'assets/book-pandit-hero.webp'), noindex: false, pj: { page: 'hub' } };
 }
 
 function pujaPage(p) {
