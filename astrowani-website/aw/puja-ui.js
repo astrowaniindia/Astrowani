@@ -12,7 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=106';
+import { searchPujas } from './puja-search.js?v=109';
+import { T } from './i18n.js?v=109';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -38,6 +39,11 @@ function wireHubFilter() {
   const input = document.querySelector('[data-pj-q]');
   const empty = document.querySelector('[data-pj-empty]');
   const filters = [...document.querySelectorAll('[data-pj-cat]')];
+  // The page opens on the most common pujas only (owner, 2026-12-15: "only the most
+  // common ones should come here"). A search or a category chip still reaches every
+  // puja, and "See all" opens the whole list.
+  const seeAll = document.querySelector('[data-pj-seeall]');
+  let all = false;
   let cat = '';
   // Each card as the search sees it: its slug (from the link), its name and its words.
   const items = [...grid.querySelectorAll('.pj-card')].map((card) => ({
@@ -45,6 +51,7 @@ function wireHubFilter() {
     slug: (card.getAttribute('href') || '').split('/').pop().replace(/\.html.*$/, ''),
     name: (card.querySelector('.pj-card-title')?.textContent || '').trim(),
     text: card.dataset.pjSearch || '',
+    more: card.hasAttribute('data-pj-more'),
   }));
   const apply = () => {
     const q = (input?.value || '').trim();
@@ -53,13 +60,22 @@ function wireHubFilter() {
     if (q) searchPujas(items, q, (it) => `${it.name} ${it.text}`).forEach((it, i) => rank.set(it, i));
     let shown = 0;
     items.forEach((it) => {
-      const ok = (!cat || it.card.dataset.pjCatkey === cat) && (!q || rank.has(it));
+      const ok = (!cat || it.card.dataset.pjCatkey === cat) && (!q || rank.has(it)) && (all || q || cat || !it.more);
       it.card.hidden = !ok;
       it.card.style.order = q && rank.has(it) ? String(rank.get(it)) : '';
       if (ok) shown++;
     });
     if (empty) empty.hidden = shown > 0;
+    if (seeAll) {
+      seeAll.hidden = !!(q || cat);
+      seeAll.textContent = all ? T('Show popular pujas only') : T('See all {n} pujas', { n: seeAll.dataset.count });
+    }
   };
+  seeAll?.addEventListener('click', () => {
+    all = !all;
+    apply();
+    if (!all) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   input?.addEventListener('input', () => {
     // A search spans every category: narrowing to one while typing hides matches.
     if (input.value && cat) {

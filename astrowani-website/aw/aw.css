@@ -1418,3 +1418,9 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
 .pj-bookbox .pj-soon-note, .pj-hero-actions .pj-soon-note { flex-basis: 100%; max-width: none; margin-top: 0; text-align: center; padding-inline: max(0px, calc((100% - 540px) / 2)); box-sizing: border-box; }
 .pj-soon-btn { cursor: pointer; border: 0; font: inherit; }
 .pj-soon-btn.is-done { opacity: .75; cursor: default; }
+
+/* Book a Pandit: popular pujas first, the rest behind "See all" (2026-12-15). */
+.pj-grid [hidden], .pj-seeall-btn[hidden] { display: none !important; }
+.pj-seeall { text-align: center; margin-top: 26px; }
+.pj-seeall-btn { cursor: pointer; font: inherit; font-weight: 700; font-size: 15px; padding: 12px 28px; border-radius: 999px; border: 1.5px solid var(--gold); background: transparent; color: var(--maroon, #592a19); }
+.pj-seeall-btn:hover { background: rgba(255, 215, 0, .14); }

@@ -1,5 +1,5 @@
-import { api } from './api.js?v=106';
-import { track } from './analytics.js?v=106';
+import { api } from './api.js?v=109';
+import { track } from './analytics.js?v=109';
 
 /**
  * The blog section.

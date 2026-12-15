@@ -325,6 +325,12 @@ function injectNavDropdowns() {
     // prepended, not appended: final order is Consultations, Horoscope, Free Services,
     // Calculators, Panchang, then whatever's already in the nav (Blog, Wani Shop)
     container.insertAdjacentHTML('afterbegin', html);
+    // "Join as a Pandit" as its own link in the bar, not only inside the Book a Pandit menu
+    // (owner, 2026-12-15). Added here, once, so it reaches every page without editing each
+    // page's HTML. Placed after Wani Shop, the last link the pages carry themselves.
+    if (!container.querySelector(':scope > a[href="pandit-registration.html"]')) {
+      container.insertAdjacentHTML('beforeend', `<a href="pandit-registration.html" class="${linkClass} nav-join-pandit i18n-t">Join as a Pandit</a>`);
+    }
 
     // mouse: open on enter, close on leave only after a short grace period: see the CSS
     // comment above .nav-item-drop for why a bare CSS :hover rule wasn't reliable enough
@@ -646,6 +652,7 @@ function injectMobileNav() {
         <a href="astrologers.html" class="m-nav-link i18n-t">All Astrologers</a>
         <a href="blog.html" class="m-nav-link i18n-t">Blog</a>
         <a href="index.html#wanishop" class="m-nav-link i18n-t">Wani Shop</a>
+        <a href="pandit-registration.html" class="m-nav-link i18n-t">Join as a Pandit</a>
         <a href="about.html" class="m-nav-link i18n-t">About us</a>
       </nav>
 

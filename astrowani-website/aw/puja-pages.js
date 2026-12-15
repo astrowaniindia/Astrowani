@@ -525,6 +525,23 @@ function meanwhileBand() {
 /**
  * place: { kind: 'city'|'country', slug, name, the? }. puja: optional, for a puja-in-city page.
  */
+// The place's own photo behind the page header (owner, 2026-12-15: "behind the background
+// of all cities add the image of the city you used here", i.e. the photo on its card).
+// Same dark gradient as the photo heroes elsewhere, so the text stays readable, and the
+// CC BY / BY-SA credit as a small caption, as on the old coming-soon hero.
+function photoHeader(main, kind, slug) {
+  const ph = kind === 'country' ? COUNTRY_PHOTOS[slug] : PHOTOS[slug];
+  if (!ph) return main;
+  const src = versioned(`assets/${kind === 'country' ? 'countries' : 'cities'}/${slug}.webp`);
+  const open = '<div class="page-header pj-header">';
+  const at = main.indexOf(open);
+  if (at < 0) return main;
+  const end = main.indexOf('\n</div>', at);
+  const styled = `<div class="page-header pj-header pj-cs-hero" style="background-image:linear-gradient(180deg,rgba(38,15,7,.62) 0%,rgba(38,15,7,.78) 55%,rgba(38,15,7,.93) 100%),url('${src}')">`;
+  const credit = `\n  <p class="pj-cs-credit" title="${esc(photoTitle(ph))}">${esc(ph.place)}</p>`;
+  return main.slice(0, at) + styled + main.slice(at + open.length, end) + credit + main.slice(end);
+}
+
 // ── places not open yet (owner, 2026-12-15) ─────────────────────────────────
 // "Only Jaipur we are serving, but that is just a button difference: full proper screens
 // for all the cities." A city or country that is not `live` gets the SAME full page as an
@@ -611,6 +628,43 @@ ${helpFloat()}`;
 
 // ── pages ───────────────────────────────────────────────────────────────────
 
+// ── which pujas show first (owner, 2026-12-15) ─────────────────────────────
+// "Only the most common ones should come first, then as we scroll the others." Ordered
+// from what the big pandit-booking sites list as their most booked (SmartPuja, 99Pandit,
+// YatraDham, checked 2026-12-15; none publishes real booking numbers, but their "popular"
+// lists agree): Griha Pravesh, Satyanarayan and Rudrabhishek lead, then Vastu Shanti,
+// wedding puja and Mahamrityunjay Jaap, then the dosh, festival and sanskar pujas. Change
+// this to our own booking counts once there are enough of them.
+// POPULAR is what a grid shows at first; NEXT follows it under "See all", and every other
+// puja comes after those in catalogue order (which already puts the nakshatra homas last).
+const POPULAR = [
+  'griha-pravesh-puja', 'satyanarayan-puja', 'rudrabhishek-puja', 'vastu-shanti-puja',
+  'vivah-puja', 'mahamrityunjay-jaap', 'navgrah-shanti-puja', 'lakshmi-puja',
+  'ganesh-puja', 'sunderkand-path', 'kaal-sarp-dosh-puja', 'mangal-dosh-puja',
+  'bhoomi-puja', 'office-opening-puja', 'namkaran-sanskar', 'mundan-sanskar',
+];
+const NEXT = [
+  'pitru-dosh-nivaran-puja', 'durga-saptashati-path', 'akhand-ramayan-path', 'hanuman-chalisa-path',
+  'shani-puja', 'navratri-puja', 'diwali-puja', 'ganesh-chaturthi-puja', 'durga-puja',
+  'birthday-puja', 'marriage-anniversary-puja', 'engagement-puja', 'annaprashan-sanskar',
+  'upanayan-sanskar', 'godh-bharai-ceremony', 'rahu-ketu-puja', 'narayan-nagbali-puja', 'pind-daan',
+  'baglamukhi-puja', 'vehicle-puja', 'vyapar-vriddhi-puja', 'kuber-puja', 'navagraha-homa',
+  'maha-mrityunjaya-homa', 'chandi-homa', 'ganapati-homa', 'rudra-homa', 'laghu-rudra',
+  'krishna-janmashtami-puja', 'saraswati-puja', 'hanuman-puja', 'shiv-puran-puja',
+  'nakshatra-shanti-puja', 'gand-mool-nakshatra-shanti-puja', 'dhanteras-puja', 'chopda-pujan',
+  'varshika-shradh-puja', 'pitru-paksha-shradh', 'tripindi-shradh', 'antim-sanskar',
+];
+const RANK = new Map([...POPULAR, ...NEXT].map((slug, i) => [slug, i]));
+const isPopular = (p) => POPULAR.includes(p.slug);
+function byPopularity(list) {
+  return list.map((p, i) => [p, RANK.has(p.slug) ? RANK.get(p.slug) : 1000 + i]).sort((a, b) => a[1] - b[1]).map(([p]) => p);
+}
+// A grid of every puja, popular first and the rest behind "See all" (aw/puja-ui.js).
+function rankedCards(cardFor, extra = () => '') {
+  return byPopularity(C.PUJAS).map((p) => cardFor(p).replace('<a class="pj-card"', `<a class="pj-card"${extra(p)}${isPopular(p) ? '' : ' data-pj-more hidden'}`)).join('\n');
+}
+const seeAllButton = () => `<div class="pj-seeall"><button type="button" class="pj-seeall-btn" data-pj-seeall data-count="${C.PUJAS.length}">See all ${C.PUJAS.length} pujas</button></div>`;
+
 function hubPage() {
   const cats = Object.entries(C.CATEGORIES);
   const filters = `<div class="pj-filters" role="tablist">
@@ -631,8 +685,9 @@ ${header([['Home', 'index.html'], ['Book a Pandit']], 'Book a pandit for any puj
     <h2 class="serif section-title" style="margin-bottom:22px;">Choose your puja</h2></div>
     ${filters}
     <div class="pj-grid" data-pj-grid>
-${C.PUJAS.map((p) => pujaCard(p).replace('<a class="pj-card"', `<a class="pj-card" data-pj-catkey="${p.category}"`)).join('\n')}
+${rankedCards((p) => pujaCard(p), (p) => ` data-pj-catkey="${p.category}"`)}
     </div>
+    ${seeAllButton()}
     <p class="pj-empty" data-pj-empty hidden>No puja matches that search. <a href="${bookHref({ puja: 'other' })}">Request any other puja</a> and we will arrange it.</p>
   </div>
 </div>
@@ -710,7 +765,7 @@ ${faqBand(`${p.name} in ${c.name}: questions`, [
 ${ctaBand(`Book ${p.name} in ${c.name}`, 'It takes two minutes, and nothing is paid until the puja is done.', bookHref({ puja: p.slug, city: c.slug }), 'Book a pandit')}
 </main>
 ${helpFloat()}`;
-  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main: c.live ? main : closeBooking(main, { kind: 'city', ...c }), noindex: !c.live, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: !!c.live } };
+  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main: photoHeader(c.live ? main : closeBooking(main, { kind: 'city', ...c }), 'city', c.slug), noindex: !c.live, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: !!c.live } };
 }
 
 function cityPage(c) {
@@ -722,9 +777,10 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name
   <div class="block" style="max-width:1160px;">
     <div style="text-align:center;"><div class="eyebrow">${esc(c.name)}</div>
     <h2 class="serif section-title" style="margin-bottom:22px;">Pujas we arrange in ${esc(c.name)}</h2></div>
-    <div class="pj-grid">
-${C.PUJAS.map((p) => pujaCard(p, c)).join('\n')}
+    <div class="pj-grid" data-pj-grid>
+${rankedCards((p) => pujaCard(p, c))}
     </div>
+    ${seeAllButton()}
   </div>
 </div>
 
@@ -755,7 +811,7 @@ ${faqBand(`Booking a pandit in ${c.name}`, [
 ${ctaBand(`Book a pandit in ${c.name}`, 'Choose a puja and send a request. Our team will call you back.', bookHref({ city: c.slug }), 'Book now')}
 </main>
 ${helpFloat()}`;
-  return { file: cityFile(c), title: `Book a Pandit in ${c.name} for Puja at Home | Astrowani`, desc: `Book a verified pandit in ${c.name} for Griha Pravesh, Satyanarayan, Rudrabhishek and more. Pandits in ${c.languages.slice(0, 2).join(' and ')}. Pay after the puja.`, main: c.live ? main : closeBooking(main, { kind: 'city', ...c }), noindex: !c.live, pj: { page: 'city', city: c.slug, open: !!c.live } };
+  return { file: cityFile(c), title: `Book a Pandit in ${c.name} for Puja at Home | Astrowani`, desc: `Book a verified pandit in ${c.name} for Griha Pravesh, Satyanarayan, Rudrabhishek and more. Pandits in ${c.languages.slice(0, 2).join(' and ')}. Pay after the puja.`, main: photoHeader(c.live ? main : closeBooking(main, { kind: 'city', ...c }), 'city', c.slug), noindex: !c.live, pj: { page: 'city', city: c.slug, open: !!c.live } };
 }
 
 function countryPage(k) {
@@ -786,7 +842,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [k.name
   <div class="block" style="max-width:1160px;">
     <div style="text-align:center;"><h2 class="serif section-title" style="margin-bottom:22px;">Pujas families in ${esc(k.name)} book online</h2></div>
     <div class="pj-grid">
-${C.PUJAS.filter((p) => !p.more && p.category !== 'sanskar').map((p) => (k.live ? pujaCard(p).replace(/href="[^"]+"/, `href="${bookHref({ puja: p.slug, country: k.slug, mode: 'online' })}"`) : pujaCard(p))).join('\n')}
+${byPopularity(C.PUJAS.filter((p) => !p.more && p.category !== 'sanskar')).map((p) => (k.live ? pujaCard(p).replace(/href="[^"]+"/, `href="${bookHref({ puja: p.slug, country: k.slug, mode: 'online' })}"`) : pujaCard(p))).join('\n')}
     </div>
   </div>
 </div>
@@ -799,7 +855,7 @@ ${faqBand(`Online puja from ${k.name}: questions`, [
 ${ctaBand(`Book an online puja from ${k.name}`, 'Send a request and our team will contact you to fix the time.', bookHref({ country: k.slug, mode: 'online' }), 'Book online puja')}
 </main>
 ${helpFloat()}`;
-  return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Book a Pandit | Astrowani`, desc: `Book a pandit in India to perform your puja live over video, for families in ${k.the}. Scheduled in your local time. Pay after the puja.`, main: k.live ? main : closeBooking(main, { kind: 'country', ...k }), noindex: !k.live, pj: { page: 'country', city: k.slug, open: !!k.live } };
+  return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Book a Pandit | Astrowani`, desc: `Book a pandit in India to perform your puja live over video, for families in ${k.the}. Scheduled in your local time. Pay after the puja.`, main: photoHeader(k.live ? main : closeBooking(main, { kind: 'country', ...k }), 'country', k.slug), noindex: !k.live, pj: { page: 'country', city: k.slug, open: !!k.live } };
 }
 
 // The two screens. Their content is filled in by aw/puja-booking.js and
