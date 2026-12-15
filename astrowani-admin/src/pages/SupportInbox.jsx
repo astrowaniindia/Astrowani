@@ -32,11 +32,11 @@ const TABS = [
   { key: 'all', label: 'All' },
 ];
 
-// Who the list shows. Direct buttons rather than a dropdown, so switching is one tap.
+// Who the list shows: two direct buttons, each with how many of that side are
+// waiting for a reply. Customers and astrologers are never mixed in one list.
 const WHO = [
-  { key: 'all', label: 'Everyone' },
-  { key: 'customer', label: 'Customers' },
-  { key: 'vendor', label: 'Astrologers' },
+  { key: 'customer', label: 'Customers', countKey: 'waitingCustomers' },
+  { key: 'vendor', label: 'Astrologers', countKey: 'waitingAstrologers' },
 ];
 
 const STATUS_LABEL = {
@@ -244,7 +244,7 @@ function PersonPanel({ thread }) {
 export default function SupportInbox() {
   const [rows, setRows] = useState([]);
   const [tab, setTab] = useState('recent');
-  const [appFilter, setAppFilter] = useState('all');
+  const [appFilter, setAppFilter] = useState('customer');
   const [loading, setLoading] = useState(true);
   const [tableMissing, setTableMissing] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -442,6 +442,7 @@ export default function SupportInbox() {
             {WHO.map((w) => (
               <button key={w.key} className={`si-who-btn ${appFilter === w.key ? 'active' : ''}`} onClick={() => setAppFilter(w.key)}>
                 {w.label}
+                {summary?.[w.countKey] ? <span className="si-who-count">{summary[w.countKey]}</span> : null}
               </button>
             ))}
           </div>

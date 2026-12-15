@@ -69,7 +69,8 @@ function rewrite(text) {
 if (require.main === module) {
   const files = [
     ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
-    ...fs.readdirSync(path.join(ROOT, 'hi')).filter((f) => f.endsWith('.html')).map((f) => `hi/${f}`),
+    ...require('./languages').CODES.filter((c) => fs.existsSync(path.join(ROOT, c)))
+      .flatMap((c) => fs.readdirSync(path.join(ROOT, c)).filter((f) => f.endsWith('.html')).map((f) => `${c}/${f}`)),
     'style.css', 'aw/aw.css',
   ];
   let changed = 0;

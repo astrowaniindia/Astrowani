@@ -19,11 +19,11 @@
  * and win: it is a brief flash of the old look on first paint. Nothing below
  * the first screen depends on it.
  *
- * Only index.html is done (and hi/index.html, which aw/make-hindi-pages.js
+ * Only index.html is done (and hi/index.html, which aw/make-lang-pages.js
  * builds from it). Other pages keep blocking stylesheets: they are reached
  * mostly from the homepage, by which time both files are cached.
  *
- * ORDER (CLAUDE.md EQ1): before make-hindi-pages, so the Hindi homepage gets it.
+ * ORDER (CLAUDE.md EQ1): before make-lang-pages, so the Hindi homepage gets it.
  */
 const fs = require('fs');
 const path = require('path');

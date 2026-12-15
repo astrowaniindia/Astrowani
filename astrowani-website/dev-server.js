@@ -66,7 +66,8 @@ const server = http.createServer((req, res) => {
   }
 
   const legal = fileForPath(urlPath);
-  let filePath = path.join(ROOT, legal ? `/${legal}` : (urlPath === '/' ? '/index.html' : urlPath));
+  // A folder address (/, /hi/, /ta/...) serves its index.html, as nginx does.
+  let filePath = path.join(ROOT, legal ? `/${legal}` : (urlPath.endsWith('/') ? `${urlPath}index.html` : urlPath));
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     res.end('Forbidden');

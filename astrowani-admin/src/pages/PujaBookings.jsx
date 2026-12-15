@@ -335,7 +335,68 @@ function cameFrom(b) {
   else if (b.first_visit_at) parts.push('typed the address or a bookmark');
   if (b.landing_page) parts.push(`first page ${b.landing_page}`);
   if (b.device_class) parts.push(b.device_class);
+  if (b.gclid || b.gbraid || b.wbraid) parts.push('Google ad click saved');
   return parts.length ? parts.join(' · ') : null;
+}
+
+// Completed pujas from Google Ads clicks, as Google Ads' upload file (backend
+// GET /api/admin/puja-bookings/google-ads.csv). Uploading it tells Performance Max which
+// clicks became a real, paid puja and for how much: a far better signal than requests.
+function GoogleAdsUpload() {
+  const [open, setOpen] = useState(false);
+  const [days, setDays] = useState(60);
+  const [name, setName] = useState('Puja completed');
+  const [sum, setSum] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    client.get('/api/admin/puja-bookings/google-ads.csv', { params: { days, summary: 1 } })
+      .then((r) => setSum(r.data)).catch(() => setSum(null));
+  }, [open, days]);
+  const download = async () => {
+    setBusy(true);
+    try {
+      const r = await client.get('/api/admin/puja-bookings/google-ads.csv', { params: { days, name }, responseType: 'blob' });
+      const url = URL.createObjectURL(r.data);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `astrowani-puja-completed-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch (e) {
+      window.alert('Could not download the file.');
+    }
+    setBusy(false);
+  };
+  if (!open) {
+    return <button className="btn secondary" style={{ marginBottom: 14 }} onClick={() => setOpen(true)}>Google Ads: completed pujas file</button>;
+  }
+  return (
+    <div className="card" style={{ marginBottom: 14 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+        <b>Google Ads: tell it which clicks became a real puja</b>
+        <button className="btn secondary" onClick={() => setOpen(false)}>Close</button>
+      </div>
+      <p className="muted" style={{ margin: '8px 0 12px' }}>
+        Website bookings from a Google ad keep the ad's click id. Download the completed ones and upload the file in
+        Google Ads (Goals, Conversions, Uploads). The conversion name must match the action's name in Google Ads exactly.
+        Upload every week or two; a row already uploaded is ignored by Google.
+      </p>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+        <label>Conversion name <input value={name} onChange={(e) => setName(e.target.value)} style={{ minWidth: 180 }} /></label>
+        <label>Completed in the last <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+          {[7, 14, 30, 60, 90].map((d) => <option key={d} value={d}>{d} days</option>)}
+        </select></label>
+        <button className="btn" disabled={busy || (sum && sum.rows === 0)} onClick={download}>{busy ? 'Preparing…' : 'Download file'}</button>
+      </div>
+      {sum && (
+        <p className="muted" style={{ margin: '10px 0 0' }}>
+          {sum.completed} website pujas completed in this period, {sum.fromAds} of them from a Google ad, {sum.rows} ready to upload.
+          {sum.iphoneOnly ? ` ${sum.iphoneOnly} came from iPhones with a different kind of click id and are not in the file.` : ''}
+        </p>
+      )}
+    </div>
+  );
 }
 
 export default function PujaBookings({ view = 'bookings' }) {
@@ -368,6 +429,7 @@ export default function PujaBookings({ view = 'bookings' }) {
         </p>
       )}
       {view === 'reviews' ? <Reviews pujas={pujas} /> : view === 'waitlist' ? <Waitlist /> : view === 'referrals' ? <ReferralGifts /> : <>
+      <GoogleAdsUpload />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <button className={`btn ${status === '' ? '' : 'secondary'}`} onClick={() => setStatus('')}>All</button>
         {STATUS.map(([k, l]) => <button key={k} className={`btn ${status === k ? '' : 'secondary'}`} onClick={() => setStatus(k)}>{l}</button>)}

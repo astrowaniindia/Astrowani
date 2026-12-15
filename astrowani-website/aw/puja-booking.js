@@ -1,10 +1,10 @@
-import { api, ApiError } from './api.js?v=103';
-import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=103';
-import { createOverlay, esc } from './ui.js?v=103';
-import { track, firstVisit } from './analytics.js?v=103';
-import { CATALOG } from './puja-catalog.js?v=103';
-import { T, fmtDate } from './i18n.js?v=103';
-import { notifyMe } from './puja-notify.js?v=103';
+import { api, ApiError } from './api.js?v=104';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=104';
+import { createOverlay, esc } from './ui.js?v=104';
+import { track, firstVisit, adClick } from './analytics.js?v=104';
+import { CATALOG } from './puja-catalog.js?v=104';
+import { T, fmtDate } from './i18n.js?v=104';
+import { notifyMe } from './puja-notify.js?v=104';
 
 /**
  * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page
@@ -539,6 +539,8 @@ function mount(host, { intent, close }) {
       referralCode: referralCode(),
       // Where this customer first came from (aw/analytics.js firstVisit), saved on the booking.
       ...firstVisit(),
+      // The latest Google Ads click, so a completed puja can be reported back to Google.
+      ...adClick(),
       pujaSlug: d.puja,
       otherPuja: d.puja === 'other' ? d.otherPuja : null,
       samagri: d.samagri === 'with',
@@ -574,7 +576,7 @@ function mount(host, { intent, close }) {
       await saveNameIfNew();
       const res = await api.post('/api/puja/bookings', payload());
       await rememberAddress();
-      track('puja_booking_requested', { puja: d.puja, samagri: d.samagri, mode: d.mode, city: d.city || d.country, surface: popup ? 'popup' : 'page' });
+      track('puja_booking_requested', { booking_ref: res && res.booking && res.booking.reference, puja: d.puja, samagri: d.samagri, mode: d.mode, city: d.city || d.country, surface: popup ? 'popup' : 'page' });
       try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
       busy = false;
       done = res.booking;

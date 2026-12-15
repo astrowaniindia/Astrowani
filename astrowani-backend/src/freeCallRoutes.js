@@ -27,7 +27,7 @@ const { quoteLikePattern } = require('./pgrstFilter');
 // Local-only overrides. Inert unless FREE_CALL_LOCAL_TEST=true AND this process is
 // not the billing host — see the interlock in that file.
 const localTest = require('./freeCallLocalTest');
-const { ringAstrologer } = require('./ringAstrologer');
+const { ringAstrologer, pushRingCancelled } = require('./ringAstrologer');
 const { notifyWaitlistIfFree } = require('./waitlist');
 const { createRechargeOrder } = require('./walletRecharge');
 const { normaliseMilestones, DEFAULT_MILESTONES } = require('./freeCallPayout');
@@ -1650,6 +1650,33 @@ module.exports = function registerFreeCallRoutes(app) {
       });
     }
 
+    // A NEW TAP RETIRES THIS CUSTOMER'S OLD RING. A customer rings one astrologer at a
+    // time, so a free ring of theirs still `pending` was abandoned: the website's back
+    // button, a closed tab, a phone that slept mid-ring. Left alone it keeps that
+    // astrologer BUSY for every customer and refuses this tap as SELF_BUSY, until a
+    // sweep minutes later (seen 2026-12-11). Only their own, only free, only pending;
+    // the astrologer's popup is dismissed exactly as /instant/give-up does it.
+    try {
+      const { data: stale } = await db
+        .from('call_requests')
+        .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+        .eq('customer_id', customer.id)
+        .eq('status', 'pending')
+        .eq('is_free', true)
+        .select('id, astrologer_id, customer_id, room_id, session_id');
+      for (const row of stale || []) {
+        if (app.locals.io) {
+          app.locals.io.to(String(row.astrologer_id)).emit('call_cancelled', {
+            requestId: row.id, roomId: row.room_id, callerId: row.customer_id, sessionId: row.session_id,
+          });
+        }
+        pushRingCancelled(db, row.astrologer_id, { roomId: row.room_id, callerId: row.customer_id });
+        freeCallAttempts.closeRing(row.id, 'cancelled');
+      }
+    } catch (e) {
+      console.warn('[FreeCall] could not retire an old pending ring:', e.message);
+    }
+
     // Don't ring on top of something the customer is already in.
     const customerBusy = await checkCustomerBusy(db, customer.id);
     if (customerBusy.busy) {
@@ -1840,6 +1867,11 @@ module.exports = function registerFreeCallRoutes(app) {
         callerId: row.customer_id,
         sessionId: row.session_id,
       });
+    }
+    // And a push, for an astrologer whose app is in the background: the socket emit
+    // above never reaches them and their phone would ring on (seen 2026-12-11).
+    if (changed) {
+      pushRingCancelled(db, data[0].astrologer_id, { roomId: data[0].room_id, callerId: data[0].customer_id });
     }
     // Analytics: this ring is over. 'missed' (rang out) and 'cancelled' (they moved on to
     // somebody else) are the two things the owner most wants told apart.

@@ -37,12 +37,12 @@ if (!siteBase) { console.error('SITE_BASE not found in aw/apply-seo.js'); proces
 function urlFor(rel) {
   if (!rel.endsWith('.html')) return null;
   // The article template: real articles are announced when they publish (src/indexNow.js).
-  if (rel === 'blog-post.html' || rel === 'hi/blog-post.html') return null;
+  if (/^((hi|ta|te|kn|ml)\/)?blog-post\.html$/.test(rel)) return null;
   const file = path.join(SITE, rel);
   if (!fs.existsSync(file)) return null; // deleted
   if (/<meta name="robots" content="noindex/.test(fs.readFileSync(file, 'utf8'))) return null;
   if (rel === 'index.html') return `${siteBase}/`;
-  if (rel === 'hi/index.html') return `${siteBase}/hi/`;
+  { const m = rel.match(/^(hi|ta|te|kn|ml)\/index\.html$/); if (m) return `${siteBase}/${m[1]}/`; }
   // The legal pages are announced at their old WordPress addresses.
   return `${siteBase}/${publicPath(rel)}`;
 }
@@ -51,7 +51,8 @@ let urls;
 if (args[0] === '--horoscopes') {
   // The 24 sign pages whose reading the daily bake just changed (daily-horoscope.yml).
   const signs = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
-  urls = signs.flatMap((s) => [`${s}-horoscope.html`, `hi/${s}-horoscope.html`]).map(urlFor).filter(Boolean);
+  // urlFor drops any language whose page does not exist in this checkout.
+  urls = signs.flatMap((s) => ['', 'hi/', 'ta/', 'te/', 'kn/', 'ml/'].map((l) => `${l}${s}-horoscope.html`)).map(urlFor).filter(Boolean);
   // And their 24 Web Stories (aw/horoscope-stories.js), rewritten by the same
   // bake. Listed directly, not through urlFor(): they exist only on the VPS, so
   // the file check urlFor makes against this checkout would drop every one.

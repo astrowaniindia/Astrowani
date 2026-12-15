@@ -302,7 +302,8 @@ const Wallet = ({navigation, route}) => {
     const slab = (activeOffer.slabs || [])
       .slice()
       .sort((a, b) => b.minAmount - a.minAmount)
-      .find((s) => amt >= s.minAmount);
+      // exactAmounts: only the pack amount itself earns the bonus (₹101, not ₹102).
+      .find((s) => (activeOffer.exactAmounts ? amt === s.minAmount : amt >= s.minAmount));
     if (!slab) return 0;
     let b = slab.type === 'percent' ? (amt * Math.min(slab.value, 100)) / 100 : slab.value;
     if (slab.maxBonus > 0) b = Math.min(b, slab.maxBonus);
@@ -639,16 +640,17 @@ const Wallet = ({navigation, route}) => {
 
           {offerPacks.length > 0 && (
             <>
-              {/* One pack per line. Each row says Pay -> Get in words: two bare numbers
-                  in a box do not tell you which one leaves your pocket and which one
-                  lands in the wallet, and that is the entire offer. */}
-              <View style={styles.packList}>
+              {/* A grid of tiles, three per row (owner, 2026-12-15: six New Year packs
+                  in 2 rows x 3 columns). Each tile still says Pay -> Get in words: two
+                  bare numbers in a box do not tell you which one leaves your pocket and
+                  which one lands in the wallet, and that is the entire offer. */}
+              <View style={styles.packGrid}>
                 {offerPacks.map((s) => {
                   const selected = Number(amount) === s.minAmount;
                   return (
                     <TouchableOpacity
                       key={s.minAmount}
-                      style={[styles.packRow, selected && styles.packRowSelected]}
+                      style={[styles.packTile, selected && styles.packTileSelected]}
                       activeOpacity={0.85}
                       onPress={() => {
                         setAmount(String(s.minAmount));
@@ -661,15 +663,20 @@ const Wallet = ({navigation, route}) => {
                         });
                       }}
                     >
-                      <Text style={styles.packPay}>
+                      {selected && (
+                        <View style={styles.packTick}>
+                          <MaterialIcons name="check" size={moderateScale(11)} color={COLORS.white} />
+                        </View>
+                      )}
+                      <Text style={styles.packPay} numberOfLines={1}>
                         {t('wallet.offerPay', { amount: s.minAmount })}
                       </Text>
                       <MaterialIcons
-                        name="arrow-forward"
-                        size={moderateScale(14)}
+                        name="arrow-downward"
+                        size={moderateScale(12)}
                         color="#C9A227"
                       />
-                      <Text style={styles.packGet}>
+                      <Text style={styles.packGet} numberOfLines={1} adjustsFontSizeToFit>
                         {t('wallet.offerGet', { amount: s.total })}
                       </Text>
                       <View style={styles.packBonusPill}>
@@ -679,9 +686,11 @@ const Wallet = ({navigation, route}) => {
                   );
                 })}
               </View>
-              {/* Says out loud that the tiers are thresholds. Without it, someone topping
-                  up ₹90 and seeing ₹115 land has to guess whether they were short-changed. */}
-              <Text style={styles.offerFootnote}>{t('wallet.offerFootnote')}</Text>
+              {/* Says out loud how the tiers work: exact amounts only, or "this amount or
+                  more". Without it, someone typing ₹102 has to guess why no bonus came. */}
+              <Text style={styles.offerFootnote}>
+                {t(activeOffer?.exactAmounts ? 'wallet.offerFootnoteExact' : 'wallet.offerFootnote')}
+              </Text>
             </>
           )}
 
@@ -718,6 +727,21 @@ const Wallet = ({navigation, route}) => {
             button fought over a single row: the labels overlapped each other and the
             button collapsed to "Pa...". It had never been seen because no recharge
             offer had ever been switched on. */}
+        {/* "Offer applied" strip, right above the receipt and the Pay button. Shown
+            whenever the amount in the field earns a bonus -- tapped from a pack, a
+            preset chip, or typed by hand -- so the customer can see the offer is on
+            before they pay, not only from the brief pop-up on a pack tap. Same
+            bonusFor() figure as the receipt rows below, so the two cannot disagree. */}
+        {currentBonus > 0 && (
+          <View style={styles.offerAppliedBar}>
+            <MaterialIcons name="check-circle" size={moderateScale(16)} color="#1E7A3C" />
+            <Text style={styles.offerAppliedText} numberOfLines={2}>
+              <Text style={styles.offerAppliedStrong}>{t('wallet.offerApplied')}</Text>
+              {'  '}
+              {t('wallet.offerAppliedSub', { bonus: currentBonus })}
+            </Text>
+          </View>
+        )}
         <View style={styles.billRow}>
           <Text style={styles.billText}>{t('wallet.totalPayable')}</Text>
           <Text style={styles.billAmount}>₹{amount || '0'}</Text>
@@ -1083,27 +1107,46 @@ const styles = StyleSheet.create({
     color: COLORS.white,
     fontFamily: 'Lato-Bold',
   },
-  packList: {
-    gap: verticalScale(6),
-  },
-  packRow: {
+  // Three tiles per row. Width is a percentage, not a fixed size, so it stays three
+  // across on every phone; space-between spreads the leftover as the gutter.
+  packGrid: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: verticalScale(8),
+  },
+  packTile: {
+    width: '31.5%',
     alignItems: 'center',
-    gap: scale(8),
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderColor: '#EFC97E',
     borderRadius: moderateScale(10),
-    paddingVertical: verticalScale(9),
-    paddingHorizontal: scale(12),
+    paddingVertical: verticalScale(8),
+    paddingHorizontal: scale(4),
   },
-  packRowSelected: {
+  // Same outer size as an unselected tile: the thicker border is drawn by shrinking
+  // the padding, so selecting a tile does not shove the grid around.
+  packTileSelected: {
     borderColor: COLORS.AstroMaroon,
     borderWidth: 2,
+    paddingVertical: verticalScale(8) - 1,
+    paddingHorizontal: scale(4) - 1,
     backgroundColor: '#FFF0DC',
   },
+  packTick: {
+    position: 'absolute',
+    top: moderateScale(3),
+    right: moderateScale(3),
+    width: moderateScale(16),
+    height: moderateScale(16),
+    borderRadius: moderateScale(8),
+    backgroundColor: '#1E7A3C',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   packBonusPill: {
-    marginLeft: 'auto',
+    marginTop: verticalScale(4),
     backgroundColor: '#E7F6EC',
     paddingHorizontal: scale(7),
     paddingVertical: verticalScale(2),
@@ -1168,6 +1211,27 @@ const styles = StyleSheet.create({
     color: '#6b4a1f',
     fontFamily: 'Lato-Regular',
     marginTop: verticalScale(1),
+  },
+  offerAppliedBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: scale(6),
+    backgroundColor: '#E7F6EC',
+    borderWidth: 1,
+    borderColor: '#A8DDB9',
+    borderRadius: moderateScale(8),
+    paddingVertical: verticalScale(6),
+    paddingHorizontal: scale(10),
+    marginBottom: verticalScale(8),
+  },
+  offerAppliedText: {
+    flex: 1,
+    fontSize: moderateScale(12),
+    color: '#1E7A3C',
+    fontFamily: 'Lato-Regular',
+  },
+  offerAppliedStrong: {
+    fontFamily: 'Lato-Bold',
   },
   bonusText: {
     fontSize: moderateScale(12),

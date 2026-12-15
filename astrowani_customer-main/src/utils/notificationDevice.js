@@ -148,13 +148,16 @@ const SYNC_GAP_MS = 60 * 1000;
  */
 export async function syncNotificationDevice({ token, force = false, asked = false } = {}) {
   try {
+    // Marked BEFORE the login check: the number screen's Continue asks for the
+    // permission before an account exists, and that answer still has to read as
+    // "asked" once the customer is signed in (and keep the Home prompt from asking again).
+    if (asked) await markPermissionAsked();
+
     const authToken = await AsyncStorage.getItem('token');
     if (!authToken) return { ok: false, reason: 'not_logged_in' };
 
     if (!force && Date.now() - lastSyncAt < SYNC_GAP_MS) return { ok: false, reason: 'throttled' };
     lastSyncAt = Date.now();
-
-    if (asked) await markPermissionAsked();
 
     const [deviceId, permissionStatus] = await Promise.all([getDeviceId(), probePermissionStatus()]);
     const everAsked = asked || await wasEverAsked();

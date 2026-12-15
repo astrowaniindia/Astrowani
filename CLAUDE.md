@@ -5770,3 +5770,29 @@ Backend `src/panditApplications.js`; table `pandit_applications` + private bucke
   DB and storage (synthetic QA number 9123450004, removed after). Breaking the puja filter
   and the lock gives 4 failures. Driven in a browser with an OTP stub that sends no SMS.
 - Nothing about it is in the astrologer app; an approved pandit is still added by the team.
+
+### EZ3. Puja bookings and Google Ads (Performance Max), and the merge of main
+
+- **puja-in-app now includes main** (merged 2026-12-15: 5-language website, browser free call,
+  Google Ads tag, language button). The puja branch's Hindi-builder changes were moved into
+  main's `aw/make-lang-pages.js` (puja pages in PAGES, `./aw/` reroot fix, the
+  ui/puja Hindi dictionaries for `hi` only). `aw/i18n.js` now reads
+  `window.ASTROWANI_LANG_STRINGS`. Puja copy is Hindi-only, so in ta/te/kn/ml the puja
+  pages fall under 90% coverage and are not built (the Pujas switch links to English).
+  The phone-menu breakpoint stays at the puja branch's 1000px, and main's header-fit
+  (`awFitNav`) was moved to the same number.
+- **Conversion:** `puja_booking_requested` is in `aw/google-tag.js` CONVERSION_LABELS with
+  an EMPTY label: nothing is sent until the owner creates the action in Google Ads and
+  the label is filled in. The booking reference goes as `transaction_id`.
+- **Click ids:** the website keeps the LATEST Google ad click (gclid / gbraid / wbraid,
+  90 days, `aw/analytics.js adClick`), separate from the first visit, and sends it with
+  a booking. Columns on `puja_bookings` (`sql/puja_google_ads.sql`, **APPLIED
+  2026-12-15**). App bookings never carry them.
+- **Offline conversions:** Admin -> Puja Bookings -> "Google Ads: completed pujas file"
+  downloads `GET /api/admin/puja-bookings/google-ads.csv`: completed website pujas with a
+  gclid, within 90 days of the click, valued at the agreed price, India time. Upload it in
+  Google Ads -> Conversions -> Uploads. gbraid/wbraid-only rows (iPhone) are counted but
+  left out of the file.
+- Verified: pujaAnalyticsCheck 51/51 (click ids + the file builder), a live HTTP test of
+  the download 7/7, pandit 47/47, payment failures 41/41; every page builder reports no
+  change on a second run; the click id is saved in a real browser.

@@ -1,5 +1,6 @@
-import { getUser, onAuthChange } from './session.js?v=103';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=103';
+import { getUser, onAuthChange } from './session.js?v=104';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=104';
+import { initGoogleTag, reportConversion } from './google-tag.js?v=104';
 
 /**
  * Product analytics for the website: PostHog, the SAME PROJECT as both apps.
@@ -160,6 +161,7 @@ export function track(name, props) {
     const clean = sanitiseProps({ ...pujaProps(), ...(props || {}) });
     if (posthog) posthog.capture(name, clean);
     else if (queue.length < QUEUE_LIMIT) queue.push([name, clean]);
+    reportConversion(name, clean);
   } catch (_) {}
 }
 
@@ -498,6 +500,36 @@ function rememberFirstVisit() {
   } catch (_) {}
 }
 
+// The latest Google Ads click (owner, 2026-12-15: Performance Max for puja bookings).
+// Kept apart from the first visit on purpose: the first visit answers "where did this
+// customer come from", while Google credits the LAST ad click before the booking, and
+// its click id (gclid, or gbraid / wbraid on iPhones) is what lets a completed puja be
+// reported back to Google Ads later. Google accepts a click for 90 days, and so do we.
+const AD_CLICK_KEY = 'aw_ad_click';
+const AD_CLICK_DAYS = 90;
+const CLICK_ID_RE = /^[\w-]{10,250}$/;
+function rememberAdClick() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const ids = {};
+    for (const k of ['gclid', 'gbraid', 'wbraid']) {
+      const v = q.get(k);
+      if (v && CLICK_ID_RE.test(v)) ids[k] = v;
+    }
+    if (!Object.keys(ids).length) return;
+    localStorage.setItem(AD_CLICK_KEY, JSON.stringify({ ...ids, at: new Date().toISOString() }));
+  } catch (_) {}
+}
+
+/** The latest Google ad click, shaped for a booking request. Empty when there is none. */
+export function adClick() {
+  try {
+    const v = JSON.parse(localStorage.getItem(AD_CLICK_KEY) || 'null');
+    if (!v || !v.at || Date.now() - Date.parse(v.at) > AD_CLICK_DAYS * 86400000) return {};
+    return { gclid: v.gclid || null, gbraid: v.gbraid || null, wbraid: v.wbraid || null, adClickAt: v.at };
+  } catch (_) { return {}; }
+}
+
 /** The stored first visit, shaped for a booking request. Empty when there is none. */
 export function firstVisit() {
   try {
@@ -541,7 +573,9 @@ export function initAnalytics() {
     // waiting for the load means a visitor who leaves during the idle window is
     // still counted, which is most of a bounce rate.
     rememberFirstVisit();
+    rememberAdClick();
     trackPageview(sourceProps());
+    initGoogleTag();
 
     wireDelegatedClicks();
     wireBridgedEvents();
@@ -594,11 +628,8 @@ function wireDelegatedClicks() {
           if (href.includes('play.google.com')) track('app_store_click', { store: 'play', app: href.includes('com.astrowaniVendor') ? 'astrologer' : 'customer', placement: (link.dataset && link.dataset.awPlacement) || 'link' });
           else if (href.includes('apps.apple.com')) track('app_store_click', { store: 'apple' });
         }
-        const lang = e.target.closest && e.target.closest('.nav-util-btn[data-role="lang"]');
-        if (lang) {
-          const current = document.documentElement.getAttribute('data-lang') === 'hi' ? 'hi' : 'en';
-          track('language_toggled', { from: current, to: current === 'hi' ? 'en' : 'hi' });
-        }
+        // language_toggled is sent by script.js awSwitchLang() (via aw-track)
+        // once a language is actually chosen from the menu, not on opening it.
       } catch (_) {}
     },
     true,

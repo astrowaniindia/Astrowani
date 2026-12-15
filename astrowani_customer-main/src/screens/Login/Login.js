@@ -31,6 +31,7 @@ import { captureEvent } from '../../utils/Analytics';
 import {apiFailureReason, isConnectivityError} from '../../utils/apiFailureReason';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { sanitizePhoneInput } from '../../utils/phoneInput';
+import { askNotificationsOnContinue } from '../../utils/homeNotifyPrompt';
 import Svg, { Path } from 'react-native-svg';
 
 // The length of the intro call, as the screen says it out loud. The LIVE value is
@@ -197,6 +198,8 @@ const Login = ({navigation, route}) => {
   const handleGetOtp = async () => {
     if (validateFields()) {
       captureEvent('login_submit_tapped', { variant: analyticsVariant });
+      // Ask for notifications now, alongside the OTP request (not awaited).
+      askNotificationsOnContinue('login');
       SetLoading(true);
       try {
         const res = await Instance.post('/api/users/mobile-otp-request', {

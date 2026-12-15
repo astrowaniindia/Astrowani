@@ -69,6 +69,28 @@
 }
 .nav-util-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
 .nav-util-btn svg { width: 17px; height: 17px; }
+.nav-util-btn .i18n-glyph { font-size: 13px; line-height: 1; letter-spacing: .02em; }
+/* Language button: globe + the current language's own name + a caret, so it
+   reads as "change language" at a glance (a bare "EN" circle did not). */
+.nav-lang-btn { width: auto; border-radius: 19px; padding: 0 12px 0 11px; gap: 7px; font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 14px; font-weight: 700; }
+.nav-lang-btn .i18n-caret { width: 13px; height: 13px; opacity: .75; }
+.nav-lang-btn[aria-expanded="true"] .i18n-caret { transform: rotate(180deg); }
+@media (max-width: 1100px) { .nav-lang-btn .i18n-name { display: none; } }
+/* Language menu (script.js injectNavUtilButtons): six languages, opened from the button. */
+.aw-lang { position: relative; }
+.aw-lang-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 1200; min-width: 150px;
+  margin: 0; padding: 6px; list-style: none; border-radius: 14px;
+  background: var(--maroon); border: 1px solid color-mix(in srgb, var(--cream) 18%, transparent);
+  box-shadow: 0 18px 40px -18px var(--shadow-color);
+}
+.aw-lang-menu[hidden] { display: none; }
+.aw-lang-opt {
+  display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--cream); font: inherit; font-size: 15px; cursor: pointer;
+}
+.aw-lang-opt:hover, .aw-lang-opt:focus-visible { background: color-mix(in srgb, var(--cream) 10%, transparent); outline: none; }
+.aw-lang-opt.is-current { color: var(--gold); font-weight: 700; cursor: default; }
 
 /* ============================================================
    New landing hero (dark-reversed concept): scoped under .ch-*
@@ -99,6 +121,9 @@
 .ch-nav-links a, .ch-nav-links .nav-drop-trigger { position: relative; padding-bottom: 3px; }
 .ch-nav-links a:hover { color: var(--gold); }
 .ch-nav-links .nav-item-drop:hover .nav-drop-trigger, .ch-nav-links .nav-item-drop.nav-drop-open .nav-drop-trigger { color: var(--gold); }
+/* Header buttons never wrap: a two-line "My account" was how an overflowing bar
+   "fitted", and it hides the overflow from awFitNav (script.js). */
+.ch-nav-auth > *, .nav-right > a, .nav-right > button { white-space: nowrap; }
 .ch-nav-login { font-size: 14px; font-weight: 700; color: var(--ch-ink-soft); padding: 10px 6px; white-space: nowrap; }
 
 .ch-hero { position: relative; padding: 70px 24px 90px; text-align: center; }
@@ -217,6 +242,7 @@ a.ch-cta {
    numbers equal.
    ============================================================ */
 .m-nav-toggle { display: none; }
+.m-lang { display: none; }
 
 @media (max-width: 1000px) {
   /* Hide the desktop menu rows and the account area on BOTH nav variants:
@@ -231,6 +257,21 @@ a.ch-cta {
 
   .nav-inner, .ch-nav-pill { justify-content: space-between; gap: 10px; }
 
+  /* Language button beside the hamburger. margin-left:auto pushes it (and the
+     hamburger after it) to the right edge, whatever sits on the left. */
+  .m-lang { display: block; margin-left: auto; flex: 0 0 auto; }
+  .m-lang + .m-nav-toggle { margin-left: 2px; }
+  .m-lang-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 9px;
+    border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent);
+    background: color-mix(in srgb, var(--cream) 8%, transparent); color: var(--cream);
+    font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .m-lang-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  .m-lang-btn .m-lang-caret { width: 12px; height: 12px; opacity: .75; }
+  .m-lang-btn[aria-expanded="true"] .m-lang-caret { transform: rotate(180deg); }
+  .m-lang .aw-lang-menu { right: 0; }
   .m-nav-toggle {
     display: flex; flex-direction: column; justify-content: center; gap: 5px;
     width: 46px; height: 46px; padding: 0 11px; flex: 0 0 auto;
@@ -250,6 +291,7 @@ a.ch-cta {
    hamburger, which only exists on mobile, and keeping it here means a tablet
    rotating mid-session cannot strand it half-styled. */
 .m-nav { position: fixed; inset: 0; z-index: 120; visibility: hidden; }
+@media (max-width: 350px) { .m-lang-name { display: none; } }
 .m-nav.is-open { visibility: visible; }
 .m-nav-scrim {
   position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease;
@@ -345,6 +387,9 @@ a.ch-cta {
   background: transparent; color: var(--cream); font: inherit; font-size: 13px; font-weight: 700;
 }
 .m-nav-util:hover { background: color-mix(in srgb, var(--cream) 10%, transparent); }
+.m-nav-langs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.m-nav-langs .m-nav-lang { flex: 1 1 calc(33% - 8px); width: auto; min-width: 0; }
+.m-nav-lang.is-current { border-color: var(--gold); color: var(--gold); }
 
 /* ---------- subpage header banner ---------- */
 .page-header { background: var(--maroon); padding: 56px 24px; text-align: center; }
@@ -441,6 +486,41 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
   #site-nav .nav-inner, #site-nav-floating .nav-inner { gap: 10px; padding-left: 12px; padding-right: 12px; }
   .ch-nav-pill { gap: 8px; padding-left: 12px; padding-right: 12px; }
 }
+
+/* ============================================================
+   FIT-TO-CONTENT NAV (GENERATED copies of the two blocks above: keep in step).
+   The breakpoints above assume English. Tamil, Malayalam, a long account name
+   ... can need far more room, and the bar then overflowed under the language
+   button at ANY width (seen at 1920px on /ta/). script.js awFitNav() measures
+   the real bar: if it does not fit it adds html.aw-nav-snug (the 961-1199px
+   tightening), and if THAT does not fit, html.aw-nav-tight (the phone header).
+   ============================================================ */
+html.aw-nav-snug #site-nav .nav-inner, html.aw-nav-snug #site-nav-floating .nav-inner {gap: 12px; padding-left: 16px; padding-right: 16px; }
+html.aw-nav-snug .nav-links {gap: 10px; font-size: 12.5px; }
+html.aw-nav-snug .nav-right {gap: 8px; }
+html.aw-nav-snug #site-nav .nav-inner > a:first-child > span, html.aw-nav-snug #site-nav-floating .nav-inner > a:first-child > span {display: none !important; }
+html.aw-nav-snug .ch-nav-pill {gap: 10px; padding-left: 14px; padding-right: 14px; }
+html.aw-nav-snug .ch-nav-links {gap: 10px; font-size: 12.5px; }
+html.aw-nav-snug .ch-nav-brand > span {display: none; }
+html.aw-nav-snug .nav-right .btn-gold, html.aw-nav-snug .ch-nav-auth .btn-gold {padding: 9px 16px !important; font-size: 13px !important; }
+html.aw-nav-snug .nav-links, html.aw-nav-snug .ch-nav-links {gap: 7px; font-size: 12px; }
+html.aw-nav-snug #site-nav .nav-inner, html.aw-nav-snug #site-nav-floating .nav-inner {gap: 10px; padding-left: 12px; padding-right: 12px; }
+html.aw-nav-snug .ch-nav-pill {gap: 8px; padding-left: 12px; padding-right: 12px; }
+html.aw-nav-tight .nav-links, html.aw-nav-tight .ch-nav-links, html.aw-nav-tight .nav-right, html.aw-nav-tight .ch-nav-auth, html.aw-nav-tight .nav-util-group, html.aw-nav-tight .ch-nav-wrap .nav-util-group {display: none !important; }
+html.aw-nav-tight .nav-inner, html.aw-nav-tight .ch-nav-pill {justify-content: space-between; gap: 10px; }
+html.aw-nav-tight .m-lang {display: block; margin-left: auto; flex: 0 0 auto; }
+html.aw-nav-tight .m-lang + .m-nav-toggle {margin-left: 2px; }
+html.aw-nav-tight .m-lang-btn {display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 9px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent); background: color-mix(in srgb, var(--cream) 8%, transparent); color: var(--cream); font-family: 'Manrope', 'Manrope Fallback', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.aw-nav-tight .m-lang-btn svg {width: 16px; height: 16px; flex: 0 0 auto; }
+html.aw-nav-tight .m-lang-btn .m-lang-caret {width: 12px; height: 12px; opacity: .75; }
+html.aw-nav-tight .m-lang-btn[aria-expanded="true"] .m-lang-caret {transform: rotate(180deg); }
+html.aw-nav-tight .m-lang .aw-lang-menu {right: 0; }
+html.aw-nav-tight .m-nav-toggle {display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 0 11px; flex: 0 0 auto; background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.aw-nav-tight .m-nav-toggle span {display: block; height: 2.5px; width: 100%; border-radius: 2px; background: var(--cream); transition: transform .2s ease, opacity .2s ease; }
+html.aw-nav-tight .m-nav-toggle[aria-expanded="true"] span:nth-child(1) {transform: translateY(7.5px) rotate(45deg); }
+html.aw-nav-tight .m-nav-toggle[aria-expanded="true"] span:nth-child(2) {opacity: 0; }
+html.aw-nav-tight .m-nav-toggle[aria-expanded="true"] span:nth-child(3) {transform: translateY(-7.5px) rotate(-45deg); }
+
 
 /* nav underline */
 .nav-link { position: relative; padding-bottom: 3px; }
@@ -1275,7 +1355,13 @@ html[data-lang="hi"] .lang-en { display: none; }
   .aw-app-promo.is-open .aw-app-promo-card { opacity: 1; }
 }
 .aw-app-promo-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(244, 216, 188, 0.12); color: #F4D8BC; font-size: 22px; line-height: 1; cursor: pointer; }
-.aw-app-promo-top { display: flex; align-items: center; gap: 14px; padding-right: 34px; }
+.aw-app-promo-lang { position: absolute; top: 10px; right: 54px; }
+.aw-app-promo-langbtn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 17px; background: rgba(244, 216, 188, 0.12); color: #F4D8BC; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.aw-app-promo-langbtn:hover, .aw-app-promo-langbtn:focus-visible { background: rgba(244, 216, 188, 0.2); outline: none; }
+.aw-app-promo-lang .aw-lang-menu { background: #4A2214; border-color: rgba(255, 215, 0, 0.3); color: #F4D8BC; }
+.aw-app-promo-lang .aw-lang-opt { color: #F4D8BC; }
+.aw-app-promo-lang .aw-lang-opt.is-current { color: #FFD700; }
+.aw-app-promo-top { display: flex; align-items: center; gap: 14px; padding-right: 34px; padding-top: 30px; }
 .aw-app-promo-mascot { width: 58px; height: auto; flex: none; }
 .aw-app-promo-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFD700; }
 .aw-app-promo-title { margin: 0; font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 25px; line-height: 1.25; text-wrap: balance; color: #F4D8BC; font-weight: 400; }
@@ -1312,6 +1398,8 @@ body.aw-has-app-bar { padding-bottom: 72px; }
 @media (min-width: 960px) {
   .aw-app-promo-card { max-width: 540px; padding: 34px 34px 24px; }
   .aw-app-promo-x { top: 14px; right: 16px; width: 38px; height: 38px; }
+  .aw-app-promo-lang { top: 16px; right: 64px; }
+  .aw-app-promo-top { padding-top: 0; }
   .aw-app-promo-top { gap: 18px; padding-right: 40px; }
   .aw-app-promo-mascot { width: 76px; }
   .aw-app-promo-eyebrow { font-size: 13px; margin-bottom: 8px; }

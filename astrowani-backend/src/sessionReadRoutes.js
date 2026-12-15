@@ -394,7 +394,10 @@ module.exports = function registerSessionReadRoutes(app) {
 
       const [callRes, chatRes] = await Promise.all([
         db.from('call_requests')
-          .select('id, call_type, customer_name, customer_id, room_token, room_id, session_id, is_free, free_minutes')
+          // NO free_minutes: call_requests has no such column, and asking for it made
+          // PostgREST fail the whole query, so this catch-up never returned a pending
+          // call for anybody (found 2026-12-11, a free call that never showed).
+          .select('id, call_type, customer_name, customer_id, room_token, room_id, session_id, is_free')
           .eq('astrologer_id', astroId).eq('status', 'pending')
           .order('created_at', { ascending: false }).limit(1),
         db.from('chat_requests')
@@ -420,7 +423,7 @@ module.exports = function registerSessionReadRoutes(app) {
           roomId: call.room_id,
           sessionId: call.session_id || null,
           isFree: call.is_free === true,
-          freeMinutes: call.free_minutes || null,
+          freeMinutes: null,
         } : null,
         chat: chat ? {
           requestId: chat.id,

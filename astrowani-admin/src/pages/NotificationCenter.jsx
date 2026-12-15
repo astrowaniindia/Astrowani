@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import client from '../api/client';
 import ImageField from '../components/ImageField';
 import { ChipGroup } from '../components/filters';
+import NotificationHistory from '../components/NotificationHistory';
 
 // The notification panel.
 //
@@ -17,7 +18,7 @@ import { ChipGroup } from '../components/filters';
 // Compose preview states it again for the specific audience being written to —
 // before the Send button is pressed, not after.
 
-const TABS = ['Compose', 'Campaigns', 'Automations', 'Templates', 'Reach & limits'];
+const TABS = ['Compose', 'Sent history', 'Campaigns', 'Automations', 'Templates', 'Reach & limits'];
 
 const CATEGORIES = [
   { value: 'promotional', label: 'Promotional', hint: 'Offers and marketing. Governed by quiet hours, the daily cap and opt-outs.' },
@@ -1213,6 +1214,7 @@ export default function NotificationCenter() {
       </div>
 
       {tab === 'Compose' && <Compose templates={templates} onSent={() => setReload((n) => n + 1)} />}
+      {tab === 'Sent history' && <NotificationHistory reload={reload} />}
       {tab === 'Campaigns' && <Campaigns reload={reload} />}
       {tab === 'Automations' && <Automations />}
       {tab === 'Templates' && <Templates templates={templates} reload={loadTemplates} />}

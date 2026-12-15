@@ -11,8 +11,9 @@
  *
  *   file on disk (key)            public address (value, relative to the site root)
  *
- * Hindi versions follow the same shape under /hi/ (hi/privacy-policy/ serves
- * hi/privacy-policy.html).
+ * Translated versions follow the same shape under their language directory
+ * (hi/privacy-policy/ serves hi/privacy-policy.html, ta/privacy-policy/ serves
+ * ta/privacy-policy.html; the languages are in aw/languages.js).
  *
  * Who reads this list: change it here and they all follow:
  *   aw/apply-seo.js        canonical, og:url, hreflang, JSON-LD, and the <base>
@@ -32,6 +33,8 @@
  * these pages, which makes those links resolve the same whether the file is
  * opened at /privacy-policy/ or at /privacy-policy.html.
  */
+const { langOf, stripLang } = require('./languages');
+
 const LEGAL_PATHS = {
   'privacy-policy.html': 'privacy-policy/',
   'terms-and-conditions.html': 'term_conditions/',
@@ -48,19 +51,19 @@ const LEGAL_PATHS = {
  * Anything that is not a legal page keeps its file name.
  */
 function publicPath(rel) {
-  const hi = rel.startsWith('hi/');
-  const file = hi ? rel.slice(3) : rel;
+  const lang = langOf(rel);
+  const file = stripLang(rel);
   if (!LEGAL_PATHS[file]) return rel;
-  return `${hi ? 'hi/' : ''}${LEGAL_PATHS[file]}`;
+  return `${lang ? `${lang}/` : ''}${LEGAL_PATHS[file]}`;
 }
 
 /** The reverse: a request path ('/hi/term_conditions/') -> its file, or null. */
 function fileForPath(urlPath) {
   const p = urlPath.replace(/^\/+/, '');
-  const hi = p.startsWith('hi/');
-  const rest = hi ? p.slice(3) : p;
+  const lang = langOf(p);
+  const rest = stripLang(p);
   const file = Object.keys(LEGAL_PATHS).find((f) => LEGAL_PATHS[f] === rest);
-  return file ? `${hi ? 'hi/' : ''}${file}` : null;
+  return file ? `${lang ? `${lang}/` : ''}${file}` : null;
 }
 
 module.exports = { LEGAL_PATHS, publicPath, fileForPath };

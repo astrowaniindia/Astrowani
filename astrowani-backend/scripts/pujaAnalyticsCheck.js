@@ -23,7 +23,7 @@ const ok = (c, n) => { if (c) { pass++; console.log('  PASS ', n); } else { fail
 
 (async () => {
   const A = require('../src/pujaAnalyticsRoutes');
-  const { attributionFrom } = require('../src/pujaBookingRoutes');
+  const { attributionFrom, googleAdsCsv } = require('../src/pujaBookingRoutes');
 
   console.log('offline');
   const s = A.summarise([
@@ -51,6 +51,19 @@ const ok = (c, n) => { if (c) { pass++; console.log('  PASS ', n); } else { fail
   const bad = attributionFrom({ utmSource: '<b>x</b>', landingPage: 'https://evil.example/x', deviceClass: 'tv' }, 'website');
   ok(!bad.utm_source && !bad.landing_page && !bad.device_class, 'junk source values are dropped');
   ok(!attributionFrom({ utmSource: 'google' }, 'app').utm_source, 'an app booking never carries website campaign tags');
+  const daysAgo = (d) => new Date(Date.now() - d * 86400000).toISOString();
+  const ck = attributionFrom({ gclid: 'Cj0KCQiA_test-1234', gbraid: 'bad id!', adClickAt: daysAgo(2) }, 'website');
+  ok(ck.gclid === 'Cj0KCQiA_test-1234' && ck.gbraid === null && !!ck.ad_click_at, 'a Google click id is kept, a malformed one dropped');
+  ok(attributionFrom({ gclid: 'Cj0KCQiA_test-1234', adClickAt: daysAgo(200) }, 'website').ad_click_at === null, 'a click time older than 90 days is dropped');
+  ok(attributionFrom({ gclid: 'Cj0KCQiA_test-1234' }, 'app').gclid === null, 'an app booking never carries a website click id');
+  const csv = googleAdsCsv([
+    { gclid: 'Cj0KCQiA_good-1234', status: 'completed', completed_at: '2026-12-15T12:30:00Z', ad_click_at: daysAgo(5), final_price: 2100 },
+    { gclid: 'Cj0KCQiA_old_12345', status: 'completed', completed_at: new Date().toISOString(), ad_click_at: daysAgo(120), final_price: 500 },
+    { gclid: null, gbraid: '0AAAAA_iphone_1', status: 'completed', completed_at: new Date().toISOString() },
+    { gclid: 'Cj0KCQiA_notdone12', status: 'confirmed', completed_at: null },
+  ], 'Puja completed');
+  ok(csv.rows === 1 && csv.csv.includes('Cj0KCQiA_good-1234,Puja completed,2026-12-15 18:00:00+05:30,2100,INR'), 'the Google Ads file holds only completed, in-window clicks, in India time with the price');
+  ok(csv.csv.startsWith('Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency'), 'the Google Ads file has the upload header');
 
   console.log('live');
   const { data: cust } = await db.from('customers').select('id').eq('mobile', '9999999999').maybeSingle();

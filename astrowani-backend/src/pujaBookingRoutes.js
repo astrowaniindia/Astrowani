@@ -190,6 +190,34 @@ function validateWaitlist(body) {
  * from customers.acquisition_source by the analytics instead (src/pujaAnalyticsRoutes.js).
  * Pure, tested offline.
  */
+const clickId = (v) => (typeof v === 'string' && /^[A-Za-z0-9_-]{10,250}$/.test(v) ? v : null);
+
+/**
+ * Completed pujas from Google Ads clicks, as Google Ads' offline-conversion upload file
+ * (Goals -> Conversions -> Uploads). Pure, tested offline. One row per booking with a
+ * gclid, completed within 90 days of the click (Google refuses older clicks), valued at
+ * the agreed price. Times carry India's offset, so no time-zone setting is needed.
+ */
+function googleAdsCsv(rows, conversionName) {
+  const ist = (iso) => {
+    const d = new Date(Date.parse(iso) + 330 * 60000);
+    const p = (x) => String(x).padStart(2, '0');
+    return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}+05:30`;
+  };
+  const cell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const lines = ['Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency'];
+  let used = 0;
+  for (const r of rows) {
+    if (!r.gclid || !r.completed_at || r.status !== 'completed') continue;
+    const click = Date.parse(r.ad_click_at || r.created_at);
+    if (Number.isFinite(click) && Date.parse(r.completed_at) - click > 90 * 86400000) continue;
+    const value = Number(r.final_price) > 0 ? String(Number(r.final_price)) : '';
+    lines.push([r.gclid, conversionName, ist(r.completed_at), value, value ? 'INR' : ''].map(cell).join(','));
+    used++;
+  }
+  return { csv: lines.join('\r\n') + '\r\n', rows: used };
+}
+
 function attributionFrom(body, source) {
   const b = body || {};
   const label = (v, max) => { const t = str(v, max); return t && /^[\w .:/@+-]+$/.test(t) ? t : null; };
@@ -203,7 +231,15 @@ function attributionFrom(body, source) {
     landing_page: typeof b.landingPage === 'string' && /^\/[\w./-]{0,199}$/.test(b.landingPage) ? b.landingPage : null,
     first_visit_at: null,
     device_class: source === 'app' ? 'phone' : (['phone', 'tablet', 'desktop'].includes(b.deviceClass) ? b.deviceClass : null),
+    // Google Ads click ids (aw/analytics.js adClick): what lets a completed puja be
+    // reported back to Google Ads (GET /api/admin/puja-bookings/google-ads.csv).
+    gclid: clickId(b.gclid),
+    gbraid: clickId(b.gbraid),
+    wbraid: clickId(b.wbraid),
+    ad_click_at: null,
   };
+  const c = Date.parse(b.adClickAt);
+  if ((out.gclid || out.gbraid || out.wbraid) && Number.isFinite(c) && c <= Date.now() + 60000 && c > Date.now() - 91 * 86400000) out.ad_click_at = new Date(c).toISOString();
   const t = Date.parse(b.firstVisitAt);
   if (Number.isFinite(t) && t <= Date.now() + 60000 && t > Date.now() - 400 * 86400000) out.first_visit_at = new Date(t).toISOString();
   if (source === 'app') { for (const k of Object.keys(out)) if (k !== 'device_class') out[k] = null; }
@@ -296,6 +332,28 @@ module.exports = function registerPujaBookingRoutes(app) {
     const [{ data, error }, web, appC] = await Promise.all([q, countFor('website'), countFor('app')]);
     if (error) throw error;
     res.json({ success: true, bookings: data || [], sourceCounts: { website: web.count || 0, app: appC.count || 0 }, catalog: { pujas: CATALOG.pujas.map(({ slug, name }) => ({ slug, name })), cities: CATALOG.cities } });
+  }));
+
+  // Completed pujas from Google Ads clicks, for Google Ads -> Conversions -> Uploads.
+  // ?days= how far back to look (1-90, default 60); ?name= the conversion action's
+  // exact name in Google Ads (default "Puja completed"). ?summary=1 returns counts only.
+  app.get('/api/admin/puja-bookings/google-ads.csv', requireAdmin, h(async (req, res) => {
+    const days = Math.min(90, Math.max(1, Number(req.query.days) || 60));
+    const name = String(req.query.name || 'Puja completed').replace(/[^\w .()&+-]/g, '').slice(0, 100) || 'Puja completed';
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    const { data, error } = await db.from('puja_bookings')
+      .select('reference, status, gclid, gbraid, wbraid, ad_click_at, created_at, completed_at, final_price')
+      .eq('source', 'website').eq('status', 'completed').gte('completed_at', since)
+      .order('completed_at', { ascending: true }).limit(5000);
+    if (error) throw error;
+    const list = data || [];
+    const out = googleAdsCsv(list, name);
+    const fromAds = list.filter((r) => r.gclid || r.gbraid || r.wbraid).length;
+    const iphoneOnly = list.filter((r) => !r.gclid && (r.gbraid || r.wbraid)).length;
+    if (req.query.summary) return res.json({ success: true, days, completed: list.length, fromAds, rows: out.rows, iphoneOnly });
+    res.set('Content-Type', 'text/csv; charset=utf-8');
+    res.set('Content-Disposition', `attachment; filename="astrowani-puja-completed-${new Date().toISOString().slice(0, 10)}.csv"`);
+    res.send(out.csv);
   }));
 
   app.patch('/api/admin/puja-bookings/:id', requireAdmin, h(async (req, res) => {
@@ -403,3 +461,4 @@ module.exports.validateBooking = validateBooking;
 module.exports.validateWaitlist = validateWaitlist;
 module.exports.newReference = newReference;
 module.exports.attributionFrom = attributionFrom;
+module.exports.googleAdsCsv = googleAdsCsv;

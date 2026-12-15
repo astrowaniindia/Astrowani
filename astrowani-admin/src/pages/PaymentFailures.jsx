@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell, LabelList,
+  ResponsiveContainer, BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell, LabelList,
 } from 'recharts';
 import client from '../api/client';
 import Modal from '../components/Modal';
@@ -21,6 +21,7 @@ const PAID = 'var(--emerald)';
 const FAILED = 'var(--crimson)';
 const MID = 'var(--amber)';
 const MUTED = 'var(--sky)';
+const LINE_COLOURS = ['#e11d48', '#7c3aed', '#f59e0b', '#0ea5e9', '#10b981', '#ec4899'];
 const inr = (n) => `₹${Math.round(n || 0).toLocaleString('en-IN')}`;
 const n = (v) => (v ?? 0).toLocaleString('en-IN');
 const axis = { fontSize: 11, fill: 'var(--text-muted)' };
@@ -32,6 +33,49 @@ function ChartCard({ title, sub, height = 260, children }) {
       {sub && <p className="pf-sub">{sub}</p>}
       <div style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">{children}</ResponsiveContainer>
+      </div>
+    </div>
+  );
+}
+
+// Green at 0% failed, amber around 50%, red at 100%.
+function rateColour(rate) {
+  const hue = 130 - (130 * Math.min(100, Math.max(0, rate))) / 100;
+  return `hsl(${hue} 70% 42%)`;
+}
+
+function MethodGrid({ cols, rows, step }) {
+  const unit = step === 7 ? 'week' : 'day';
+  return (
+    <div className="card pf-chart pf-wide">
+      <h3 className="pf-h3">Failure % by payment method, {unit} by {unit}</h3>
+      <p className="pf-sub">
+        Each box: out of every 100 payments with that method that {unit}, how many failed. Green is good, red is bad.
+        The small number is how many payments it is based on; faded boxes had fewer than 5, so read them lightly.
+      </p>
+      <div className="pf-grid-wrap">
+        <table className="pf-heat">
+          <thead>
+            <tr><th>Method</th>{cols.map((c) => <th key={c.label}>{c.label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map(({ m, cells }) => (
+              <tr key={m.key}>
+                <td className="pf-heat-name">{m.label}<span>{m.failRate}% overall</span></td>
+                {cells.map((c, i) => (
+                  <td key={cols[i].label}>
+                    {c.rate == null ? <span className="pf-heat-empty">–</span> : (
+                      <span className="pf-heat-cell" style={{ background: rateColour(c.rate), opacity: c.a < 5 ? 0.45 : 1 }}
+                        title={`${m.label}, ${cols[i].label}: ${c.f} of ${c.a} failed`}>
+                        <b>{c.rate}%</b><small>{c.f}/{c.a}</small>
+                      </span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );
@@ -82,6 +126,33 @@ export default function PaymentFailures() {
   const purposes = data?.byPurpose || [];
   const fvr = data?.firstVsReturning || [];
   const allMethods = data?.byMethod || [];
+  // One line per payment method on the failures-per-day chart: the methods with
+  // the most failures, so it stays readable; the rest are folded together.
+  const lineMethods = methodsUsed.filter((m) => m.failed > 0).sort((a, b) => b.failed - a.failed).slice(0, 6);
+  const otherKeys = methodsUsed.filter((m) => !lineMethods.includes(m)).map((m) => m.key);
+  const methodDays = byDay.map((d) => {
+    const row = { label: d.label };
+    for (const m of lineMethods) row[m.key] = d.methods?.[m.key]?.failed || 0;
+    if (otherKeys.length) row.__other = otherKeys.reduce((s, k) => s + (d.methods?.[k]?.failed || 0), 0);
+    return row;
+  });
+  // Failure % per method as a colour grid: one row per method, one column per
+  // week (per day in the 7-day view). A line chart of this was unreadable,
+  // because a day with one or two tries swings between 0% and 100%.
+  const gridStep = days <= 7 ? 1 : 7;
+  const gridCols = [];
+  for (let end = byDay.length; end > 0; end -= gridStep) {
+    const chunk = byDay.slice(Math.max(0, end - gridStep), end);
+    gridCols.unshift({ label: chunk.length > 1 ? `${chunk[0].label}–${chunk[chunk.length - 1].label}` : chunk[0].label, chunk });
+  }
+  const gridRows = methodsUsed.slice().sort((a, b) => b.attempts - a.attempts).map((m) => ({
+    m,
+    cells: gridCols.map(({ chunk }) => {
+      let a = 0; let f = 0;
+      for (const d of chunk) { a += d.methods?.[m.key]?.attempts || 0; f += d.methods?.[m.key]?.failed || 0; }
+      return { a, f, rate: a ? Math.round((100 * f) / a) : null };
+    }),
+  }));
 
   const methodCard = (m) => {
     const people = (data?.people || []).filter((p) => p.payments.some((x) => x.failed && x.methodKey === m.key)).length;
@@ -132,15 +203,54 @@ export default function PaymentFailures() {
           </div>
 
           <div className="pf-grid">
-            <ChartCard title="Payments per day" sub="Green went through, red failed.">
-              <BarChart data={byDay} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+            <ChartCard title="Payments per day" sub="Green: payments that went through. Red: payments that failed.">
+              <LineChart data={byDay} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
-                <XAxis dataKey="label" tick={axis} interval="preserveStartEnd" minTickGap={14} />
+                <XAxis dataKey="label" tick={axis} interval="preserveStartEnd" minTickGap={18} />
                 <YAxis tick={axis} allowDecimals={false} />
                 <Tooltip {...chartTooltip} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="paid" name="Went through" stackId="a" fill={PAID} />
-                <Bar dataKey="failed" name="Failed" stackId="a" fill={FAILED} radius={[3, 3, 0, 0]} />
+                <Line type="monotone" dataKey="paid" name="Went through" stroke={PAID} strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="failed" name="Failed" stroke={FAILED} strokeWidth={3} dot={false} />
+              </LineChart>
+            </ChartCard>
+
+            <ChartCard title="Failure % per day" sub="Out of every 100 payments that day, how many failed. Lower is better.">
+              <LineChart data={byDay} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                <XAxis dataKey="label" tick={axis} interval="preserveStartEnd" minTickGap={18} />
+                <YAxis tick={axis} unit="%" domain={[0, 100]} />
+                <Tooltip {...chartTooltip} formatter={(v, name, item) => [`${v}% (${item.payload.failed} of ${item.payload.attempts})`, 'Failed']} />
+                <Line type="monotone" dataKey="failRate" name="Failed %" stroke={FAILED} strokeWidth={3} dot={false} connectNulls />
+              </LineChart>
+            </ChartCard>
+
+            <ChartCard title="Failures per day, by payment method" sub="One line per method. Shows which one caused a bad day.">
+              <LineChart data={methodDays} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                <XAxis dataKey="label" tick={axis} interval="preserveStartEnd" minTickGap={18} />
+                <YAxis tick={axis} allowDecimals={false} />
+                <Tooltip {...chartTooltip} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                {lineMethods.map((m, i) => (
+                  <Line key={m.key} type="monotone" dataKey={m.key} name={m.label} stroke={LINE_COLOURS[i % LINE_COLOURS.length]} strokeWidth={2.5} dot={false} />
+                ))}
+                {otherKeys.length > 0 && <Line type="monotone" dataKey="__other" name="Other methods" stroke="var(--text-muted)" strokeDasharray="4 3" strokeWidth={1.5} dot={false} />}
+              </LineChart>
+            </ChartCard>
+
+            <MethodGrid cols={gridCols} rows={gridRows} step={gridStep} />
+
+            <ChartCard title="Payment methods used" sub="Every method someone tried in this period. The % is how many failed." height={Math.max(220, methodsUsed.length * 36)}>
+              <BarChart data={methodsUsed} layout="vertical" margin={{ top: 4, right: 40, left: 10, bottom: 0 }}>
+                <XAxis type="number" tick={axis} allowDecimals={false} />
+                <YAxis type="category" dataKey="label" tick={axis} width={150} />
+                <Tooltip {...chartTooltip} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <Bar dataKey="paid" name="Went through" stackId="m" fill={PAID} />
+                <Bar dataKey="failed" name="Failed" stackId="m" fill={FAILED} radius={[0, 4, 4, 0]}>
+                  <LabelList dataKey="failRate" position="right" formatter={(v) => `${v}%`} style={{ fontSize: 11, fill: 'var(--text-muted)' }} />
+                </Bar>
               </BarChart>
             </ChartCard>
 
@@ -167,27 +277,14 @@ export default function PaymentFailures() {
               </BarChart>
             </ChartCard>
 
-            <ChartCard title="Payment methods used" sub="Every method someone tried in this period." height={Math.max(220, methodsUsed.length * 36)}>
-              <BarChart data={methodsUsed} layout="vertical" margin={{ top: 4, right: 40, left: 10, bottom: 0 }}>
-                <XAxis type="number" tick={axis} allowDecimals={false} />
-                <YAxis type="category" dataKey="label" tick={axis} width={150} />
-                <Tooltip {...chartTooltip} />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="paid" name="Went through" stackId="m" fill={PAID} />
-                <Bar dataKey="failed" name="Failed" stackId="m" fill={FAILED} radius={[0, 4, 4, 0]}>
-                  <LabelList dataKey="failRate" position="right" formatter={(v) => `${v}%`} style={{ fontSize: 11, fill: 'var(--text-muted)' }} />
-                </Bar>
-              </BarChart>
-            </ChartCard>
-
-            <ChartCard title="Failure rate by hour of the day" sub="Indian time. Bars show the share of tries that failed.">
-              <BarChart data={hours} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+            <ChartCard title="Failure % by hour of the day" sub="Indian time. Which hours payments fail most.">
+              <LineChart data={hours} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
-                <XAxis dataKey="label" tick={axis} interval={1} />
-                <YAxis tick={axis} unit="%" />
+                <XAxis dataKey="label" tick={axis} interval={2} />
+                <YAxis tick={axis} unit="%" domain={[0, 100]} />
                 <Tooltip {...chartTooltip} formatter={(v, name, item) => [`${v}% (${item.payload.failed} of ${item.payload.attempts})`, 'Failed']} labelFormatter={(l) => `${l}:00`} />
-                <Bar dataKey="failRate" name="Failed %" fill={FAILED} radius={[3, 3, 0, 0]} />
-              </BarChart>
+                <Line type="monotone" dataKey="failRate" name="Failed %" stroke={FAILED} strokeWidth={3} dot={false} />
+              </LineChart>
             </ChartCard>
 
             <ChartCard title="First-time payers fail far more" sub="Share of tries that failed." height={200}>
