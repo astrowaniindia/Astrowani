@@ -1,4 +1,4 @@
-import { STORAGE } from './config.js?v=104';
+import { STORAGE } from './config.js?v=106';
 
 /**
  * Who is signed in, and a way to be told when that changes.

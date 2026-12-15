@@ -290,7 +290,7 @@ function helpFloat() {
 }
 
 function pujaCard(p, city) {
-  const href = city ? pujaCityFile(p, city) : pujaFile(p);
+  const href = city && (city.live || !p.more) ? pujaCityFile(p, city) : pujaFile(p);
   return `      <a class="pj-card" href="${href}" data-pj-search="${esc((p.name + ' ' + p.hi + ' ' + p.short).toLowerCase())}">
         ${photoKinds(p) ? `<div class="pj-card-photo">${pujaImg(p, 1, `sizes="(max-width: 560px) 92vw, 320px" alt="${esc(p.name)}" loading="lazy"`)}</div>` : '<div class="pj-card-om" aria-hidden="true">ॐ</div>'}
         <div class="pj-card-body">
@@ -436,8 +436,9 @@ function cityCards(title, items) {
     const img = ph
       ? `<img src="${versioned(`assets/cities/${c.slug}.webp`)}" width="640" height="400" loading="lazy" decoding="async" alt="${esc(ph.place)}, ${esc(c.name)}" title="${esc(photoTitle(ph))}">`
       : '<span class="pj-city-card-om" aria-hidden="true">ॐ</span>';
-    const badge = c.live ? '<span class="pj-cs-badge pj-cs-badge-open pj-city-card-badge">Open now</span>' : '<span class="pj-cs-badge pj-city-card-badge">Coming soon</span>';
-    return `<a class="pj-city-card${c.live ? ' is-live' : ''}" href="${href}">${img}${badge}<span class="pj-city-card-name">${esc(c.name)}</span></a>`;
+    // No "Open now" / "Coming soon" tag (owner, 2026-12-15): every city has a full page,
+    // and only its Book button says whether booking is open there yet.
+    return `<a class="pj-city-card" href="${href}">${img}<span class="pj-city-card-name">${esc(c.name)}</span></a>`;
   }).join('');
   return `<div class="band band-tint">
   <div class="block" style="max-width:1100px; text-align:center;">
@@ -456,13 +457,13 @@ function abroadBand() {
   const cards = C.COUNTRIES.map((k) => {
     const ph = COUNTRY_PHOTOS[k.slug];
     const img = ph ? `<img src="${versioned(`assets/countries/${k.slug}.webp`)}" width="480" height="600" loading="lazy" decoding="async" alt="${esc(ph.place)}" title="${esc(photoTitle(ph))}">` : '';
-    return `<a class="pj-abroad-card" href="${countryFile(k)}">${img}<span class="pj-abroad-card-body"><span class="pj-abroad-card-name">${esc(k.name)}</span><span class="pj-abroad-card-place">${esc(ph ? ph.place : '')}</span><span class="pj-abroad-card-go">${k.live ? 'Book online puja &rarr;' : 'Coming soon'}</span></span></a>`;
+    return `<a class="pj-abroad-card" href="${countryFile(k)}">${img}<span class="pj-abroad-card-body"><span class="pj-abroad-card-name">${esc(k.name)}</span><span class="pj-abroad-card-place">${esc(ph ? ph.place : '')}</span><span class="pj-abroad-card-go">${k.live ? 'Book online puja &rarr;' : 'See online puja &rarr;'}</span></span></a>`;
   }).join('');
   return `<div class="band pj-abroad">
   <div class="block" style="max-width:1160px;">
     <div class="pj-abroad-head">
       <div class="eyebrow">For Indian families abroad</div>
-      <h2 class="serif section-title">${C.COUNTRIES.some((k) => k.live) ? 'Living outside India? Book an online puja' : 'Living outside India? Online puja is coming soon'}</h2>
+      <h2 class="serif section-title">${C.COUNTRIES.some((k) => k.live) ? 'Living outside India? Book an online puja' : 'Living outside India? Online puja from home'}</h2>
       <p class="pj-abroad-lead">Stay connected to your traditions wherever you live. A verified pandit in India performs your puja live, and your family joins from home.</p>
       <ul class="pj-abroad-points">${points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     </div>
@@ -524,6 +525,33 @@ function meanwhileBand() {
 /**
  * place: { kind: 'city'|'country', slug, name, the? }. puja: optional, for a puja-in-city page.
  */
+// ── places not open yet (owner, 2026-12-15) ─────────────────────────────────
+// "Only Jaipur we are serving, but that is just a button difference: full proper screens
+// for all the cities." A city or country that is not `live` gets the SAME full page as an
+// open one, and only its booking buttons change: every link into book-puja.html becomes a
+// "Coming soon · Notify me" button (aw/puja-notify.js saves them in puja_waitlist). The
+// samagri toggle goes too, since there is nothing to book with it. Bookings stay closed
+// server-side (pujaBookingRoutes.js checks `live`), and these pages stay noindex.
+const SOON_LABEL = 'Coming soon · Notify me';
+function closeBooking(main, place) {
+  const openIn = LIVE_CITIES.map((c) => c.name).join(', ');
+  let first = true;
+  const out = main
+    .replace(/<div class="pj-toggle pj-toggle-hero"[\s\S]*?<\/div>\s*/g, '')
+    .replace(/<a ([^>]*?)href="book-puja\.html\?([^"]*)"([^>]*)>[\s\S]*?<\/a>/g, (m, pre, query, post) => {
+      const attrs = pre + post;
+      const cls = (attrs.match(/class="([^"]*)"/) || [, 'btn-gold'])[1].replace(/\s*magnetic\b/, '');
+      const style = (attrs.match(/style="([^"]*)"/) || [])[1];
+      const puja = (query.match(/(?:^|&)puja=([^&]*)/) || [])[1];
+      const btn = `<button type="button" class="${cls} pj-soon-btn"${style ? ` style="${style}"` : ''} data-pj-notify data-kind="${place.kind}" data-place="${place.slug}" data-place-name="${esc(place.name)}"${puja ? ` data-puja="${decodeURIComponent(puja)}"` : ''}>${SOON_LABEL}</button>`;
+      if (!first) return btn;
+      first = false;
+      const where = place.kind === 'country' ? `Online puja for ${place.the} is coming soon.` : `Pandit at home is coming soon to ${place.name}.`;
+      return `${btn}<p class="pj-soon-note">${esc(where)} ${openIn && place.kind === 'city' ? esc(`Booking is open in ${openIn} today.`) + ' ' : ''}Tap the button and we will tell you the day it opens.</p>`;
+    });
+  return `${out}\n<script type="module" src="aw/puja-notify.js?v=${V}"></script>`;
+}
+
 function comingSoonMain(place, puja) {
   const isCountry = place.kind === 'country';
   const ph = isCountry ? COUNTRY_PHOTOS[place.slug] : PHOTOS[place.slug];
@@ -613,7 +641,6 @@ ${howItWorks()}
 ${cityCards('Book a pandit in your city', [...C.CITIES].sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).map((c) => [c, cityFile(c)]))}
 ${trustBand()}
 ${compareTable()}
-${soonBand()}
 ${abroadBand()}
 ${ctaBand('Are you a pandit?', 'Join Astrowani and perform pujas for families in your city, or online. Fill in one short form and our team will call you.', 'pandit-registration.html', 'Join as a Pandit')}
 ${faqBand('Booking a pandit: your questions', [
@@ -640,7 +667,6 @@ ${costBand(p, { puja: p.slug })}
 ${howItWorks()}
 ${cityCards(`${p.name} in your city`, C.CITIES.map((c) => [c, p.more && !c.live ? cityFile(c) : pujaCityFile(p, c)]))}
 ${trustBand()}
-${soonBand()}
 ${faqBand(`${p.name} questions`, p.faqs)}
 ${ctaBand(`Book your ${p.name}`, 'Send a request in two minutes. Our team will call you to confirm the pandit, date and price.', bookHref({ puja: p.slug }), 'Book a pandit')}
 </main>
@@ -649,9 +675,6 @@ ${helpFloat()}`;
 }
 
 function pujaCityPage(p, c) {
-  if (!c.live) {
-    return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking for ${p.name} in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'city', ...c }, p), noindex: true, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: false } };
-  }
   const others = C.PUJAS.filter((x) => x.slug !== p.slug).slice(0, 8);
   const local = `<div class="band band-tint">
   <div class="block pj-info">
@@ -677,22 +700,20 @@ ${pujaInfo(p, c.name)}
 ${reviewsSlot(p)}
 ${costBand(p, { puja: p.slug, city: c.slug })}
 ${howItWorks()}
-${chipLinks(`Other pujas in ${c.name}`, others.map((x) => [x.name, pujaCityFile(x, c)]))}
+${chipLinks(`Other pujas in ${c.name}`, others.map((x) => [x.name, c.live || !x.more ? pujaCityFile(x, c) : pujaFile(x)]))}
 ${faqBand(`${p.name} in ${c.name}: questions`, [
-    [`How do I book a pandit for ${p.name} in ${c.name}?`, `Tap Book now and send the request with your address in ${c.name}. Our team calls you back to confirm the pandit, the date and the price.`],
+    c.live ? [`How do I book a pandit for ${p.name} in ${c.name}?`, `Tap Book now and send the request with your address in ${c.name}. Our team calls you back to confirm the pandit, the date and the price.`]
+      : [`When can I book ${p.name} in ${c.name}?`, `Pandit booking in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens.`],
     [`Which languages do pandits in ${c.name} perform in?`, `Most often ${c.languages.join(', ')}. Choose your language in the booking form and we assign a pandit who performs in it.`],
     ...p.faqs.slice(0, 2),
   ])}
 ${ctaBand(`Book ${p.name} in ${c.name}`, 'It takes two minutes, and nothing is paid until the puja is done.', bookHref({ puja: p.slug, city: c.slug }), 'Book a pandit')}
 </main>
 ${helpFloat()}`;
-  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main, noindex: !c.live, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: !!c.live } };
+  return { file: pujaCityFile(p, c), title: `${p.name} in ${c.name}: Book a Pandit | Astrowani`, desc: `Book a pandit for ${p.name} in ${c.name}. Verified pandits in ${c.languages.slice(0, 2).join(' and ')}, no advance, pay after the puja.`, main: c.live ? main : closeBooking(main, { kind: 'city', ...c }), noindex: !c.live, pj: { page: 'puja_city', puja: p.slug, city: c.slug, open: !!c.live } };
 }
 
 function cityPage(c) {
-  if (!c.live) {
-    return { file: cityFile(c), title: `Book a Pandit in ${c.name}: Coming Soon | Astrowani`, desc: `Pandit booking in ${c.name} is coming soon. Tap Notify me and we will tell you the day it opens. Meanwhile, talk to an astrologer now.`, main: comingSoonMain({ kind: 'city', ...c }), noindex: true, pj: { page: 'city', city: c.slug, open: false } };
-  }
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [c.name]], `Book a pandit in ${c.name}`, `Verified pandits for every puja at your home in ${c.name}, ${c.state}. Choose your language, pick a muhurat, pay after the puja.`,
     `<div class="pj-hero-actions"><a class="btn-gold magnetic" href="${bookHref({ city: c.slug })}">Book a pandit in ${esc(c.name)}</a></div>`)}
@@ -728,18 +749,16 @@ ${cityCards('Other cities', C.CITIES.filter((x) => x.slug !== c.slug).map((x) =>
 ${faqBand(`Booking a pandit in ${c.name}`, [
     [`Which areas of ${c.name} do you cover?`, `Including ${c.localities.slice(0, 5).join(', ')} and nearby areas. Enter your full address when booking and our team confirms on the call.`],
     ['Do I pay online?', 'No. You pay the pandit after the puja. The final price is confirmed on the call before anything is fixed.'],
-    ['How soon will someone call me?', 'Usually within 30 to 40 minutes between 8 am and 9 pm.'],
+    c.live ? ['How soon will someone call me?', 'Usually within 30 to 40 minutes between 8 am and 9 pm.']
+      : [`When will pandit booking open in ${c.name}?`, `As soon as verified pandits in ${c.name} have joined us. Tap Notify me and we will tell you the day it opens.`],
   ])}
 ${ctaBand(`Book a pandit in ${c.name}`, 'Choose a puja and send a request. Our team will call you back.', bookHref({ city: c.slug }), 'Book now')}
 </main>
 ${helpFloat()}`;
-  return { file: cityFile(c), title: `Book a Pandit in ${c.name} for Puja at Home | Astrowani`, desc: `Book a verified pandit in ${c.name} for Griha Pravesh, Satyanarayan, Rudrabhishek and more. Pandits in ${c.languages.slice(0, 2).join(' and ')}. Pay after the puja.`, main, noindex: !c.live, pj: { page: 'city', city: c.slug, open: !!c.live } };
+  return { file: cityFile(c), title: `Book a Pandit in ${c.name} for Puja at Home | Astrowani`, desc: `Book a verified pandit in ${c.name} for Griha Pravesh, Satyanarayan, Rudrabhishek and more. Pandits in ${c.languages.slice(0, 2).join(' and ')}. Pay after the puja.`, main: c.live ? main : closeBooking(main, { kind: 'city', ...c }), noindex: !c.live, pj: { page: 'city', city: c.slug, open: !!c.live } };
 }
 
 function countryPage(k) {
-  if (!k.live) {
-    return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Coming Soon | Astrowani`, desc: `Live online puja for families in ${k.the} is coming soon. Tap Notify me and we will tell you the day it opens.`, main: comingSoonMain({ kind: 'country', ...k }), noindex: true, pj: { page: 'country', city: k.slug, open: false } };
-  }
   const main = `<main id="content">
 ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [k.name]], `Online puja for families in ${k.name}`, `A pandit in India performs the puja live over a video call, with you and your family taking part from ${k.the}.`,
     `<div class="pj-hero-actions"><a class="btn-gold magnetic" href="${bookHref({ country: k.slug, mode: 'online' })}">Book an online puja</a></div>`)}
@@ -767,7 +786,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], [k.name
   <div class="block" style="max-width:1160px;">
     <div style="text-align:center;"><h2 class="serif section-title" style="margin-bottom:22px;">Pujas families in ${esc(k.name)} book online</h2></div>
     <div class="pj-grid">
-${C.PUJAS.filter((p) => !p.more && p.category !== 'sanskar').map((p) => pujaCard(p).replace(/href="[^"]+"/, `href="${bookHref({ puja: p.slug, country: k.slug, mode: 'online' })}"`)).join('\n')}
+${C.PUJAS.filter((p) => !p.more && p.category !== 'sanskar').map((p) => (k.live ? pujaCard(p).replace(/href="[^"]+"/, `href="${bookHref({ puja: p.slug, country: k.slug, mode: 'online' })}"`) : pujaCard(p))).join('\n')}
     </div>
   </div>
 </div>
@@ -780,7 +799,7 @@ ${faqBand(`Online puja from ${k.name}: questions`, [
 ${ctaBand(`Book an online puja from ${k.name}`, 'Send a request and our team will contact you to fix the time.', bookHref({ country: k.slug, mode: 'online' }), 'Book online puja')}
 </main>
 ${helpFloat()}`;
-  return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Book a Pandit | Astrowani`, desc: `Book a pandit in India to perform your puja live over video, for families in ${k.the}. Scheduled in your local time. Pay after the puja.`, main, noindex: !k.live, pj: { page: 'country', city: k.slug, open: !!k.live } };
+  return { file: countryFile(k), title: `Online Puja for Indians in ${k.name}: Book a Pandit | Astrowani`, desc: `Book a pandit in India to perform your puja live over video, for families in ${k.the}. Scheduled in your local time. Pay after the puja.`, main: k.live ? main : closeBooking(main, { kind: 'country', ...k }), noindex: !k.live, pj: { page: 'country', city: k.slug, open: !!k.live } };
 }
 
 // The two screens. Their content is filled in by aw/puja-booking.js and

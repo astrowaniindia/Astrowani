@@ -13,14 +13,14 @@
  * and the nav still works. That is why boot never throws past this file.
  */
 
-import { wireAccountUi } from './account.js?v=104';
-import { wireActionButtons } from './consult.js?v=104';
-import { start as startRoster } from './astrologers.js?v=104';
-import { isSignedIn } from './session.js?v=104';
-import { fetchBalance } from './wallet.js?v=104';
-import { showResumeBar } from './resume.js?v=104';
-import { toast } from './ui.js?v=104';
-import { initAnalytics } from './analytics.js?v=104';
+import { wireAccountUi } from './account.js?v=106';
+import { wireActionButtons } from './consult.js?v=106';
+import { start as startRoster } from './astrologers.js?v=106';
+import { isSignedIn } from './session.js?v=106';
+import { fetchBalance } from './wallet.js?v=106';
+import { showResumeBar } from './resume.js?v=106';
+import { toast } from './ui.js?v=106';
+import { initAnalytics } from './analytics.js?v=106';
 
 let started = null;
 
@@ -32,7 +32,7 @@ export function bootScreen() {
       initAnalytics();
       // Admin click map (Website Analytics -> Click map) frames real pages with
       // ?aw_heatmap=1; only then is the overlay code fetched at all.
-      if (/[?&]aw_heatmap=/.test(location.search)) import('./heatmap-view.js?v=104').catch(() => {});
+      if (/[?&]aw_heatmap=/.test(location.search)) import('./heatmap-view.js?v=106').catch(() => {});
       wireAccountUi();
       wireActionButtons();
       flushFlash();

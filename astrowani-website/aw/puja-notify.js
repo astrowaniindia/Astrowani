@@ -6,18 +6,22 @@
  * puja_waitlist for that place: POST /api/puja/waitlist. Saving twice is fine. A signed-in
  * visitor who already asked sees "Done" straight away (GET /api/puja/waitlist/me).
  */
-import { api } from './api.js?v=104';
-import { requireSignIn } from './auth.js?v=104';
-import { isSignedIn } from './session.js?v=104';
-import { toast } from './ui.js?v=104';
-import { T } from './i18n.js?v=104';
-import { track } from './analytics.js?v=104';
+import { api } from './api.js?v=106';
+import { requireSignIn } from './auth.js?v=106';
+import { isSignedIn } from './session.js?v=106';
+import { toast } from './ui.js?v=106';
+import { T } from './i18n.js?v=106';
+import { track } from './analytics.js?v=106';
 
 function markDone(btn) {
-  btn.hidden = true;
-  const box = btn.closest('.pj-cs-hero, .pjb-soon') || document;
-  const done = box.querySelector('[data-pj-notify-done]');
-  if (done) done.hidden = false;
+  const box = btn.closest('.pj-cs-hero, .pjb-soon');
+  const done = box && box.querySelector('[data-pj-notify-done]');
+  if (done) { btn.hidden = true; done.hidden = false; return; }
+  // A "Coming soon · Notify me" button on a full city page (aw/puja-pages.js closeBooking):
+  // the page has several, so each one says it is done in place, and stays put.
+  btn.textContent = T('Done. We will tell you the day it opens.');
+  btn.disabled = true;
+  btn.classList.add('is-done');
 }
 
 /** Save the customer for one place. Resolves true when saved. */
@@ -43,7 +47,7 @@ export function wireNotify(root = document) {
     const d = btn.dataset;
     const saved = await notifyMe({ kind: d.kind, place: d.place, placeName: d.placeName, puja: d.puja });
     btn.disabled = false;
-    if (saved) markDone(btn);
+    if (saved) document.querySelectorAll(`[data-pj-notify][data-kind="${d.kind}"][data-place="${d.place}"]`).forEach(markDone);
   }));
   // Already on the list for this place? Say so instead of asking again.
   if (isSignedIn()) {
@@ -54,4 +58,4 @@ export function wireNotify(root = document) {
   }
 }
 
-if (document.querySelector('.pj-cs-hero')) wireNotify();
+if (document.querySelector('.pj-cs-hero, .pj-soon-btn')) wireNotify();

@@ -7,10 +7,10 @@
 // in. No popup, no second page. A pandit who is already signed in sees their number as
 // verified, and an application they already sent is filled back in.
 
-import { api, ApiError } from './api.js?v=104';
-import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=104';
-import { track } from './analytics.js?v=104';
-import { T } from './i18n.js?v=104';
+import { api, ApiError } from './api.js?v=106';
+import { isSignedIn, getUser, signIn, onAuthChange } from './session.js?v=106';
+import { track } from './analytics.js?v=106';
+import { T } from './i18n.js?v=106';
 
 const RESEND_SECONDS = 30;
 const PHOTO_EDGE = 1000;

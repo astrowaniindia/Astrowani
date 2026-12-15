@@ -1,5 +1,5 @@
-import { api } from './api.js?v=104';
-import { esc } from './ui.js?v=104';
+import { api } from './api.js?v=106';
+import { esc } from './ui.js?v=106';
 
 /**
  * "You have a consultation in progress": a slim bar pinned to the bottom of

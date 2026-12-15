@@ -1411,3 +1411,10 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
   .aw-free-name { font-size: 17px; }
   .aw-free-small { margin-top: 16px; }
 }
+
+/* Full city page for a place not open yet (aw/puja-pages.js closeBooking, 2026-12-15). */
+.pj-soon-note { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin: 12px auto 0; max-width: 520px; }
+.page-header .pj-soon-note { color: rgba(255, 244, 228, .86); }
+.pj-bookbox .pj-soon-note, .pj-hero-actions .pj-soon-note { flex-basis: 100%; max-width: none; margin-top: 0; text-align: center; padding-inline: max(0px, calc((100% - 540px) / 2)); box-sizing: border-box; }
+.pj-soon-btn { cursor: pointer; border: 0; font: inherit; }
+.pj-soon-btn.is-done { opacity: .75; cursor: default; }

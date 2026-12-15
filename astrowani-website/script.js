@@ -216,6 +216,7 @@ const ASTROWANI_NAV_MENUS = [
       ['Book a Pandit in Jaipur', 'pandit-in-jaipur.html'],
       ['Online Puja from Abroad', 'online-puja-in-usa.html'],
       ['My Puja Bookings', 'my-pujas.html'],
+      ['Join as a Pandit', 'pandit-registration.html'],
     ],
   },
   {
