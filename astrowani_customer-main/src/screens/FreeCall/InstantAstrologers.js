@@ -38,6 +38,7 @@ import RequestingPopup from '../../components/RequestingPopup';
 import { formatBusyLabel } from '../../utils/busyLabel';
 import { requestNotifyMe } from '../../utils/notifyMe';
 import { ensureCallPermissions } from '../../utils/callPermissions';
+import { askNotificationsWithMic } from '../../utils/homeNotifyPrompt';
 import { captureEvent } from '../../utils/Analytics';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 
@@ -319,6 +320,10 @@ export default function InstantAstrologers({ navigation, route }) {
         });
         return;
       }
+      // Notifications, asked together with the microphone on every free-call attempt
+      // while they are still off (owner, 2026-12-15). Awaited so the dialog is gone
+      // before the astrologer's phone rings; a "Don't allow" never stops the call.
+      await askNotificationsWithMic('free_call_instant');
 
       const res = await ringInstantAstrologer(astro.id);
       ringRef.current = { requestId: res.requestId, sessionId: res.sessionId, astrologerId: astro.id };

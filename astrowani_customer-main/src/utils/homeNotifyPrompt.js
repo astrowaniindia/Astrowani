@@ -1,40 +1,32 @@
-// "Allow notifications?" for customers who have NEVER been asked, shown on Home.
+// Asking customers to allow notifications. THE OWNER'S PLAN (2026-12-15), in order:
+//   1. Number screen, on Continue: Android's own dialog.            askNotificationsOnContinue
+//   2. Free call tap, together with the microphone: Android's dialog
+//      again, on every free-call attempt while still off.           askNotificationsWithMic
+//   3. Home, on every relaunch of the app while still off: our popup,
+//      whose button raises Android's dialog or, once Android has
+//      stopped showing it, opens the app's settings page.          maybeAskForNotificationsOnHome
+// It never gives up while notifications are off. The only stop is the customer
+// turning them on.
 //
-// WHY THIS EXISTS (measured 2026-12-14). Of 12,284 customers only ~1,700 could get a
-// push. Apart from uninstalls, the biggest fixable gap was that new customers were
-// never asked in their first visit at all:
-//   - the OTP screens deliberately skip the OS prompt (a "no" there is permanent);
-//   - the planned "ask after booking the free call" lives in FreeCallOffer.afterBooked,
-//     which only runs for a SCHEDULED booking, and the free call has been in INSTANT
-//     mode, so that screen never appears;
-//   - App.js asks only on a later COLD start, and most ad-driven sign-ups never come back.
-// Android 13+ reports such a phone as "notifications off" (there is no "not asked yet"
-// state on Android), so 535 of last week's sign-ups read as "denied" without ever having
-// seen the question.
+// THE ANDROID LIMIT this is built around: Android 13+ shows its own dialog at most
+// twice per app. After a second "Don't allow" PermissionsAndroid.request() resolves
+// NEVER_ASK_AGAIN at once with nothing on screen. Steps 1 and 2 therefore use the
+// dialog while it still exists (a blocked request is silent and harmless), and step 3
+// is the only one that can still help after that, by opening Settings.
 //
-// So: once the customer has been on Home for a little while (they have seen what the
-// app is), explain first, then raise the OS dialog only if they tap Allow. "Not now"
-// keeps the OS prompt unspent, and we ask again at most twice more, days apart.
-//
-// Never runs: when not logged in, when notifications already work, when the OS has
-// already been asked by this app (that answer is respected), on Android 12 and below
-// (no runtime prompt exists), or while another modal is on screen.
+// Android only (owner: nothing ships to iPhone unless named). Android 12 and below has
+// no runtime dialog; notifications there are on unless switched off in Settings, which
+// only step 3 can address.
 
-import { PermissionsAndroid, Platform } from 'react-native';
+import { Linking, PermissionsAndroid, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import messaging from '@react-native-firebase/messaging';
 import { showStatusPopup } from '../components/StatusPopup';
 import { requestUserPermission } from './PushNotification';
+import { syncNotificationDevice } from './notificationDevice';
 import { getCurrentLanguage, localeFor } from '../context/LanguageContext';
 import { captureEvent } from './Analytics';
 import { presentedCount } from './modalPresentation';
-
-// Same key notificationDevice.markPermissionAsked() writes whenever any of our
-// prompts actually reaches the OS dialog.
-const ASKED_KEY = 'awNotificationPermissionAsked';
-const STATE_KEY = 'awHomeNotifyPrompt'; // { shown: n, lastAt: ms }
-const MAX_SHOWS = 3;
-const GAP_MS = 3 * 24 * 60 * 60 * 1000;
 
 const COPY = {
   en: {
@@ -76,40 +68,90 @@ const COPY = {
 };
 const copy = () => COPY[localeFor(getCurrentLanguage())] || COPY.en;
 
-let shownThisRun = false;
+// Once per app run (a relaunch starts a new run). Set by ANY ask, so the first visit
+// after a sign-up that just asked on Continue is not asked a second time on Home.
+let askedThisRun = false;
 
-/** true only when the OS can still show its dialog AND this app has never shown it. */
-async function canAskFresh() {
-  if (Platform.OS === 'android') {
-    if (Platform.Version < 33) return false; // no runtime prompt exists
-    const granted = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
-    if (granted) return false;
-    return !(await AsyncStorage.getItem(ASKED_KEY));
+const onAndroid = () => Platform.OS === 'android';
+const hasRuntimeDialog = () => onAndroid() && Platform.Version >= 33;
+
+/** Notifications already allowed? Never prompts, never throws. */
+async function notificationsOn() {
+  try {
+    if (hasRuntimeDialog()) {
+      return await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+    }
+    const auth = await messaging().hasPermission();
+    return auth === messaging.AuthorizationStatus.AUTHORIZED || auth === messaging.AuthorizationStatus.PROVISIONAL;
+  } catch (_) {
+    return true; // unknown: do not nag
   }
-  const auth = await messaging().hasPermission();
-  return auth === messaging.AuthorizationStatus.NOT_DETERMINED;
 }
 
-/** Call when Home has been in front for a while. Fire and forget; never throws. */
+/** Raise Android's dialog. Resolves 'granted' | 'denied' | 'blocked' (no dialog shown). */
+async function raiseDialog() {
+  let result = null;
+  try {
+    result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+  } catch (_) { return 'denied'; }
+  if (result === PermissionsAndroid.RESULTS.GRANTED) {
+    // Records the answer and fetches + saves the push token.
+    requestUserPermission().catch(() => {});
+    return 'granted';
+  }
+  syncNotificationDevice({ force: true, asked: true }).catch(() => {});
+  return result === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN ? 'blocked' : 'denied';
+}
+
+/** Step 1: number screen, Continue. Not awaited by callers, so the OTP is never delayed. */
+export async function askNotificationsOnContinue(source) {
+  try {
+    if (!hasRuntimeDialog() || (await notificationsOn())) return;
+    askedThisRun = true;
+    captureEvent('login_notif_prompt_shown', { source });
+    const answer = await raiseDialog();
+    captureEvent('notif_ask_answer', { step: 'continue', source, answer });
+  } catch (_) { /* never block sign-in */ }
+}
+
+/**
+ * Step 2: free call, right after the microphone. AWAITED by the caller so the two
+ * dialogs never overlap the astrologer's phone ringing. Never refuses the call: a
+ * "Don't allow" here changes nothing about the free call.
+ */
+export async function askNotificationsWithMic(source) {
+  try {
+    if (!hasRuntimeDialog() || (await notificationsOn())) return;
+    askedThisRun = true;
+    const answer = await raiseDialog();
+    captureEvent('notif_ask_answer', { step: 'free_call', source, answer });
+  } catch (_) { /* never block a call */ }
+}
+
+async function onHomeAllow() {
+  captureEvent('home_notif_prompt_allow', {});
+  if (hasRuntimeDialog()) {
+    const answer = await raiseDialog();
+    captureEvent('notif_ask_answer', { step: 'home', answer });
+    // Android no longer shows its dialog: Settings is the only way left.
+    if (answer === 'blocked') { try { await Linking.openSettings(); } catch (_) { /* nothing more */ } }
+    return;
+  }
+  // Android 12 and below: off means switched off in Settings.
+  try { await Linking.openSettings(); } catch (_) { /* nothing more */ }
+}
+
+/** Step 3: call when Home comes into view. Fire and forget; never throws. */
 export async function maybeAskForNotificationsOnHome() {
   try {
-    if (shownThisRun) return;
+    if (!onAndroid() || askedThisRun) return;
     if (!(await AsyncStorage.getItem('token'))) return;
-    if (!(await canAskFresh())) return;
-
-    let state = { shown: 0, lastAt: 0 };
-    try { state = { ...state, ...JSON.parse((await AsyncStorage.getItem(STATE_KEY)) || '{}') }; } catch (_) { /* defaults */ }
-    if (state.shown >= MAX_SHOWS) return;
-    if (state.lastAt && Date.now() - state.lastAt < GAP_MS) return;
-
-    // Another popup or sheet is up: try again on the next Home visit rather than
-    // stacking on top of it.
+    if (await notificationsOn()) return;
+    // Another popup or sheet is up: the next Home visit in this run tries again.
     if (presentedCount() > 0) return;
 
-    shownThisRun = true;
-    await AsyncStorage.setItem(STATE_KEY, JSON.stringify({ shown: state.shown + 1, lastAt: Date.now() })).catch(() => {});
-    captureEvent('home_notif_prompt_shown', { attempt: state.shown + 1 });
-
+    askedThisRun = true;
+    captureEvent('home_notif_prompt_shown', {});
     const c = copy();
     showStatusPopup({
       variant: 'info',
@@ -117,40 +159,10 @@ export async function maybeAskForNotificationsOnHome() {
       message: c.body,
       confirmText: c.allow,
       cancelText: c.later,
-      onConfirm: () => {
-        captureEvent('home_notif_prompt_allow', { attempt: state.shown + 1 });
-        // Raises the OS dialog, records the answer, and fetches + saves the token
-        // the moment it is granted (utils/PushNotification.js).
-        requestUserPermission().catch(() => {});
-      },
-      onCancel: () => { captureEvent('home_notif_prompt_later', { attempt: state.shown + 1 }); },
+      onConfirm: () => { onHomeAllow().catch(() => {}); },
+      onCancel: () => { captureEvent('home_notif_prompt_later', {}); },
     });
   } catch (_) {
     // A permission nudge must never break Home.
   }
-}
-
-/**
- * Owner's decision 2026-12-14: ask for notifications the moment the customer taps
- * Continue after typing their number (Login screen and the sign-up popup). Until now
- * nothing asked new customers at all in instant free-call mode, and 535 sign-ups in a
- * week ended up with notifications off without ever seeing the dialog.
- *
- * Not awaited by callers: the OTP is requested at the same time, so the dialog never
- * delays the SMS. Asked once only: a second ask after a "Don't allow" is the last one
- * Android allows, so a retry of Continue must not spend it.
- */
-export async function askNotificationsOnContinue(source) {
-  try {
-    if (Platform.OS === 'android' && Platform.Version < 33) return; // no runtime permission
-    if (Platform.OS === 'android') {
-      if (await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS)) return;
-    } else {
-      const st = await messaging().hasPermission();
-      if (st !== messaging.AuthorizationStatus.NOT_DETERMINED) return;
-    }
-    if (await AsyncStorage.getItem(ASKED_KEY)) return;
-    captureEvent('login_notif_prompt_shown', { source });
-    await requestUserPermission();
-  } catch (_) { /* never block sign-in */ }
 }

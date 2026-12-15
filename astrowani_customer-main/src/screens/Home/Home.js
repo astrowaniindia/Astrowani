@@ -1459,11 +1459,11 @@ const Home = ({navigation}) => {
   );
 
   // Ask customers who have never been asked to allow notifications, once they have
-  // been on Home for a moment. New sign-ups were otherwise never asked in their first
+  // been on Home for a few seconds, once per app launch (utils/homeNotifyPrompt.js). New sign-ups were otherwise never asked in their first
   // visit (see utils/homeNotifyPrompt.js). Cancelled if they leave Home first.
   useFocusEffect(
     useCallback(() => {
-      const t = setTimeout(() => { maybeAskForNotificationsOnHome(); }, 12000);
+      const t = setTimeout(() => { maybeAskForNotificationsOnHome(); }, 8000);
       return () => clearTimeout(t);
     }, []),
   );
