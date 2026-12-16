@@ -35,6 +35,7 @@ const fs = require('fs');
 // regenerated page never points back at an older ?v= than the rest of the site.
 const V = (fs.readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8').match(/style\.css\?v=(\d+)/) || [])[1] || '1';
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 const { fitTitle } = require('./seo-title');
 const C = require('./puja-content.js');
 
@@ -1174,6 +1175,7 @@ if (require.main === module) {
 
   let wrote = 0;
   const writeIfChanged = (out, content, label) => {
+    content = cleanHtmlLinks(content);
     const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
     if (prev !== null && norm(prev) === norm(content)) return;
     wrote++;

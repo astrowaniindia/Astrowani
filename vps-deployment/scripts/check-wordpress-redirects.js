@@ -101,7 +101,9 @@ function targetExists(target) {
   const legal = fileForPath(p);
   if (legal) return fs.existsSync(path.join(SITE_DIR, legal));
   if (p === '/') return fs.existsSync(path.join(SITE_DIR, 'index.html'));
-  return fs.existsSync(path.join(SITE_DIR, p.replace(/^\//, '')));
+  // A clean address (/about) is served from about.html (try_files $uri.html).
+  const rel = p.replace(/^\//, '');
+  return fs.existsSync(path.join(SITE_DIR, rel)) || fs.existsSync(path.join(SITE_DIR, `${rel}.html`));
 }
 
 async function main() {

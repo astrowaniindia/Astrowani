@@ -1,5 +1,5 @@
-import { api } from './api.js?v=133';
-import { esc } from './ui.js?v=133';
+import { api } from './api.js?v=134';
+import { esc } from './ui.js?v=134';
 
 /**
  * "You have a consultation in progress": a slim bar pinned to the bottom of
@@ -33,8 +33,8 @@ export async function showResumeBar() {
   if (!info?.sessionId) return;
 
   const href = chat
-    ? `chat.html?session=${encodeURIComponent(info.sessionId)}`
-    : `call.html?session=${encodeURIComponent(info.sessionId)}&type=${info.callType === 'video' ? 'video' : 'audio'}`;
+    ? `chat?session=${encodeURIComponent(info.sessionId)}`
+    : `call?session=${encodeURIComponent(info.sessionId)}&type=${info.callType === 'video' ? 'video' : 'audio'}`;
 
   const label = chat ? 'chat' : (info.callType === 'video' ? 'video call' : 'call');
   const who = info.astrologerName || 'your astrologer';

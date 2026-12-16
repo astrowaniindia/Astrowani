@@ -1,14 +1,14 @@
-import { api } from './api.js?v=133';
-import { getSocket, joinSessionWithRetry } from './socket.js?v=133';
-import { toast, esc, confirmDialog } from './ui.js?v=133';
-import { isSignedIn, getUser } from './session.js?v=133';
-import { requireSignIn } from './auth.js?v=133';
-import { fetchBalance, ensureFunds } from './wallet.js?v=133';
-import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=133';
-import { requestConsultation, RequestClosed } from './request.js?v=133';
-import { trackViewportHeight, keepScrolledToLatest } from './mobile.js?v=133';
-import { attachChatImages, captionOf, openLightbox } from './chat-image.js?v=133';
-import { track } from './analytics.js?v=133';
+import { api } from './api.js?v=134';
+import { getSocket, joinSessionWithRetry } from './socket.js?v=134';
+import { toast, esc, confirmDialog } from './ui.js?v=134';
+import { isSignedIn, getUser } from './session.js?v=134';
+import { requireSignIn } from './auth.js?v=134';
+import { fetchBalance, ensureFunds } from './wallet.js?v=134';
+import { findAstrologer, onRosterChange, refresh as refreshRoster } from './astrologers.js?v=134';
+import { requestConsultation, RequestClosed } from './request.js?v=134';
+import { trackViewportHeight, keepScrolledToLatest } from './mobile.js?v=134';
+import { attachChatImages, captionOf, openLightbox } from './chat-image.js?v=134';
+import { track } from './analytics.js?v=134';
 
 /**
  * chat.html: the chat consultation screen.
@@ -47,7 +47,7 @@ export async function initChatPage() {
         <h2 class="aw-stage-title">${esc(title)}</h2>
         <p class="aw-stage-text">${esc(detail || '')}</p>
         ${cancel ? '<button type="button" class="aw-btn aw-btn-ghost" data-act="cancel">Cancel</button>' : ''}
-        ${showHome ? '<a class="aw-btn aw-btn-gold" href="astrologers.html">Back to astrologers</a>' : ''}
+        ${showHome ? '<a class="aw-btn aw-btn-gold" href="astrologers">Back to astrologers</a>' : ''}
       </div>`;
     if (cancel) stage.querySelector('[data-act="cancel"]').addEventListener('click', cancel);
   }
@@ -361,7 +361,7 @@ function runChat({ sessionId, requestId, astro, rate }) {
     teardown();
     fetchBalance({ force: true });
     sessionStorage.setItem('aw_flash', message);
-    window.location.href = 'astrologers.html';
+    window.location.href = 'astrologers';
   }
 
   function onEnded(data) {

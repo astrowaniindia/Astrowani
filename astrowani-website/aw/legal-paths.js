@@ -48,13 +48,24 @@ const LEGAL_PATHS = {
 /**
  * The public address of a page, relative to the site root, for a file path
  * relative to the website directory ('privacy-policy.html', 'hi/vastu.html').
- * Anything that is not a legal page keeps its file name.
+ * Every other page answers WITHOUT .html (owner, 2026-12-17: astrowani.com/book-pandit),
+ * and index.html is its folder. Three keep their file name: blog-post.html (the
+ * backend 301s it to /blog/<slug>), 404.html, and the AMP stories under stories/.
+ * aw/clean-urls.js applies the same rule to links.
  */
 function publicPath(rel) {
   const lang = langOf(rel);
   const file = stripLang(rel);
-  if (!LEGAL_PATHS[file]) return rel;
-  return `${lang ? `${lang}/` : ''}${LEGAL_PATHS[file]}`;
+  const pre = lang ? `${lang}/` : '';
+  if (LEGAL_PATHS[file]) return `${pre}${LEGAL_PATHS[file]}`;
+  if (file === 'index.html') return pre;
+  if (file === 'blog-post.html' || file === '404.html' || /(^|\/)stories\//.test(file)) return rel;
+  return `${pre}${file.replace(/\.html$/, '')}`;
+}
+
+/** True for the seven pages served at a WordPress-style folder address. */
+function isLegalPage(rel) {
+  return Boolean(LEGAL_PATHS[stripLang(rel)]);
 }
 
 /** The reverse: a request path ('/hi/term_conditions/') -> its file, or null. */
@@ -66,4 +77,4 @@ function fileForPath(urlPath) {
   return file ? `${lang ? `${lang}/` : ''}${file}` : null;
 }
 
-module.exports = { LEGAL_PATHS, publicPath, fileForPath };
+module.exports = { LEGAL_PATHS, publicPath, fileForPath, isLegalPage };

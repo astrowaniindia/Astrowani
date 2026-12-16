@@ -1,7 +1,7 @@
-import { api, ApiError } from './api.js?v=133';
-import { getUser, isSignedIn, onAuthChange } from './session.js?v=133';
-import { loadScript } from './ui.js?v=133';
-import { track } from './analytics.js?v=133';
+import { api, ApiError } from './api.js?v=134';
+import { getUser, isSignedIn, onAuthChange } from './session.js?v=134';
+import { loadScript } from './ui.js?v=134';
+import { track } from './analytics.js?v=134';
 
 /**
  * The wallet. Deliberately thin: it reads and tops up the SAME balance the app
@@ -186,7 +186,7 @@ export async function ensureFunds({ rate, minutes = 5, label = 'consultation' })
       `You need at least ₹${needed} (${minutes} minutes at ₹${perMinute}/min) to start this ${label}. Your balance is ₹${balance}.`,
     );
   } catch (_) {}
-  window.location.href = `wallet.html?need=${needed}`;
+  window.location.href = `wallet?need=${needed}`;
   return false;
 }
 

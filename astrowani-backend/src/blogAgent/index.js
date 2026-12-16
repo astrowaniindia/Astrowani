@@ -299,7 +299,7 @@ async function runOnce({ db, cfg, log, dryRun = false, forcedTopic = null, state
       const storyUrls = stories.hasStory(assembled.contentEn)
         ? [stories.storyUrl(slug), assembled.contentHi && stories.hasStory(assembled.contentHi) ? stories.storyUrl(slug, seo.SITE_BASE, true) : null]
         : [];
-      const pinged = await indexNow.submit([seo.postUrl(slug), hiUrl, `${seo.SITE_BASE}/blog.html`, ...storyUrls].filter(Boolean));
+      const pinged = await indexNow.submit([seo.postUrl(slug), hiUrl, `${seo.SITE_BASE}/blog`, ...storyUrls].filter(Boolean));
       log(`  indexnow: ${pinged.skipped || pinged.status || pinged.error}`);
     }
 

@@ -1,5 +1,5 @@
-import { api } from './api.js?v=133';
-import { track } from './analytics.js?v=133';
+import { api } from './api.js?v=134';
+import { track } from './analytics.js?v=134';
 
 /**
  * The blog section.
@@ -180,7 +180,7 @@ async function initBlogList() {
   } catch (err) {
     if (err.status === 404 && err.code === 'ARCHIVE_NOT_FOUND') {
       setMeta('meta[name="robots"]', {name:'robots',content:'noindex, follow'});
-      grid.innerHTML = '<p>Archive not found.</p><a href="blog.html">All articles</a>';
+      grid.innerHTML = '<p>Archive not found.</p><a href="blog">All articles</a>';
     } else {
       grid.innerHTML = '<p>Articles are temporarily unavailable.</p><button id="blog-retry-btn">Try again</button>';
       document.getElementById('blog-retry-btn').addEventListener('click',initBlogList);
@@ -197,7 +197,7 @@ function relatedTemplate(post) {
 function articleTemplate(post, all) {
   const related = all.filter((p) => p.id !== post.id).slice(0, 3);
   return `
-    <a href="${document.documentElement.lang === 'hi' ? '../blog.html' : 'blog.html'}" class="blog-back-link">← Back to all articles</a>
+    <a href="${document.documentElement.lang === 'hi' ? '../blog' : 'blog'}" class="blog-back-link">← Back to all articles</a>
     ${post.thumbnail ? `<img class="blog-hero-image" src="${esc(post.thumbnail)}" alt="">` : ''}
     ${post.category ? `<span class="blog-badge">${esc(post.category)}</span>` : ''}
     <!-- The author is the ORGANISATION, matching what the Article schema claims.
@@ -290,7 +290,7 @@ function initBlogPost() {
 
   if (!slug && !id) {
     setMeta('meta[name="robots"]', { name: 'robots', content: 'noindex, follow' });
-    root.innerHTML = `<div class="blog-error"><div class="blog-error-icon">🔍</div><div>No article was specified.</div><a href="blog.html" class="blog-back-link" style="margin-top:14px;">← Back to all articles</a></div>`;
+    root.innerHTML = `<div class="blog-error"><div class="blog-error-icon">🔍</div><div>No article was specified.</div><a href="blog" class="blog-back-link" style="margin-top:14px;">← Back to all articles</a></div>`;
     return;
   }
 
@@ -369,7 +369,7 @@ function initBlogPost() {
       if (err.status === 404 && err.code === 'BLOG_NOT_FOUND') {
         document.title = 'Article not found: Astrowani';
         setMeta('meta[name="robots"]', { name: 'robots', content: 'noindex, follow' });
-        root.innerHTML = `<h1>Article not found</h1><p>This article may have been removed.</p><a href="${hi ? '../blog.html' : 'blog.html'}">Back to all articles</a>`;
+        root.innerHTML = `<h1>Article not found</h1><p>This article may have been removed.</p><a href="${hi ? '../blog' : 'blog'}">Back to all articles</a>`;
         return;
       }
       root.innerHTML = `<div class="blog-error"><div class="blog-error-icon">⚠️</div><div>Could not load this article right now.</div><button type="button" id="blog-post-retry-btn">Try again</button></div>`;

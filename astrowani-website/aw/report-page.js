@@ -27,6 +27,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 const D = require('./report-data.js');
 
 const APPROVED = false;
@@ -236,7 +237,7 @@ if (require.main === module) {
   if (conflicts.length) { console.error(`Hindi conflicts:\n  ${conflicts.join('\n  ')}`); process.exit(1); }
 
   const top = chromeTop.replace(/<title>[\s\S]*?<\/title>/, `<title>${TITLE[0]}</title>`);
-  const html = (top + html0 + '\n\n' + chromeBottom).split('\r\n').join('\n')
+  const html = cleanHtmlLinks(top + html0 + '\n\n' + chromeBottom).split('\r\n').join('\n')
     .replace('<body>', `<body>\n${MARK}`).split('\n').join(eol);
   const out = path.join(ROOT, FILE);
   const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;

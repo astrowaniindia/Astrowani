@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=133';
-import { esc } from './ui.js?v=133';
-import { isSignedIn, onAuthChange } from './session.js?v=133';
-import { requireSignIn } from './auth.js?v=133';
-import { track } from './analytics.js?v=133';
+import { api, ApiError } from './api.js?v=134';
+import { esc } from './ui.js?v=134';
+import { isSignedIn, onAuthChange } from './session.js?v=134';
+import { requireSignIn } from './auth.js?v=134';
+import { track } from './analytics.js?v=134';
 
 /**
  * free-call.html: the free intro call, on the website.
@@ -114,7 +114,7 @@ async function start(astro) {
   try {
     sessionStorage.setItem('aw_free_astro', JSON.stringify({ id: astro.id, name: astro.name, image: astro.image }));
   } catch (_) {}
-  window.location.href = `call.html?astrologer=${encodeURIComponent(astro.id)}&free=1&mins=${minutes}`;
+  window.location.href = `call?astrologer=${encodeURIComponent(astro.id)}&free=1&mins=${minutes}`;
 }
 
 function showRefusal(code, message) {
@@ -141,7 +141,7 @@ function showNote(title, text, withAstrologers) {
   note.hidden = false;
   note.innerHTML = `<h3 class="aw-card-title">${esc(title)}</h3>
     <p class="aw-card-text">${esc(text)}</p>
-    ${withAstrologers ? '<a class="aw-btn aw-btn-gold" href="astrologers.html">See all astrologers</a>' : ''}`;
+    ${withAstrologers ? '<a class="aw-btn aw-btn-gold" href="astrologers">See all astrologers</a>' : ''}`;
   if (withAstrologers) el('aw-free-grid').innerHTML = '';
 }
 

@@ -12,8 +12,8 @@
 // The hub search forgives spelling the same way the app's does ("satyanarayn pooja",
 // "grah pravesh", "house warming"). aw/puja-search.js is a byte-for-byte copy of the
 // app's src/screens/Puja/pujaSearch.js: copy it again after changing that file.
-import { searchPujas } from './puja-search.js?v=133';
-import { T } from './i18n.js?v=133';
+import { searchPujas } from './puja-search.js?v=134';
+import { T } from './i18n.js?v=134';
 
 function wireSamagri() {
   const btns = [...document.querySelectorAll('[data-pj-samagri]')];
@@ -48,7 +48,7 @@ function wireHubFilter() {
   // Each card as the search sees it: its slug (from the link), its name and its words.
   const items = [...grid.querySelectorAll('.pj-card')].map((card) => ({
     card,
-    slug: (card.getAttribute('href') || '').split('/').pop().replace(/\.html.*$/, ''),
+    slug: (card.getAttribute('href') || '').split('/').pop().replace(/(\.html)?([?#].*)?$/, ''),
     name: (card.querySelector('.pj-card-title')?.textContent || '').trim(),
     text: card.dataset.pjSearch || '',
     more: card.hasAttribute('data-pj-more'),
@@ -283,7 +283,7 @@ function wireBookPopup() {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const url = new URL(a.getAttribute('href'), location.href);
-    if (!/(^|\/)book-puja\.html$/.test(url.pathname)) return;
+    if (!/(^|\/)book-puja(\.html)?$/.test(url.pathname)) return;
     e.preventDefault();
     const v = new URL(import.meta.url).search;
     import(`./puja-booking.js${v}`)

@@ -1,10 +1,10 @@
-import { api, ApiError } from './api.js?v=133';
-import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=133';
-import { createOverlay, esc } from './ui.js?v=133';
-import { track, firstVisit, adClick } from './analytics.js?v=133';
-import { CATALOG } from './puja-catalog.js?v=133';
-import { T, fmtDate } from './i18n.js?v=133';
-import { notifyMe } from './puja-notify.js?v=133';
+import { api, ApiError } from './api.js?v=134';
+import { isSignedIn, getUser, getToken, signIn, onAuthChange } from './session.js?v=134';
+import { createOverlay, esc } from './ui.js?v=134';
+import { track, firstVisit, adClick } from './analytics.js?v=134';
+import { CATALOG } from './puja-catalog.js?v=134';
+import { T, fmtDate } from './i18n.js?v=134';
+import { notifyMe } from './puja-notify.js?v=134';
 
 /**
  * Puja booking, as on 99pandit.com (owner, 2026-12-12): "Book now" on a puja page
@@ -390,8 +390,8 @@ function mount(host, { intent, close }) {
         <p class="pjb-note">${T('Nothing has been charged. Keep your phone nearby: our team will call you on {phone}.', { phone: `+91 ${esc((getUser() || {}).phoneNumber || '')}` })}</p>
       </div>
       <footer class="pjb-foot">
-        <a class="pjb-btn pjb-btn-ghost" href="my-pujas.html">${T('See my bookings')}</a>
-        ${popup ? `<button type="button" class="pjb-btn pjb-btn-gold" data-act="close">${T('Done')}</button>` : `<a class="pjb-btn pjb-btn-gold" href="book-pandit.html">${T('Book another puja')}</a>`}
+        <a class="pjb-btn pjb-btn-ghost" href="my-pujas">${T('See my bookings')}</a>
+        ${popup ? `<button type="button" class="pjb-btn pjb-btn-gold" data-act="close">${T('Done')}</button>` : `<a class="pjb-btn pjb-btn-gold" href="book-pandit">${T('Book another puja')}</a>`}
       </footer>`;
   }
 

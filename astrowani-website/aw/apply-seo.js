@@ -39,7 +39,8 @@
  */
 
 const { fitTitle } = require('./seo-title');
-const { publicPath } = require('./legal-paths');
+const { publicPath, isLegalPage } = require('./legal-paths');
+const { cleanHref, cleanHtmlLinks } = require('./clean-urls');
 const { LANGS, langOf, stripLang, byCode } = require('./languages');
 const fs = require('fs');
 const path = require('path');
@@ -407,7 +408,7 @@ function crumbGraph(file, html) {
     itemListElement: parts.map((p, i) => {
       const node = { '@type': 'ListItem', position: i + 1, name: p.name };
       if (p.href) {
-        node.item = new URL(p.href, `${SITE_BASE}/${file}`).href;
+        node.item = cleanHref(new URL(p.href, `${SITE_BASE}/${file}`).href);
         if (node.item === `${SITE_BASE}/index.html`) node.item = `${SITE_BASE}/`;
       }
       return node;
@@ -596,7 +597,7 @@ for (const [file, cfg] of Object.entries(PAGES)) {
   {
     const rel = file;
     // 404.html too: nginx shows it at whatever address was missing, at any depth.
-    const served = publicPath(rel) !== rel || stripLang(rel) === '404.html';
+    const served = isLegalPage(rel) || stripLang(rel) === '404.html';
     const dir = new URL(SITE_BASE).pathname.replace(/\/+$/, '');
     const want = served ? `<base href="${dir}/${langOf(rel) ? `${langOf(rel)}/` : ''}" data-aw-base>` : '';
     html = html.replace(/[ \t]*<base [^>]*data-aw-base>\r?\n?/i, '');
@@ -630,6 +631,10 @@ for (const [file, cfg] of Object.entries(PAGES)) {
   const blockEnd = next.indexOf(END) + END.length;
   const stripDescription = (s) => s.replace(/<meta\b[^>]*name=["']description["'][^>]*>\r?\n?/gi, '');
   next = stripDescription(next.slice(0, blockStart)) + next.slice(blockStart, blockEnd) + stripDescription(next.slice(blockEnd));
+
+  // Every page's own links name the clean address (aw/clean-urls.js). This is
+  // the pass that reaches the hand-written pages, which no generator rebuilds.
+  next = cleanHtmlLinks(next);
 
   if (next !== original) {
     changed++;

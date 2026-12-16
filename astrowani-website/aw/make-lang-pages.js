@@ -43,6 +43,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 
 const { LANGS } = require('./languages');
 const { LEGAL_PATHS } = require('./legal-paths');
@@ -220,8 +221,15 @@ function reroot(html, translated, lang) {
     // Legal links are root-absolute (aw/apply-legal-links.js says why), so the
     // folder rewrites below cannot reach them: send them to this language's copy.
     .replace(LEGAL_ABS_RE, (_, pub, rest = '') => `href="/${lang.code}/${pub}${rest}"`)
-    .replace(/href="([\w-]+\.html)([?#][^"]*)?"/g, (tag, file, suffix = '') =>
-      `href="${translated.has(file) ? '' : '../'}${file}${suffix}"`)
+    // Page links, in the clean form (book-pandit, ./ for the home page) or the
+    // old .html one. A page that exists in this language stays relative; any
+    // other climbs to the English copy. Only names that ARE pages are touched.
+    .replace(/href="(\.\/|[\w-]+(?:\.html)?)([?#][^"]*)?"/g, (tag, name, suffix = '') => {
+      const file = name === './' ? 'index.html' : (name.endsWith('.html') ? name : `${name}.html`);
+      if (!fs.existsSync(path.join(ROOT, file))) return tag;
+      if (translated.has(file)) return `href="${name}${suffix}"`;
+      return `href="../${name === './' ? '' : name}${suffix}"`;
+    })
     .replace(/(["'(])(assets\/)/g, '$1../$2')
     // A srcset holds SEVERAL urls, and only the first one is preceded by a
     // quote: the rest follow a comma. Without this the Hindi pages pointed at
@@ -406,6 +414,7 @@ function buildLanguage(lang) {
     // `data-lang` is what script.js reads.
     out = out.replace(/<html([^>]*)\blang="[^"]*"/i, `<html$1lang="${lang.code}" data-lang="${lang.code}"`);
 
+    out = cleanHtmlLinks(out);
     if (!check) fs.writeFileSync(dest, out);
     built++;
   }

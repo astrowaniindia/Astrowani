@@ -38,9 +38,11 @@ function awIsTranslatedPage() {
 // to a missing translated page is a 404 while English always works.
 function astroPageHref(href) {
   if (!awIsTranslatedPage()) return href;
-  const match = href.match(/^([\w-]+\.html)([?#].*)?$/);
+  // A page link in its clean form (vastu) or the old one (vastu.html). The
+  // list names files, so the clean form is looked up with .html added.
+  const match = href.match(/^([\w-]+)(\.html)?([?#].*)?$/);
   if (!match) return href;
-  return window.ASTROWANI_LANG_PAGES.includes(match[1]) ? href : `../${href}`;
+  return window.ASTROWANI_LANG_PAGES.includes(`${match[1]}.html`) ? href : `../${href}`;
 }
 
 // The address of an astrologer's profile page, /astrologers/<slug>. MUST match
@@ -187,21 +189,21 @@ const ASTROWANI_NAV_MENUS = [
     label: 'Consult', wide: 'xwide',
     groups: [
       { title: 'Talk to an astrologer', cols: 1, items: [
-        ['Chat with Astrologer', 'consult.html?mode=chat'],
-        ['Call with Astrologer', 'consult.html?mode=call'],
-        ['Video Call with Astrologer', 'consult.html?mode=video'],
+        ['Chat with Astrologer', 'consult?mode=chat'],
+        ['Call with Astrologer', 'consult?mode=call'],
+        ['Video Call with Astrologer', 'consult?mode=video'],
       ] },
       // SERVICES: real pages, one per intent (see the note kept below the array).
       { title: 'Consultation for', cols: 2, items: [
-        ['Kundli Reading', 'kundli-reading.html'],
-        ['Kundli Matching for Marriage', 'marriage.html'],
-        ['Tarot Card Reading', 'tarot-reading.html'],
-        ['Numerology Consultation', 'numerology.html'],
-        ['Career & Business Astrology', 'career-astrology.html'],
-        ['Vastu Consultation', 'vastu.html'],
-        ['Lal Kitab Consultation', 'lal-kitab.html'],
-        ['Palm Reading', 'palmistry.html'],
-        ['Muhurat & Panchang', 'panchang.html'],
+        ['Kundli Reading', 'kundli-reading'],
+        ['Kundli Matching for Marriage', 'marriage'],
+        ['Tarot Card Reading', 'tarot-reading'],
+        ['Numerology Consultation', 'numerology'],
+        ['Career & Business Astrology', 'career-astrology'],
+        ['Vastu Consultation', 'vastu'],
+        ['Lal Kitab Consultation', 'lal-kitab'],
+        ['Palm Reading', 'palmistry'],
+        ['Muhurat & Panchang', 'panchang'],
       ] },
     ],
   },
@@ -209,41 +211,41 @@ const ASTROWANI_NAV_MENUS = [
   {
     label: 'Book a Pandit', wide: '', cols: 1,
     items: [
-      ['All Pujas', 'book-pandit.html'],
-      ['Griha Pravesh Puja', 'griha-pravesh-puja.html'],
-      ['Satyanarayan Puja', 'satyanarayan-puja.html'],
-      ['Rudrabhishek Puja', 'rudrabhishek-puja.html'],
-      ['Book a Pandit in Jaipur', 'pandit-in-jaipur.html'],
-      ['Online Puja from Abroad', 'online-puja-in-usa.html'],
-      ['My Puja Bookings', 'my-pujas.html'],
-      ['Join as a Pandit', 'pandit-registration.html'],
+      ['All Pujas', 'book-pandit'],
+      ['Griha Pravesh Puja', 'griha-pravesh-puja'],
+      ['Satyanarayan Puja', 'satyanarayan-puja'],
+      ['Rudrabhishek Puja', 'rudrabhishek-puja'],
+      ['Book a Pandit in Jaipur', 'pandit-in-jaipur'],
+      ['Online Puja from Abroad', 'online-puja-in-usa'],
+      ['My Puja Bookings', 'my-pujas'],
+      ['Join as a Pandit', 'pandit-registration'],
     ],
   },
   {
     label: 'Horoscope', wide: '', cols: 1,
     items: [
-      ['Daily Horoscope', 'horoscope.html?period=daily'],
-      ["Tomorrow's Horoscope", 'horoscope.html?period=tomorrow'],
-      ["Yesterday's Horoscope", 'horoscope.html?period=yesterday'],
-      ['Weekly Horoscope', 'horoscope.html?period=weekly'],
-      ['Monthly Horoscope', 'horoscope.html?period=monthly'],
-      ['Yearly Horoscope', 'horoscope.html?period=yearly'],
-      ['Zodiac Compatibility', 'compatibility.html'],
+      ['Daily Horoscope', 'horoscope?period=daily'],
+      ["Tomorrow's Horoscope", 'horoscope?period=tomorrow'],
+      ["Yesterday's Horoscope", 'horoscope?period=yesterday'],
+      ['Weekly Horoscope', 'horoscope?period=weekly'],
+      ['Monthly Horoscope', 'horoscope?period=monthly'],
+      ['Yearly Horoscope', 'horoscope?period=yearly'],
+      ['Zodiac Compatibility', 'compatibility'],
     ],
   },
   {
     label: 'Panchang', wide: 'wide', cols: 2,
     items: [
-      ['Today Panchang', 'panchang.html#today'],
-      ['Rahu Kaal', 'panchang.html#rahu-kaal'],
-      ['Choghadiya', 'panchang.html#choghadiya'],
-      ['Tithi', 'panchang.html#tithi'],
-      ['Vaar', 'panchang.html#vaar'],
-      ['Hora', 'panchang.html#hora'],
-      ['Karana', 'panchang.html#karana'],
-      ['Tomorrow Panchang', 'panchang.html#tomorrow'],
-      ['Shubh Muhurat', 'panchang.html#shubh-muhurat'],
-      ['Numerology', 'panchang.html#numerology'],
+      ['Today Panchang', 'panchang#today'],
+      ['Rahu Kaal', 'panchang#rahu-kaal'],
+      ['Choghadiya', 'panchang#choghadiya'],
+      ['Tithi', 'panchang#tithi'],
+      ['Vaar', 'panchang#vaar'],
+      ['Hora', 'panchang#hora'],
+      ['Karana', 'panchang#karana'],
+      ['Tomorrow Panchang', 'panchang#tomorrow'],
+      ['Shubh Muhurat', 'panchang#shubh-muhurat'],
+      ['Numerology', 'panchang#numerology'],
     ],
   },
   // CALCULATORS: the twelve that compute something in the browser each have a page of
@@ -253,34 +255,34 @@ const ASTROWANI_NAV_MENUS = [
     label: 'Free Tools', wide: 'xxwide',
     groups: [
       { title: 'Free reports', cols: 1, items: [
-        ['Free Kundli', 'free-services.html#kundli'],
-        ['Free Horoscope Matching', 'free-services.html#matching'],
-        ['Free Daily Horoscope', 'free-services.html#daily'],
-        ['Free Numerology Report', 'free-services.html#numerology'],
-        ['Free Palmistry Reading', 'free-services.html#palmistry'],
-        ['Astrology Blog', 'blog.html'],
+        ['Free Kundli', 'free-services#kundli'],
+        ['Free Horoscope Matching', 'free-services#matching'],
+        ['Free Daily Horoscope', 'free-services#daily'],
+        ['Free Numerology Report', 'free-services#numerology'],
+        ['Free Palmistry Reading', 'free-services#palmistry'],
+        ['Astrology Blog', 'blog'],
       ] },
       { title: 'Calculators', cols: 2, items: [
-        ['Love Calculator', 'love-calculator.html'],
-        ['Numerology Calculator', 'numerology-calculator.html'],
-        ['Rising Sign Calculator', 'rising-sign-calculator.html'],
-        ['Dasha Calculator', 'calculators.html#dasha'],
-        ['Mangal Dosha Calculator', 'calculators.html#mangal-dosha'],
-        ['Moon Phase Calculator', 'moon-phase-calculator.html'],
-        ['Flames Calculator', 'flames-calculator.html'],
-        ['Friendship Calculator', 'friendship-calculator.html'],
-        ['Ishta Devata Calculator', 'calculators.html#ishta-devata'],
-        ['Transit Chart Calculator', 'calculators.html#transit-chart'],
-        ['Atmakaraka & Darakaraka Calculator', 'calculators.html#atmakaraka'],
-        ['Sun Sign Calculator', 'sun-sign-calculator.html'],
-        ['Rashi Calculator', 'rashi-calculator.html'],
-        ['Nakshatra Calculator', 'nakshatra-calculator.html'],
-        ['Shani Sade Sati Calculator', 'calculators.html#sade-sati'],
-        ['Birth/Natal Chart Calculator', 'calculators.html#natal-chart'],
-        ['Lucky Vehicle Number Calculator', 'lucky-vehicle-number-calculator.html'],
-        ['Kaal Sarp Dosh Calculator', 'calculators.html#kaal-sarp'],
-        ['Lo Shu Grid Calculator', 'lo-shu-grid-calculator.html'],
-        ['Name Compatibility Calculator', 'name-compatibility-calculator.html'],
+        ['Love Calculator', 'love-calculator'],
+        ['Numerology Calculator', 'numerology-calculator'],
+        ['Rising Sign Calculator', 'rising-sign-calculator'],
+        ['Dasha Calculator', 'calculators#dasha'],
+        ['Mangal Dosha Calculator', 'calculators#mangal-dosha'],
+        ['Moon Phase Calculator', 'moon-phase-calculator'],
+        ['Flames Calculator', 'flames-calculator'],
+        ['Friendship Calculator', 'friendship-calculator'],
+        ['Ishta Devata Calculator', 'calculators#ishta-devata'],
+        ['Transit Chart Calculator', 'calculators#transit-chart'],
+        ['Atmakaraka & Darakaraka Calculator', 'calculators#atmakaraka'],
+        ['Sun Sign Calculator', 'sun-sign-calculator'],
+        ['Rashi Calculator', 'rashi-calculator'],
+        ['Nakshatra Calculator', 'nakshatra-calculator'],
+        ['Shani Sade Sati Calculator', 'calculators#sade-sati'],
+        ['Birth/Natal Chart Calculator', 'calculators#natal-chart'],
+        ['Lucky Vehicle Number Calculator', 'lucky-vehicle-number-calculator'],
+        ['Kaal Sarp Dosh Calculator', 'calculators#kaal-sarp'],
+        ['Lo Shu Grid Calculator', 'lo-shu-grid-calculator'],
+        ['Name Compatibility Calculator', 'name-compatibility-calculator'],
       ] },
     ],
   },
@@ -328,8 +330,8 @@ function injectNavDropdowns() {
     // "Join as a Pandit" as its own link in the bar, not only inside the Book a Pandit menu
     // (owner, 2026-12-15). Added here, once, so it reaches every page without editing each
     // page's HTML. Placed after Wani Shop, the last link the pages carry themselves.
-    if (!container.querySelector(':scope > a[href="pandit-registration.html"]')) {
-      container.insertAdjacentHTML('beforeend', `<a href="pandit-registration.html" class="${linkClass} nav-join-pandit i18n-t">Join as a Pandit</a>`);
+    if (!container.querySelector(':scope > a[href="pandit-registration"]')) {
+      container.insertAdjacentHTML('beforeend', `<a href="pandit-registration" class="${linkClass} nav-join-pandit i18n-t">Join as a Pandit</a>`);
     }
 
     // mouse: open on enter, close on leave only after a short grace period: see the CSS
@@ -649,11 +651,11 @@ function injectMobileNav() {
 
       <nav class="m-nav-body">
         ${sections}
-        <a href="astrologers.html" class="m-nav-link i18n-t">All Astrologers</a>
-        <a href="blog.html" class="m-nav-link i18n-t">Blog</a>
-        <a href="index.html#wanishop" class="m-nav-link i18n-t">Wani Shop</a>
-        <a href="pandit-registration.html" class="m-nav-link i18n-t">Join as a Pandit</a>
-        <a href="about.html" class="m-nav-link i18n-t">About us</a>
+        <a href="astrologers" class="m-nav-link i18n-t">All Astrologers</a>
+        <a href="blog" class="m-nav-link i18n-t">Blog</a>
+        <a href="./#wanishop" class="m-nav-link i18n-t">Wani Shop</a>
+        <a href="pandit-registration" class="m-nav-link i18n-t">Join as a Pandit</a>
+        <a href="about" class="m-nav-link i18n-t">About us</a>
       </nav>
 
       <footer class="m-nav-foot">
@@ -910,13 +912,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // claims already had to be reworded once for the App Store (fc964c0). Those
   // two keep the filtered listing, which is honest if unambitious.
   const CATEGORY_PAGES = {
-    'Vedic Astrology': 'kundli-reading.html',
-    'Marriage': 'marriage.html',
-    'Tarot Reading': 'tarot-reading.html',
-    'Numerology': 'numerology.html',
-    'Vastu': 'vastu.html',
-    'Career': 'career-astrology.html',
-    'Business': 'career-astrology.html',
+    'Vedic Astrology': 'kundli-reading',
+    'Marriage': 'marriage',
+    'Tarot Reading': 'tarot-reading',
+    'Numerology': 'numerology',
+    'Vastu': 'vastu',
+    'Career': 'career-astrology',
+    'Business': 'career-astrology',
   };
 
   const homeCatGrid = document.getElementById('home-cat-grid');
@@ -926,7 +928,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ring = i % 2 === 0 ? 'var(--gold)' : 'var(--maroon)';
       const stroke = i % 2 === 0 ? 'var(--maroon)' : 'var(--cream)';
       const iconSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${info.icon}</svg>`;
-      const href = CATEGORY_PAGES[cat] || `astrologers.html?cat=${encodeURIComponent(cat)}`;
+      const href = CATEGORY_PAGES[cat] || `astrologers?cat=${encodeURIComponent(cat)}`;
       return `<a href="${href}" class="cat-tile reveal reveal-pop" style="text-decoration:none;">
         <div class="cat-icon" style="background:${ring};">${iconSvg}</div>
         <div class="cat-body">
@@ -1608,7 +1610,7 @@ function awPromoTrack(name, props) {
 // talk (free-call.html). The English page, from any language directory.
 function awPromoStoreLink(placement, cls, html) {
   const a = document.createElement('a');
-  a.href = `/free-call.html?start=1&from=${encodeURIComponent(placement)}`;
+  a.href = `/free-call?start=1&from=${encodeURIComponent(placement)}`;
   a.className = cls;
   a.dataset.awPlacement = placement;
   a.innerHTML = html;

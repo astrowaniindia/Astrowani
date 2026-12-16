@@ -32,8 +32,8 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.astrow
  * no link at all, because it spends crawl budget and signals a neglected site.
  */
 const LINK_TARGETS = {
-  astrologers: { url: `${SITE_BASE}/astrologers.html`, anchor: 'verified astrologers on Astrowani' },
-  consult: { url: `${SITE_BASE}/consult.html`, anchor: 'talk to an astrologer on Astrowani' },
+  astrologers: { url: `${SITE_BASE}/astrologers`, anchor: 'verified astrologers on Astrowani' },
+  consult: { url: `${SITE_BASE}/consult`, anchor: 'talk to an astrologer on Astrowani' },
   // chat.html and call.html ARE NOT LANDING PAGES, and these no longer point at
   // them. They are the live consultation screens -- whole content "Connecting... /
   // Mute / End chat" -- and as of 2026-10-29 both carry noindex and are
@@ -41,17 +41,17 @@ const LINK_TARGETS = {
   // wastes every one of those links. consult.html actually serves this intent,
   // so both keys resolve there while keeping their own anchor vocabulary, which
   // is the part that carries the meaning.
-  chat: { url: `${SITE_BASE}/consult.html?mode=chat`, anchor: 'chat with an astrologer' },
-  call: { url: `${SITE_BASE}/consult.html?mode=call`, anchor: 'call an astrologer' },
-  marriage: { url: `${SITE_BASE}/marriage.html`, anchor: 'free kundali matching' },
-  horoscope: { url: `${SITE_BASE}/horoscope.html`, anchor: 'daily horoscope' },
-  panchang: { url: `${SITE_BASE}/panchang.html`, anchor: "today's panchang" },
-  calculators: { url: `${SITE_BASE}/calculators.html`, anchor: 'free astrology calculators' },
-  courses: { url: `${SITE_BASE}/courses.html`, anchor: 'astrology courses' },
-  freeServices: { url: `${SITE_BASE}/free-services.html`, anchor: 'free astrology services' },
-  bookCall: { url: `${SITE_BASE}/book-call.html`, anchor: 'book a call with an astrologer' },
-  shop: { url: `${SITE_BASE}/index.html#wanishop`, anchor: 'Wani Shop' },
-  blog: { url: `${SITE_BASE}/blog.html`, anchor: 'Astrowani blog' },
+  chat: { url: `${SITE_BASE}/consult?mode=chat`, anchor: 'chat with an astrologer' },
+  call: { url: `${SITE_BASE}/consult?mode=call`, anchor: 'call an astrologer' },
+  marriage: { url: `${SITE_BASE}/marriage`, anchor: 'free kundali matching' },
+  horoscope: { url: `${SITE_BASE}/horoscope`, anchor: 'daily horoscope' },
+  panchang: { url: `${SITE_BASE}/panchang`, anchor: "today's panchang" },
+  calculators: { url: `${SITE_BASE}/calculators`, anchor: 'free astrology calculators' },
+  courses: { url: `${SITE_BASE}/courses`, anchor: 'astrology courses' },
+  freeServices: { url: `${SITE_BASE}/free-services`, anchor: 'free astrology services' },
+  bookCall: { url: `${SITE_BASE}/book-call`, anchor: 'book a call with an astrologer' },
+  shop: { url: `${SITE_BASE}/#wanishop`, anchor: 'Wani Shop' },
+  blog: { url: `${SITE_BASE}/blog`, anchor: 'Astrowani blog' },
 
   // The six service landing pages, added 2026-10-29. Each exists because one of
   // the owner's target keywords had no URL to land on -- the site menu pointed
@@ -61,12 +61,12 @@ const LINK_TARGETS = {
   // for "vastu consultation" itself; it passes authority to the page that
   // should. That distinction is what stops a thousand posts competing with the
   // handful of pages that convert.
-  kundliReading: { url: `${SITE_BASE}/kundli-reading.html`, anchor: 'online kundli reading' },
-  tarotReading: { url: `${SITE_BASE}/tarot-reading.html`, anchor: 'online tarot card reading' },
-  numerology: { url: `${SITE_BASE}/numerology.html`, anchor: 'numerology consultation' },
-  careerAstrology: { url: `${SITE_BASE}/career-astrology.html`, anchor: 'career astrology consultation' },
-  vastu: { url: `${SITE_BASE}/vastu.html`, anchor: 'vastu consultation' },
-  lalKitab: { url: `${SITE_BASE}/lal-kitab.html`, anchor: 'lal kitab consultation' },
+  kundliReading: { url: `${SITE_BASE}/kundli-reading`, anchor: 'online kundli reading' },
+  tarotReading: { url: `${SITE_BASE}/tarot-reading`, anchor: 'online tarot card reading' },
+  numerology: { url: `${SITE_BASE}/numerology`, anchor: 'numerology consultation' },
+  careerAstrology: { url: `${SITE_BASE}/career-astrology`, anchor: 'career astrology consultation' },
+  vastu: { url: `${SITE_BASE}/vastu`, anchor: 'vastu consultation' },
+  lalKitab: { url: `${SITE_BASE}/lal-kitab`, anchor: 'lal kitab consultation' },
 };
 
 /**
@@ -392,7 +392,7 @@ function jsonLd({ title, description, slug, imageUrl, faqs, category, publishedA
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_BASE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_BASE}/blog.html` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_BASE}/blog` },
         { '@type': 'ListItem', position: 3, name: title, item: url },
       ],
     },

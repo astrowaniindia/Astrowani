@@ -177,7 +177,7 @@ ${tags.join('\n')}</head>`);
   html = html.replace(/<html\b[^>]*>/i, `<html lang="${hi ? 'hi' : 'en'}" data-lang="${hi ? 'hi' : 'en'}">`);
   // Route language wins over a preference saved on another page.
   html = html.replace(/<script>if\('scrollRestoration'[\s\S]*?<\/script>/, '');
-  const back = hi ? '../blog.html' : 'blog.html';
+  const back = hi ? '../blog' : 'blog';
   const body = post
     ? `<a href="${back}" class="blog-back-link">${hi ? '← सभी लेख' : '← Back to all articles'}</a>
       ${post.thumbnail ? `<img class="blog-hero-image" src="${escape(image)}" alt="" width="1200" height="675" fetchpriority="high">` : ''}

@@ -23,6 +23,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 
 const ROOT = path.join(__dirname, '..');
 const check = process.argv.includes('--check');
@@ -67,6 +68,7 @@ for (const file of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort(
     out = out.slice(0, after) + block(eol, '') + eol + out.slice(after);
   }
 
+  out = cleanHtmlLinks(out);
   if (out !== src) {
     changed++;
     if (!check) fs.writeFileSync(full, out);

@@ -1,8 +1,8 @@
-import { isSignedIn, getUser, onAuthChange } from './session.js?v=133';
-import { requireSignIn } from './auth.js?v=133';
-import { fetchBalance, cachedBalance, onWalletChange } from './wallet.js?v=133';
-import { esc } from './ui.js?v=133';
-import { T } from './i18n.js?v=133';
+import { isSignedIn, getUser, onAuthChange } from './session.js?v=134';
+import { requireSignIn } from './auth.js?v=134';
+import { fetchBalance, cachedBalance, onWalletChange } from './wallet.js?v=134';
+import { esc } from './ui.js?v=134';
+import { T } from './i18n.js?v=134';
 
 /**
  * The nav. "Login / Sign up" becomes the live wallet balance and an account
@@ -46,7 +46,7 @@ function paintNav() {
       return;
     }
     delete el.dataset.awAction;
-    el.setAttribute('href', 'wallet.html');
+    el.setAttribute('href', 'wallet');
     el.innerHTML = `<span class="aw-nav-balance">₹${balance == null ? '…' : esc(balance)}</span>`;
   });
 
@@ -60,7 +60,7 @@ function paintNav() {
     delete el.dataset.awAction;
     // The name opens the account page (profile, addresses, bookings); the balance
     // beside it still opens the wallet.
-    el.setAttribute('href', 'account.html');
+    el.setAttribute('href', 'account');
     const name = (user?.name || '').trim();
     el.textContent = name && name !== 'User' ? name.split(' ')[0] : T('My account');
   });

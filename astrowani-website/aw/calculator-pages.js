@@ -39,6 +39,7 @@
 const { fitTitle } = require('./seo-title');
 const fs = require('fs');
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 const { SHARED, PAGES } = require('./calculator-pages-content.js');
 
 const ROOT = path.join(__dirname, '..');
@@ -193,6 +194,7 @@ if (require.main === module) {
     const top = chromeTop.replace(/<title>[\s\S]*?<\/title>/, `<title>${fitTitle(p.title).replace(/&(?!amp;)/g, '&amp;')}</title>`);
     let html = top + body(p, card) + '\n\n' + chromeBottom;
     html = html.split('\r\n').join('\n').replace('<body>', `<body>\n${MARK}`).split('\n').join(eol);
+    html = cleanHtmlLinks(html);
     const out = path.join(ROOT, p.file);
     const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
     if (prev && !prev.includes(MARK)) {

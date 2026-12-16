@@ -1,6 +1,6 @@
-import { toast } from './ui.js?v=133';
-import { findAstrologer } from './astrologers.js?v=133';
-import { track } from './analytics.js?v=133';
+import { toast } from './ui.js?v=134';
+import { findAstrologer } from './astrologers.js?v=134';
+import { track } from './analytics.js?v=134';
 
 /**
  * Turning a "Chat / Call / Video" button into a consultation.
@@ -16,9 +16,9 @@ import { track } from './analytics.js?v=133';
  */
 
 const MODE = {
-  chat: { label: 'chat', toggle: 'chatOn', href: (id) => `chat.html?astrologer=${encodeURIComponent(id)}` },
-  call: { label: 'voice call', toggle: 'callOn', href: (id) => `call.html?astrologer=${encodeURIComponent(id)}&type=audio` },
-  video: { label: 'video call', toggle: 'videoOn', href: (id) => `call.html?astrologer=${encodeURIComponent(id)}&type=video` },
+  chat: { label: 'chat', toggle: 'chatOn', href: (id) => `chat?astrologer=${encodeURIComponent(id)}` },
+  call: { label: 'voice call', toggle: 'callOn', href: (id) => `call?astrologer=${encodeURIComponent(id)}&type=audio` },
+  video: { label: 'video call', toggle: 'videoOn', href: (id) => `call?astrologer=${encodeURIComponent(id)}&type=video` },
 };
 
 export function startConsultation(mode, astrologerId) {

@@ -1,10 +1,10 @@
-import { api, ApiError } from './api.js?v=133';
-import { requireSignIn } from './auth.js?v=133';
-import { isSignedIn, onAuthChange } from './session.js?v=133';
-import { esc, toast } from './ui.js?v=133';
-import { CATALOG } from './puja-catalog.js?v=133';
-import { T, fmtDate } from './i18n.js?v=133';
-import { track } from './analytics.js?v=133';
+import { api, ApiError } from './api.js?v=134';
+import { requireSignIn } from './auth.js?v=134';
+import { isSignedIn, onAuthChange } from './session.js?v=134';
+import { esc, toast } from './ui.js?v=134';
+import { CATALOG } from './puja-catalog.js?v=134';
+import { T, fmtDate } from './i18n.js?v=134';
+import { track } from './analytics.js?v=134';
 
 /**
  * my-pujas.html: every puja the signed-in customer has requested, newest first,
@@ -143,11 +143,11 @@ export function initMyPujas(root) {
       lastList = list;
       track('my_pujas_viewed', { bookings: list.length, with_photos: list.filter((b) => (b.proof || []).length).length, to_rate: list.filter((b) => b.status === 'completed' && !b.review).length, surface: 'website' });
       root.innerHTML = referCard(refer) + (list.length
-        ? `<div class="pj-mine-top"><a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book another puja')}</a></div>${list.map(card).join('')}`
+        ? `<div class="pj-mine-top"><a class="aw-btn aw-btn-gold" href="book-pandit">${T('Book another puja')}</a></div>${list.map(card).join('')}`
         : `<div class="aw-card" style="text-align:center;">
             <h2 class="aw-card-title">${T('No bookings yet')}</h2>
             <p class="aw-card-text">${T('When you request a pandit, the booking appears here.')}</p>
-            <a class="aw-btn aw-btn-gold" href="book-pandit.html">${T('Book a pandit')}</a>
+            <a class="aw-btn aw-btn-gold" href="book-pandit">${T('Book a pandit')}</a>
           </div>`);
     } catch (e) {
       root.innerHTML = `<p class="aw-error">${esc(e instanceof ApiError ? e.message : T('Could not load your bookings.'))}</p>`;

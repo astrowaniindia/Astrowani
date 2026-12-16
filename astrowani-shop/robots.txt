@@ -81,11 +81,21 @@ Allow: /
 # they already carry a noindex meta tag. The landing pages for those intents are
 # /test-site/consult.html and /test-site/book-call.html, which are NOT blocked.
 Disallow: /test-site/chat.html
+Disallow: /test-site/chat$
+Disallow: /test-site/chat?
 Disallow: /test-site/call.html
+Disallow: /test-site/call$
+Disallow: /test-site/call?
+# Clean addresses since 2026-12-17: /wallet is served from wallet.html. The "$"
+# ends the match (so /chaturdravya-... stays crawlable) and "?" covers query strings.
 Disallow: /test-site/wallet.html
+Disallow: /test-site/wallet$
+Disallow: /test-site/wallet?
 
 # A leftover design experiment: reachable, linked from nothing, not in the sitemap.
 Disallow: /test-site/concept-hero.html
+Disallow: /test-site/concept-hero$
+Disallow: /test-site/concept-hero?
 
 
 # Generated from the database, because the blog agent publishes three articles a

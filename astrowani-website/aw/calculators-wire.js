@@ -13,13 +13,13 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   const CALC_LIST = [
-    ['Love Calculator', 'love-calculator.html'], ['Numerology Calculator', 'numerology-calculator.html'], ['Rising Sign Calculator', 'rising-sign-calculator.html'],
-    ['Dasha Calculator', '#dasha'], ['Mangal Dosha Calculator', '#mangal-dosha'], ['Moon Phase Calculator', 'moon-phase-calculator.html'],
-    ['Flames Calculator', 'flames-calculator.html'], ['Friendship Calculator', 'friendship-calculator.html'], ['Ishta Devata Calculator', '#ishta-devata'],
-    ['Transit Chart Calculator', '#transit-chart'], ['Atmakaraka & Darakaraka', '#atmakaraka'], ['Sun Sign Calculator', 'sun-sign-calculator.html'],
-    ['Rashi Calculator', 'rashi-calculator.html'], ['Nakshatra Calculator', 'nakshatra-calculator.html'], ['Shani Sade Sati Calculator', '#sade-sati'],
-    ['Birth/Natal Chart', '#natal-chart'], ['Lucky Vehicle Number', 'lucky-vehicle-number-calculator.html'], ['Kaal Sarp Dosh Calculator', '#kaal-sarp'],
-    ['Lo Shu Grid Calculator', 'lo-shu-grid-calculator.html'], ['Name Compatibility', 'name-compatibility-calculator.html'],
+    ['Love Calculator', 'love-calculator'], ['Numerology Calculator', 'numerology-calculator'], ['Rising Sign Calculator', 'rising-sign-calculator'],
+    ['Dasha Calculator', '#dasha'], ['Mangal Dosha Calculator', '#mangal-dosha'], ['Moon Phase Calculator', 'moon-phase-calculator'],
+    ['Flames Calculator', 'flames-calculator'], ['Friendship Calculator', 'friendship-calculator'], ['Ishta Devata Calculator', '#ishta-devata'],
+    ['Transit Chart Calculator', '#transit-chart'], ['Atmakaraka & Darakaraka', '#atmakaraka'], ['Sun Sign Calculator', 'sun-sign-calculator'],
+    ['Rashi Calculator', 'rashi-calculator'], ['Nakshatra Calculator', 'nakshatra-calculator'], ['Shani Sade Sati Calculator', '#sade-sati'],
+    ['Birth/Natal Chart', '#natal-chart'], ['Lucky Vehicle Number', 'lucky-vehicle-number-calculator'], ['Kaal Sarp Dosh Calculator', '#kaal-sarp'],
+    ['Lo Shu Grid Calculator', 'lo-shu-grid-calculator'], ['Name Compatibility', 'name-compatibility-calculator'],
   ];
   if (document.getElementById('calc-index')) document.getElementById('calc-index').innerHTML = CALC_LIST.map(([label, href]) =>
     `<a class="tool-index-chip" href="${href}">${label}${ASTROWANI_NAV_ARROW}</a>`).join('');
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="svc-tile-top" style="max-width:100%;">
         <div class="svc-title">${title}</div>
         <div class="svc-desc" style="margin-bottom:16px;">${desc}</div>
-        <div class="calc-advanced-note">Get this calculated precisely, live, by a verified astrologer.<br><a href="consult.html?mode=chat">Chat with an astrologer &rarr;</a></div>
+        <div class="calc-advanced-note">Get this calculated precisely, live, by a verified astrologer.<br><a href="consult?mode=chat">Chat with an astrologer &rarr;</a></div>
       </div>
     </div>`).join('');
 

@@ -1,7 +1,7 @@
-import { esc, toast } from './ui.js?v=133';
-import { isSignedIn, getUser, signOut, onAuthChange } from './session.js?v=133';
-import { requireSignIn } from './auth.js?v=133';
-import { fetchBalance, fetchTransactions, startRecharge, onWalletChange, cachedBalance } from './wallet.js?v=133';
+import { esc, toast } from './ui.js?v=134';
+import { isSignedIn, getUser, signOut, onAuthChange } from './session.js?v=134';
+import { requireSignIn } from './auth.js?v=134';
+import { fetchBalance, fetchTransactions, startRecharge, onWalletChange, cachedBalance } from './wallet.js?v=134';
 
 /**
  * wallet.html: balance, add money, and the full transaction history.
@@ -80,7 +80,7 @@ export async function initWalletPage() {
   el('aw-wallet-signout').addEventListener('click', () => {
     signOut();
     toast('Signed out.');
-    setTimeout(() => { window.location.href = 'index.html'; }, 600);
+    setTimeout(() => { window.location.href = './'; }, 600);
   });
 
   onWalletChange(paintBalance);

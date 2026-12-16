@@ -26,6 +26,7 @@
 const { fitTitle } = require('./seo-title');
 const fs = require('fs');
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 const { SHARED, SIGNS } = require('./horoscope-pages-content.js');
 // Each sign page links its 12 pairings (aw/compatibility-pages.js).
 const COMPAT = require('./compatibility-pages-content.js');
@@ -198,6 +199,7 @@ if (require.main === module) {
     if (!src.includes(anchor)) { console.error('horoscope.html: no landing-guide section to insert the links before'); process.exit(1); }
     hub = src.replace(anchor, () => `${block}${eol}${eol}${anchor}`);
   }
+  hub = cleanHtmlLinks(hub);
   if (hub !== src) {
     if (!check) fs.writeFileSync(SOURCE, hub);
     console.log(`${check ? 'would update' : 'updated'}  horoscope.html (sign links)`);
@@ -235,6 +237,7 @@ if (require.main === module) {
     const top = chromeTop.replace(/<title>[\s\S]*?<\/title>/, `<title>${fitTitle(s.title)}</title>`);
     let html = (top + body(s) + '\n\n' + chromeBottom).split('\r\n').join('\n')
       .replace('<body>', `<body>\n${MARK}`).split('\n').join(eol);
+    html = cleanHtmlLinks(html);
     const out = path.join(ROOT, s.file);
     const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
     if (prev && !prev.includes(MARK)) { console.error(`REFUSING to overwrite ${s.file}: not generated here.`); process.exit(1); }

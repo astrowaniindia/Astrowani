@@ -1,8 +1,8 @@
-import { api, ApiError } from './api.js?v=133';
-import { requireSignIn } from './auth.js?v=133';
-import { isSignedIn, getUser, getToken, signIn, signOut, onAuthChange } from './session.js?v=133';
-import { toast, esc, confirmDialog } from './ui.js?v=133';
-import { T } from './i18n.js?v=133';
+import { api, ApiError } from './api.js?v=134';
+import { requireSignIn } from './auth.js?v=134';
+import { isSignedIn, getUser, getToken, signIn, signOut, onAuthChange } from './session.js?v=134';
+import { toast, esc, confirmDialog } from './ui.js?v=134';
+import { T } from './i18n.js?v=134';
 
 /**
  * account.html: the customer's own Astrowani account on the website (owner,
@@ -52,10 +52,10 @@ export function initAccount(root) {
       <button type="button" class="aw-btn aw-btn-ghost" data-act="signout">${T('Sign out')}</button>
     </div>
     <nav class="acc-links" aria-label="${T('Your account')}">
-      <a href="my-pujas.html"><b>${T('My puja bookings')}</b><span>${T('Requests and their status')}</span></a>
-      <a href="wallet.html"><b>${T('Wallet')}</b><span>${T('Balance and recharge')}</span></a>
-      <a href="book-pandit.html"><b>${T('Book a pandit')}</b><span>${T('Puja at home or online')}</span></a>
-      <a href="consult.html"><b>${T('Talk to an astrologer')}</b><span>${T('Chat, call or video')}</span></a>
+      <a href="my-pujas"><b>${T('My puja bookings')}</b><span>${T('Requests and their status')}</span></a>
+      <a href="wallet"><b>${T('Wallet')}</b><span>${T('Balance and recharge')}</span></a>
+      <a href="book-pandit"><b>${T('Book a pandit')}</b><span>${T('Puja at home or online')}</span></a>
+      <a href="consult"><b>${T('Talk to an astrologer')}</b><span>${T('Chat, call or video')}</span></a>
     </nav>`;
   }
 
