@@ -62,6 +62,9 @@ function validateApplication(body) {
     experience = Math.round(Number(b.experienceYears));
     if (!(experience >= 0 && experience <= 80)) return fail('Please enter your years of experience as a number.', 'experienceYears');
   }
+  // Where the pandit lives now (2026-12-17). Free text: any city, town or village, as typed.
+  const currentCity = str(b.currentCity, 120);
+  if (!currentCity || currentCity.length < 2) return fail('Please tell us where you live now.', 'currentCity');
   const cities = pickFrom(b.cities, CITY_SLUGS, 40);
   // Places from the search box on the form, joined by "; " (2026-12-15: any number of them).
   const otherCities = str(b.otherCities, 1000);
@@ -72,7 +75,7 @@ function validateApplication(body) {
   return {
     row: {
       full_name: fullName, gothra, jaati, languages, experience_years: experience,
-      cities, other_cities: otherCities, online_ok: onlineOk, pujas, other_pujas: otherPujas,
+      current_city: currentCity, cities, other_cities: otherCities, online_ok: onlineOk, pujas, other_pujas: otherPujas,
       about: str(b.about, 600),
     },
   };
@@ -118,6 +121,7 @@ async function emailTeam(app, isNew) {
 <ul>
 <li><b>Name:</b> ${esc(app.full_name)}</li>
 <li><b>Mobile:</b> ${esc(app.phone || '')}</li>
+<li><b>Lives in:</b> ${esc(app.current_city || '')}</li>
 <li><b>Cities:</b> ${esc(places)}</li>
 ${app.pujas.length || app.other_pujas ? `<li><b>Pujas:</b> ${esc(app.pujas.length)} chosen${app.other_pujas ? `, plus: ${esc(app.other_pujas)}` : ''}</li>\n` : ''}<li><b>Languages:</b> ${esc(app.languages.join(', '))}</li>
 </ul>
@@ -184,7 +188,7 @@ module.exports = function registerPanditApplicationRoutes(app) {
     const customerId = await customerFromReq(req);
     if (!customerId) return res.status(401).json({ success: false, message: 'Please sign in.' });
     const { data, error } = await db.from('pandit_applications')
-      .select('id, full_name, phone, photo_path, gothra, jaati, languages, experience_years, cities, other_cities, online_ok, pujas, other_pujas, about, status, created_at, updated_at')
+      .select('id, full_name, phone, photo_path, gothra, jaati, languages, experience_years, current_city, cities, other_cities, online_ok, pujas, other_pujas, about, status, created_at, updated_at')
       .eq('customer_id', customerId).maybeSingle();
     if (error) throw error;
     if (!data) return res.json({ success: true, application: null });

@@ -24,7 +24,7 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
 
 const good = {
-  fullName: 'Pandit Test Sharma', gothra: 'Bharadwaj', jaati: 'Gaur Brahmin', experienceYears: '12',
+  fullName: 'Pandit Test Sharma', gothra: 'Bharadwaj', jaati: 'Gaur Brahmin', experienceYears: '12', currentCity: '  Phalodi,   Jodhpur (Rajasthan) ',
   languages: ['Hindi', 'Sanskrit', 'Klingon'], cities: ['jaipur', 'nowhere-city'], otherCities: 'Ajmer',
   onlineOk: true, pujas: ['ganesh-puja', 'satyanarayan-puja', 'made-up-puja'], about: 'Serves at a temple.',
 };
@@ -37,10 +37,13 @@ async function main() {
   ok(v.row && v.row.cities.join() === 'jaipur', 'an unknown city is dropped');
   ok(v.row && v.row.pujas.join() === 'ganesh-puja,satyanarayan-puja', 'an unknown puja is dropped');
   ok(v.row && v.row.experience_years === 12, 'experience becomes a number');
+  ok(v.row && v.row.current_city === 'Phalodi, Jodhpur (Rajasthan)', 'where they live is kept as typed, spaces tidied');
+  ok(validateApplication({ ...good, currentCity: 'गाँव रामपुरा, सीकर' }).row, 'a Hindi place name passes');
   for (const [field, patch] of [
     ['fullName', { fullName: '' }], ['fullName', { fullName: 'Ram <b>' }], ['gothra', { gothra: '' }],
     ['jaati', { jaati: ' ' }], ['languages', { languages: [] }], ['experienceYears', { experienceYears: 'abc' }],
     ['cities', { cities: [], otherCities: '', onlineOk: false }],
+    ['currentCity', { currentCity: '' }], ['currentCity', { currentCity: ' x ' }], ['currentCity', { currentCity: undefined }],
   ]) {
     const r = validateApplication({ ...good, ...patch });
     ok(r.error && r.error.field === field, `a bad ${field} is refused on ${field}`);
@@ -107,9 +110,11 @@ async function main() {
     ok(row && row.phone === QA, 'the mobile comes from the verified account');
     ok(row && /^[0-9a-f-]{36}\/.+\.jpg$/.test(row.photo_path || ''), 'the photo is stored');
     ok(row && row.cities.join() === 'jaipur' && row.pujas.length === 2, 'only real cities and pujas are stored');
+    ok(row && row.current_city === 'Phalodi, Jodhpur (Rajasthan)', 'where they live is saved in the database');
     await new Promise((res) => setTimeout(res, 300));
     ok(sent.length === 1 && /New pandit application/.test(sent[0].subject), 'the team gets one email');
     ok(sent[0] && !/Bharadwaj|Gaur/.test(sent[0].html), 'the email leaves out gothra and jaati');
+    ok(sent[0] && sent[0].html.includes('<b>Lives in:</b> Phalodi, Jodhpur (Rajasthan)'), 'the email says where they live');
 
     const pub = `${process.env.SUPABASE_URL}/storage/v1/object/public/pandit-photos/${row.photo_path}`;
     const pubRes = await fetch(pub);
@@ -117,6 +122,7 @@ async function main() {
 
     r = await call('GET', '/api/pandit/applications/me', custTok);
     ok(r.status === 200 && r.body.application && r.body.application.full_name === good.fullName, 'the pandit can read their application back');
+    ok(r.body.application && r.body.application.current_city === 'Phalodi, Jodhpur (Rajasthan)', 'the form gets where they live back');
     const signed = r.body.application && r.body.application.photoUrl;
     ok(signed && (await fetch(signed)).status === 200, 'their photo opens through a signed link');
     ok(r.body.application && !('photo_path' in r.body.application), 'the storage path is not sent');
@@ -135,6 +141,7 @@ async function main() {
     const mine = r.status === 200 && (r.body.applications || []).find((a) => a.id === appId);
     ok(!!mine, 'the admin finds it by status, city and puja');
     ok(mine && mine.photo_url && mine.gothra === 'Kashyap', 'the admin sees the photo link and gothra');
+    ok(mine && mine.current_city === 'Phalodi, Jodhpur (Rajasthan)', 'the admin sees where they live');
     r = await call('GET', '/api/admin/pandit-applications?puja=lakshmi-puja', adminTok);
     ok(r.status === 200 && !(r.body.applications || []).some((a) => a.id === appId), 'a puja they did not choose does not match');
     ok(r.body.catalog && r.body.catalog.pujas.length > 100, 'the admin gets the puja names');

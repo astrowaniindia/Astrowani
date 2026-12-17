@@ -383,7 +383,7 @@ export function initPanditJoin(form) {
 
   function collect() {
     return {
-      fullName: text('fullName'), gothra: text('gothra'), jaati: text('jaati'),
+      fullName: text('fullName'), gothra: text('gothra'), jaati: text('jaati'), currentCity: text('currentCity'),
       experienceYears: text('experienceYears'), languages: values('languages'),
       cities: values('cities'), otherCities: text('otherCities'), onlineOk: $('[name="onlineOk"]').checked,
       about: text('about'),
@@ -397,6 +397,7 @@ export function initPanditJoin(form) {
     if (!photoData && !hasSavedPhoto) return ['photo', T('Please add a clear photo of yourself.')];
     if (v.jaati.length < 2) return ['jaati', T('Please enter your jaati.')];
     if (v.gothra.length < 2) return ['gothra', T('Please enter your gothra.')];
+    if (v.currentCity.length < 2) return ['currentCity', T('Please tell us where you live now.')];
     if (!v.languages.length) return ['languages', T('Choose at least one language you perform pujas in.')];
     if (!v.cities.length && !v.otherCities && !v.onlineOk) return ['cities', T('Choose at least one city you can go to, or online puja.')];
     return null;
@@ -405,7 +406,7 @@ export function initPanditJoin(form) {
   function fill(a) {
     const set = (name, v) => { const el = $(`[name="${name}"]`); if (el && v != null) el.value = v; };
     set('fullName', a.full_name); set('gothra', a.gothra); set('jaati', a.jaati);
-    set('experienceYears', a.experience_years); set('otherCities', a.other_cities);
+    set('currentCity', a.current_city); set('experienceYears', a.experience_years); set('otherCities', a.other_cities);
     set('about', a.about);
     places = String(a.other_cities || '').split(';').map((p) => p.trim()).filter(Boolean);
     renderPlaces();

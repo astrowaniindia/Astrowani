@@ -44,6 +44,7 @@ function Detail({ a, names, onSaved }) {
           <div><span className="muted">Mobile:</span> <b>{a.phone ? <a href={`tel:+91${a.phone}`}>+91 {a.phone}</a> : '-'}</b></div>
           <div><span className="muted">Gothra:</span> {a.gothra}</div>
           <div><span className="muted">Jaati:</span> {a.jaati}</div>
+          <div><span className="muted">Lives in:</span> <b>{a.current_city || '-'}</b></div>
           <div><span className="muted">Experience:</span> {a.experience_years != null ? `${a.experience_years} years` : '-'}</div>
           <div><span className="muted">Languages:</span> {(a.languages || []).join(', ') || '-'}</div>
           <div><span className="muted">Applied:</span> {new Date(a.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}
@@ -103,7 +104,7 @@ export default function PanditApplications() {
     const list = data?.applications || [];
     const t = q.trim().toLowerCase();
     if (!t) return list;
-    return list.filter((a) => [a.full_name, a.phone, a.gothra, a.jaati, a.other_cities].join(' ').toLowerCase().includes(t));
+    return list.filter((a) => [a.full_name, a.phone, a.gothra, a.jaati, a.current_city, a.other_cities].join(' ').toLowerCase().includes(t));
   }, [data, q]);
 
   const saved = (a) => {
@@ -128,7 +129,7 @@ export default function PanditApplications() {
         ))}
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-        <input placeholder="Search name, mobile, gothra, jaati" value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 240 }} />
+        <input placeholder="Search name, mobile, gothra, jaati, where they live" value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 240 }} />
         <select value={city} onChange={(e) => setCity(e.target.value)}>
           <option value="">Any city</option>
           {(data?.catalog?.cities || []).map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
@@ -144,7 +145,7 @@ export default function PanditApplications() {
       {data && rows.length > 0 && (
         <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
           <table>
-            <thead><tr><th></th><th>Name</th><th>Mobile</th><th>Cities</th><th>Pujas</th><th>Applied</th><th>Status</th></tr></thead>
+            <thead><tr><th></th><th>Name</th><th>Mobile</th><th>Lives in</th><th>Can go to</th><th>Pujas</th><th>Applied</th><th>Status</th></tr></thead>
             <tbody>
               {rows.map((a) => [
                 <tr key={a.id} onClick={() => setOpen(open === a.id ? '' : a.id)} style={{ cursor: 'pointer' }}>
@@ -153,13 +154,14 @@ export default function PanditApplications() {
                     : <span className="muted">-</span>}</td>
                   <td><b>{a.full_name}</b><div className="muted" style={{ fontSize: 12 }}>{a.gothra} · {a.jaati}</div></td>
                   <td>{a.phone ? `+91 ${a.phone}` : '-'}</td>
+                  <td style={{ maxWidth: 180 }}>{a.current_city || <span className="muted">-</span>}</td>
                   <td style={{ maxWidth: 220 }}>{[...(a.cities || []).map((c) => names.cities[c] || c), a.online_ok ? 'Online' : null].filter(Boolean).join(', ') || a.other_cities || '-'}</td>
                   <td>{(a.pujas || []).length}{a.other_pujas ? ' +' : ''}</td>
                   <td className="muted">{new Date(a.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</td>
                   <td><Pill status={a.status} /></td>
                 </tr>,
                 open === a.id && (
-                  <tr key={`${a.id}-d`}><td colSpan={7}><Detail a={a} names={names} onSaved={saved} /></td></tr>
+                  <tr key={`${a.id}-d`}><td colSpan={8}><Detail a={a} names={names} onSaved={saved} /></td></tr>
                 ),
               ])}
             </tbody>
