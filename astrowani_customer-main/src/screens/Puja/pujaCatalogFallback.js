@@ -1877,12 +1877,6 @@ export default {
    "live": false
   },
   {
-   "slug": "kolkata",
-   "name": "Kolkata",
-   "state": "West Bengal",
-   "live": false
-  },
-  {
    "slug": "hyderabad",
    "name": "Hyderabad",
    "state": "Telangana",
@@ -1895,45 +1889,81 @@ export default {
    "live": false
   },
   {
-   "slug": "chennai",
-   "name": "Chennai",
-   "state": "Tamil Nadu",
-   "live": false
-  },
-  {
    "slug": "ahmedabad",
    "name": "Ahmedabad",
    "state": "Gujarat",
    "live": false
   },
   {
-   "slug": "varanasi",
-   "name": "Varanasi",
+   "slug": "lucknow",
+   "name": "Lucknow",
    "state": "Uttar Pradesh",
    "live": false
   },
   {
-   "slug": "ujjain",
-   "name": "Ujjain",
+   "slug": "udaipur",
+   "name": "Udaipur",
+   "state": "Rajasthan",
+   "live": false
+  },
+  {
+   "slug": "jodhpur",
+   "name": "Jodhpur",
+   "state": "Rajasthan",
+   "live": false
+  },
+  {
+   "slug": "ajmer",
+   "name": "Ajmer",
+   "state": "Rajasthan",
+   "live": false
+  },
+  {
+   "slug": "bikaner",
+   "name": "Bikaner",
+   "state": "Rajasthan",
+   "live": false
+  },
+  {
+   "slug": "sikar",
+   "name": "Sikar",
+   "state": "Rajasthan",
+   "live": false
+  },
+  {
+   "slug": "indore",
+   "name": "Indore",
    "state": "Madhya Pradesh",
    "live": false
   },
   {
-   "slug": "haridwar",
-   "name": "Haridwar",
-   "state": "Uttarakhand",
+   "slug": "bhopal",
+   "name": "Bhopal",
+   "state": "Madhya Pradesh",
    "live": false
   },
   {
-   "slug": "nashik",
-   "name": "Nashik",
+   "slug": "surat",
+   "name": "Surat",
+   "state": "Gujarat",
+   "live": false
+  },
+  {
+   "slug": "vadodara",
+   "name": "Vadodara",
+   "state": "Gujarat",
+   "live": false
+  },
+  {
+   "slug": "nagpur",
+   "name": "Nagpur",
    "state": "Maharashtra",
    "live": false
   },
   {
-   "slug": "lucknow",
-   "name": "Lucknow",
-   "state": "Uttar Pradesh",
+   "slug": "chandigarh",
+   "name": "Chandigarh",
+   "state": "Chandigarh",
    "live": false
   }
  ],

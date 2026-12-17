@@ -30,6 +30,15 @@ const PHOTO_MAX_BYTES = 8 * 1024 * 1024; // decoded, before we shrink it
 const ADMIN_URL = (process.env.ADMIN_DASHBOARD_URL || 'https://manu.astrowani.com').replace(/\/+$/, '') + '/pandit-applications';
 
 const CITY_SLUGS = new Set((CATALOG.cities || []).map((c) => c.slug));
+// Cities taken off the puja list (owner, 2026-12-17). Pandits who applied earlier may
+// still have them saved, so the admin keeps showing and filtering them by name.
+// They are NOT accepted on a new or edited form (CITY_SLUGS above decides that).
+const RETIRED_CITIES = [
+  { slug: 'ujjain', name: 'Ujjain' }, { slug: 'haridwar', name: 'Haridwar' }, { slug: 'nashik', name: 'Nashik' },
+  { slug: 'varanasi', name: 'Varanasi' }, { slug: 'chennai', name: 'Chennai' }, { slug: 'kolkata', name: 'Kolkata' },
+].filter((c) => !CITY_SLUGS.has(c.slug));
+const ADMIN_CITIES = [...(CATALOG.cities || []).map(({ slug, name }) => ({ slug, name })), ...RETIRED_CITIES];
+const ADMIN_CITY_SLUGS = new Set(ADMIN_CITIES.map((c) => c.slug));
 const PUJA_SLUGS = new Set((CATALOG.pujas || []).map((p) => p.slug));
 const LANGUAGES = new Set(CATALOG.languages || []);
 
@@ -111,7 +120,7 @@ async function signedPhotos(paths) {
   return new Map((data || []).filter((x) => x.signedUrl).map((x) => [x.path, x.signedUrl]));
 }
 
-const cityName = (slug) => ((CATALOG.cities || []).find((c) => c.slug === slug) || {}).name || slug;
+const cityName = (slug) => (ADMIN_CITIES.find((c) => c.slug === slug) || {}).name || slug;
 const pujaName = (slug) => ((CATALOG.pujas || []).find((p) => p.slug === slug) || {}).name || slug;
 
 async function emailTeam(app, isNew) {
@@ -202,7 +211,7 @@ module.exports = function registerPanditApplicationRoutes(app) {
   app.get('/api/admin/pandit-applications', requireAdmin, h(async (req, res) => {
     let q = db.from('pandit_applications').select('*').order('created_at', { ascending: false }).limit(500);
     if (STATUSES.includes(req.query.status)) q = q.eq('status', req.query.status);
-    if (CITY_SLUGS.has(req.query.city)) q = q.contains('cities', [req.query.city]);
+    if (ADMIN_CITY_SLUGS.has(req.query.city)) q = q.contains('cities', [req.query.city]);
     if (PUJA_SLUGS.has(req.query.puja)) q = q.contains('pujas', [req.query.puja]);
     const { data, error } = await q;
     if (error) throw error;
@@ -215,7 +224,7 @@ module.exports = function registerPanditApplicationRoutes(app) {
       applications: (data || []).map((r) => ({ ...r, photo_url: urls.get(r.photo_path) || null })),
       counts,
       catalog: {
-        cities: (CATALOG.cities || []).map(({ slug, name }) => ({ slug, name })),
+        cities: ADMIN_CITIES,
         pujas: (CATALOG.pujas || []).map(({ slug, name }) => ({ slug, name })),
       },
     });

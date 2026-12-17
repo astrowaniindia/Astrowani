@@ -35,6 +35,11 @@ async function main() {
   ok(v.row && v.row.full_name === 'Pandit Test Sharma', 'a full form passes');
   ok(v.row && v.row.languages.join() === 'Hindi,Sanskrit', 'an unknown language is dropped');
   ok(v.row && v.row.cities.join() === 'jaipur', 'an unknown city is dropped');
+  // Puja city list changed (owner, 2026-12-17): 11 added, 6 removed.
+  for (const c of ['udaipur', 'jodhpur', 'ajmer', 'bikaner', 'sikar', 'indore', 'bhopal', 'surat', 'vadodara', 'nagpur', 'chandigarh']) {
+    const r = validateApplication({ ...good, cities: [c] }); ok(r.row && r.row.cities.join() === c, `new puja city ${c} is accepted`); }
+  for (const c of ['ujjain', 'haridwar', 'nashik', 'varanasi', 'chennai', 'kolkata']) {
+    const r = validateApplication({ ...good, cities: ['jaipur', c] }); ok(r.row && r.row.cities.join() === 'jaipur', `removed puja city ${c} is no longer offered`); }
   ok(v.row && v.row.pujas.join() === 'ganesh-puja,satyanarayan-puja', 'an unknown puja is dropped');
   ok(v.row && v.row.experience_years === 12, 'experience becomes a number');
   ok(v.row && v.row.current_city === 'Phalodi, Jodhpur (Rajasthan)', 'where they live is kept as typed, spaces tidied');
@@ -149,6 +154,9 @@ async function main() {
     r = await call('GET', '/api/admin/pandit-applications?puja=lakshmi-puja', adminTok);
     ok(r.status === 200 && !(r.body.applications || []).some((a) => a.id === appId), 'a puja they did not choose does not match');
     ok(r.body.catalog && r.body.catalog.pujas.length > 100, 'the admin gets the puja names');
+    { const names = Object.fromEntries((r.body.catalog && r.body.catalog.cities || []).map((c) => [c.slug, c.name]));
+      ok(names.udaipur === 'Udaipur' && names.chandigarh === 'Chandigarh', 'the admin gets the new city names');
+      ok(names.ujjain === 'Ujjain' && names.kolkata === 'Kolkata', 'older applications still show a removed city by name'); }
 
     r = await call('PATCH', `/api/admin/pandit-applications/${appId}`, adminTok, { status: 'maybe' });
     ok(r.status === 400, 'an unknown status is refused');
