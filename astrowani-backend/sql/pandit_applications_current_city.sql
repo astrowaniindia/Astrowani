@@ -6,7 +6,7 @@
 alter table public.pandit_applications add column if not exists current_city text;
 alter table public.pandit_applications drop constraint if exists pandit_applications_current_city_check;
 alter table public.pandit_applications add constraint pandit_applications_current_city_check
-  check (current_city is null or char_length(current_city) between 2 and 120);
+  check (current_city is null or char_length(current_city) between 1 and 500);
 
 do $$
 begin

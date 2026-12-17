@@ -1079,7 +1079,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
       </div>
       <label class="pjb-field" data-field="currentCity"><span class="pjb-label">Where do you live now?</span>
         <span class="pjb-hint">Your city, town or village, and state.</span>
-        <input class="pjb-input" name="currentCity" autocomplete="address-level2" maxlength="120" placeholder="Jodhpur, Rajasthan"></label>
+        <input class="pjb-input" name="currentCity" autocomplete="off" maxlength="500" placeholder="Jodhpur, Rajasthan"></label>
       <label class="pjb-field" data-field="experienceYears"><span class="pjb-label">Years of experience</span>
         <input class="pjb-input" name="experienceYears" type="number" inputmode="numeric" min="0" max="80" placeholder="10"></label>
       <div class="pjb-field" data-field="languages"><span class="pjb-label">Languages you perform pujas in</span>
@@ -1116,7 +1116,7 @@ ${header([['Home', 'index.html'], ['Book a Pandit', 'book-pandit.html'], ['Join 
 </div>
 </main>
 <script type="module">
-  import { initPanditJoin } from './aw/pandit-join.js?v=${V}';
+  import { initPanditJoin } from './aw/pandit-join.js?v=${V}&c=2';
   initPanditJoin(document.getElementById('pj-join'));
 </script>`;
   return {

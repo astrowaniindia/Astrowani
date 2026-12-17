@@ -39,11 +39,15 @@ async function main() {
   ok(v.row && v.row.experience_years === 12, 'experience becomes a number');
   ok(v.row && v.row.current_city === 'Phalodi, Jodhpur (Rajasthan)', 'where they live is kept as typed, spaces tidied');
   ok(validateApplication({ ...good, currentCity: 'गाँव रामपुरा, सीकर' }).row, 'a Hindi place name passes');
+  ok(validateApplication({ ...good, currentCity: 'जोधपुर ,राजस्थान' }).row, 'Hindi with a stray comma passes');
+  ok(validateApplication({ ...good, currentCity: '#12/B, Near Shiv Mandir! (Raj.) @ 342001' }).row, 'any letters and symbols pass');
+  ok(validateApplication({ ...good, currentCity: 'x' }).row, 'one character passes');
+  ok(validateApplication({ ...good, currentCity: '12' }).row, 'a number passes');
+  { const r = validateApplication({ ...good, currentCity: '   ' }); ok(r.error && r.error.field === 'currentCity', 'only an empty box is refused'); }
   for (const [field, patch] of [
     ['fullName', { fullName: '' }], ['fullName', { fullName: 'Ram <b>' }], ['gothra', { gothra: '' }],
     ['jaati', { jaati: ' ' }], ['languages', { languages: [] }], ['experienceYears', { experienceYears: 'abc' }],
     ['cities', { cities: [], otherCities: '', onlineOk: false }],
-    ['currentCity', { currentCity: '' }], ['currentCity', { currentCity: ' x ' }], ['currentCity', { currentCity: undefined }],
   ]) {
     const r = validateApplication({ ...good, ...patch });
     ok(r.error && r.error.field === field, `a bad ${field} is refused on ${field}`);

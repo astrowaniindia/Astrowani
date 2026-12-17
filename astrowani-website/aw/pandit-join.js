@@ -397,7 +397,7 @@ export function initPanditJoin(form) {
     if (!photoData && !hasSavedPhoto) return ['photo', T('Please add a clear photo of yourself.')];
     if (v.jaati.length < 2) return ['jaati', T('Please enter your jaati.')];
     if (v.gothra.length < 2) return ['gothra', T('Please enter your gothra.')];
-    if (v.currentCity.length < 2) return ['currentCity', T('Please tell us where you live now.')];
+    if (!v.currentCity) return ['currentCity', T('Please tell us where you live now.')];
     if (!v.languages.length) return ['languages', T('Choose at least one language you perform pujas in.')];
     if (!v.cities.length && !v.otherCities && !v.onlineOk) return ['cities', T('Choose at least one city you can go to, or online puja.')];
     return null;

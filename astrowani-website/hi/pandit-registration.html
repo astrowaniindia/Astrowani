@@ -103,7 +103,7 @@
       </div>
       <label class="pjb-field" data-field="currentCity"><span class="pjb-label">आप अभी कहाँ रहते हैं?</span>
         <span class="pjb-hint">आपका शहर, कस्बा या गाँव, और राज्य।</span>
-        <input class="pjb-input" name="currentCity" autocomplete="address-level2" maxlength="120" placeholder="जोधपुर, राजस्थान"></label>
+        <input class="pjb-input" name="currentCity" autocomplete="off" maxlength="500" placeholder="जोधपुर, राजस्थान"></label>
       <label class="pjb-field" data-field="experienceYears"><span class="pjb-label">वर्षों का अनुभव</span>
         <input class="pjb-input" name="experienceYears" type="number" inputmode="numeric" min="0" max="80" placeholder="10"></label>
       <div class="pjb-field" data-field="languages"><span class="pjb-label">आप किन भाषाओं में पूजा कराते हैं</span>
@@ -140,7 +140,7 @@
 </div>
 </main>
 <script type="module">
-  import { initPanditJoin } from '../aw/pandit-join.js?v=134';
+  import { initPanditJoin } from '../aw/pandit-join.js?v=134&c=2';
   initPanditJoin(document.getElementById('pj-join'));
 </script>
 

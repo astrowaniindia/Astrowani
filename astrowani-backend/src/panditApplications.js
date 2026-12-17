@@ -63,8 +63,10 @@ function validateApplication(body) {
     if (!(experience >= 0 && experience <= 80)) return fail('Please enter your years of experience as a number.', 'experienceYears');
   }
   // Where the pandit lives now (2026-12-17). Free text: any city, town or village, as typed.
-  const currentCity = str(b.currentCity, 120);
-  if (!currentCity || currentCity.length < 2) return fail('Please tell us where you live now.', 'currentCity');
+  // Required, but ANY text is accepted (2026-12-17): letters in any script, numbers, symbols,
+  // even one character. Only an empty box is refused. Saved as typed (spaces tidied).
+  const currentCity = str(b.currentCity, 500);
+  if (!currentCity) return fail('Please tell us where you live now.', 'currentCity');
   const cities = pickFrom(b.cities, CITY_SLUGS, 40);
   // Places from the search box on the form, joined by "; " (2026-12-15: any number of them).
   const otherCities = str(b.otherCities, 1000);
