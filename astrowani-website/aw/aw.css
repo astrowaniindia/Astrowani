@@ -1006,6 +1006,8 @@ a.aw-btn { text-decoration: none; }
 .pjb-label { display: block; font-size: 13px; font-weight: 800; color: var(--maroon); margin-bottom: 7px; }
 .pjb-input { display: block; width: 100%; box-sizing: border-box; padding: 13px 14px; font: inherit; font-size: 16px; color: var(--ink);
   background: color-mix(in srgb, var(--cream) 55%, #fff 45%); border: 1.5px solid var(--border-soft); border-radius: 12px; outline: none; }
+/* Example text, not an answer: faint enough that nobody takes it for something already typed. */
+.pjb-input::placeholder { color: var(--ink); opacity: .35; }
 .pjb-input:focus { border-color: var(--gold-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
 .pjb-input:disabled { opacity: .45; }
 textarea.pjb-input { resize: vertical; min-height: 64px; }
