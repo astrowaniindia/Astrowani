@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import client from '../api/client';
 import { TranscriptModal } from './ConsultationList';
+import PhotoViewer from './PhotoViewer';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Every photo sent in a consultation chat, newest first, as a grid.
 //
-// Tapping a photo opens the chat it was sent in (the same transcript popup the
-// Sessions list uses), so an admin can go straight from a picture to the
-// conversation around it. "Full size" opens the original in a new tab.
+// Tapping a photo opens it in a full-screen viewer (zoom, drag, next/previous).
+// Going to the conversation is a separate choice: the viewer's "Go to this chat"
+// button opens the transcript popup the Sessions list uses. Closing that
+// transcript returns to the same photo.
 //
-// The grid shows a resized thumbnail from the server; only "Full size" loads the
+// The grid shows a resized thumbnail from the server; only the viewer loads the
 // original, so browsing does not pull hundreds of full photos.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -19,11 +21,13 @@ const fmt = (d) => (d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', mo
 export default function ChatPhotoLibrary() {
   const [page, setPage] = useState(1);
   const [state, setState] = useState({ loading: true, items: [], total: 0 });
-  const [openSession, setOpenSession] = useState(null);
+  const [viewIndex, setViewIndex] = useState(null);   // photo open in the viewer
+  const [openSession, setOpenSession] = useState(null); // chat opened from the viewer
 
   useEffect(() => {
     let dead = false;
     setState((s) => ({ ...s, loading: true, error: null }));
+    setViewIndex(null);
     client.get('/api/admin/chat-images', { params: { page, limit: PAGE_SIZE } })
       .then(({ data }) => { if (!dead) setState({ loading: false, items: data.items || [], total: data.total || 0 }); })
       .catch((e) => { if (!dead) setState({ loading: false, items: [], total: 0, error: e.response?.data?.message || e.message }); });
@@ -39,7 +43,7 @@ export default function ChatPhotoLibrary() {
           <div style={{ fontWeight: 700 }}>🖼️ Photos sent in chats</div>
           <div className="muted" style={{ fontSize: 12.5 }}>
             {state.total.toLocaleString('en-IN')} photo{state.total === 1 ? '' : 's'}, newest first.
-            Tap a photo to open the chat it was sent in.
+            Tap a photo to view and zoom it; from there you can go to its chat.
           </div>
         </div>
         <Pager page={page} pages={pages} setPage={setPage} disabled={state.loading} />
@@ -52,14 +56,13 @@ export default function ChatPhotoLibrary() {
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 14 }}>
-        {state.items.map((it) => (
+        {state.items.map((it, idx) => (
           <div key={it.id} className="card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
             <button
               type="button"
-              onClick={() => it.sessionId && setOpenSession(it.sessionId)}
-              disabled={!it.sessionId}
-              title={it.sessionId ? 'Open the chat this photo was sent in' : 'No session recorded for this photo'}
-              style={{ padding: 0, border: 0, background: 'var(--border-light)', cursor: it.sessionId ? 'pointer' : 'default', aspectRatio: '1 / 1', display: 'block' }}
+              onClick={() => setViewIndex(idx)}
+              title="View photo"
+              style={{ padding: 0, border: 0, background: 'var(--border-light)', cursor: 'zoom-in', aspectRatio: '1 / 1', display: 'block' }}
             >
               <img
                 src={it.thumbUrl || it.imageUrl}
@@ -78,10 +81,6 @@ export default function ChatPhotoLibrary() {
               )}
               <div className="muted">{fmt(it.at)}</div>
               {it.caption && <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>“{it.caption}”</div>}
-              <div style={{ display: 'flex', gap: 6, marginTop: 'auto', paddingTop: 6 }}>
-                <button className="btn sm" disabled={!it.sessionId} onClick={() => setOpenSession(it.sessionId)}>💬 Open chat</button>
-                <a className="btn secondary sm" href={it.imageUrl} target="_blank" rel="noreferrer">Full size</a>
-              </div>
             </div>
           </div>
         ))}
@@ -93,6 +92,17 @@ export default function ChatPhotoLibrary() {
         </div>
       )}
 
+      {viewIndex !== null && !openSession && (
+        <PhotoViewer
+          items={state.items}
+          index={viewIndex}
+          setIndex={setViewIndex}
+          onClose={() => setViewIndex(null)}
+          onGoToChat={(it) => it.sessionId && setOpenSession(it.sessionId)}
+        />
+      )}
+
+      {/* Closing the chat goes back to the photo it was opened from. */}
       {openSession && (
         <TranscriptModal sessionId={openSession} onClose={() => setOpenSession(null)} />
       )}
