@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import client from '../api/client';
 import { ChipGroup, SortableTh, sortRows, chipStyle } from '../components/filters';
 import ConsultationList from '../components/ConsultationList';
+import ChatPhotoLibrary from '../components/ChatPhotoLibrary';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // The consultation record: every chat / audio / video session, what the customer
@@ -319,10 +320,13 @@ export default function Sessions() {
       <div className="btn-group" style={{ marginBottom: 18, flexWrap: 'wrap' }}>
         <button className={`btn sm ${view === 'sessions' ? '' : 'secondary'}`} onClick={() => setView('sessions')}>📋 Sessions</button>
         <button className={`btn sm ${view === 'earnings' ? '' : 'secondary'}`} onClick={() => setView('earnings')}>💰 Astrologer earnings & balance</button>
+        <button className={`btn sm ${view === 'photos' ? '' : 'secondary'}`} onClick={() => setView('photos')}>🖼️ Chat photos</button>
         <button className={`btn sm ${view === 'retention' ? '' : 'secondary'}`} onClick={() => setView('retention')}>🗑️ Chat retention</button>
       </div>
 
-      {view === 'retention' ? (
+      {view === 'photos' ? (
+        <ChatPhotoLibrary />
+      ) : view === 'retention' ? (
         <RetentionPanel />
       ) : (
         <>

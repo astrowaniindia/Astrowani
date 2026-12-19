@@ -20,6 +20,7 @@
 
 const { createClient } = require('@supabase/supabase-js');
 const { isUuid } = require('./pgrstFilter');
+const { cardUrl } = require('./imageUrl');
 
 const db = createClient(
   process.env.SUPABASE_URL || 'https://fxpoustnddrgumhwdcma.supabase.co',
@@ -451,6 +452,67 @@ module.exports = function registerConsultationRoutes(app) {
     return res.json({ success: true, data, windowDays: days, testCount, includeTest });
   }));
 
+  // ── Photo library: every photo sent in a chat, newest first ──────────────────
+  // Each item carries its session id so the admin can jump from the picture to the
+  // conversation it was sent in. The grid gets a resized thumbnail (render endpoint,
+  // cached) so 50 tiles do not pull 50 full-size photos (the October egress lesson,
+  // CLAUDE.md EC); `imageUrl` is the full-size original for "open full size".
+  app.get('/api/admin/chat-images', requireAdmin, h(async (req, res) => {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 48, 1), 100);
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const from = (page - 1) * limit;
+
+    const { data: rows, error, count } = await db
+      .from('chat_messages')
+      .select('id, session_id, sender_id, message, image_url, created_at', { count: 'exact' })
+      .not('image_url', 'is', null)
+      .order('created_at', { ascending: false })
+      .range(from, from + limit - 1);
+    if (error) {
+      if (isMissingTable(error)) return res.json({ success: true, items: [], total: 0, page, limit });
+      throw error;
+    }
+
+    const sessionIds = [...new Set((rows || []).map((r) => r.session_id).filter(Boolean))];
+    const sessions = new Map();
+    if (sessionIds.length) {
+      const { data: ss, error: sErr } = await db.from('chat_sessions')
+        .select('id, vendor_id, caller_id').in('id', sessionIds);
+      if (sErr) throw sErr;
+      (ss || []).forEach((s) => sessions.set(String(s.id), s));
+    }
+    const astroIds = [...new Set([...sessions.values()].map((s) => s.vendor_id).filter(Boolean))];
+    const custIds = [...new Set([...sessions.values()].map((s) => s.caller_id).filter(Boolean))];
+    const [{ data: as }, { data: cs }] = await Promise.all([
+      astroIds.length ? db.from('astrologers').select('id, first_name, last_name').in('id', astroIds) : { data: [] },
+      custIds.length ? db.from('customers').select('id, name').in('id', custIds) : { data: [] },
+    ]);
+    const aMap = new Map((as || []).map((a) => [String(a.id), astroName(a)]));
+    const cMap = new Map((cs || []).map((c) => [String(c.id), c.name || 'Customer']));
+
+    const items = (rows || []).map((r) => {
+      const s = sessions.get(String(r.session_id));
+      const astrologer = s ? aMap.get(String(s.vendor_id)) || 'Astrologer' : null;
+      const customer = s ? cMap.get(String(s.caller_id)) || 'Customer' : null;
+      const fromAstro = s && String(r.sender_id) === String(s.vendor_id);
+      const caption = String(r.message || '').replace(/^📷\s*/, '').replace(/^Photo$/, '').trim();
+      return {
+        id: r.id,
+        sessionId: r.session_id,
+        at: r.created_at,
+        imageUrl: r.image_url,
+        thumbUrl: cardUrl(r.image_url),
+        from: s ? (fromAstro ? 'astrologer' : 'customer') : null,
+        senderName: s ? (fromAstro ? astrologer : customer) : null,
+        astrologer,
+        customer,
+        caption: caption || null,
+      };
+    });
+
+    return res.json({ success: true, items, total: count || 0, page, limit });
+  }));
+
   // ── One session: transcript + its money ──────────────────────────────────────
   app.get('/api/admin/consultations/:id/chat', requireAdmin, h(async (req, res) => {
     const id = req.params.id;
@@ -471,7 +533,7 @@ module.exports = function registerConsultationRoutes(app) {
 
     const { data: msgs, error: mErr } = await db
       .from('chat_messages')
-      .select('id, sender_id, message, created_at')
+      .select('id, sender_id, message, created_at, message_type, image_url, image_width, image_height')
       .eq('session_id', id)
       .order('created_at', { ascending: true })
       .limit(1000);
@@ -495,6 +557,12 @@ module.exports = function registerConsultationRoutes(app) {
         name: fromAstro ? aName : uName,
         at: m.created_at,
         message: m.message,
+        // A photo sent in the chat (subsystem DX). `message` still holds "📷 Photo" or
+        // "📷 <caption>"; the picture itself is only reachable through this URL.
+        // Full resolution on purpose: an admin reviewing a dispute may need to zoom.
+        imageUrl: m.image_url || null,
+        imageWidth: m.image_width || null,
+        imageHeight: m.image_height || null,
         flagged: !!flag,
         originalText: flag?.excerpt || null,
         flagKinds: flag?.kinds || null,

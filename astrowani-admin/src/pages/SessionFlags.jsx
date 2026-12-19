@@ -280,6 +280,12 @@ export default function SessionFlags() {
                             >
                               <span className="muted">{fmt(m.created_at)} · {m.name} ({m.from}):</span>{' '}
                               <span style={{ fontWeight: m.isFlagged ? 700 : 400 }}>{m.message}</span>
+                              {m.imageUrl && (
+                                <a href={m.imageUrl} target="_blank" rel="noreferrer" title="Open full size">
+                                  <img src={m.imageUrl} alt="Photo sent in the chat" loading="lazy"
+                                    style={{ display: 'block', width: 200, maxWidth: '100%', height: 'auto', borderRadius: 6, margin: '4px 0', cursor: 'zoom-in' }} />
+                                </a>
+                              )}
                               {m.isFlagged && (
                                 <div className="muted" style={{ fontSize: 12 }}>
                                   ↑ as typed. The customer/astrologer actually saw: “{m.savedAs}”
