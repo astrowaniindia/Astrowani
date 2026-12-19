@@ -2,17 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- The shop no longer offers pujas (owner, 2026-12-15). Puja booking lives on
-     astrowani.com's Book a Pandit page, so an old link or bookmark to /pujas/ is sent
-     there rather than to a page that no longer exists. Nothing on the shop links here. -->
+<!-- The puja section was renamed Remedies and moved to /remedies/ (owner, 2026-12-18).
+     This file exists ON PURPOSE rather than being deleted: deploy-shop.yml only copies
+     files and never deletes, so removing it would leave the old 2026-12-15 version on the
+     server, which sent /pujas/ away to astrowani.com's Book a Pandit page. Deeper links
+     (/pujas/<item>/) never reach this file: nginx falls back to /index.html for them and
+     store.js sends them on to the matching /remedies/ page. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Book a Pandit | Astrowani</title>
-<link rel="canonical" href="https://astrowani.com/book-pandit.html">
-<meta http-equiv="refresh" content="0; url=https://astrowani.com/book-pandit.html">
-<script>location.replace('https://astrowani.com/book-pandit.html');</script>
+<title>Remedies | Wani Shop</title>
+<link rel="canonical" href="https://shop.astrowani.com/remedies/">
+<meta http-equiv="refresh" content="0; url=/remedies/">
+<script>location.replace('/remedies/' + location.search + location.hash);</script>
 </head>
 <body>
-<p>Puja booking has moved to <a href="https://astrowani.com/book-pandit.html">astrowani.com/book-pandit</a>.</p>
+<p>This section has moved to <a href="/remedies/">Remedies</a>.</p>
 </body>
 </html>
