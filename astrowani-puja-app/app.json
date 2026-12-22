@@ -6,18 +6,34 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#C2410C" },
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#C2410C"
+    },
     "ios": {
       "bundleIdentifier": "com.astrowani.pujabooking",
       "buildNumber": "1",
       "supportsTablet": false,
-      "config": { "usesNonExemptEncryption": false },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleAllowMixedLocalizations": true
       }
     },
-    "android": { "package": "com.astrowani.pujabooking" },
-    "plugins": ["expo-secure-store"]
+    "android": {
+      "package": "com.astrowani.pujabooking"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d2a430de-bcf9-4bf0-8b06-a28597679635"
+      }
+    },
+    "owner": "anshsharma825"
   }
 }
