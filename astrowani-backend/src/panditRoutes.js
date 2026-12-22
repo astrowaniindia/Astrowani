@@ -295,11 +295,31 @@ module.exports = function registerPanditRoutes(app, deps) {
 
   // ── bookings ───────────────────────────────────────────────────────────────
   app.get('/api/pandit/bookings', requirePandit(async (req, res, { pandit }) => {
+    await claimTypedBookings(pandit);
     const { data, error } = await db.from('puja_bookings').select(BOOKING_COLUMNS)
       .eq('pandit_id', pandit.id).order('created_at', { ascending: false }).limit(200);
     if (error) throw error;
     res.json({ success: true, bookings: (data || []).map(forPandit) });
   }, { approved: true }));
+
+  // The admin's Puja Bookings page assigns a pandit by TYPING a name and phone
+  // (pandit_name / pandit_phone), not by account. So a booking whose typed phone is
+  // this pandit's number, and which no account holds yet, is linked to them here.
+  // Matched on the last 10 digits, so "+91 98765 43210" and "9876543210" agree.
+  // Only bookings still ahead (assigned / confirmed); the link is a conditional
+  // update on pandit_id IS NULL, so two pandits can never both claim one.
+  async function claimTypedBookings(pandit) {
+    const last4 = String(pandit.phone).slice(-4);
+    const { data, error } = await db.from('puja_bookings').select('id, pandit_phone')
+      .is('pandit_id', null).in('status', ['assigned', 'confirmed'])
+      .like('pandit_phone', `%${last4}`).limit(100);
+    if (error) throw error;
+    const digits = (v) => String(v || '').replace(/\D/g, '').slice(-10);
+    for (const b of data || []) {
+      if (digits(b.pandit_phone) !== pandit.phone) continue;
+      await db.from('puja_bookings').update({ pandit_id: pandit.id }).eq('id', b.id).is('pandit_id', null);
+    }
+  }
 
   async function loadMine(id, pandit) {
     if (!isUuid(id)) return null;
