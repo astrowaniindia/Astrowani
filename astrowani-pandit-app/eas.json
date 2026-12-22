@@ -1,8 +1,8 @@
 {
   "cli": { "version": ">= 16.0.0", "appVersionSource": "local" },
   "build": {
-    "preview": { "distribution": "internal", "ios": { "image": "macos-sequoia-15.6-xcode-26.0" } },
-    "production": { "ios": { "image": "macos-sequoia-15.6-xcode-26.0", "credentialsSource": "remote" } }
+    "preview": { "distribution": "internal", "ios": { "image": "macos-tahoe-26.4-xcode-26.4" } },
+    "production": { "ios": { "image": "macos-tahoe-26.4-xcode-26.4", "credentialsSource": "remote" } }
   },
   "submit": { "production": { "ios": {} } }
 }
