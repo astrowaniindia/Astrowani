@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Checks for src/panditRoutes.js.
+// Checks for src/panditRoutes.js (the pandit app, on top of Pandit Applications).
 //
 //   node --env-file=.env scripts/panditRoutesCheck.js
 //
-// Part 1 is offline: the pure validators and what a pandit is allowed to see.
+// Part 1 is offline: the accept validator and what a pandit is allowed to see.
 // Part 2 mounts ONLY the pandit routes on a bare Express app on an ephemeral port
 // (index.js is never booted: it would start the billing worker against production)
-// and drives them over real HTTP with locally signed tokens. It only READS the
-// database. Before sql/pandits.sql is applied the routes must answer 503 NOT_LIVE,
-// and the auth checks must refuse before any database read at all.
+// and drives them over real HTTP with locally signed tokens. It only READS: the
+// signed-in caller is a made-up customer id with no application, so nothing it
+// does can touch a real pandit or a real booking.
 
 // Node 20 has no global WebSocket, which @supabase/realtime-js needs at import
 // (CLAUDE.md EO3). Shimmed for this script only; ws is already a dependency.
@@ -19,10 +19,10 @@ const http = require('http');
 const express = require('express');
 const jwt = require('jsonwebtoken');
 
-process.env.JWT_SECRET = process.env.JWT_SECRET || 'x'.repeat(40);
 const SECRET = process.env.JWT_SECRET;
+if (!SECRET) { console.error('Run with --env-file=.env'); process.exit(2); }
 const routes = require('../src/panditRoutes');
-const { validateProfile, validateAccept, forPandit } = routes;
+const { validateAccept, forPandit, summary } = routes;
 
 let pass = 0; let fail = 0;
 const check = (name, fn) => Promise.resolve().then(fn).then(
@@ -32,27 +32,6 @@ const check = (name, fn) => Promise.resolve().then(fn).then(
 
 async function offline() {
   console.log('Offline');
-  const good = { name: 'Ramesh Sharma', citySlug: 'jaipur', languages: ['Hindi', 'Klingon'], pujas: ['ganesh-puja', 'nope'], experienceYears: 12 };
-  await check('a complete profile passes (positive control)', () => {
-    const r = validateProfile(good);
-    assert.ok(r.row, r.error);
-    assert.deepStrictEqual(r.row.languages, ['Hindi']);
-    assert.deepStrictEqual(r.row.pujas, ['ganesh-puja']);
-    assert.strictEqual(r.row.city_name, 'Jaipur');
-  });
-  await check('unknown city refused', () => assert.ok(validateProfile({ ...good, citySlug: 'atlantis' }).error));
-  await check('no real language refused', () => assert.ok(validateProfile({ ...good, languages: ['Klingon'] }).error));
-  await check('no real puja refused', () => assert.ok(validateProfile({ ...good, pujas: ['nope'] }).error));
-  await check('experience must be a whole number 0-80', () => {
-    assert.ok(validateProfile({ ...good, experienceYears: 81 }).error);
-    assert.ok(validateProfile({ ...good, experienceYears: '3.5' }).error);
-    assert.ok(validateProfile({ ...good, experienceYears: 0 }).row);
-  });
-  await check('partial edit only touches what was sent', () => {
-    const r = validateProfile({ about: 'Trained in Varanasi' }, { partial: true });
-    assert.deepStrictEqual(Object.keys(r.row), ['about']);
-  });
-
   const today = '2026-12-22';
   await check('accept: valid date, time, price passes (positive control)', () => {
     const r = validateAccept({ date: '2026-12-25', time: '10:30 am', price: 2100 }, { today });
@@ -84,20 +63,18 @@ async function offline() {
     assert.strictEqual(v.notes, null);
     assert.strictEqual(v.address.locality, 'Malviya Nagar');
   });
+  await check('the app summary never carries gothra or jaati', () => {
+    const s = summary({ id: 'a', full_name: 'R', gothra: 'Kashyap', jaati: 'X', status: 'approved', languages: [], pujas: [], cities: [] });
+    assert.ok(!('gothra' in s) && !('jaati' in s));
+    assert.strictEqual(s.isAvailable, true);
+  });
 }
 
 async function overHttp() {
   console.log('Over HTTP (read-only)');
   const app = express();
   app.use(express.json());
-  const otp = new Map();
-  routes(app, {
-    otpStore: { get: async (p) => otp.get(p) || null, delete: async (p) => otp.delete(p), recordFailedAttempt: async (_p, a) => a + 1 },
-    otpGuard: { lockedUntil: async () => null, recordFailure: async () => null, clear: async () => {} },
-    otpLockedMessage: () => 'locked',
-    normalizePhone: (v) => (/^\d{10}$/.test(String(v || '')) ? String(v) : null),
-    hashOtp: (c) => `h${c}`, safeEqualHex: (a, b) => a === b, maxAttempts: 5, jwtSecret: SECRET,
-  });
+  routes(app);
   const server = http.createServer(app);
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -108,56 +85,50 @@ async function overHttp() {
     });
     return { status: res.status, json: await res.json().catch(() => ({})) };
   };
-  const panditToken = jwt.sign({ role: 'pandit', phone: '9123450007' }, SECRET);
-  const customerToken = jwt.sign({ role: 'customer', phone: '9123450007', userId: '00000000-0000-0000-0000-000000000000' }, SECRET);
+  // A customer id no real row has: customerFromReq returns it, and no application matches.
+  const nobody = '00000000-0000-4000-8000-00000000c0de';
+  const customer = jwt.sign({ role: 'customer', userId: nobody, id: nobody }, SECRET);
+  const astrologer = jwt.sign({ role: 'astrologer', astroId: nobody, phone: '9123450008' }, SECRET);
 
   try {
     await check('no token -> 401', async () => assert.strictEqual((await call('GET', '/api/pandit/me')).status, 401));
-    await check('a CUSTOMER token is refused by pandit routes -> 401', async () => {
-      assert.strictEqual((await call('GET', '/api/pandit/me', { token: customerToken })).status, 401);
-      assert.strictEqual((await call('GET', '/api/pandit/bookings', { token: customerToken })).status, 401);
+    await check('an ASTROLOGER token is refused -> 401', async () => {
+      assert.strictEqual((await call('GET', '/api/pandit/me', { token: astrologer })).status, 401);
     });
-    await check('a forged pandit token (wrong secret) -> 401', async () => {
-      const bad = jwt.sign({ role: 'pandit', phone: '9123450007' }, 'y'.repeat(40));
+    await check('a forged token (wrong secret) -> 401', async () => {
+      const bad = jwt.sign({ role: 'customer', userId: nobody }, 'y'.repeat(40));
       assert.strictEqual((await call('GET', '/api/pandit/me', { token: bad })).status, 401);
     });
-    await check('verify: no code requested -> 400 OTP_NOT_REQUESTED', async () => {
-      const r = await call('POST', '/api/pandit/auth/verify', { body: { phoneNumber: '9123450007', otp: '123456' } });
-      assert.strictEqual(r.status, 400); assert.strictEqual(r.json.code, 'OTP_NOT_REQUESTED');
+    let live = false;
+    await check('signed in, no application: /me -> 200 with pandit null and the form lists (positive control)', async () => {
+      const r = await call('GET', '/api/pandit/me', { token: customer });
+      if (r.json.code === 'NOT_LIVE') throw new Error('503 NOT_LIVE: sql/pandit_app_on_applications.sql is not applied');
+      assert.strictEqual(r.status, 200, JSON.stringify(r.json));
+      assert.strictEqual(r.json.pandit, null);
+      assert.ok(r.json.lists.pujas.length > 0 && r.json.lists.languages.length > 0);
+      live = true;
     });
-    await check('verify: wrong code -> 400 OTP_INVALID, code kept', async () => {
-      otp.set('9123450007', { otpHash: 'h111111', attempts: 0, expiresAt: Date.now() + 60000 });
-      const r = await call('POST', '/api/pandit/auth/verify', { body: { phoneNumber: '9123450007', otp: '222222' } });
-      assert.strictEqual(r.json.code, 'OTP_INVALID');
-      assert.ok(otp.has('9123450007'));
+    await check('no application: bookings -> 403 NOT_REGISTERED', async () => {
+      const r = await call('GET', '/api/pandit/bookings', { token: customer });
+      assert.strictEqual(r.status, 403); assert.strictEqual(r.json.code, 'NOT_REGISTERED');
     });
-    await check('verify: expired code -> 400 OTP_EXPIRED and burned', async () => {
-      otp.set('9123450007', { otpHash: 'h111111', attempts: 0, expiresAt: Date.now() - 1 });
-      const r = await call('POST', '/api/pandit/auth/verify', { body: { phoneNumber: '9123450007', otp: '111111' } });
-      assert.strictEqual(r.json.code, 'OTP_EXPIRED'); assert.ok(!otp.has('9123450007'));
+    await check('no application: accept / decline / complete / availability all refused', async () => {
+      const id = '00000000-0000-4000-8000-0000000000aa';
+      for (const [m, p] of [['POST', `/api/pandit/bookings/${id}/accept`], ['POST', `/api/pandit/bookings/${id}/decline`],
+        ['POST', `/api/pandit/bookings/${id}/complete`], ['PATCH', '/api/pandit/availability']]) {
+        const r = await call(m, p, { token: customer, body: { isAvailable: true } });
+        assert.strictEqual(r.status, 403, `${m} ${p} -> ${r.status}`);
+      }
     });
-    // With the right code the route reads `pandits`. Before sql/pandits.sql is applied
-    // that must be 503 NOT_LIVE (and the code is already burned), after it 200 + a token.
-    await check('verify: right code -> 200 with a pandit token, or 503 NOT_LIVE before the migration', async () => {
-      otp.set('9123450007', { otpHash: 'h111111', attempts: 0, expiresAt: Date.now() + 60000 });
-      const r = await call('POST', '/api/pandit/auth/verify', { body: { phoneNumber: '9123450007', otp: '111111' } });
-      assert.ok(!otp.has('9123450007'), 'code must be burned on success');
-      if (r.status === 200) assert.strictEqual(jwt.verify(r.json.token, SECRET).role, 'pandit');
-      else assert.strictEqual(r.json.code, 'NOT_LIVE', JSON.stringify(r.json));
-      console.log('        (database state:', r.status === 200 ? 'migration applied' : 'migration NOT applied', ')');
+    await check('no application: deleting the pandit profile is a harmless success', async () => {
+      const r = await call('DELETE', '/api/pandit/me', { token: customer });
+      assert.strictEqual(r.status, 200);
     });
-    await check('a valid pandit token on /me -> 200, or 503 NOT_LIVE before the migration', async () => {
-      const r = await call('GET', '/api/pandit/me', { token: panditToken });
-      assert.ok(r.status === 200 || r.json.code === 'NOT_LIVE', JSON.stringify(r.json));
-      if (r.status === 200) assert.ok(Array.isArray(r.json.lists.pujas) && r.json.lists.pujas.length > 0);
-    });
-    await check('customer visit route refuses no token -> 401', async () => {
+    await check('customer visit route: no token -> 401, unknown booking -> 404', async () => {
       assert.strictEqual((await call('GET', '/api/puja/bookings/00000000-0000-0000-0000-000000000000/visit')).status, 401);
+      assert.strictEqual((await call('GET', '/api/puja/bookings/00000000-0000-4000-8000-0000000000bb/visit', { token: customer })).status, 404);
     });
-    await check('admin routes refuse a pandit token', async () => {
-      const r = await call('GET', '/api/admin/pandits', { token: panditToken });
-      assert.ok(r.status === 401 || r.status === 403, String(r.status));
-    });
+    if (!live) console.log('        (the database change is not applied, so the routes that read it answered 503)');
   } finally {
     server.close();
   }

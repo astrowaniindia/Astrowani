@@ -1209,6 +1209,7 @@ require('./src/acquisitionRoutes')(app);
 require('./src/websiteAnalyticsRoutes')(app);
 require('./src/pujaAnalyticsRoutes')(app); // Admin -> Puja Analytics: Website / App, never mixed
 require('./src/panditApplications')(app); // Join as a Pandit (website) + Admin -> Pandit Applications
+require('./src/panditRoutes')(app); // The pandit app: an approved application's pujas (sql/pandit_app_on_applications.sql)
 
 // Notification management (admin broadcast/personal send + history)
 require('./src/notificationRoutes')(app);
@@ -2064,13 +2065,6 @@ const otpSendLimiter = otpRateLimit({
     code: 'OTP_RATE_LIMITED',
     message: 'Too many verification codes requested from this network. Please wait a few minutes and try again.',
   }),
-});
-
-// Pandit accounts + the pandit app (sql/pandits.sql). Registered here, after the
-// OTP store and guard exist, because pandit sign-in verifies against the same codes.
-require('./src/panditRoutes')(app, {
-  otpStore, otpGuard, otpLockedMessage, normalizePhone, hashOtp, safeEqualHex,
-  maxAttempts: OTP_MAX_ATTEMPTS, jwtSecret: JWT_SECRET,
 });
 
 app.post('/api/users/mobile-otp-request', otpSendLimiter, async (req, res) => {

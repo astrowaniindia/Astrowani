@@ -176,7 +176,9 @@ module.exports = function registerPanditApplicationRoutes(app) {
 
     const { data: cust } = await db.from('customers').select('mobile').eq('id', customerId).maybeSingle();
     const now = new Date().toISOString();
-    const values = { ...row, customer_id: customerId, phone: cust ? cust.mobile : null, updated_at: now, source: 'website' };
+    // 'app' when it comes from the pandit iPhone app (astrowani-pandit-app/), which sends
+    // the same form; anything else is the website.
+    const values = { ...row, customer_id: customerId, phone: cust ? cust.mobile : null, updated_at: now, source: (req.body && req.body.source) === 'app' ? 'app' : 'website' };
 
     const { data: saved, error: sErr } = await db.from('pandit_applications')
       .upsert([values], { onConflict: 'customer_id' }).select('id, photo_path, status, created_at').single();

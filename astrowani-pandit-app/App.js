@@ -2,9 +2,9 @@
 //
 // Which screens exist depends on where the pandit is:
 //   signed out            -> sign in
-//   signed in, no profile -> registration
-//   pending / rejected / on hold -> the status screen (and editing the profile)
-//   approved              -> tabs: Pujas, Profile
+//   signed in, no application -> the application form (Pandit Applications)
+//   new / contacted / rejected -> the status screen (editing only while 'new')
+//   approved                -> tabs: Pujas, Profile
 // Accepting a puja is a sheet (a task with a start and an end), as iOS presents tasks.
 
 import React from 'react';
@@ -77,12 +77,12 @@ function Root() {
     // Signed in, but the account could not be read (offline, or the server not open yet).
     screens = <Stack.Screen name="Offline" component={OfflineScreen} options={{ headerShown: false }} />;
   } else if (!session.pandit) {
-    screens = <Stack.Screen name="Register" component={ProfileFormScreen} options={{ title: 'Join as a pandit', ...large }} />;
+    screens = <Stack.Screen name="Register" component={ProfileFormScreen} options={{ title: 'Apply as a pandit', ...large }} />;
   } else if (session.pandit.status !== 'approved') {
     screens = (
       <>
         <Stack.Screen name="Status" component={StatusScreen} options={{ title: 'Your account', ...large }} />
-        <Stack.Screen name="EditProfile" component={ProfileFormScreen} options={{ title: 'Edit profile' }} />
+        <Stack.Screen name="EditProfile" component={ProfileFormScreen} options={{ title: 'Edit application' }} />
         <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Settings' }} />
       </>
     );
@@ -91,7 +91,6 @@ function Root() {
       <>
         <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
         <Stack.Screen name="Booking" component={BookingScreen} options={{ title: 'Puja' }} />
-        <Stack.Screen name="EditProfile" component={ProfileFormScreen} options={{ title: 'Edit profile' }} />
         <Stack.Screen name="Accept" component={AcceptScreen} options={({ navigation }) => ({
           title: 'Accept puja', presentation: 'modal', headerRight: () => <Close onPress={() => navigation.goBack()} />,
         })} />

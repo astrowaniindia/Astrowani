@@ -1,5 +1,9 @@
-// Profile tab: "taking new pujas" switch, the profile, the legal pages, sign out,
+// Profile tab: "taking new pujas" switch, the application, legal pages, sign out,
 // and delete account (App Store rule 5.1.1(v)).
+//
+// Deleting does two things, in order: DELETE /api/pandit/me hands any upcoming pujas
+// back to the team and removes the application and photo; then POST
+// /api/account/delete deletes the account itself (the same account as the website).
 
 import React, { useState } from 'react';
 import { Alert, Linking, Switch, Text, View } from 'react-native';
@@ -9,7 +13,7 @@ import { Row, Screen, Section } from '../ui';
 import { color, space, type } from '../theme';
 import Icon from '../Icon';
 
-export default function SettingsScreen({ navigation }) {
+export default function SettingsScreen() {
   const session = useSession();
   const p = session.pandit;
   const [busy, setBusy] = useState(false);
@@ -27,14 +31,18 @@ export default function SettingsScreen({ navigation }) {
 
   function confirmDelete() {
     Alert.alert(
-      'Delete your pandit account?',
-      'Your profile is removed. Pujas you have not done yet go back to our team so the families still get a pandit. This cannot be undone.',
+      'Delete your account?',
+      'Your pandit application and photo are removed, and pujas you have not done yet go back to our team so the families still get a pandit. Your account is deleted too, including on our website. This cannot be undone.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Delete account', style: 'destructive', onPress: async () => {
             setBusy(true);
-            try { await api.del('/api/pandit/me'); await session.signOut(); } catch (e) { Alert.alert('Could not delete the account', e.message); setBusy(false); }
+            try {
+              await api.del('/api/pandit/me');
+              await api.post('/api/account/delete', {});
+              await session.signOut();
+            } catch (e) { Alert.alert('Could not delete the account', e.message); setBusy(false); }
           },
         },
       ],
@@ -44,22 +52,22 @@ export default function SettingsScreen({ navigation }) {
   return (
     <Screen>
       <Section>
-        <Row title={p.name} subtitle={`+91 ${p.phone} · ${p.cityName || ''}`} left={<Icon name="person.crop.circle" size={40} />} />
+        <Row title={p.name} subtitle={[p.phone ? `+91 ${p.phone}` : null, p.currentCity].filter(Boolean).join(' · ')}
+          left={<Icon name="person.crop.circle" size={40} />} />
       </Section>
 
       {p.status === 'approved' ? (
-        <Section footer="Turn this off when you are travelling or busy, and our team will not assign you new pujas.">
+        <Section footer="Turn this off when you are travelling or busy. Our team sees it before assigning a puja.">
           <Row title="Taking new pujas" right={
             <Switch value={!!p.isAvailable} onValueChange={setAvailable} trackColor={{ true: color.accent }} accessibilityLabel="Taking new pujas" />
           } />
         </Section>
       ) : null}
 
-      <Section header="Profile">
-        <Row title="Experience" value={`${p.experienceYears} years`} />
+      <Section header="Your application" footer="To change your application after approval, please talk to our team.">
+        {p.experienceYears != null ? <Row title="Experience" value={`${p.experienceYears} years`} /> : null}
         <Row title="Languages" value={p.languages.join(', ')} />
         <Row title="Pujas you perform" value={String(p.pujas.length)} />
-        {p.status !== 'suspended' ? <Row title="Edit profile" chevron onPress={() => navigation.navigate('EditProfile')} /> : null}
       </Section>
 
       <Section>
@@ -73,7 +81,7 @@ export default function SettingsScreen({ navigation }) {
         ])} />
       </Section>
 
-      <Section footer="Removes your pandit profile.">
+      <Section footer="Deletes your pandit application and your account.">
         <Row title={busy ? 'Deleting…' : 'Delete account'} destructive disabled={busy} onPress={confirmDelete} />
       </Section>
       <View style={{ height: space.xl }} />

@@ -1,9 +1,9 @@
 // The signed-in pandit. The token is kept in the iOS Keychain.
 //
-// Sign-in sends the code through the ordinary /api/users/mobile-otp-request and
-// verifies it at /api/pandit/auth/verify, which returns a PANDIT token: it never
-// creates a customer account. `me` is the pandit's account (null until they
-// register) plus the lists the registration form picks from.
+// Sign-in is the ordinary account OTP (/api/users/mobile-otp-request + verify), the
+// same account the website's "Join as a Pandit" page uses. A pandit is that
+// account's row in Pandit Applications: `me.pandit` is null until they apply, and
+// only an application the team has APPROVED opens the app's pujas.
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import * as SecureStore from 'expo-secure-store';
@@ -34,7 +34,7 @@ export function SessionProvider({ children }) {
     if (!tokenRef.current) return null;
     try {
       const r = await api.get('/api/pandit/me');
-      const next = { phone: r.phone, pandit: r.pandit, lists: r.lists };
+      const next = { pandit: r.pandit, lists: r.lists };
       setMe(next);
       setMeError('');
       return next;
@@ -58,7 +58,8 @@ export function SessionProvider({ children }) {
   const requestOtp = useCallback((phone) => api.post('/api/users/mobile-otp-request', { phoneNumber: phone }, { auth: false }), []);
 
   const verifyOtp = useCallback(async (phone, otp) => {
-    const r = await api.post('/api/pandit/auth/verify', { phoneNumber: phone, otp }, { auth: false });
+    const r = await api.post('/api/users/mobile-otp-verify', { phoneNumber: phone, otp, devicePlatform: 'ios' }, { auth: false });
+    if (!r.token) throw new Error(r.message || 'Could not sign you in.');
     await save(r.token);
     await refresh();
   }, [save, refresh]);
