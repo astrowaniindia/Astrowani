@@ -2066,6 +2066,13 @@ const otpSendLimiter = otpRateLimit({
   }),
 });
 
+// Pandit accounts + the pandit app (sql/pandits.sql). Registered here, after the
+// OTP store and guard exist, because pandit sign-in verifies against the same codes.
+require('./src/panditRoutes')(app, {
+  otpStore, otpGuard, otpLockedMessage, normalizePhone, hashOtp, safeEqualHex,
+  maxAttempts: OTP_MAX_ATTEMPTS, jwtSecret: JWT_SECRET,
+});
+
 app.post('/api/users/mobile-otp-request', otpSendLimiter, async (req, res) => {
   const { phoneNumber: rawPhoneNumber, role, intent } = req.body;
 

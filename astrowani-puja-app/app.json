@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Book a Pandit",
+    "slug": "book-a-pandit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#C2410C" },
+    "ios": {
+      "bundleIdentifier": "com.astrowani.pujabooking",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": { "package": "com.astrowani.pujabooking" },
+    "plugins": ["expo-secure-store"]
+  }
+}
