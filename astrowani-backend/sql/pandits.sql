@@ -1,7 +1,10 @@
 -- Pandit accounts, and pandits assigned to puja bookings (the pandit iPhone app).
 --
--- NOT APPLIED. Written 2026-12-22 with the new pandit app (astrowani-pandit-app/).
--- Until it is applied, every /api/pandit/* route answers 503 NOT_LIVE.
+-- APPLIED to production 2026-12-22 (owner's go-ahead), as Supabase migration
+-- "pandits". Verified after: RLS on, zero grants to anon/authenticated, the four
+-- puja_bookings columns present, and scripts/panditRoutesCheck.js 23/23 on the
+-- "migration applied" path. (Before it was applied, every /api/pandit/* route
+-- answered 503 NOT_LIVE.)
 --
 -- MODEL: a pandit signs in with their mobile number (OTP) and registers. The
 -- account starts 'pending'; the team approves it from the admin. The team still

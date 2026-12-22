@@ -13,7 +13,7 @@ A new app, written from scratch, for the pandits who perform the pujas customers
 - **Profile tab**: "Taking new pujas" switch, edit profile, Terms, Privacy, sign out,
   delete account.
 
-Backend: `astrowani-backend/src/panditRoutes.js` and `sql/pandits.sql` (**not applied**:
+Backend: `astrowani-backend/src/panditRoutes.js` and `sql/pandits.sql` (**applied to production 2026-12-22**; before that,
 until it is, every pandit route answers 503 "not open yet"). Checks:
 `node --env-file=.env scripts/panditRoutesCheck.js`.
 
