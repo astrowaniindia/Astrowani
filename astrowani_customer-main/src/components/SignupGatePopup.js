@@ -56,6 +56,7 @@ import { moderateScale, scale, verticalScale } from '../utils/Scaling';
 import { LanguageContext } from '../context/LanguageContext';
 import { showAlert } from '../Component/CustomAlert';
 import { captureEvent, identifyCustomer } from '../utils/Analytics';
+import { applyReferralCode, readReferralInput, REFERRAL_INPUT_MAX } from '../utils/referralCode';
 import { apiFailureReason } from '../utils/apiFailureReason';
 import { getAcquisition } from '../utils/acquisition';
 import { DEVICE_PLATFORM } from '../utils/devicePlatform';
@@ -105,6 +106,8 @@ export default function SignupGatePopup({ visible, onDone }) {
   // same endpoint and same best-effort handling as SignupName.js, so the two ways
   // into an account cannot disagree about how a referral is redeemed.
   const [referralCode, setReferralCode] = useState('');
+  const [referralError, setReferralError] = useState('');
+  const refusedCodeRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [timer, setTimer] = useState(0);
 
@@ -391,25 +394,16 @@ export default function SignupGatePopup({ visible, onDone }) {
       await AsyncStorage.setItem('userData', JSON.stringify(updated));
       captureEvent('signup_name_saved', { via: 'signup_gate' });
 
-      // DELIBERATELY NEVER BLOCKING, and deliberately after the name is already
-      // saved: a wrong, expired or mistyped code must not stop a new customer
-      // reaching their free call. Nothing is shown on failure beyond the analytics
-      // event — the reward is the referrer's, not theirs, so there is nothing for
-      // this person to act on. Same rule as SignupName.js.
-      const code = referralCode.trim().toUpperCase();
-      if (code) {
-        try {
-          await Instance.post(
-            '/api/customer/referral/apply',
-            { referralCode: code },
-            { headers: { Authorization: `Bearer ${token}` } },
-          );
-          captureEvent('referral_code_applied', { at: 'signup_gate' });
-        } catch (e) {
-          captureEvent('referral_code_rejected', {
-            at: 'signup_gate',
-            reason: e?.response?.data?.code || 'other',
-          });
+      // A wrong code is shown ONCE and never blocks: tapping again with the same code,
+      // or with the box empty, carries on without it.
+      const code = referralCode.trim();
+      if (code && code !== refusedCodeRef.current) {
+        const problem = await applyReferralCode(code, token, 'signup_gate');
+        if (problem) {
+          refusedCodeRef.current = code;
+          setReferralError(t(`signupName.referral.${problem}`));
+          referralRef.current?.focus();
+          return;
         }
       }
 
@@ -640,17 +634,22 @@ export default function SignupGatePopup({ visible, onDone }) {
                     <TextInput
                       ref={referralRef}
                       style={styles.input}
-                      maxLength={20}
+                      maxLength={REFERRAL_INPUT_MAX}
                       autoCapitalize="characters"
                       autoCorrect={false}
                       placeholder={t('signupName.referralPlaceholder')}
                       placeholderTextColor={COLORS.placeholder}
                       value={referralCode}
-                      onChangeText={setReferralCode}
+                      onChangeText={(v) => {
+                        setReferralCode(readReferralInput(v));
+                        setReferralError('');
+                        refusedCodeRef.current = null;
+                      }}
                       onSubmitEditing={saveName}
                       returnKeyType="done"
                     />
                   </View>
+                  {!!referralError && <Text style={styles.referralErrorText}>{referralError}</Text>}
 
                   <TouchableOpacity
                     style={[styles.cta, busy && styles.ctaOff]}
@@ -817,6 +816,14 @@ const styles = StyleSheet.create({
     marginLeft: scale(4),
   },
   referralRow: { marginBottom: verticalScale(14) },
+  referralErrorText: {
+    marginTop: -verticalScale(8),
+    marginBottom: verticalScale(14),
+    marginLeft: scale(4),
+    fontSize: moderateScale(12),
+    lineHeight: moderateScale(17),
+    color: '#c0392b',
+  },
   input: {
     flex: 1,
     fontSize: moderateScale(16),
