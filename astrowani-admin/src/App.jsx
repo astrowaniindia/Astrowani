@@ -23,6 +23,7 @@ import SessionFlags from './pages/SessionFlags';
 import CallRecordings from './pages/CallRecordings';
 import VoiceNotes from './pages/VoiceNotes';
 import OfferGuard from './pages/OfferGuard';
+import Referrals from './pages/Referrals';
 import PujaBookings from './pages/PujaBookings';
 import PanditApplications from './pages/PanditApplications';
 import PujaOverview from './pages/puja-analytics/Overview';
@@ -114,6 +115,7 @@ export default function App() {
         <Route path="notifications" element={<Notifications />} />
         <Route path="notification-center" element={<NotificationCenter />} />
         <Route path="referral-popup" element={<ReferralPopup />} />
+        <Route path="referrals" element={<Referrals />} />
         <Route path="app-prompts" element={<AppPrompts />} />
         <Route path="withdrawals" element={<Withdrawals />} />
         <Route path="reports" element={<Reports />} />

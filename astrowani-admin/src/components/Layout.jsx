@@ -98,6 +98,7 @@ const ALL_GROUPS = [
       { to: '/make-busy', label: 'Make Astrologer Busy', badge: 'New' },
       { to: '/new-entries', label: 'New Astrologers', badge: 'Review' },
       { to: '/customers', label: 'Customer Tracking', badge: 'Live' },
+      { to: '/referrals', label: 'Referrals', badge: 'New' },
       { to: '/leaderboard', label: 'Earnings Leaderboard' },
       { to: '/reviews', label: 'Customer Reviews' },
       { to: '/platform-reviews', label: 'Platform Reviews' },
