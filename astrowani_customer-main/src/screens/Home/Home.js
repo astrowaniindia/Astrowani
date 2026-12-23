@@ -628,7 +628,7 @@ const Home = ({navigation}) => {
         showStatusPopup({
           variant: 'success',
           title: 'Referral Reward!',
-          message: `You earned ₹${amount} — a friend you referred just completed their first session.`,
+          message: `You earned ₹${amount}: a friend you referred just completed their first paid session.`,
         });
       });
       // Admin-triggered referral popup (astrowani-admin's Referral Popup page) —
