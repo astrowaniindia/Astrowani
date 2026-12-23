@@ -50,7 +50,7 @@ const CUSTOMER = [
   // ── Offers ──
   'New customers get one free introductory call with an astrologer. It is claimed from the gift box or the free call offer on the Home screen and can be used once per mobile number, even if the account is deleted and made again.',
   'The free welcome chat for new customers, where it is offered, opens from the offer poster on the Home screen.',
-  'Refer A Friend in the menu gives you a referral code to share; the reward comes when your friend signs up with your code and completes their first consultation, not just on downloading the app.',
+  'Refer A Friend in the menu gives you a referral code to share; the reward comes when your friend signs up with your code and completes their first paid consultation. Downloading the app or taking the free call does not count, and there is no reward when both accounts have been used on the same phone.',
 
   // ── Wallet (how-to only) ──
   'The wallet is topped up from the wallet icon at the top of the Home screen or Menu > My Wallet. If topping up does not go through, nothing is taken; try again or use another method.',

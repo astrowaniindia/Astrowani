@@ -66,12 +66,9 @@ const debtGuard = require('./src/debtGuard');
 // gift path below; never by consultations or remedy orders, which are exempt.
 const coins = require('./src/coins');
 
-// What the app ADVERTISES for a referral ("Get ₹50 per friend"). This is display
-// only — the amount actually credited comes from referrals.reward_amount on the
-// row itself, set by that column's DEFAULT when the referral is created.
-// MUST match the default in sql/referral_reward_50.sql, or the app promises one
-// figure and pays another.
-const REFERRAL_REWARD_AMOUNT = 50;
+// Referral codes, the reward amount and the admin's Referrals screen.
+const referrals = require('./src/referrals');
+const { REFERRAL_REWARD_AMOUNT } = referrals;
 const smsProviders = require('./src/smsProviders');
 const { TtlCache } = require('./src/ttlCache');
 const { rankAstrologers } = require('./src/astrologerRanking');
@@ -1223,6 +1220,7 @@ require('./src/notifications/routes')(app);
 
 // Admin-triggerable referral popup (broadcast/personal send + history)
 require('./src/referralPopupRoutes')(app);
+referrals.registerAdminReferralRoutes(app);
 
 // App-update prompt + Play Store review prompt — public /api/app/update-check and
 // /api/app/review-prompt (both fail closed), plus the admin "notify everyone" send.
@@ -2801,6 +2799,7 @@ app.post('/api/users/mobile-otp-verify', async (req, res) => {
             referred_customer_id: supabaseCustomerId,
             referral_code: String(referralCode).toUpperCase(),
             status: 'pending',
+            reward_amount: REFERRAL_REWARD_AMOUNT,
           }]);
         }
       }
@@ -6559,8 +6558,8 @@ app.post('/api/customer/referral/apply', async (req, res) => {
     } catch (_) {
       return res.status(401).json({ success: false, message: 'Unauthorized' });
     }
-    const code = String(req.body?.referralCode || '').trim().toUpperCase();
-    if (!code) return res.status(400).json({ success: false, code: 'CODE_REQUIRED' });
+    const typed = String(req.body?.referralCode || '').trim();
+    if (!typed) return res.status(400).json({ success: false, code: 'CODE_REQUIRED' });
 
     const userId = decoded.userId || decoded.id;
     let me = null;
@@ -6572,32 +6571,16 @@ app.post('/api/customer/referral/apply', async (req, res) => {
     }
     if (!me) return res.status(404).json({ success: false, code: 'NO_ACCOUNT' });
 
-    if (Date.now() - new Date(me.created_at).getTime() > REFERRAL_APPLY_WINDOW_MS) {
-      return res.status(409).json({ success: false, code: 'TOO_LATE' });
-    }
-    if (String(me.referral_code || '').toUpperCase() === code) {
-      return res.status(400).json({ success: false, code: 'OWN_CODE' });
-    }
-
-    const { data: existing } = await supabaseService
-      .from('referrals').select('id').eq('referred_customer_id', me.id).limit(1);
-    if (existing && existing.length) {
-      return res.status(409).json({ success: false, code: 'ALREADY_REFERRED' });
-    }
-
-    const { data: referrer } = await supabaseService
-      .from('customers').select('id').eq('referral_code', code).limit(1).maybeSingle();
-    if (!referrer?.id || referrer.id === me.id) {
-      return res.status(404).json({ success: false, code: 'INVALID_CODE' });
-    }
-
-    const { error: insertError } = await supabaseService.from('referrals').insert([{
-      referrer_customer_id: referrer.id,
-      referred_customer_id: me.id,
-      referral_code: code,
-      status: 'pending',
-    }]);
-    if (insertError) throw insertError;
+    const refuse = (status, code) => {
+      referrals.recordAttempt(me.id, typed, code); // best effort, never awaited
+      return res.status(status).json({ success: false, code });
+    };
+    if (Date.now() - new Date(me.created_at).getTime() > REFERRAL_APPLY_WINDOW_MS) return refuse(409, 'TOO_LATE');
+    const referrer = await referrals.findReferrer(typed);
+    if (!referrer) return refuse(404, 'INVALID_CODE');
+    if (referrer.id === me.id) return refuse(400, 'OWN_CODE');
+    if (!(await referrals.createReferral(referrer, me.id))) return refuse(409, 'ALREADY_REFERRED');
+    referrals.recordAttempt(me.id, typed, 'applied');
     return res.status(200).json({ success: true });
   } catch (err) {
     console.error('POST /api/customer/referral/apply error:', err.message);

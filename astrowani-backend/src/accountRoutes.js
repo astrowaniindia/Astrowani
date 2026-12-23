@@ -184,6 +184,7 @@ async function purgeCustomerPersonalData(id) {
   await step('voice notes', db.from('voice_notes').delete().eq('customer_id', id));
   await step('waitlist', db.from('astrologer_waitlist').delete().eq('customer_id', id));
   await step('remedy referrals', db.from('remedy_referrals').delete().eq('customer_id', id));
+  await step('referral code attempts', db.from('referral_code_attempts').delete().eq('customer_id', id));
   await step('notifications', db.from('notifications').delete().eq('customer_id', id));
   await step('free-call bookings', db.from('free_call_bookings').delete().eq('customer_id', id));
   await step('blocks', db.from('customer_blocks').delete().eq('customer_id', id));

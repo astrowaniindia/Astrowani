@@ -329,8 +329,8 @@ const INTENTS = [
     app: 'customer',
     any: ['referral', 'refer bonus', 'referral bonus not', 'invite bonus', 'रेफरल', 'रेफर'],
     reply: (party, lang) => (lang === 'hi'
-      ? 'रेफरल इनाम तब मिलता है जब आपका मित्र आपके कोड से जुड़कर अपना पहला सत्र पूरा करता है — केवल ऐप डाउनलोड करने पर नहीं। अगर उन्होंने सत्र पूरा कर लिया है और फिर भी नहीं मिला, तो बताइए, मैं टीम को भेज दूंगा।'
-      : "The referral reward lands once your friend signs up with your code and completes their first consultation — not just on installing the app. If they've already had a session and it still hasn't arrived, tell me and I'll pass it to a person."),
+      ? 'रेफरल इनाम तब मिलता है जब आपका मित्र आपके कोड से जुड़कर अपना पहला सशुल्क सत्र पूरा करता है। केवल ऐप डाउनलोड करने या मुफ़्त कॉल करने पर नहीं। अगर उन्होंने सशुल्क सत्र पूरा कर लिया है और फिर भी नहीं मिला, तो बताइए, मैं टीम को भेज दूंगा।'
+      : "The referral reward lands once your friend signs up with your code and completes their first paid consultation. Installing the app or taking the free call does not count. If they've already had a paid session and it still hasn't arrived, tell me and I'll pass it to a person."),
   },
 
   // ------------------------------------------------------------ calls / chat
