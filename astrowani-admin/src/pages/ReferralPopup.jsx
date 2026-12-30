@@ -56,7 +56,7 @@ export default function ReferralPopup() {
       const { data } = await client.get('/api/admin/settings');
       const t = data.settings?.referral_popup_default_title || 'Invite friends, earn rewards!';
       const b = data.settings?.referral_popup_default_body
-        || 'Share your referral code with friends — you earn a reward every time someone joins and completes their first session.';
+        || 'Share your referral code with friends: you earn a reward every time someone joins and completes their first paid session.';
       setDefaultTitle(t);
       setDefaultBody(b);
       // Pre-fill the send form with the saved default — still fully editable below.

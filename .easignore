@@ -102,3 +102,5 @@ coverage/
 #   */patches/ + */scripts/                run from postinstall
 #   */app.json, */eas.json, metro/babel    build inputs
 # ---------------------------------------------------------------------------
+!astrowani-puja-app/assets/**
+!astrowani-pandit-app/assets/**

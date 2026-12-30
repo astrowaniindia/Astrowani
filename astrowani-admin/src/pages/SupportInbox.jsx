@@ -23,12 +23,20 @@ import Modal from '../components/Modal';
 import './SupportInbox.css';
 
 const TABS = [
-  // Default: every conversation, newest message first, each marked replied or not.
+  // Every view lists whoever wrote to us most recently first (the server sorts it),
+  // so rows only move when the person sends a new message.
   { key: 'recent', label: 'Recent' },
   { key: 'waiting', label: 'Reply needed' },
   { key: 'pending', label: 'Waiting on them' },
   { key: 'solved', label: 'Solved' },
   { key: 'all', label: 'All' },
+];
+
+// Who the list shows: two direct buttons, each with how many of that side are
+// waiting for a reply. Customers and astrologers are never mixed in one list.
+const WHO = [
+  { key: 'customer', label: 'Customers', countKey: 'waitingCustomers' },
+  { key: 'vendor', label: 'Astrologers', countKey: 'waitingAstrologers' },
 ];
 
 const STATUS_LABEL = {
@@ -236,7 +244,7 @@ function PersonPanel({ thread }) {
 export default function SupportInbox() {
   const [rows, setRows] = useState([]);
   const [tab, setTab] = useState('recent');
-  const [appFilter, setAppFilter] = useState('all');
+  const [appFilter, setAppFilter] = useState('customer');
   const [loading, setLoading] = useState(true);
   const [tableMissing, setTableMissing] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -429,11 +437,14 @@ export default function SupportInbox() {
                 {tb.key === 'waiting' && summary?.waiting ? <span className="si-view-count">{summary.waiting}</span> : null}
               </button>
             ))}
-            <select className="si-app-filter" value={appFilter} onChange={(e) => setAppFilter(e.target.value)}>
-              <option value="all">Everyone</option>
-              <option value="customer">Customers</option>
-              <option value="vendor">Astrologers</option>
-            </select>
+          </div>
+          <div className="si-who">
+            {WHO.map((w) => (
+              <button key={w.key} className={`si-who-btn ${appFilter === w.key ? 'active' : ''}`} onClick={() => setAppFilter(w.key)}>
+                {w.label}
+                {summary?.[w.countKey] ? <span className="si-who-count">{summary[w.countKey]}</span> : null}
+              </button>
+            ))}
           </div>
           <div className="si-queue-list">
             {loading && <div className="si-empty">Loading…</div>}
@@ -450,7 +461,7 @@ export default function SupportInbox() {
                 <div className="si-item-body">
                   <div className="si-item-top">
                     <span className="si-item-name">{r.partyName}</span>
-                    <span className="si-item-time">{when(r.last_message_at)}</span>
+                    <span className="si-item-time">{when(r.lastUserAt || r.last_message_at)}</span>
                   </div>
                   {r.partyPhone && (
                     <div className="si-item-phone">

@@ -66,7 +66,7 @@ const ReferAndEarnScreen = () => {
   // trailing a colon — see utils/storeLinks.js.
   const downloadUrl = shareDownloadUrl();
   const shareMessage =
-    `Join me on Astrowani! Use my referral code ${code} when you sign up and we both earn rewards.` +
+    `Join me on Astrowani! Use my referral code ${code} when you sign up.` +
     (downloadUrl ? ` Download: ${downloadUrl}` : '');
 
   const copyToClipboard = () => {

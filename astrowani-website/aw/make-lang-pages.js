@@ -43,6 +43,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 
 const { LANGS } = require('./languages');
 const { LEGAL_PATHS } = require('./legal-paths');
@@ -102,6 +103,14 @@ const PAGES = [
   'rising-sign-calculator.html',
   'rashi-calculator.html',
   'nakshatra-calculator.html',
+  // Book a Pandit (aw/puja-pages.js): the hub, the puja pages, the booking pages and
+  // Join as a Pandit. City and country pages are left out while they are noindex
+  // (live: false): their city-specific copy has no translation yet. Puja copy is
+  // translated for Hindi only (aw/puja-hindi-strings.json), so in the other
+  // languages these fall below MIN_COVERAGE and are skipped, which is intended.
+  ...require('./puja-pages.js').PAGES
+    .filter((p) => !p.noindex || p.file === 'book-puja.html' || p.file === 'my-pujas.html' || p.file === 'account.html')
+    .map((p) => p.file),
 ];
 
 /**
@@ -212,8 +221,15 @@ function reroot(html, translated, lang) {
     // Legal links are root-absolute (aw/apply-legal-links.js says why), so the
     // folder rewrites below cannot reach them: send them to this language's copy.
     .replace(LEGAL_ABS_RE, (_, pub, rest = '') => `href="/${lang.code}/${pub}${rest}"`)
-    .replace(/href="([\w-]+\.html)([?#][^"]*)?"/g, (tag, file, suffix = '') =>
-      `href="${translated.has(file) ? '' : '../'}${file}${suffix}"`)
+    // Page links, in the clean form (book-pandit, ./ for the home page) or the
+    // old .html one. A page that exists in this language stays relative; any
+    // other climbs to the English copy. Only names that ARE pages are touched.
+    .replace(/href="(\.\/|[\w-]+(?:\.html)?)([?#][^"]*)?"/g, (tag, name, suffix = '') => {
+      const file = name === './' ? 'index.html' : (name.endsWith('.html') ? name : `${name}.html`);
+      if (!fs.existsSync(path.join(ROOT, file))) return tag;
+      if (translated.has(file)) return `href="${name}${suffix}"`;
+      return `href="../${name === './' ? '' : name}${suffix}"`;
+    })
     .replace(/(["'(])(assets\/)/g, '$1../$2')
     // A srcset holds SEVERAL urls, and only the first one is preceded by a
     // quote: the rest follow a comma. Without this the Hindi pages pointed at
@@ -221,6 +237,10 @@ function reroot(html, translated, lang) {
     // falls back to the full-size original.
     .replace(/(,\s*)(assets\/)/g, '$1../$2')
     .replace(/(["'(])(aw\/)/g, '$1../$2')
+    // An inline <script type="module"> must import with './aw/...' (a bare 'aw/...'
+    // is not a valid module specifier), and the rule above cannot see past the './'.
+    // Without this the translated booking pages imported /hi/aw/... and stayed on Loading.
+    .replace(/(["'])\.\/(aw\/)/g, '$1../$2')
     .replace(/(["'])(style\.css)/g, '$1../$2')
     .replace(/(["'])(script\.js)/g, '$1../$2')
     .replace(/(["'])(astrologers-data\.js)/g, '$1../$2')
@@ -264,11 +284,48 @@ function buildPage(html, dict) {
 
 const { fitTitle } = require('./seo-title');
 
+// Puja copy (aw/puja-hindi-strings.json) and the sign-in popup text
+// (aw/ui-hindi-strings.json) have their own Hindi dictionaries. They only fill
+// gaps: the main dictionary wins a clash. Keys that came from the puja one are
+// remembered for the runtime filter below.
+const pujaKeysByLang = new Map();
+let pujaRuntimeLabels = null;
+// The catalogue labels the puja scripts draw at runtime (puja, city, state, country,
+// language and time-slot names) and every string literal in those scripts. Every
+// other puja string already in a page's markup is translated there.
+function pujaRuntime() {
+  if (pujaRuntimeLabels) return pujaRuntimeLabels;
+  const c = require('./puja-pages.js').catalog();
+  pujaRuntimeLabels = new Set([
+    ...c.pujas.map((x) => x.name), ...c.languages,
+    ...c.slots.map((x) => x.label), ...c.countries.map((x) => x.name),
+    ...c.cities.flatMap((x) => [x.name, x.state]),
+    ...['puja-booking.js', 'puja-notify.js', 'my-pujas.js', 'account-page.js', 'pandit-join.js', '../script.js'].flatMap((file) =>
+      [...fs.readFileSync(path.join(__dirname, file), 'utf8').matchAll(/'((?:[^'\\\n]|\\.)+)'|"((?:[^"\\\n]|\\.)+)"/g)].map((m) => m[1] || m[2])),
+  ]);
+  return pujaRuntimeLabels;
+}
+function addHindiExtras(lang, dict) {
+  if (lang.code !== 'hi') return;
+  const keys = new Set();
+  for (const name of ['ui-hindi-strings.json', 'puja-hindi-strings.json']) {
+    const file = path.join(__dirname, name);
+    if (!fs.existsSync(file)) continue;
+    for (const [en, tr] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')))) {
+      if (en === '_README' || !tr || dict[en]) continue;
+      dict[en] = tr;
+      if (name === 'puja-hindi-strings.json') keys.add(en);
+    }
+  }
+  pujaKeysByLang.set(lang.code, keys);
+}
+
 function loadDict(lang) {
   const file = path.join(__dirname, lang.strings);
   const dict = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
   if (!dict) return null;
   delete dict._README;
+  addHindiExtras(lang, dict);
   // apply-seo.js and the generators drop " | Astrowani" from a title that would
   // run past 60 characters (seo-title.js). The dictionary is keyed on the full
   // English title, so give each shortened title the same translation, or the
@@ -357,6 +414,7 @@ function buildLanguage(lang) {
     // `data-lang` is what script.js reads.
     out = out.replace(/<html([^>]*)\blang="[^"]*"/i, `<html$1lang="${lang.code}" data-lang="${lang.code}"`);
 
+    out = cleanHtmlLinks(out);
     if (!check) fs.writeFileSync(dest, out);
     built++;
   }
@@ -379,7 +437,11 @@ function buildLanguage(lang) {
     // that appears in no markup at all whatever its length.
     const runtime = Object.fromEntries(Object.entries(dict).filter(
       ([en, tr]) => tr && en.length <= RUNTIME_STRING_MAX
-        && (en.length <= RUNTIME_LABEL_MAX || !inMarkup.has(en)),
+        && (en.length <= RUNTIME_LABEL_MAX || !inMarkup.has(en))
+        // Puja copy already in a page's markup is translated there; only its catalogue
+        // labels are needed again by the puja scripts. Without this the file grew by
+        // 59 KB, mostly FAQ questions no script ever draws.
+        && (!(pujaKeysByLang.get(lang.code) || new Set()).has(en) || !inMarkup.has(en) || pujaRuntime().has(en)),
     ));
     const body = `// GENERATED by aw/make-lang-pages.js: do not edit.\n`
       + `window.ASTROWANI_LANG_STRINGS=${JSON.stringify(runtime)};\n`;

@@ -11,7 +11,7 @@ const e = (s) =>
       ])
   );
 const url = (page, category) =>
-  'blog.html' +
+  'blog' +
   (page > 1 || category
     ? '?' +
       new URLSearchParams({
@@ -95,7 +95,7 @@ async function archive(db, query, { hi = false } = {}) {
   const title = `${heading} | Astrowani Blog`;
   const filters = `<nav aria-label="${c.cats}"><a class="blog-pill${
     !category ? ' active' : ''
-  }" href="blog.html">${c.all}</a>${categories
+  }" href="blog">${c.all}</a>${categories
     .map(
       (cat) =>
         `<a class="blog-pill${cat.id === category ? ' active' : ''}" href="${e(
@@ -179,7 +179,7 @@ function register(app, db, options = {}) {
                 .status(404)
                 .type('html')
                 .send(
-                  '<!doctype html><meta name="robots" content="noindex, follow"><title>Archive not found</title><h1>Archive not found</h1><a href="blog.html">All articles</a>'
+                  '<!doctype html><meta name="robots" content="noindex, follow"><title>Archive not found</title><h1>Archive not found</h1><a href="blog">All articles</a>'
                 );
         if (route === 'archive') return res.json(data);
         let html = fs.readFileSync(path.join(root, hi ? 'hi/blog.html' : 'blog.html'), 'utf8');

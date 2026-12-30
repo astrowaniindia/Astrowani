@@ -119,50 +119,49 @@ async function completeRecharge({ razorpayOrderId, razorpayPaymentId, customerId
     return { matched: true, amountMismatch: true, customerId: row.customer_id };
   }
 
-  let cq = db.from('wallet_recharges')
-    .update({ razorpay_payment_id: razorpayPaymentId, status: 'paid', paid_at: new Date().toISOString() })
-    .eq('razorpay_order_id', razorpayOrderId)
-    .eq('status', 'created');
-  if (customerId) cq = cq.eq('customer_id', customerId);
-  const { data: claimed, error: claimErr } = await cq.select();
+  // Recharge bonus. Resolved HERE, by the server (never sent by the app), and BEFORE
+  // the claim, so it is written in the SAME update that marks the row paid.
+  //
+  // THAT ORDER IS THE WHOLE FIX (2026-12-15). The app callback and the Razorpay webhook
+  // race on every payment. This used to claim the row first and record the bonus in a
+  // second update afterwards. In the gap between the two, the losing caller read the
+  // row as 'paid' with bonus 0 and credited the plain amount under the shared
+  // idempotency key; the winner's credit of amount + bonus then hit that key and did
+  // nothing. 15 bonuses (13 of 48 in the Diwali offer, both of the first two New Year
+  // ones) were recorded on the row and never paid. With one update, no caller can ever
+  // see 'paid' without the bonus that goes with it.
+  //
+  // Resolving it can never cost the customer their recharge: bonusFor never throws and
+  // falls back to 0.
+  const resolved = await rechargeOffer.bonusFor(Number(row.amount));
+  let bonus = resolved.bonus > 0 ? resolved.bonus : 0;
+  let offerLabel = bonus > 0 ? resolved.label : null;
+
+  const claim = async (withBonus) => {
+    const patch = { razorpay_payment_id: razorpayPaymentId, status: 'paid', paid_at: new Date().toISOString() };
+    if (withBonus) Object.assign(patch, { bonus_amount: bonus, offer_label: offerLabel });
+    let cq = db.from('wallet_recharges')
+      .update(patch)
+      .eq('razorpay_order_id', razorpayOrderId)
+      .eq('status', 'created');
+    if (customerId) cq = cq.eq('customer_id', customerId);
+    return cq.select();
+  };
+
+  let { data: claimed, error: claimErr } = await claim(bonus > 0);
+  if (claimErr && bonus > 0) {
+    // Could not record the bonus with the claim (a missing column, say). Claim without
+    // it rather than lose the recharge: an unrecorded bonus is money with nothing to
+    // reconcile against, so it is not paid.
+    console.warn('[walletRecharge] could not record the bonus with the claim, crediting the recharge only:', claimErr.message);
+    bonus = 0;
+    offerLabel = null;
+    ({ data: claimed, error: claimErr } = await claim(false));
+  }
   if (claimErr) throw claimErr;
 
   if (claimed && claimed.length) {
     const r = claimed[0];
-
-    // Recharge bonus. Resolved HERE, once, by the server — never sent by the app — and
-    // written to the row before the credit so the figure survives independently of
-    // whatever the offer says later. Included in the SAME credit under the SAME key
-    // rather than credited separately: the app callback and the webhook race on every
-    // payment, and a second credit would be a second thing that could double-fire.
-    //
-    // A failure to resolve or record it must never cost the customer their recharge, so
-    // both are best-effort and fall back to a plain top-up.
-    let bonus = 0;
-    let offerLabel = null;
-    try {
-      const resolved = await rechargeOffer.bonusFor(Number(r.amount));
-      bonus = resolved.bonus;
-      offerLabel = resolved.label;
-      if (bonus > 0) {
-        const { error: markErr } = await db.from('wallet_recharges')
-          .update({ bonus_amount: bonus, offer_label: offerLabel })
-          .eq('id', r.id);
-        if (markErr) {
-          // Could not record it, so do not pay it: an unrecorded bonus is money given
-          // away with nothing to reconcile against, and the self-heal below would not
-          // know to repeat it.
-          console.warn('[walletRecharge] could not record the bonus, crediting the recharge only:', markErr.message);
-          bonus = 0;
-          offerLabel = null;
-        }
-      }
-    } catch (e) {
-      console.warn('[walletRecharge] bonus step failed, crediting the recharge only:', e.message);
-      bonus = 0;
-      offerLabel = null;
-    }
-
     const newBalance = await wallet.adjustCustomerWallet(r.customer_id, Number(r.amount) + bonus, {
       description: creditNote(razorpayPaymentId, bonus, offerLabel),
       idempotencyKey: creditKey(razorpayPaymentId),

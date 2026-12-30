@@ -1,7 +1,7 @@
-import { api, ApiError } from './api.js?v=84';
-import { getUser, isSignedIn, onAuthChange } from './session.js?v=84';
-import { loadScript } from './ui.js?v=84';
-import { track } from './analytics.js?v=84';
+import { api, ApiError } from './api.js?v=135';
+import { getUser, isSignedIn, onAuthChange } from './session.js?v=135';
+import { loadScript } from './ui.js?v=135';
+import { track } from './analytics.js?v=135';
 
 /**
  * The wallet. Deliberately thin: it reads and tops up the SAME balance the app
@@ -106,7 +106,8 @@ export function startRecharge(amount) {
         currency: order.currency || 'INR',
         name: 'Astrowani',
         description: 'Wallet recharge',
-        prefill: { name: user.name || '', contact: user.phoneNumber || '' },
+        // +91 form: Razorpay asks for the number again when it cannot read it.
+        prefill: { name: user.name || '', contact: user.phoneNumber ? `+91${String(user.phoneNumber).replace(/\D/g, '').slice(-10)}` : '' },
         theme: { color: '#592A19' },
         handler: async (response) => {
           // THE CREDIT HAPPENS SERVER-SIDE, AFTER SIGNATURE VERIFICATION. The
@@ -185,7 +186,7 @@ export async function ensureFunds({ rate, minutes = 5, label = 'consultation' })
       `You need at least ₹${needed} (${minutes} minutes at ₹${perMinute}/min) to start this ${label}. Your balance is ₹${balance}.`,
     );
   } catch (_) {}
-  window.location.href = `wallet.html?need=${needed}`;
+  window.location.href = `wallet?need=${needed}`;
   return false;
 }
 

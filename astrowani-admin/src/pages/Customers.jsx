@@ -128,7 +128,11 @@ const SPEND_FILTERS = [
 // Which date the date chips apply to. "Last recharge" is the default because the usual
 // question on this tab is "who paid us recently", but "who did we acquire in October"
 // needs the signup date and "when did they first convert" needs the first recharge.
+// 'any' is the default: a customer belongs to "Yesterday" if they recharged at any point
+// yesterday. Matching on the LAST recharge alone dropped everyone who recharged yesterday
+// and then again today, so Yesterday under-counted for exactly the best customers.
 const RECHARGE_DATE_BASIS = [
+  { key: 'any', label: 'Any recharge in range', title: 'Customers who made at least one paid recharge in the selected dates' },
   { key: 'last', label: 'Last recharge' },
   { key: 'first', label: 'First recharge' },
   { key: 'joined', label: 'Signup date' },
@@ -154,7 +158,7 @@ function RechargeActivitySection() {
   const [timeline, setTimeline] = useState(null); // { customer, loading, error, events }
   const [rechargeTimeFilter, setRechargeTimeFilter] = useState('all');
   const [rechargeRange, setRechargeRange] = useState({ ...EMPTY_RANGE }); // used when the filter is 'custom'
-  const [dateBasis, setDateBasis] = useState('last'); // which date the chips above apply to
+  const [dateBasis, setDateBasis] = useState('any'); // which date the chips above apply to
   const [rechargeWalletFilter, setRechargeWalletFilter] = useState('all'); // reuses WALLET_FILTERS
   const [categoryFilter, setCategoryFilter] = useState('all'); // 'all' or a spend category key
   const [countFilter, setCountFilter] = useState('all'); // how many times they recharged
@@ -211,8 +215,12 @@ function RechargeActivitySection() {
 
     return rows
       .filter((r) => {
-        const basisDate = dateBasis === 'joined' ? r.createdAt : dateBasis === 'first' ? r.firstRechargeAt : r.lastRechargeAt;
-        if (!inRange(basisDate, rechargeTimeFilter, rechargeRange)) return false;
+        if (dateBasis === 'any') {
+          if (rechargeTimeFilter !== 'all' && !(r.recharges || []).some((e) => inRange(e.paidAt, rechargeTimeFilter, rechargeRange))) return false;
+        } else {
+          const basisDate = dateBasis === 'joined' ? r.createdAt : dateBasis === 'first' ? r.firstRechargeAt : r.lastRechargeAt;
+          if (!inRange(basisDate, rechargeTimeFilter, rechargeRange)) return false;
+        }
 
         const wallet = Number(r.walletBalance || 0);
         if (rechargeWalletFilter === 'has' && !(wallet > 0)) return false;
@@ -246,14 +254,14 @@ function RechargeActivitySection() {
   const sorted = useMemo(() => sortRows(filtered, sort, RECHARGE_SORT), [filtered, sort]);
 
   const filtersActive =
-    rechargeTimeFilter !== 'all' || dateBasis !== 'last' || rechargeWalletFilter !== 'all' ||
+    rechargeTimeFilter !== 'all' || dateBasis !== 'any' || rechargeWalletFilter !== 'all' ||
     categoryFilter !== 'all' || countFilter !== 'all' || spendFilter !== 'all' ||
     minRecharged !== '' || maxRecharged !== '' || search !== '';
 
   const clearFilters = () => {
     setRechargeTimeFilter('all');
     setRechargeRange({ ...EMPTY_RANGE });
-    setDateBasis('last');
+    setDateBasis('any');
     setRechargeWalletFilter('all');
     setCategoryFilter('all');
     setCountFilter('all');

@@ -55,6 +55,77 @@ function toSource(input) {
   return cleaned.startsWith(QR_PREFIX) ? cleaned : `${QR_PREFIX}${cleaned}`;
 }
 
+/** "web_hi_kundli_reading" -> "Kundli reading (Hindi)". */
+function webPageLabel(source) {
+  let key = String(source || '').replace(/^web_/, '');
+  const hi = key.startsWith('hi_');
+  if (hi) key = key.slice(3);
+  const names = { home: 'Home page', blog_article: 'Blog articles', astrologer_profile: 'Astrologer profiles', story: 'Web stories' };
+  const name = names[key] || (key.charAt(0).toUpperCase() + key.slice(1)).replace(/_/g, ' ');
+  return hi ? `${name} (Hindi)` : name;
+}
+
+/**
+ * Installs that came from the "Get the app" buttons on astrowani.com, one row per page.
+ * Taps are counted by the website itself (POST /api/acquisition/web-tap); everything after
+ * that is the same funnel as a tracking link. Android only: an iPhone has no install
+ * referrer, so iPhone installs from the website are not in here.
+ */
+function WebsiteSection({ rows, loading }) {
+  const t = rows.reduce((a, r) => ({
+    taps: a.taps + (r.scans || 0), uniq: a.uniq + (r.uniqueScans || 0), opened: a.opened + (r.installsOpened || 0),
+    signups: a.signups + r.signups, paying: a.paying + r.payingCustomers, revenue: a.revenue + r.totalRecharged,
+  }), { taps: 0, uniq: 0, opened: 0, signups: 0, paying: 0, revenue: 0 });
+  return (
+    <div className="card" style={{ marginTop: 20 }}>
+      <h3 style={{ marginTop: 0 }}>From the website (astrowani.com)</h3>
+      <p className="muted" style={{ fontSize: 13, marginTop: -4 }}>
+        Every &quot;Get the app&quot; button on the website, by the page it was tapped on: tapped → opened the app → signed up → paid.
+        Android only (iPhones do not pass this on). Tap counting started on the day this section was added, so older signups
+        show with zero taps. Together: {t.taps} taps ({t.uniq} people) · {t.opened} opened the app · {t.signups} signed up ·{' '}
+        {t.paying} paid · {inr(t.revenue)}.
+      </p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th title="Taps on a Play Store button on this page (different people in brackets)">Taps</th>
+              <th title="Installs that opened the app at least once">Opened app</th>
+              <th>Signed up</th>
+              <th>Paid</th>
+              <th>Money in</th>
+              <th>Consultations</th>
+              <th>Last signup</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading && <tr><td colSpan={8} className="empty">Loading…</td></tr>}
+            {!loading && !rows.length && (
+              <tr><td colSpan={8} className="empty">Nothing from the website yet.</td></tr>
+            )}
+            {!loading && rows.map((r) => (
+              <tr key={r.source}>
+                <td>
+                  <div className="cell-title">{webPageLabel(r.source)}</div>
+                  <div className="cell-sub"><code>{r.source}</code></div>
+                </td>
+                <td>{r.scans || 0} <span className="muted">({r.uniqueScans || 0})</span></td>
+                <td>{r.installsOpened || 0}</td>
+                <td>{r.signups}</td>
+                <td>{r.payingCustomers} <span className="muted">{pct(r.payingCustomers, r.signups)}</span></td>
+                <td>{inr(r.totalRecharged)}</td>
+                <td>{r.sessions}</td>
+                <td>{day(r.lastSignupAt)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 async function downloadQr(source, label) {
   try {
     // 1024px and error-correction 'Q' (~25% recoverable): a poster gets rained on,
@@ -215,8 +286,16 @@ export default function QrCodes() {
   // are kept whole in their own section below, but do NOT count in the cards: deleting a
   // link is how you take it out of the numbers (a test link, a campaign that ended).
   // Nothing is erased — the archive section shows their own totals.
-  const visible = useMemo(() => rows.filter((r) => !r.archived && !r.deleted), [rows]);
-  const archivedRows = useMemo(() => rows.filter((r) => r.archived || r.deleted), [rows]);
+  // Website rows (web_<page>) are not links anyone made here: they are the "Get the app"
+  // buttons on astrowani.com, tagged by script.js. They get their own section below and
+  // stay out of the link table and its totals.
+  const linkRows = useMemo(() => rows.filter((r) => r.kind !== 'web'), [rows]);
+  const webRows = useMemo(
+    () => rows.filter((r) => r.kind === 'web').sort((a, b) => b.signups - a.signups || (b.scans || 0) - (a.scans || 0)),
+    [rows],
+  );
+  const visible = useMemo(() => linkRows.filter((r) => !r.archived && !r.deleted), [linkRows]);
+  const archivedRows = useMemo(() => linkRows.filter((r) => r.archived || r.deleted), [linkRows]);
 
   const restore = async (r) => {
     if (!window.confirm(`Bring "${r.label || r.source}" back into the active list?`)) return;
@@ -580,6 +659,8 @@ export default function QrCodes() {
           </tbody>
         </table>
       </div>
+
+      <WebsiteSection rows={webRows} loading={loading} />
 
       {archivedRows.length > 0 && (
         <details className="card" style={{ marginTop: 20 }}>

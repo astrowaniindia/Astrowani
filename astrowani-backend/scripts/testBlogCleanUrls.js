@@ -66,7 +66,9 @@ function relativeRefsResolve(html, label) {
     const rel = decodeURIComponent(abs.pathname.slice((new URL(BASE).pathname === '/' ? 0 : new URL(BASE).pathname.length) + 1)) || 'index.html';
     // The two dynamic page families are served by the backend, not by a file.
     if (/^(hi\/)?(blog|stories)\/[a-z0-9-]+$/.test(rel)) { checked++; continue; }
-    if (!fs.existsSync(path.join(SITE, fileForPath(rel) || rel))) bad.push(`${r} -> ${rel}`);
+    // A clean page address (/about) is served from about.html (nginx try_files $uri.html).
+    const f = path.join(SITE, fileForPath(rel) || rel);
+    if (!fs.existsSync(f) && !fs.existsSync(`${f}.html`)) bad.push(`${r} -> ${rel}`);
     checked++;
   }
   ok(checked > 10, `${label}: page has relative assets to check (${checked})`);

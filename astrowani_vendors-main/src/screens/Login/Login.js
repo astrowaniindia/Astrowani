@@ -21,6 +21,7 @@ import {LanguageContext} from '../../context/LanguageContext';
 import LanguageToggle from '../../components/LanguageToggle';
 import {sanitizePhoneInput} from '../../utils/phoneInput';
 import {LEGAL_LINKS} from '../../config/legal';
+import { captureEvent } from '../../utils/Analytics';
 
 const Login = ({navigation}) => {
   const {t} = useContext(LanguageContext);
@@ -52,12 +53,14 @@ const Login = ({navigation}) => {
         intent: 'login',
       });
       if (res?.data?.success) {
+        captureEvent('login_otp_sent', { intent: 'login' });
         navigation.navigate('VerifyOtp', { phoneNumber, role: 'astrologer' });
       } else {
         Alert.alert(t('login.error'), res?.data?.message || t('login.otpSendFailed'));
       }
     } catch (error) {
       const data = error?.response?.data;
+      captureEvent('login_otp_failed', { intent: 'login', code: data?.code || String(error?.response?.status || 'network') });
       if (data?.code === 'NO_ACCOUNT') {
         Alert.alert(t('login.notFound'), t('login.noAccountFound'));
       } else if (data?.code === 'OTP_THROTTLED' && data?.codeStillValid) {

@@ -29,6 +29,7 @@ import { scale, verticalScale, moderateScale } from '../../utils/Scaling';
 import Instance from '../../api/ApiCall';
 import { LanguageContext } from '../../context/LanguageContext';
 import { captureEvent } from '../../utils/Analytics';
+import { applyReferralCode, readReferralInput, REFERRAL_INPUT_MAX } from '../../utils/referralCode';
 import { prefetchFreeCallOffer, getFreeCallOffer } from '../../api/FreeCallApi';
 import { markFreeCallOfferSeen } from '../../utils/onboardingFlags';
 import { clearPendingFreeCall } from '../../utils/freeCallInvite';
@@ -52,6 +53,8 @@ export default function SignupName({ navigation }) {
   // the sixth digit lands, leaving no time to type one. Applied right after the
   // name is saved, through /api/customer/referral/apply.
   const [referralCode, setReferralCode] = useState('');
+  const [referralError, setReferralError] = useState('');
+  const refusedCodeRef = useRef(null);
   const [saving, setSaving] = useState(false);
 
   React.useEffect(() => {
@@ -135,23 +138,16 @@ export default function SignupName({ navigation }) {
       await AsyncStorage.setItem('userData', JSON.stringify(updated));
       captureEvent('signup_name_saved');
 
-      // Best effort, and deliberately never blocking: a wrong or expired code must
-      // not stop a new customer from reaching the app. Nothing is shown on failure
-      // beyond the analytics event; the reward is the referrer's, not theirs.
-      const code = referralCode.trim().toUpperCase();
-      if (code) {
-        try {
-          await Instance.post(
-            '/api/customer/referral/apply',
-            { referralCode: code },
-            { headers: { Authorization: `Bearer ${token}` } },
-          );
-          captureEvent('referral_code_applied', { at: 'signup_name' });
-        } catch (e) {
-          captureEvent('referral_code_rejected', {
-            at: 'signup_name',
-            reason: e?.response?.data?.code || 'other',
-          });
+      // A wrong code is shown ONCE and never blocks: tapping again with the same code,
+      // or with the box empty, carries on without it.
+      const code = referralCode.trim();
+      if (code && code !== refusedCodeRef.current) {
+        const problem = await applyReferralCode(code, token, 'signup_name');
+        if (problem) {
+          refusedCodeRef.current = code;
+          setReferralError(t(`signupName.referral.${problem}`));
+          referralRef.current?.focus();
+          return;
         }
       }
       // The account and the name are already saved by here, so a failure while
@@ -216,17 +212,22 @@ export default function SignupName({ navigation }) {
           <Text style={styles.referralLabel}>{t('signupName.referralLabel')}</Text>
           <TextInput
             ref={referralRef}
-            style={[styles.input, styles.referralInput]}
+            style={[styles.input, styles.referralInput, !!referralError && styles.referralInputError]}
             placeholder={t('signupName.referralPlaceholder')}
             placeholderTextColor="#9b8f8a"
             value={referralCode}
-            onChangeText={(v) => setReferralCode(v.toUpperCase())}
+            onChangeText={(v) => {
+              setReferralCode(readReferralInput(v));
+              setReferralError('');
+              refusedCodeRef.current = null;
+            }}
             autoCapitalize="characters"
             autoCorrect={false}
-            maxLength={10}
+            maxLength={REFERRAL_INPUT_MAX}
             returnKeyType="done"
             onSubmitEditing={handleContinue}
           />
+          {!!referralError && <Text style={styles.referralErrorText}>{referralError}</Text>}
         </ScrollView>
 
         <View style={[styles.footer, { paddingBottom: insets.bottom + verticalScale(10) }]}>
@@ -302,6 +303,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   referralInput: { marginTop: 0 },
+  referralInputError: { borderColor: '#c0392b' },
+  referralErrorText: {
+    marginTop: verticalScale(6),
+    fontSize: moderateScale(12.5),
+    lineHeight: moderateScale(18),
+    color: '#c0392b',
+  },
   footer: {
     paddingHorizontal: scale(18),
     paddingTop: verticalScale(10),

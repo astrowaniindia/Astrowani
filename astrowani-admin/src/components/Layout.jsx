@@ -98,6 +98,7 @@ const ALL_GROUPS = [
       { to: '/make-busy', label: 'Make Astrologer Busy', badge: 'New' },
       { to: '/new-entries', label: 'New Astrologers', badge: 'Review' },
       { to: '/customers', label: 'Customer Tracking', badge: 'Live' },
+      { to: '/referrals', label: 'Referrals', badge: 'New' },
       { to: '/leaderboard', label: 'Earnings Leaderboard' },
       { to: '/reviews', label: 'Customer Reviews' },
       { to: '/platform-reviews', label: 'Platform Reviews' },
@@ -147,8 +148,8 @@ const ALL_GROUPS = [
       { to: '/blogs', label: 'Astrology Articles' },
       { to: '/thoughts', label: 'Home Greeting' },
       { to: '/categories', label: 'Specialty Categories' },
-      { to: '/notification-center', label: 'Notification Center' },
-      { to: '/notifications', label: 'Quick Push (classic)' },
+      { to: '/notifications', label: 'Notifications' },
+      { to: '/notification-center', label: 'Notification Center (advanced)' },
       { to: '/app-prompts', label: 'In-App Prompts' },
       { to: '/referral-popup', label: 'Referral Popups' },
     ],
@@ -170,6 +171,56 @@ const ALL_GROUPS = [
     items: [
       { to: '/support-inbox', label: 'Support Messages' },
       { to: '/support', label: 'Support Tickets' },
+    ],
+  },
+  {
+    // A mini admin of its own for the doorstep puja business (owner, 2026-12-15): every
+    // puja screen lives here and nowhere else, LAST in the sidebar and in its own saffron
+    // colour so it never blends in with the astrology tools. Shown in every workspace.
+    // A new puja admin screen goes in this list.
+    id: 'puja',
+    workspace: 'puja',
+    theme: 'puja',
+    title: 'Astrowani Puja Bookings',
+    items: [
+      { to: '/puja-bookings', label: 'Bookings', end: true },
+      { to: '/puja-referrals', label: 'Referral Gifts' },
+      { to: '/puja-reviews', label: 'Reviews' },
+      { to: '/puja-waitlist', label: 'City Waitlist' },
+      { to: '/pandit-applications', label: 'Pandit Applications' },
+      // Also under Consultations & Live, on purpose (owner, 2026-12-15): it is reached
+      // from both places.
+      { to: '/live-aarti', label: 'Live Aarti & Pooja' },
+    ],
+  },
+  {
+    // Puja analytics for the WEBSITE only (owner, 2026-12-15: website and app are never
+    // mixed, each has its own section). Screens: src/pages/puja-analytics/, data:
+    // astrowani-backend/src/pujaAnalyticsRoutes.js.
+    id: 'puja-analytics-web',
+    workspace: 'puja',
+    theme: 'puja',
+    title: 'Puja Analytics: Website',
+    items: [
+      { to: '/puja-web-overview', label: 'Overview' },
+      { to: '/puja-web-funnel', label: 'Booking Funnel' },
+      { to: '/puja-web-pujas', label: 'Pujas & Cities' },
+      { to: '/puja-web-sources', label: 'Where They Came From' },
+      { to: '/puja-web-customers', label: 'Customers & Ratings' },
+    ],
+  },
+  {
+    // Puja analytics for the CUSTOMER APP only. Same five screens, app data only.
+    id: 'puja-analytics-app',
+    workspace: 'puja',
+    theme: 'puja',
+    title: 'Puja Analytics: App',
+    items: [
+      { to: '/puja-app-overview', label: 'Overview' },
+      { to: '/puja-app-funnel', label: 'Booking Funnel' },
+      { to: '/puja-app-pujas', label: 'Pujas & Cities' },
+      { to: '/puja-app-sources', label: 'Where They Came From' },
+      { to: '/puja-app-customers', label: 'Customers & Ratings' },
     ],
   },
 ];
@@ -198,20 +249,22 @@ export default function Layout() {
     }
 
     if (activeWorkspace !== 'all') {
-      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye' || g.id === 'payments');
+      groups = groups.filter((g) => g.workspace === activeWorkspace || g.id === 'overview' || g.id === 'birdeye' || g.id === 'payments' || g.id === 'puja' || g.id === 'puja-analytics-web' || g.id === 'puja-analytics-app');
     }
 
     return groups;
   }, [activeWorkspace, search]);
 
   const currentItem = useMemo(() => {
+    // The LONGEST matching path wins, so /live-aarti is not taken for /live.
+    let best = null;
     for (const g of ALL_GROUPS) {
-      const match = g.items.find((item) =>
-        item.end ? location.pathname === item.to : location.pathname.startsWith(item.to) && item.to !== '/'
-      );
-      if (match) return { group: g.title, label: match.label };
+      for (const item of g.items) {
+        const hit = item.end ? location.pathname === item.to : location.pathname.startsWith(item.to) && item.to !== '/';
+        if (hit && (!best || item.to.length > best.to.length)) best = { group: g.title, label: item.label, to: item.to };
+      }
     }
-    return { group: 'Executive Center', label: 'Dashboard' };
+    return best || { group: 'Executive Center', label: 'Dashboard' };
   }, [location.pathname]);
 
   return (
@@ -272,9 +325,10 @@ export default function Layout() {
             <div className="empty-nav">No matching tools found</div>
           ) : (
             filteredGroups.map((group) => (
-              <div key={group.id} className="nav-group">
+              <div key={group.id} className={`nav-group${group.theme ? ` nav-group-${group.theme}` : ''}`}>
                 <div className="nav-group-header" style={{ cursor: 'default' }}>
                   <div className="nav-group-title">
+                    {group.theme === 'puja' && <span className="nav-group-om" aria-hidden="true">ॐ</span>}
                     <span>{group.title}</span>
                   </div>
                 </div>

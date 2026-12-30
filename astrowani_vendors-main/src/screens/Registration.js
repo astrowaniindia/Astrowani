@@ -23,6 +23,7 @@ import { supabase } from '../api/SupabaseClient';
 import Instance from '../api/ApiCall';
 import { getFCMToken } from '../utils/Firebase';
 import { sanitizePhoneInput } from '../utils/phoneInput';
+import { captureEvent } from '../utils/Analytics';
 
 const Registration = ({ navigation }) => {
   const { t } = React.useContext(LanguageContext);
@@ -185,9 +186,11 @@ const Registration = ({ navigation }) => {
         return;
       }
 
+      captureEvent('signup_otp_sent');
       navigation.navigate('VerifyOtp', verifyParams);
     } catch (error) {
       const data = error?.response?.data;
+      captureEvent('signup_failed', { code: data?.code || String(error?.response?.status || 'network') });
       if (data?.code === 'OTP_THROTTLED' && data?.codeStillValid && verifyParams) {
         // See Login.js: a live code exists for this number, so carry on to the
         // OTP screen instead of dead-ending the signup here.
@@ -234,12 +237,29 @@ const Registration = ({ navigation }) => {
   // Indian languages were added with the 2026-12 South India expansion; the value is
   // the English name, matching what EditProfile's free-text field already stores.
   const languageOptions = [
-    { label: 'Hindi', value: 'Hindi' },
+    { label: 'Hindi (हिन्दी)', value: 'Hindi' },
     { label: 'English', value: 'English' },
-    { label: 'Tamil', value: 'Tamil' },
-    { label: 'Telugu', value: 'Telugu' },
-    { label: 'Kannada', value: 'Kannada' },
-    { label: 'Malayalam', value: 'Malayalam' },
+    { label: 'Tamil (தமிழ்)', value: 'Tamil' },
+    { label: 'Telugu (తెలుగు)', value: 'Telugu' },
+    { label: 'Kannada (ಕನ್ನಡ)', value: 'Kannada' },
+    { label: 'Malayalam (മലയാളം)', value: 'Malayalam' },
+    // More Indian languages (owner, 2026-12-12). Spelled the way the customer app's
+    // free-call language popup reads them, so keep these spellings.
+    { label: 'Bengali (বাংলা)', value: 'Bengali' },
+    { label: 'Marathi (मराठी)', value: 'Marathi' },
+    { label: 'Gujarati (ગુજરાતી)', value: 'Gujarati' },
+    { label: 'Punjabi (ਪੰਜਾਬੀ)', value: 'Punjabi' },
+    { label: 'Odia (ଓଡ଼ିଆ)', value: 'Odia' },
+    { label: 'Assamese (অসমীয়া)', value: 'Assamese' },
+    { label: 'Urdu (اردو)', value: 'Urdu' },
+    { label: 'Bhojpuri (भोजपुरी)', value: 'Bhojpuri' },
+    { label: 'Rajasthani (राजस्थानी)', value: 'Rajasthani' },
+    { label: 'Haryanvi (हरियाणवी)', value: 'Haryanvi' },
+    { label: 'Maithili (मैथिली)', value: 'Maithili' },
+    { label: 'Sindhi (سنڌي)', value: 'Sindhi' },
+    { label: 'Konkani (कोंकणी)', value: 'Konkani' },
+    { label: 'Nepali (नेपाली)', value: 'Nepali' },
+    { label: 'Sanskrit (संस्कृतम्)', value: 'Sanskrit' },
   ];
 
   const mobileOptions = [
@@ -561,7 +581,8 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: moderateScale(14),
-    fontFamily: 'Lato-Regular',
+    // No custom fontFamily: Lato has no Indian-script glyphs, and the language
+    // labels carry their own script (same reason as LanguagePickerModal).
     color: '#000', // Black color for dropdown items
   },
   selectedItemText: {

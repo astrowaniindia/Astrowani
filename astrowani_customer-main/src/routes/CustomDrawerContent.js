@@ -179,6 +179,7 @@ function CustomDrawerContent(props, navigation) {
     { trackKey: 'chat_history', iconName: 'forum', label: t('drawer.chatHistory'), onPress: () => props.navigation.navigate('ChatHistory') },
     { trackKey: 'favorites', iconName: 'favorite', label: t('drawer.myFavorites'), onPress: () => props.navigation.navigate('FavoriteScreen') },
     { trackKey: 'my_orders', iconName: 'shopping-bag', label: t('drawer.myOrders'), onPress: () => props.navigation.navigate('MyOrders') },
+    { trackKey: 'my_pujas', iconName: 'local-fire-department', label: t('drawer.myPujas'), onPress: () => props.navigation.navigate('MyPujas') },
     { trackKey: 'voice_notes', iconName: 'mic', label: t('drawer.voiceNotes'), onPress: () => props.navigation.navigate('VoiceNotes') },
   ];
   const exploreRows = [

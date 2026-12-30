@@ -437,7 +437,7 @@ module.exports = function registerAdminRoutes(app) {
         const storyUrls = stories.hasStory(row.content_en)
           ? [stories.storyUrl(row.slug), stories.hasHindi(row) ? stories.storyUrl(row.slug, SITE_BASE, true) : null]
           : [];
-        require('./indexNow').notify([postUrl(row.slug), hi, `${SITE_BASE}/blog.html`, ...storyUrls].filter(Boolean));
+        require('./indexNow').notify([postUrl(row.slug), hi, `${SITE_BASE}/blog`, ...storyUrls].filter(Boolean));
       }
     },
     // The article's address, /blog/<slug> — generated, validated and locked once

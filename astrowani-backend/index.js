@@ -66,12 +66,9 @@ const debtGuard = require('./src/debtGuard');
 // gift path below; never by consultations or remedy orders, which are exempt.
 const coins = require('./src/coins');
 
-// What the app ADVERTISES for a referral ("Get ₹50 per friend"). This is display
-// only — the amount actually credited comes from referrals.reward_amount on the
-// row itself, set by that column's DEFAULT when the referral is created.
-// MUST match the default in sql/referral_reward_50.sql, or the app promises one
-// figure and pays another.
-const REFERRAL_REWARD_AMOUNT = 50;
+// Referral codes, the reward amount and the admin's Referrals screen.
+const referrals = require('./src/referrals');
+const { REFERRAL_REWARD_AMOUNT } = referrals;
 const smsProviders = require('./src/smsProviders');
 const { TtlCache } = require('./src/ttlCache');
 const { rankAstrologers } = require('./src/astrologerRanking');
@@ -1207,6 +1204,9 @@ require('./src/acquisitionRoutes')(app);
 // Website analytics (/api/admin/website-analytics): astrowani.com traffic, clicks,
 // sources and app installs from the site. Reuses postHogRoutes' ENV_FILTER/runHogQL.
 require('./src/websiteAnalyticsRoutes')(app);
+require('./src/pujaAnalyticsRoutes')(app); // Admin -> Puja Analytics: Website / App, never mixed
+require('./src/panditApplications')(app); // Join as a Pandit (website) + Admin -> Pandit Applications
+require('./src/panditRoutes')(app); // The pandit app: an approved application's pujas (sql/pandit_app_on_applications.sql)
 
 // Notification management (admin broadcast/personal send + history)
 require('./src/notificationRoutes')(app);
@@ -1220,6 +1220,7 @@ require('./src/notifications/routes')(app);
 
 // Admin-triggerable referral popup (broadcast/personal send + history)
 require('./src/referralPopupRoutes')(app);
+referrals.registerAdminReferralRoutes(app);
 
 // App-update prompt + Play Store review prompt — public /api/app/update-check and
 // /api/app/review-prompt (both fail closed), plus the admin "notify everyone" send.
@@ -1250,12 +1251,15 @@ require('./src/uploadRoutes')(app);
 // three articles a day and cannot commit to the website's git-deployed directory.
 // See src/blogSitemap.js for why a sitemap matters disproportionately here.
 require('./src/blogSitemap')(app, supabase);
+// Website session replay switch + rate (admin → Analytics). See src/webReplayConfig.js.
+require('./src/webReplayConfig')(app, supabase);
 require('./src/videoRoutes').register(app, supabase);
 
 // Remedies commerce — saved addresses, multi-item cart checkout (Razorpay + wallet),
 // order history and cancellation. Owns /api/addresses/* and all of /api/orders/*,
 // including the GET /api/orders/mine that used to live in this file.
 require('./src/orderRoutes')(app);
+require('./src/pujaBookingRoutes')(app); // Book a Pandit: doorstep puja requests (sql/puja_bookings.sql)
 // Razorpay -> us, for payments whose app died before verify-payment landed.
 require('./src/razorpayWebhookRoutes')(app);
 const paymentFailureAlerts = require('./src/paymentFailureAlerts');
@@ -1281,6 +1285,7 @@ require('./src/appleNotificationRoutes')(app);
 // Free 12-minute introductory call — customer booking + admin management.
 // Also needs adminRoutes' requireAdmin, so it registers after it.
 const freeCallRoutes = require('./src/freeCallRoutes');
+const { pushRingCancelled } = require('./src/ringAstrologer');
 freeCallRoutes(app);
 // Lets it tell an astrologer why they have just been reserved for a "more minutes"
 // offer. Unconditional, like sessionManager.attachIo — notifying people must not be
@@ -2794,6 +2799,7 @@ app.post('/api/users/mobile-otp-verify', async (req, res) => {
             referred_customer_id: supabaseCustomerId,
             referral_code: String(referralCode).toUpperCase(),
             status: 'pending',
+            reward_amount: REFERRAL_REWARD_AMOUNT,
           }]);
         }
       }
@@ -4314,7 +4320,9 @@ app.post('/api/requests/:kind/:id/status', async (req, res) => {
       .eq('id', req.params.id)
       .eq(target.owner, customer.id)
       .eq('status', 'pending')
-      .select(`id, ${target.vendor}`);
+      // room_id for a call: the astrologer app keys its ringing notification on it,
+      // and the cancel push below must name it to pull that notification down.
+      .select(target.table === 'call_requests' ? `id, room_id, ${target.vendor}` : `id, ${target.vendor}`);
     if (error) {
       // A malformed id (not a uuid) is the client's mistake, not ours.
       if (error.code === '22P02') return res.status(400).json({ success: false, message: 'Invalid request id' });
@@ -4343,6 +4351,9 @@ app.post('/api/requests/:kind/:id/status', async (req, res) => {
           // The account room too: ringRoomFor targets the newest signed-in DEVICE, and a
           // popup showing on an older one must still come down.
           io.to(String(vendorId)).emit('request_cancelled', payload);
+          // Push too: an astrologer with the app in the background has no socket and
+          // their phone would ring on for a customer who already left.
+          pushRingCancelled(supabaseService, vendorId, { roomId: changedRow.room_id, callerId: customer.id });
         }
       } catch (emitErr) {
         console.warn('[requests] cancel relay failed:', emitErr.message);
@@ -4873,17 +4884,9 @@ app.post('/api/reviews/astrologer/:id/review', async (req, res) => {
   }
 });
 
-// Recent reviews across all astrologers — for the customer Home carousel.
-app.get('/api/reviews/astrologers/reviews', async (req, res) => {
-  try {
-    const { data, error } = await supabaseService
-      .from('reviews')
-      .select('rating, comment, created_at, customer_id, astrologer_id, author_name')
-      .eq('is_hidden', false)
-      .order('created_at', { ascending: false })
-      .limit(40);
-    if (error) throw error;
-    const rows = data || [];
+// Names, photos and astrologer names for a set of review rows, in the shape the
+// customer app's carousel card reads. Shared by both modes of the route below.
+async function formatReviewRows(rows) {
     const custIds = [...new Set(rows.map((r) => r.customer_id).filter(Boolean))];
     const astroIds = [...new Set(rows.map((r) => r.astrologer_id).filter(Boolean))];
     // profile_image is the column name on customers — the app's Image source
@@ -4905,6 +4908,9 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
       (a || []).forEach((x) => { astroNames[x.id] = `${x.first_name || ''} ${x.last_name || ''}`.trim() || 'Astrologer'; });
     }
     const formatted = rows.map((r) => ({
+      // Only present when the query selected it (the paged mode); the app uses
+      // it to drop a review that appears on two pages.
+      ...(r.id ? { reviewId: r.id } : {}),
       // Real customer -> their name/photo. Admin-added review (no customer_id) ->
       // the display name the admin gave it, no photo (admin didn't upload one here).
       user: {
@@ -4916,6 +4922,67 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
       comment: r.comment || '',
       createdAt: r.created_at,
     }));
+    return formatted;
+}
+
+// Photo-first, stable: see the comment at its use below.
+function photoFirst(list) {
+  return [...list.filter((r) => r.user.profilePic), ...list.filter((r) => !r.user.profilePic)];
+}
+
+const REVIEW_PAGE_MAX = 50;
+
+// Reviews across all astrologers — for the customer Home "What Our Clients Say"
+// carousel.
+//
+// TWO MODES, and the old one must not change:
+//  - No `limit` param (every installed build before 2026-12-15): the 40 newest,
+//    photo-first, at most 20 plus the admin platform reviews, as a bare array.
+//  - `?limit=N&offset=M` (the app from 2026-12-15): one PAGE of reviews that have
+//    written text, newest first, as {items, nextOffset, hasMore}. Home loads the
+//    next page as the customer scrolls to the end of the row, so every review can
+//    be reached without downloading all of them on every Home open. Star-only
+//    reviews are left out of this mode: a card with no words in a "what our
+//    clients say" row reads as broken. Platform reviews lead page 0 only and do
+//    not count toward `offset`, which counts `reviews` rows.
+app.get('/api/reviews/astrologers/reviews', async (req, res) => {
+  const paged = req.query.limit !== undefined;
+  try {
+    if (paged) {
+      const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), REVIEW_PAGE_MAX);
+      const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+      const { data, error } = await supabaseService
+        .from('reviews')
+        .select('id, rating, comment, created_at, customer_id, astrologer_id, author_name')
+        .eq('is_hidden', false)
+        .not('comment', 'is', null)
+        .neq('comment', '')
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: true }) // tie-break, so pages never overlap or skip
+        .range(offset, offset + limit - 1);
+      if (error) throw error;
+      const rows = data || [];
+      // hasMore is judged on the RAW page, before the whitespace filter below, so
+      // a page that loses a row to it does not end the list early.
+      const hasMore = rows.length === limit;
+      const withText = rows.filter((r) => String(r.comment || '').trim());
+      const items = photoFirst(await formatReviewRows(withText));
+      const platform = offset === 0 ? await loadPlatformReviews(20) : [];
+      return res.status(200).json({
+        items: [...platform, ...items],
+        nextOffset: offset + rows.length,
+        hasMore,
+      });
+    }
+
+    const { data, error } = await supabaseService
+      .from('reviews')
+      .select('rating, comment, created_at, customer_id, astrologer_id, author_name')
+      .eq('is_hidden', false)
+      .order('created_at', { ascending: false })
+      .limit(40);
+    if (error) throw error;
+    const formatted = await formatReviewRows(data || []);
     // Reviews with a real photo lead the carousel — a wall of the same
     // placeholder head reads as fake, a real face reads as a real customer.
     // A stable sort (has-photo first) rather than a hard filter, so a quiet
@@ -4931,7 +4998,8 @@ app.get('/api/reviews/astrologers/reviews', async (req, res) => {
     return res.status(200).json([...platform, ...withPhoto, ...withoutPhoto].slice(0, 20 + platform.length));
   } catch (e) {
     noteReadFailure('reviews-all', e);
-    return res.status(200).json([]);
+    // Each mode fails in its own shape, so the app never mistakes one for the other.
+    return res.status(200).json(paged ? { items: [], nextOffset: 0, hasMore: false } : []);
   }
 });
 
@@ -6490,8 +6558,8 @@ app.post('/api/customer/referral/apply', async (req, res) => {
     } catch (_) {
       return res.status(401).json({ success: false, message: 'Unauthorized' });
     }
-    const code = String(req.body?.referralCode || '').trim().toUpperCase();
-    if (!code) return res.status(400).json({ success: false, code: 'CODE_REQUIRED' });
+    const typed = String(req.body?.referralCode || '').trim();
+    if (!typed) return res.status(400).json({ success: false, code: 'CODE_REQUIRED' });
 
     const userId = decoded.userId || decoded.id;
     let me = null;
@@ -6503,32 +6571,16 @@ app.post('/api/customer/referral/apply', async (req, res) => {
     }
     if (!me) return res.status(404).json({ success: false, code: 'NO_ACCOUNT' });
 
-    if (Date.now() - new Date(me.created_at).getTime() > REFERRAL_APPLY_WINDOW_MS) {
-      return res.status(409).json({ success: false, code: 'TOO_LATE' });
-    }
-    if (String(me.referral_code || '').toUpperCase() === code) {
-      return res.status(400).json({ success: false, code: 'OWN_CODE' });
-    }
-
-    const { data: existing } = await supabaseService
-      .from('referrals').select('id').eq('referred_customer_id', me.id).limit(1);
-    if (existing && existing.length) {
-      return res.status(409).json({ success: false, code: 'ALREADY_REFERRED' });
-    }
-
-    const { data: referrer } = await supabaseService
-      .from('customers').select('id').eq('referral_code', code).limit(1).maybeSingle();
-    if (!referrer?.id || referrer.id === me.id) {
-      return res.status(404).json({ success: false, code: 'INVALID_CODE' });
-    }
-
-    const { error: insertError } = await supabaseService.from('referrals').insert([{
-      referrer_customer_id: referrer.id,
-      referred_customer_id: me.id,
-      referral_code: code,
-      status: 'pending',
-    }]);
-    if (insertError) throw insertError;
+    const refuse = (status, code) => {
+      referrals.recordAttempt(me.id, typed, code); // best effort, never awaited
+      return res.status(status).json({ success: false, code });
+    };
+    if (Date.now() - new Date(me.created_at).getTime() > REFERRAL_APPLY_WINDOW_MS) return refuse(409, 'TOO_LATE');
+    const referrer = await referrals.findReferrer(typed);
+    if (!referrer) return refuse(404, 'INVALID_CODE');
+    if (referrer.id === me.id) return refuse(400, 'OWN_CODE');
+    if (!(await referrals.createReferral(referrer, me.id))) return refuse(409, 'ALREADY_REFERRED');
+    referrals.recordAttempt(me.id, typed, 'applied');
     return res.status(200).json({ success: true });
   } catch (err) {
     console.error('POST /api/customer/referral/apply error:', err.message);

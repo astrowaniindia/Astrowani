@@ -165,12 +165,12 @@ function buildBlogStory(row, { base = SITE_BASE, hi = false } = {}) {
       { kind: 'cover', id: 'cover', image: poster, eyebrow: c.eyebrow, title, sub: fmtDate(row.created_at, hi) },
       ...sections.map((s, i) => ({ id: `s${i + 1}`, eyebrow: `${i + 1} / ${sections.length}`, title: s.heading, text: s.text })),
       { id: 'read', eyebrow: c.readEyebrow, title: c.readTitle, text: describe(row, hi), href: article, cta: c.readCta },
-      { id: 'consult', eyebrow: c.ctaEyebrow, title: c.ctaTitle, text: c.ctaText, href: `${base}/${hi ? 'hi/' : ''}consult.html?mode=chat`, cta: c.ctaButton, brand: 'Astrowani' },
+      { id: 'consult', eyebrow: c.ctaEyebrow, title: c.ctaTitle, text: c.ctaText, href: `${base}/${hi ? 'hi/' : ''}consult?mode=chat`, cta: c.ctaButton, brand: 'Astrowani' },
     ],
   });
 }
 
-const NOT_FOUND = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>Story not found | Astrowani</title></head><body><h1>Story not found</h1><p><a href="../blog.html">Astrowani blog</a></p></body></html>';
+const NOT_FOUND = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>Story not found | Astrowani</title></head><body><h1>Story not found</h1><p><a href="../blog">Astrowani blog</a></p></body></html>';
 
 const COLUMNS = 'id, slug, title, title_en, title_hi, content_en, content_hi, excerpt, excerpt_hi, meta_description, meta_description_hi, thumbnail, created_at, updated_at';
 

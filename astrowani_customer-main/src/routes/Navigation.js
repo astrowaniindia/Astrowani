@@ -100,6 +100,9 @@ import ShubhMuhurat from '../screens/drawerScreens/FreeSeviceScreen/ShubhMuhurat
 import Home from '../screens/Home/Home';
 import ReferAndEarnScreen from '../screens/drawerScreens/ReferAndEarnScreen';
 import MyOrdersScreen from '../screens/drawerScreens/MyOrdersScreen';
+import PujaBooking from '../screens/Puja/PujaBooking';
+import MyPujas from '../screens/Puja/MyPujas';
+import PujaDetail from '../screens/Puja/PujaDetail';
 // "What's coming to Astrowani" — the browsable tour of features being built. These are
 // informational screens, not live mechanics; see components/gamification/gamificationFeatures.js.
 import GamificationHub from '../screens/Gamification/GamificationHub';
@@ -407,6 +410,32 @@ export default function Navigation({ initialRoute, initialParams, onReady }) {
           component={MyOrdersScreen}
           options={{
             title: navTitle('My Orders', t),
+            headerStyle: { backgroundColor: COLORS.AstroMaroon },
+            headerTintColor: '#fff',
+            headerTitleStyle: { fontSize: moderateScale(18) },
+          }}
+        />
+        <Stack.Screen
+          name="PujaBooking"
+          component={PujaBooking}
+          options={{
+            title: navTitle('Book a Pandit', t),
+            headerStyle: { backgroundColor: COLORS.AstroMaroon },
+            headerTintColor: '#fff',
+            headerTitleStyle: { fontSize: moderateScale(18) },
+          }}
+        />
+        <Stack.Screen
+          name="PujaDetail"
+          component={PujaDetail}
+          // The page draws its own back button over the photo gallery.
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="MyPujas"
+          component={MyPujas}
+          options={{
+            title: navTitle('My Pujas', t),
             headerStyle: { backgroundColor: COLORS.AstroMaroon },
             headerTintColor: '#fff',
             headerTitleStyle: { fontSize: moderateScale(18) },
@@ -1139,7 +1168,9 @@ function HomeStack({ navigation }) {
         name="HomeScreen"
         component={Home}
         options={{
-          header: () => <CustomHeader title="Astrowani" showLanguage={true} />,
+          header: () => <CustomHeader title="Astrowani" showLanguage={true} sideToggle />,
+          // Maroon, not the stack's cream, so nothing light can show at the bar's edge.
+          contentStyle: { backgroundColor: COLORS.AstroMaroon },
         }}
       />
       <Stack.Screen

@@ -165,6 +165,97 @@ module.exports = function registerNotificationPlatformRoutes(app) {
     });
   }));
 
+  // ── Sent history: every notification an admin (or an automation) sent ──────
+  // One list over the TWO places sends are logged: notification_broadcasts (the
+  // classic Quick Push page, free-call invites, app-update/review prompts) and
+  // notification_campaigns (Notification Center, scheduled sends, automations).
+  // Full copy is returned (title, description, Hindi, image, link), because the
+  // old history tables showed the title only. Drafts are not "sent", so they are
+  // left out. Search is done in JS on purpose: a request value never goes into a
+  // PostgREST filter string (see src/pgrstFilter.js).
+  // Not /history: that path belongs to src/notificationRoutes.js and registers first.
+  app.get('/api/admin/notifications/sent-history', requireAdmin, h(async (req, res) => {
+    const DAY = 86400000;
+    const toMs = req.query.to ? Date.parse(req.query.to) : NaN;
+    const fromMs = req.query.from ? Date.parse(req.query.from) : NaN;
+    const to = Number.isFinite(toMs) ? new Date(toMs + DAY - 1) : new Date();
+    const from = Number.isFinite(fromMs) ? new Date(fromMs) : new Date(to.getTime() - 90 * DAY);
+    const CAP = 1000;
+
+    const [bRes, cRes] = await Promise.all([
+      client().from('notification_broadcasts').select('*')
+        .gte('created_at', from.toISOString()).lte('created_at', to.toISOString())
+        .order('created_at', { ascending: false }).limit(CAP),
+      client().from('notification_campaigns')
+        .select('id, name, status, category, audience, target_ids, segments, filters, title, body, title_hi, body_hi, image_url, deep_link, variants, scheduled_at, automation_id, created_by, recipient_count, sent_count, failed_count, suppressed_count, delivered_count, opened_count, clicked_count, created_at, started_at, finished_at, error')
+        .neq('status', 'draft')
+        .gte('created_at', from.toISOString()).lte('created_at', to.toISOString())
+        .order('created_at', { ascending: false }).limit(CAP),
+    ]);
+    if (bRes.error) throw bRes.error;
+    if (cRes.error) throw cRes.error;
+
+    // Names for campaigns sent to specific people (target_ids holds ids only).
+    const custIds = new Set(); const astroIds = new Set();
+    for (const c of cRes.data || []) {
+      const ids = Array.isArray(c.target_ids) ? c.target_ids.slice(0, 50) : [];
+      for (const id of ids) (String(c.audience).startsWith('astrologer') ? astroIds : custIds).add(id);
+    }
+    const names = {};
+    const loadNames = async (table, ids) => {
+      const list = [...ids];
+      for (let i = 0; i < list.length; i += 150) {
+        const { data } = await client().from(table).select('id, name').in('id', list.slice(i, i + 150));
+        for (const r of data || []) names[r.id] = r.name || null;
+      }
+    };
+    await Promise.all([loadNames('customers', custIds), loadNames('astrologers', astroIds)]);
+
+    const fromBroadcasts = (bRes.data || []).map((b) => {
+      const [aud, seg] = String(b.audience || '').split(':');
+      const source = aud === 'free_call_invite' ? 'free_call_invite'
+        : (/prompt$/i.test(b.target_name || '') ? 'app_prompt' : 'quick_push');
+      return {
+        key: `b:${b.id}`, source, id: b.id, sent_at: b.created_at, status: 'sent',
+        audience: aud, segments: seg ? seg.split(',') : null,
+        target: b.target_name || null,
+        title: b.title, body: b.body, title_hi: null, body_hi: null, image_url: null, deep_link: null,
+        recipients: b.recipient_count, reached: b.push_success, failed: b.push_failure,
+        held_back: null, opened: null, clicked: null, name: null, category: null, error: null,
+      };
+    });
+    const fromCampaigns = (cRes.data || []).map((c) => {
+      const ids = Array.isArray(c.target_ids) ? c.target_ids : [];
+      const shown = ids.slice(0, 50).map((id) => names[id] || 'Unknown');
+      return {
+        key: `c:${c.id}`, id: c.id, sent_by: c.created_by || null,
+        // Live-stream alerts are written by src/liveExtras.js, not by a person.
+        source: c.created_by === 'live_alerts' ? 'live_alert' : (c.automation_id ? 'automation' : 'campaign'),
+        sent_at: c.started_at || c.scheduled_at || c.created_at, status: c.status,
+        audience: c.audience, segments: c.segments || null,
+        target: ids.length ? shown.join(', ') + (ids.length > 50 ? ` +${ids.length - 50} more` : '') : null,
+        filters: c.filters && Object.keys(c.filters).length ? c.filters : null,
+        title: c.title, body: c.body, title_hi: c.title_hi, body_hi: c.body_hi,
+        image_url: c.image_url, deep_link: c.deep_link, variants: c.variants || null,
+        recipients: c.recipient_count, reached: c.sent_count, failed: c.failed_count,
+        held_back: c.suppressed_count, opened: c.opened_count, clicked: c.clicked_count,
+        name: c.name, category: c.category, error: c.error, scheduled_at: c.scheduled_at,
+      };
+    });
+
+    let rows = [...fromBroadcasts, ...fromCampaigns];
+    const q = String(req.query.q || '').trim().toLowerCase();
+    if (q) {
+      rows = rows.filter((r) => [r.title, r.body, r.title_hi, r.body_hi, r.target, r.name]
+        .some((v) => v && String(v).toLowerCase().includes(q)));
+    }
+    rows.sort((a, b) => new Date(b.sent_at).getTime() - new Date(a.sent_at).getTime());
+    return res.json({
+      success: true, from: from.toISOString(), to: to.toISOString(), data: rows,
+      truncated: (bRes.data || []).length >= CAP || (cRes.data || []).length >= CAP,
+    });
+  }));
+
   // ── Campaigns ─────────────────────────────────────────────────────────────
   app.get('/api/admin/notifications/campaigns', requireAdmin, h(async (req, res) => {
     let q = client().from('notification_campaigns')

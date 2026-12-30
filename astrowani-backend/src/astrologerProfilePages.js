@@ -118,9 +118,9 @@ function facts(row, cats) {
   const specialties = (Array.isArray(row.specialties) ? row.specialties : []).map((id) => cats[id]).filter(Boolean);
   const languages = (Array.isArray(row.languages) ? row.languages : []).filter(Boolean);
   const rates = [
-    row.is_chat_enabled && Number(row.chat_charge_per_minute) > 0 && ['Chat', Number(row.chat_charge_per_minute), `chat.html?astrologer=${encodeURIComponent(row.id)}`],
-    row.is_call_enabled && Number(row.call_charge_per_minute) > 0 && ['Call', Number(row.call_charge_per_minute), `call.html?astrologer=${encodeURIComponent(row.id)}&type=audio`],
-    row.is_video_call_enabled && Number(row.video_charge_per_minute) > 0 && ['Video call', Number(row.video_charge_per_minute), `call.html?astrologer=${encodeURIComponent(row.id)}&type=video`],
+    row.is_chat_enabled && Number(row.chat_charge_per_minute) > 0 && ['Chat', Number(row.chat_charge_per_minute), `chat?astrologer=${encodeURIComponent(row.id)}`],
+    row.is_call_enabled && Number(row.call_charge_per_minute) > 0 && ['Call', Number(row.call_charge_per_minute), `call?astrologer=${encodeURIComponent(row.id)}&type=audio`],
+    row.is_video_call_enabled && Number(row.video_charge_per_minute) > 0 && ['Video call', Number(row.video_charge_per_minute), `call?astrologer=${encodeURIComponent(row.id)}&type=video`],
   ].filter(Boolean);
   const rating = Number(row.total_reviews) > 0 ? { value: Number(row.average_rating || 0).toFixed(1), count: Number(row.total_reviews) } : null;
   const photo = row.profile_pic_url && !String(row.profile_pic_url).startsWith('data:') ? imageUrl.avatarUrl(row.profile_pic_url) : null;
@@ -171,7 +171,7 @@ function renderProfile(shell, row, cats, reviews, { base = SITE_BASE } = {}) {
     person,
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
-      { '@type': 'ListItem', position: 2, name: 'Astrologers', item: `${base}/astrologers.html` },
+      { '@type': 'ListItem', position: 2, name: 'Astrologers', item: `${base}/astrologers` },
       { '@type': 'ListItem', position: 3, name: f.name },
     ] },
   ] };
@@ -203,7 +203,7 @@ function renderProfile(shell, row, cats, reviews, { base = SITE_BASE } = {}) {
 
   const body = `<main id="content">
 <div class="page-header">
-  <div class="crumb"><a href="index.html" style="color:var(--gold);">Home</a> · <a href="astrologers.html" style="color:var(--gold);">Astrologers</a> · ${escape(f.name)}</div>
+  <div class="crumb"><a href="./" style="color:var(--gold);">Home</a> · <a href="astrologers" style="color:var(--gold);">Astrologers</a> · ${escape(f.name)}</div>
   ${f.photo ? `<img src="${escape(f.photo)}" alt="${escape(f.name)}" width="120" height="120" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); margin:10px auto 14px; display:block;">` : ''}
   <h1 class="serif">${escape(f.name)}</h1>
   <p>${escape(summary)}</p>
@@ -227,7 +227,7 @@ function renderProfile(shell, row, cats, reviews, { base = SITE_BASE } = {}) {
     <h2 class="serif section-title" style="margin:44px 0 6px;">Reviews</h2>
     ${reviewsHtml}
 
-    <p style="margin:34px 0 0;"><a href="astrologers.html" style="color:var(--maroon); font-weight:700;">← See all astrologers</a></p>
+    <p style="margin:34px 0 0;"><a href="astrologers" style="color:var(--maroon); font-weight:700;">← See all astrologers</a></p>
   </div>
 </div>
 </main>`;
@@ -251,7 +251,7 @@ function render404(shell, base = SITE_BASE) {
   base = base.replace(/\/$/, '');
   const body = `<main id="content"><div class="page-header"><h1 class="serif">Astrologer not found</h1>
   <p>This profile is not available. The astrologer may no longer be taking consultations.</p>
-  <p style="margin-top:16px;"><a href="astrologers.html" style="color:var(--gold); font-weight:700;">See all astrologers</a></p></div></main>`;
+  <p style="margin-top:16px;"><a href="astrologers" style="color:var(--gold); font-weight:700;">See all astrologers</a></p></div></main>`;
   return absolutizeLinks(shell
     .replace(/<head>/i, `<head>\n<base href="${escape(`${base}/`)}">\n<meta name="robots" content="noindex, follow">`)
     .replace(/<title[^>]*>[\s\S]*?<\/title>/i, '<title>Astrologer not found | Astrowani</title>')

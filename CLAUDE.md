@@ -5709,3 +5709,90 @@ RESUMES it. Until now `busyStatus.js` made a live astrologer busy, so cards show
   IncomingRequestCard itself.
 - Verified: `node scripts/testLivePause.js` 24/24 offline (fails 3 when the flag is ignored).
   **Not exercised on a device**, and the camera hand-over between live and call is the risky part.
+
+---
+
+## Subsystem added 2026-12-15: Puja Analytics, website and app kept apart (EZ)
+
+Owner's rule: **the website and the app are never mixed.** Two sidebar sections in the admin,
+"Puja Analytics: Website" and "Puja Analytics: App", each with the same five screens
+(Overview, Booking Funnel, Pujas & Cities, Where They Came From, Customers & Ratings).
+Routes are one path segment each: `/puja-web-<screen>` and `/puja-app-<screen>`.
+
+- **Backend** `src/pujaAnalyticsRoutes.js`: `GET /api/admin/puja-analytics/:surface/:screen`,
+  `?days=` or `?from=&to=` (IST). Database numbers filter `puja_bookings.source` and
+  `puja_waitlist.source`; PostHog numbers filter `app = 'website'` or `app = 'customer'`
+  plus `ENV_FILTER`. Excluded customers are dropped. Each card fails alone (`errors`).
+- **`sql/puja_analytics.sql`, APPLIED 2026-12-15:** attribution columns on `puja_bookings`
+  (`utm_*`, `referrer_host`, `landing_page`, `first_visit_at`, `device_class`), a CHECK that
+  `source` is `website|app`, `puja_waitlist.source`, and a trigger that stamps
+  `assigned_at / confirmed_at / completed_at / cancelled_at` on every status change.
+- **Where a website booking came from is the FIRST visit** (90 days, `aw_first_visit` in
+  localStorage, `aw/analytics.js firstVisit()`), not the visit that booked. A later campaign
+  visit replaces a first visit that had none. Validated server-side by
+  `pujaBookingRoutes.attributionFrom`; an app booking never carries website tags (its source
+  is `customers.acquisition_source`).
+- **Every event on a puja page carries `business: 'puja'`, `puja_page`, `puja`,
+  `puja_place`, `puja_place_open`**, read off `<body data-pj-*>` that `aw/puja-pages.js`
+  writes. `pageType()` returns `'puja'` there.
+- New events, website and app alike: `puja_booking_step`, `puja_booking_closed` (left
+  without booking, with the step), `puja_booking_error` (field names only),
+  `puja_booking_failed`, `my_pujas_viewed`, `puja_proof_opened`, `puja_rated`,
+  `puja_referral_share`. App steps are puja / when / where; website steps are details /
+  puja / address.
+- The funnel compares people with people and bookings with bookings; one customer can send
+  several requests, so mixing them gives figures over 100%.
+- Verified: `node --env-file=.env scripts/pujaAnalyticsCheck.js` 46/46 against the live DB and
+  PostHog (adds one website and one app booking, asserts each moved ONLY its own surface,
+  removes them). Removing the source filter makes 7 checks fail. All ten screens were read
+  in a browser with test bookings. **App changes need an Android build or OTA to report
+  anything; the website changes need a website deploy.**
+
+### EZ2. Join as a Pandit (pandit registration on the website)
+
+`pandit-registration.html` (EN + HI, built by `aw/puja-pages.js` `panditJoinPage()`, script
+`aw/pandit-join.js`), linked from the Book a Pandit menu and the hub. Reviewed in
+Admin -> Astrowani Puja Bookings -> **Pandit Applications** (`pages/PanditApplications.jsx`).
+Backend `src/panditApplications.js`; table `pandit_applications` + private bucket
+`pandit-photos` (`sql/pandit_applications.sql`, **APPLIED 2026-12-15**).
+
+- **ONE page, no steps and no popup** (owner). The mobile box is also the OTP box: "Get OTP"
+  turns the same input into the code field, and six digits check themselves.
+- Asks: mobile (verified, never typed into the application), full name, photo, gothra,
+  jaati, years of experience, languages, cities from the catalogue + other cities + online,
+  pujas from the 181 in the catalogue (search, select all per group) + other pujas, about.
+- One application per account. The pandit can change it while it is `new`; once the team
+  marks it contacted/approved/rejected it is locked (409).
+- **Gothra and jaati are shown only in the admin**, and left out of the team email. The
+  photo is re-encoded by sharp (no location data) and stored privately; links are signed
+  for an hour.
+- Verified: `node --env-file=.env scripts/panditApplicationsCheck.js` 47/47 against the live
+  DB and storage (synthetic QA number 9123450004, removed after). Breaking the puja filter
+  and the lock gives 4 failures. Driven in a browser with an OTP stub that sends no SMS.
+- Nothing about it is in the astrologer app; an approved pandit is still added by the team.
+
+### EZ3. Puja bookings and Google Ads (Performance Max), and the merge of main
+
+- **puja-in-app now includes main** (merged 2026-12-15: 5-language website, browser free call,
+  Google Ads tag, language button). The puja branch's Hindi-builder changes were moved into
+  main's `aw/make-lang-pages.js` (puja pages in PAGES, `./aw/` reroot fix, the
+  ui/puja Hindi dictionaries for `hi` only). `aw/i18n.js` now reads
+  `window.ASTROWANI_LANG_STRINGS`. Puja copy is Hindi-only, so in ta/te/kn/ml the puja
+  pages fall under 90% coverage and are not built (the Pujas switch links to English).
+  The phone-menu breakpoint stays at the puja branch's 1000px, and main's header-fit
+  (`awFitNav`) was moved to the same number.
+- **Conversion:** `puja_booking_requested` is in `aw/google-tag.js` CONVERSION_LABELS with
+  an EMPTY label: nothing is sent until the owner creates the action in Google Ads and
+  the label is filled in. The booking reference goes as `transaction_id`.
+- **Click ids:** the website keeps the LATEST Google ad click (gclid / gbraid / wbraid,
+  90 days, `aw/analytics.js adClick`), separate from the first visit, and sends it with
+  a booking. Columns on `puja_bookings` (`sql/puja_google_ads.sql`, **APPLIED
+  2026-12-15**). App bookings never carry them.
+- **Offline conversions:** Admin -> Puja Bookings -> "Google Ads: completed pujas file"
+  downloads `GET /api/admin/puja-bookings/google-ads.csv`: completed website pujas with a
+  gclid, within 90 days of the click, valued at the agreed price, India time. Upload it in
+  Google Ads -> Conversions -> Uploads. gbraid/wbraid-only rows (iPhone) are counted but
+  left out of the file.
+- Verified: pujaAnalyticsCheck 51/51 (click ids + the file builder), a live HTTP test of
+  the download 7/7, pandit 47/47, payment failures 41/41; every page builder reports no
+  change on a second run; the click id is saved in a real browser.

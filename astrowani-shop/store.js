@@ -421,7 +421,7 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     {id:'gemstone', label:'Gemstones'},
     {id:'bracelet-mala', label:'Bracelets & Malas'},
     {id:'yantra', label:'Yantras'},
-    {id:'pooja', label:'Pooja & Incense'}
+    {id:'pooja', label:'Remedies & Incense'}
   ];
 
   var PURPOSES = [
@@ -454,7 +454,7 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     {id:'p18', name:'Vyapar Vriddhi Yantra for Business Growth', cat:'yantra', tags:['career','wealth'], price:1100, icon:'yantra', tint:'#8a6a3f', desc:'Placed at shop entrances and office desks to support steady business growth.', benefits:['Copper-etched plate','Suited for shop or office placement','Comes with care instructions']},
     {id:'p19', name:'Havan Samagri Kit', cat:'pooja', tags:['health','protection'], price:399, icon:'havan', tint:'#a97a1f', desc:'A complete pre-measured kit for a home havan, everything but the fire.', benefits:['Pre-measured herbs and samidha','Enough for one full havan','Instruction card included']},
     {id:'p20', name:'Camphor & Dhoop Combo', cat:'pooja', tags:['protection','health'], price:299, icon:'dhoop', tint:'#8a7d68', desc:'Daily-use camphor tablets and hand-rolled dhoop sticks for the home altar.', benefits:['Natural camphor, no synthetic additives','30 hand-rolled dhoop sticks','Compact box, easy to store']},
-    {id:'p21', name:'Copper Kalash Ritual Vessel', cat:'pooja', tags:['marriage','protection'], price:1100, icon:'kalash', tint:'#b8794a', desc:'A hand-beaten copper kalash for griha pravesh, weddings, and daily puja.', benefits:['Solid hand-beaten copper','Holds approx. 1.5 litres','Comes with a coconut-rest lid']},
+    {id:'p21', name:'Copper Kalash Ritual Vessel', cat:'pooja', tags:['marriage','protection'], price:1100, icon:'kalash', tint:'#b8794a', desc:'A hand-beaten copper kalash for griha pravesh, weddings, and daily remedies.', benefits:['Solid hand-beaten copper','Holds approx. 1.5 litres','Comes with a coconut-rest lid']},
     {"id":"p22","name":"Hessonite (Gomed)","cat":"gemstone","tags":["protection","career"],"price":2400,"icon":"gem","tint":"#8a4a1c","desc":"Rahu's stone, worn for sudden reversals in fortune and protection against unseen setbacks.","benefits":["Certified natural hessonite","Silver or panchdhatu setting","Best worn on a Saturday, per tradition"]},
     {"id":"p23","name":"Cat's Eye (Lehsunia)","cat":"gemstone","tags":["protection","health"],"price":5200,"icon":"gem","tint":"#7a7a4a","desc":"Ketu's stone, prescribed for sharpened intuition and protection from hidden risks.","benefits":["Certified chatoyant cat's eye","Silver setting, ring or pendant","Comes with a wearing-muhurat guide"]},
     {"id":"p24","name":"Opal","cat":"gemstone","tags":["love"],"price":3100,"icon":"gem","tint":"#d8c9e0","desc":"A Venus-associated stone worn for warmth in relationships and creative confidence.","benefits":["Natural play-of-colour opal","Silver setting included","Handle with care, a softer stone"]},
@@ -1957,42 +1957,42 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
   }
 
   var PUJAS = [
-    {"id":"pj1","n":"Gauri Ganesh Puja","h":"गौरी गणेश पूजा","d":"2 hrs","m":120,"p":2100,"img":"Gauri-Ganesh-pooja.jpg","c":["marriage"]},
-    {"id":"pj2","n":"Puja for Early Marriage","h":"शादी फेरे","d":"4 hrs","m":240,"p":5100,"img":"pandit-ji-marriage.webp","c":["marriage"]},
+    {"id":"pj1","n":"Gauri Ganesh Remedy","h":"गौरी गणेश उपाय","d":"2 hrs","m":120,"p":2100,"img":"Gauri-Ganesh-pooja.jpg","c":["marriage"]},
+    {"id":"pj2","n":"Remedy for Early Marriage","h":"शादी फेरे","d":"4 hrs","m":240,"p":5100,"img":"pandit-ji-marriage.webp","c":["marriage"]},
     {"id":"pj3","n":"Havan / Yagya","h":"हवन/यज्ञ","d":"2 hrs","m":120,"p":2100,"img":"Hawan-2.jpeg","c":["home"]},
-    {"id":"pj4","n":"Navgrah Shanti Puja","h":"नवग्रह शांति पूजा","d":"3 hrs","m":180,"p":2100,"img":"1776066332.webp","c":["dosh"]},
-    {"id":"pj5","n":"Lakshmi Narayan Puja","h":"लक्ष्मी नारायण पूजा","d":"3 hrs","m":180,"p":2100,"img":"1776066330.webp","c":["wealth"]},
-    {"id":"pj6","n":"Kalash sthapna puja","h":"कलश स्थापना/घट स्थापना पूजा","d":"2 hrs","m":120,"p":2100,"img":"kalash-sthapna-puja.webp","c":["home"]},
-    {"id":"pj7","n":"Shree Khatu shyam ji puja","h":"श्री खाटू श्याम पूजा","d":"2 hrs","m":120,"p":2100,"img":"1774709279.webp","c":["protection"]},
+    {"id":"pj4","n":"Navgrah Shanti Remedy","h":"नवग्रह शांति उपाय","d":"3 hrs","m":180,"p":2100,"img":"1776066332.webp","c":["dosh"]},
+    {"id":"pj5","n":"Lakshmi Narayan Remedy","h":"लक्ष्मी नारायण उपाय","d":"3 hrs","m":180,"p":2100,"img":"1776066330.webp","c":["wealth"]},
+    {"id":"pj6","n":"Kalash sthapna remedy","h":"कलश स्थापना/घट स्थापना उपाय","d":"2 hrs","m":120,"p":2100,"img":"kalash-sthapna-puja.webp","c":["home"]},
+    {"id":"pj7","n":"Shree Khatu shyam ji remedy","h":"श्री खाटू श्याम उपाय","d":"2 hrs","m":120,"p":2100,"img":"1774709279.webp","c":["protection"]},
     {"id":"pj8","n":"Sunderkand Path","h":"","d":"4 hrs","m":240,"p":2100,"img":"sunderkand-path.webp","c":["path","protection"]},
     {"id":"pj9","n":"Vijay Mantra Jaap","h":"विजय मन्त्र जाप","d":"1 day","m":1440,"p":7100,"img":"1776420712.png","c":["protection","path"]},
-    {"id":"pj10","n":"Hanuman Puja","h":"हनुमान पूजा","d":"2 hrs","m":120,"p":2100,"img":"1776066329.webp","c":["protection"]},
+    {"id":"pj10","n":"Hanuman Remedy","h":"हनुमान उपाय","d":"2 hrs","m":120,"p":2100,"img":"1776066329.webp","c":["protection"]},
     {"id":"pj11","n":"Namkaran Sanskar","h":"नामकरण संस्कार","d":"2 hrs","m":120,"p":2100,"img":"1776066331.webp","c":["sanskar"]},
     {"id":"pj12","n":"Gajender moksh stoter","h":"गजेन्द्रमोक्ष स्तोत्र","d":"3 hrs","m":180,"p":3100,"img":"gajender-moksh-stoter.webp","c":["path","health"]},
-    {"id":"pj13","n":"Mangal Dosh Puja","h":"मंगल दोष निवारण पूजा","d":"3 days","m":4320,"p":11000,"img":"1776420709.png","c":["dosh","marriage"]},
+    {"id":"pj13","n":"Mangal Dosh Remedy","h":"मंगल दोष निवारण उपाय","d":"3 days","m":4320,"p":11000,"img":"1776420709.png","c":["dosh","marriage"]},
     {"id":"pj14","n":"Gopal Sahastranaam Path","h":"गोपाल सहस्त्रनाम","d":"3 hrs","m":180,"p":3100,"img":"1776420704.webp","c":["path"]},
     {"id":"pj15","n":"Durga Saptashati Path","h":"दुर्गा सप्तशती पाठ","d":"9 days","m":12960,"p":11000,"img":"1776066327.webp","c":["path","protection"]},
-    {"id":"pj16","n":"Griha Pravesh Puja","h":"गृह प्रवेश पूजा","d":"3 hrs","m":180,"p":3100,"img":"1776066328.webp","c":["home"]},
+    {"id":"pj16","n":"Griha Pravesh Remedy","h":"गृह प्रवेश उपाय","d":"3 hrs","m":180,"p":3100,"img":"1776066328.webp","c":["home"]},
     {"id":"pj17","n":"Lalita Sahasranama Stotram","h":"ललिता सहस्त्रनाम स्तोत्र","d":"4 hrs","m":240,"p":4100,"img":"lalita-sahasranama-stotram.png","c":["path"]},
-    {"id":"pj18","n":"Pitra Dosh nivaran Puja Hawan","h":"पितृ दोष निवारण पूजा हवन","d":"5 days","m":7200,"p":41000,"img":"1776420710.png","c":["dosh","sanskar"]},
-    {"id":"pj19","n":"Kaal Sarp Dosh Puja","h":"काल सर्प दोष निवारण पूजा जप","d":"3 days","m":4320,"p":11000,"img":"1776420706.png","c":["dosh"]},
+    {"id":"pj18","n":"Pitra Dosh nivaran Remedy Hawan","h":"पितृ दोष निवारण उपाय हवन","d":"5 days","m":7200,"p":41000,"img":"1776420710.png","c":["dosh","sanskar"]},
+    {"id":"pj19","n":"Kaal Sarp Dosh Remedy","h":"काल सर्प दोष निवारण उपाय जप","d":"3 days","m":4320,"p":11000,"img":"1776420706.png","c":["dosh"]},
     {"id":"pj20","n":"Vishnu Sahasrananam Path","h":"विष्णु सहस्त्रनाम पाठ","d":"3 hrs","m":180,"p":4100,"img":"1776147243.webp","c":["path"]},
-    {"id":"pj21","n":"Kamya Puja","h":"काम्य पूजा मनोकामना पूर्ण","d":"4 hrs","m":240,"p":4100,"img":"1776420706.png","c":["wealth","path"]},
+    {"id":"pj21","n":"Kamya Remedy","h":"काम्य उपाय मनोकामना पूर्ण","d":"4 hrs","m":240,"p":4100,"img":"1776420706.png","c":["wealth","path"]},
     {"id":"pj22","n":"Mairt Sanjivani Anushthan","h":"मृत संजीवनी अनुष्ठान","d":"7 days","m":10080,"p":125000,"img":"Mrit-Sanjivini.jpeg","c":["health"]},
-    {"id":"pj23","n":"Vastu Shanti Puja","h":"वास्तु शांति पूजा","d":"4 hrs","m":240,"p":3100,"img":"1776066335.webp","c":["home","dosh"]},
-    {"id":"pj24","n":"Lagan sagai puja","h":"लगन सगाई पूजा","d":"2 hrs","m":120,"p":3100,"img":"Puja-for-Marriage.jpeg","c":["marriage"]},
-    {"id":"pj25","n":"Kubera Puja","h":"कुबेर पूजा","d":"2 hrs","m":120,"p":3100,"img":"1776066330.webp","c":["wealth"]},
-    {"id":"pj26","n":"Kul Devi Puja","h":"कुल देवी पूजा","d":"2 hrs","m":120,"p":3100,"img":"1776420707.png","c":["marriage"]},
+    {"id":"pj23","n":"Vastu Shanti Remedy","h":"वास्तु शांति उपाय","d":"4 hrs","m":240,"p":3100,"img":"1776066335.webp","c":["home","dosh"]},
+    {"id":"pj24","n":"Lagan sagai remedy","h":"लगन सगाई उपाय","d":"2 hrs","m":120,"p":3100,"img":"Puja-for-Marriage.jpeg","c":["marriage"]},
+    {"id":"pj25","n":"Kubera Remedy","h":"कुबेर उपाय","d":"2 hrs","m":120,"p":3100,"img":"1776066330.webp","c":["wealth"]},
+    {"id":"pj26","n":"Kul Devi Remedy","h":"कुल देवी उपाय","d":"2 hrs","m":120,"p":3100,"img":"1776420707.png","c":["marriage"]},
     {"id":"pj27","n":"Shri Sukt Strotam path","h":"श्री सूक्त पाठ","d":"3 hrs","m":180,"p":4100,"img":"1776420711.png","c":["wealth","path"]},
     {"id":"pj28","n":"Kanak Dhara Stotram","h":"कनक धारा स्तोत्र","d":"3 hrs","m":180,"p":4100,"img":"1776420707.png","c":["wealth","path"]},
     {"id":"pj29","n":"Satyanarayan Katha","h":"सत्यनारायण कथा","d":"3 hrs","m":180,"p":3100,"img":"1776066333.webp","c":["path","home"]},
-    {"id":"pj30","n":"Mool Shanti Puja","h":"मूल शांति","d":"3 hrs","m":180,"p":3100,"img":"1776420709.png","c":["dosh"]},
-    {"id":"pj31","n":"Rahu Ketu Mantra Jaap","h":"राहु केतु पूजा अनुष्ठान","d":"2 days","m":2880,"p":7100,"img":"1776420710.png","c":["dosh"]},
+    {"id":"pj30","n":"Mool Shanti Remedy","h":"मूल शांति","d":"3 hrs","m":180,"p":3100,"img":"1776420709.png","c":["dosh"]},
+    {"id":"pj31","n":"Rahu Ketu Mantra Jaap","h":"राहु केतु उपाय अनुष्ठान","d":"2 days","m":2880,"p":7100,"img":"1776420710.png","c":["dosh"]},
     {"id":"pj32","n":"Shani Vrat Udyapan","h":"शनि व्रत उद्यापन","d":"3 hrs","m":180,"p":3100,"img":"1776147232.webp","c":["vrat"]},
     {"id":"pj33","n":"Mangala Gauri Vrat Udyapan","h":"मंगला गौरी व्रत उद्यापन","d":"3 hrs","m":180,"p":4100,"img":"1776147533.webp","c":["vrat","marriage"]},
     {"id":"pj34","n":"Vaibhav Lakshmi Vrat Udyapan","h":"वैभव लक्ष्मी व्रत उद्यापन","d":"2 hrs","m":120,"p":3100,"img":"1776147234.webp","c":["vrat","wealth"]},
     {"id":"pj35","n":"Gayatri Mantra Jaap","h":"गायत्री मंत्र जाप","d":"5 days","m":7200,"p":51000,"img":"1776147818.webp","c":["path"]},
-    {"id":"pj36","n":"Janeu Sanskar Puja","h":"जनेऊ संस्कार पूजा","d":"3 hrs","m":180,"p":3100,"img":"1776420705.webp","c":["sanskar"]},
+    {"id":"pj36","n":"Janeu Sanskar Remedy","h":"जनेऊ संस्कार उपाय","d":"3 hrs","m":180,"p":3100,"img":"1776420705.webp","c":["sanskar"]},
     {"id":"pj37","n":"Ram Raksha Stotram Path","h":"राम रक्षा स्तोत्र पाठ","d":"3 hrs","m":180,"p":4100,"img":"1776148577.png","c":["protection","path"]},
     {"id":"pj38","n":"Rudrabhishek","h":"रुद्राभिषेक","d":"3 hrs","m":180,"p":4100,"img":"1776066332.webp","c":["path","health"]},
     {"id":"pj39","n":"Shiv mahapuran katha","h":"शिव महापुराण कथा","d":"7 days","m":10080,"p":71000,"img":"shiv-mahapuran-katha.png","c":["path"]},
@@ -2003,28 +2003,28 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     {"id":"pj44","n":"Murti Pran Pratishtha","h":"मूर्ति प्राण प्रतिष्ठा","d":"5 days","m":7200,"p":51000,"img":"murti-pran-pratishtha.png","c":["home"]},
     {"id":"pj45","n":"Somvar Vrat Udyapan","h":"सोलह सोमवार उद्यापन","d":"3 hrs","m":180,"p":3100,"img":"1776147233.webp","c":["vrat"]},
     {"id":"pj46","n":"Chandra Jaap","h":"चन्द्र जाप","d":"5 hrs","m":300,"p":5100,"img":"1776420702.png","c":["dosh"]},
-    {"id":"pj47","n":"Chatrapal Puja","h":"क्षेत्रपाल पूजा","d":"4 hrs","m":240,"p":11000,"img":"1776420703.png","c":["protection"]},
+    {"id":"pj47","n":"Chatrapal Remedy","h":"क्षेत्रपाल उपाय","d":"4 hrs","m":240,"p":11000,"img":"1776420703.png","c":["protection"]},
     {"id":"pj48","n":"Durga Mantra Jaap","h":"दुर्गा मंत्र जाप","d":"3 days","m":4320,"p":21000,"img":"1776148405.webp","c":["protection","path"]},
     {"id":"pj49","n":"Ekadashi Vrat Udyapan","h":"एकादशी व्रत उद्यापन","d":"2 days","m":2880,"p":3100,"img":"1776147676.webp","c":["vrat"]},
     {"id":"pj50","n":"Gita path","h":"गीता पाठ","d":"5 days","m":7200,"p":21000,"img":"1776420704.webp","c":["path"]},
     {"id":"pj51","n":"Katyani jap","h":"कात्यानी जाप","d":"2 days","m":2880,"p":11000,"img":"1776420708.png","c":["marriage"]},
     {"id":"pj52","n":"Mangalwar Vrat Udyapan","h":"मंगलवार व्रत उद्यापन","d":"3 hrs","m":180,"p":3100,"img":"1776420977.png","c":["vrat"]},
     {"id":"pj53","n":"Shani Grah Jaap","h":"शनि ग्रह जाप","d":"3 days","m":4320,"p":7100,"img":"1776420711.png","c":["dosh"]},
-    {"id":"pj54","n":"Vishakrma puja","h":"विश्कर्मा पूजा","d":"2 hrs","m":120,"p":2100,"img":"vishakrma-puja.png","c":["home","wealth"]},
+    {"id":"pj54","n":"Vishakrma remedy","h":"विश्कर्मा उपाय","d":"2 hrs","m":120,"p":2100,"img":"vishakrma-puja.png","c":["home","wealth"]},
     {"id":"pj55","n":"Akhand Ramayan Path","h":"अखंड रामायण पाठ","d":"2 days","m":2880,"p":11000,"img":"1776066325.webp","c":["path"]},
     {"id":"pj56","n":"Baglamukhi Jaap","h":"बगलामुखी जाप","d":"9 days","m":12960,"p":100000,"img":"1776066326.webp","c":["protection"]},
     {"id":"pj57","n":"Batuk Bharab Stotram","h":"बटुक भैरव स्तोत्र","d":"3 hrs","m":180,"p":5100,"img":"1776420700.png","c":["protection"]},
     {"id":"pj58","n":"Maha Mrityunjaya Jaap","h":"महा मृत्युंजय जाप","d":"7 days","m":10080,"p":71000,"img":"1776066330.webp","c":["health"]},
     {"id":"pj59","n":"Purnima Virat Udyapan","h":"पूर्णिमा व्रत उद्यापन","d":"2 hrs","m":120,"p":3100,"img":"1776421300.png","c":["vrat"]},
     {"id":"pj60","n":"Santoshi Mata Vrat Udyapan","h":"संतोषी माता व्रत उद्यापन","d":"3 hrs","m":180,"p":3100,"img":"1776147146.webp","c":["vrat"]},
-    {"id":"pj61","n":"Saraswati Puja","h":"सरस्वती पूजा","d":"2 days","m":2880,"p":4100,"img":"1776066333.webp","c":["path"]},
+    {"id":"pj61","n":"Saraswati Remedy","h":"सरस्वती उपाय","d":"2 days","m":2880,"p":4100,"img":"1776066333.webp","c":["path"]},
     {"id":"pj62","n":"Shradh aur Tarpan","h":"श्राद्ध एवं तर्पण","d":"3 hrs","m":180,"p":3100,"img":"Tarpan.png","c":["sanskar"]},
     {"id":"pj63","n":"Shrimad Bhagwat Mool Path","h":"श्रीमद् भागवत मूल पाठ","d":"7 days","m":10080,"p":51000,"img":"1776420702.png","c":["path"]},
     {"id":"pj64","n":"Tulsi Vivah","h":"तुलसी विवाह","d":"4 hrs","m":240,"p":5100,"img":"1776066334.webp","c":["marriage","path"]}
   ];
 
   var PUJA_BANDS = [
-    {id:'all',   label:'All pujas',        test:function(){ return true; }},
+    {id:'all',   label:'All remedies',      test:function(){ return true; }},
     {id:'day',   label:'Within a day',     test:function(p){ return p.m <= 1440; }},
     {id:'short', label:'2 to 3 days',      test:function(p){ return p.m > 1440 && p.m <= 4320; }},
     {id:'long',  label:'5 days and above', test:function(p){ return p.m > 4320; }}
@@ -2130,11 +2130,11 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
 
   function renderPujas(){
     var list = filteredPujas();
-    pujaCount.textContent = list.length + (list.length === 1 ? ' puja' : ' pujas');
+    pujaCount.textContent = list.length + (list.length === 1 ? ' remedy' : ' remedies');
     renderPujaActiveCat();
     pujaGrid.innerHTML = '';
     if (!list.length){
-      pujaGrid.innerHTML = '<div class="pj-empty">No puja matches that search. Try a shorter word, or clear the filter.</div>';
+      pujaGrid.innerHTML = '<div class="pj-empty">No remedy matches that search. Try a shorter word, or clear the filter.</div>';
       return;
     }
     list.forEach(function(p){
@@ -2151,7 +2151,7 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
             '<span class="pj-dur">&#9201; '+escapeHtml(p.d)+'</span>'+
             '<span class="price pj-price">'+pujaRupees(p.p)+'</span>'+
           '</div>'+
-          '<button class="btn btn-gold btn-sm pj-book" data-puja="'+p.id+'">Book this puja</button>'+
+          '<button class="btn btn-gold btn-sm pj-book" data-puja="'+p.id+'">Book this remedy</button>'+
         '</div>';
       pujaGrid.appendChild(card);
     });
@@ -2180,20 +2180,20 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
         '<div class="pj-modal-media"><img src="'+pujaImg(p)+'" alt="'+escapeHtml(p.n)+'"></div>'+
       '</div></div>' +
       '<div class="pv-col-info">' +
-      '<div class="pv-cat">Wani Puja</div>'+
+      '<div class="pv-cat">Wani Remedy</div>'+
       '<h3 class="pv-name">'+escapeHtml(p.n)+'</h3>'+
       (p.h ? '<div class="pj-hi" style="font-size:15px; margin-top:4px;">'+escapeHtml(p.h)+'</div>' : '')+
       '<div class="pj-facts">'+
-        '<div class="pj-fact"><div class="pj-fact-k">Puja / anushthan time</div><div class="pj-fact-v">'+escapeHtml(p.d)+'</div></div>'+
+        '<div class="pj-fact"><div class="pj-fact-k">Remedy / anushthan time</div><div class="pj-fact-v">'+escapeHtml(p.d)+'</div></div>'+
         '<div class="pj-fact"><div class="pj-fact-k">Dakshina</div><div class="pj-fact-v price">'+pujaRupees(p.p)+'</div></div>'+
       '</div>'+
       '<ol class="pj-steps">'+
-        '<li>Tell us your name, phone number and what the puja is for.</li>'+
+        '<li>Tell us your name, phone number and what the remedy is for.</li>'+
         '<li>Our pandit calls you to fix the muhurat and confirm the samagri.</li>'+
-        '<li>The puja is performed with the full vidhi, and you receive the sankalp and prasad details.</li>'+
+        '<li>The remedy is performed with the full vidhi, and you receive the sankalp and prasad details.</li>'+
       '</ol>'+
       '<div class="checkout-note">Nothing is charged on this page. The dakshina above is indicative and is confirmed with you on the call before anything is paid.</div>'+
-      '<button class="btn btn-gold btn-full" style="margin-top:16px;" id="pjBookBtn">Request this puja</button>'+
+      '<button class="btn btn-gold btn-full" style="margin-top:16px;" id="pjBookBtn">Request this remedy</button>'+
       '</div></div>';
   }
 
@@ -2219,7 +2219,7 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
         '<div class="field"><label for="pjPhone">Phone number</label><input id="pjPhone" inputmode="numeric" placeholder="10-digit mobile"></div>'+
         '<div class="field"><label for="pjCity">City (optional)</label><input id="pjCity" placeholder="City"></div>'+
       '</div>'+
-      '<div class="field"><label for="pjNote">Anything we should know? (optional)</label><textarea id="pjNote" rows="2" placeholder="Preferred date, birth details, what the puja is for"></textarea></div>'+
+      '<div class="field"><label for="pjNote">Anything we should know? (optional)</label><textarea id="pjNote" rows="2" placeholder="Preferred date, birth details, what the remedy is for"></textarea></div>'+
       '<div class="sum-row total"><span>'+escapeHtml(p.d)+'</span><span class="price">'+pujaRupees(p.p)+'</span></div>'+
       '<button class="btn btn-gold btn-full" style="margin-top:16px;" id="pjSendBtn">Send request on WhatsApp</button>';
 
@@ -2232,8 +2232,8 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
       if (!pujaPhoneOk(phone)){ showToast('That phone number does not look right'); return; }
 
       var lines = [
-        'Puja request from shop.astrowani.com', '',
-        'Puja: ' + p.n + (p.h ? ' (' + p.h + ')' : ''),
+        'Remedy request from shop.astrowani.com', '',
+        'Remedy: ' + p.n + (p.h ? ' (' + p.h + ')' : ''),
         'Duration: ' + p.d,
         'Indicative dakshina: Rs ' + p.p.toLocaleString('en-IN'), '',
         'Name: ' + name,
@@ -2254,12 +2254,12 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
         '<div class="confirm">'+
           '<div class="tick">&#10003;</div>'+
           '<h3 style="font-size:22px;">Request ready to send</h3>'+
-          '<p class="lede" style="margin:10px auto 18px; max-width:40ch;">WhatsApp should have opened with your puja request filled in. Press send there and our pandit will call you back on <strong>'+escapeHtml(phone)+'</strong>.</p>'+
+          '<p class="lede" style="margin:10px auto 18px; max-width:40ch;">WhatsApp should have opened with your remedy request filled in. Press send there and our pandit will call you back on <strong>'+escapeHtml(phone)+'</strong>.</p>'+
           '<p class="lede" style="margin:0 auto 18px; max-width:40ch; font-size:13.5px;">Nothing has been charged.</p>'+
           '<button class="btn btn-gold" id="pjDone">Keep browsing</button>'+
         '</div>';
       scope.querySelector('#pjDone').addEventListener('click', function(){
-        if (scope === pjContent) closeModal('pjModal'); else location.href = '/pujas/';
+        if (scope === pjContent) closeModal('pjModal'); else location.href = '/remedies/';
       });
     });
   }
@@ -2298,7 +2298,7 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     // Two catalogues of DB products now, and each belongs under its own listing.
     return (p && p.cat === 'vastu' ? '/vastu/' : '/gemstones/') + slugify(p.name) + '/';
   }
-  function pujaHref(pj){ return '/pujas/' + slugify(pj.n) + '/'; }
+  function pujaHref(pj){ return '/remedies/' + slugify(pj.n) + '/'; }
 
   // A raw id still resolves, so an old link or a calculator recommendation keyed by id
   // keeps working even though the URLs people see are names.
@@ -2307,7 +2307,9 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     if (byId[slug]) return byId[slug];
     var ids = Object.keys(byId);
     for (var i = 0; i < ids.length; i++){
-      if (slugify(byId[ids[i]].name) === slug) return byId[ids[i]];
+      // Vastu titles changed Pooja -> Puja (2026-12-18); an old ...-pooja-... address still lands.
+      if (slugify(byId[ids[i]].name) === slug ||
+          slugify(byId[ids[i]].name.replace(/puja/gi, 'pooja')) === slug) return byId[ids[i]];
     }
     return null;
   }
@@ -2315,7 +2317,9 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
   function findPujaBySlug(slug){
     if (!slug) return null;
     for (var i = 0; i < PUJAS.length; i++){
-      if (PUJAS[i].id === slug || slugify(PUJAS[i].n) === slug) return PUJAS[i];
+      // Items were renamed Puja -> Remedy (2026-12-18); an old /pujas/...-puja/ link still lands.
+      if (PUJAS[i].id === slug || slugify(PUJAS[i].n) === slug ||
+          slugify(PUJAS[i].n) === slug.replace(/puja/g, 'remedy')) return PUJAS[i];
     }
     return null;
   }
@@ -2380,11 +2384,11 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
   function renderPujaPage(slug){
     var pj = findPujaBySlug(slug);
     if (!pj) {
-      detailRoot.innerHTML = detailNotFound('/pujas/', 'Pujas', 'We could not find that puja.');
+      detailRoot.innerHTML = detailNotFound('/remedies/', 'Remedies', 'We could not find that remedy.');
       return;
     }
     document.title = pj.n + ' — Wani Shop';
-    detailRoot.innerHTML = detailPageShell('/pujas/', 'Pujas', pj.n, pujaDetailHtml(pj));
+    detailRoot.innerHTML = detailPageShell('/remedies/', 'Remedies', pj.n, pujaDetailHtml(pj));
     bindPujaDetail(detailRoot, pj);
   }
 
@@ -2394,12 +2398,16 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
   var detailRoute = null;
   (function(){
     if (!detailRoot) return;
+    // The section moved from /pujas/ to /remedies/ (2026-12-18). Old links, including the
+    // customer app's shop circle, fall through nginx's try_files to this page: send them on.
+    var oldPath = window.location.pathname.match(/^\/pujas(\/.*)?$/);
+    if (oldPath) { location.replace('/remedies' + (oldPath[1] || '/').replace(/puja/g, 'remedy') + window.location.search + window.location.hash); return; }
     var segs = window.location.pathname.split('/').filter(Boolean).map(function(x){
       try { return decodeURIComponent(x); } catch (e) { return x; }
     });
     if (segs.length < 2) return;
     if (segs[0] === 'gemstones' || segs[0] === 'vastu') detailRoute = { kind: 'product', slug: segs[1] };
-    else if (segs[0] === 'pujas') detailRoute = { kind: 'puja', slug: segs[1] };
+    else if (segs[0] === 'remedies') detailRoute = { kind: 'puja', slug: segs[1] };
     if (!detailRoute) return;
 
     var entry = document.getElementById('entry');

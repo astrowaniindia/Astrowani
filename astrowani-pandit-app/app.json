@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Pandit Partner",
+    "slug": "pandit-partner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#7C2D12"
+    },
+    "ios": {
+      "bundleIdentifier": "com.astrowani.panditpartner",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": {
+      "package": "com.astrowani.panditpartner"
+    },
+    "plugins": [
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pandit Partner uses your photos so you can add a photo of yourself to your pandit application.",
+          "cameraPermission": "Pandit Partner uses the camera so you can take a photo of yourself for your pandit application.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2a506507-1d4f-4309-bb6e-0e8b68a932ef"
+      }
+    },
+    "owner": "anshsharma825"
+  }
+}

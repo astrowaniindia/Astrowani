@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useRef, act, useTransition, useCallback} from 'react';
 import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import {useFocusEffect, useIsFocused} from '@react-navigation/native';
+import { maybeAskForNotificationsOnHome } from '../../utils/homeNotifyPrompt';
 import {
   ImageBackground,
   ScrollView,
@@ -103,6 +104,9 @@ import { DIGITAL_PURCHASES_ENABLED } from '../../utils/payments';
 import { REQUEST_RING_TIMEOUT_MS } from '../../utils/requestTimeouts';
 import { awaitRequestOutcome } from '../../utils/awaitRequestOutcome';
 import { ensureCallPermissions } from '../../utils/callPermissions';
+import { useHomeMode, setSideTipBlocked } from '../../utils/homeMode';
+import PujaHome from '../Puja/PujaHome';
+import { REVIEW_PAGE, readReviewPage, reviewKey } from '../../utils/reviewPages';
 
 // The Om that sits either side of the thought of the day on the dark header. One
 // source, rendered twice — the pair is symmetrical, so there is nothing to keep in step.
@@ -324,6 +328,13 @@ const Home = ({navigation}) => {
   const [astrologerToShow, setAstrologerToShow] = useState(() => getHomeMemory(HOME_KEYS.astrologers) || null);
   const [errorReview, setErrorReview] = useState(null);
   const [loadingReview, setLoadingReview] = useState(() => !getHomeMemory(HOME_KEYS.reviews));
+  // "What Our Clients Say" pages in REVIEW_PAGE at a time (owner, 2026-12-15:
+  // every review, not only five). Refs, not state, so the scroll handler reads
+  // the current values without re-rendering the whole Home screen per page.
+  const reviewsNextOffsetRef = useRef(0);
+  const reviewsHasMoreRef = useRef(false);
+  const reviewsLoadingMoreRef = useRef(false);
+  const [loadingMoreReviews, setLoadingMoreReviews] = useState(false);
   const [liveAstro, setLiveAstro] = useState(() => getHomeMemory(HOME_KEYS.live) || []);
   // The greeting is chosen once per Home mount from the prepared list, so it is on
   // screen from the first frame and doesn't swap a moment later.
@@ -617,7 +628,7 @@ const Home = ({navigation}) => {
         showStatusPopup({
           variant: 'success',
           title: 'Referral Reward!',
-          message: `You earned ₹${amount} — a friend you referred just completed their first session.`,
+          message: `You earned ₹${amount}: a friend you referred just completed their first paid session.`,
         });
       });
       // Admin-triggered referral popup (astrowani-admin's Referral Popup page) —
@@ -1306,19 +1317,18 @@ const Home = ({navigation}) => {
         if (!token) throw new Error('Token not found');
 
         const response = await Instance.get(
-          '/api/reviews/astrologers/reviews',
+          `/api/reviews/astrologers/reviews?limit=${REVIEW_PAGE}&offset=0`,
           {
             headers: {Authorization: `Bearer ${token}`},
           }
         );
 
-        const sortedReviews = response.data.sort((a, b) => b.rating - a.rating);
+        const page = readReviewPage(response.data);
+        reviewsNextOffsetRef.current = page.nextOffset;
+        reviewsHasMoreRef.current = page.hasMore;
 
-        const topReviews =
-          sortedReviews.length >= 5 ? sortedReviews.slice(0, 5) : sortedReviews;
-
-        setTopRatedReviews(topReviews);
-        saveHomeData(HOME_KEYS.reviews, topReviews);
+        setTopRatedReviews(page.items);
+        saveHomeData(HOME_KEYS.reviews, page.items);
       } catch (err) {
         if (!cached) setErrorReview(err.message);
       } finally {
@@ -1450,6 +1460,16 @@ const Home = ({navigation}) => {
     }, [refreshFreeChatEligibility]),
   );
 
+  // Ask customers who have never been asked to allow notifications, once they have
+  // been on Home for a few seconds, once per app launch (utils/homeNotifyPrompt.js). New sign-ups were otherwise never asked in their first
+  // visit (see utils/homeNotifyPrompt.js). Cancelled if they leave Home first.
+  useFocusEffect(
+    useCallback(() => {
+      const t = setTimeout(() => { maybeAskForNotificationsOnHome(); }, 8000);
+      return () => clearTimeout(t);
+    }, []),
+  );
+
   // Live sync — re-fetch the carousel when any astrologer row changes.
   // Unique channel name per mount: a fixed name makes supabase.channel() return an
   // already-subscribed channel, and chaining .on() after subscribe() throws
@@ -1469,6 +1489,16 @@ const Home = ({navigation}) => {
   // anti-pattern the astrologer sync above already replaced). Now shares the
   // one backend fanout via hooks/useBlogListSync.js.
   useBlogListSync(() => { fetchBlogs(); });
+
+  // "Astrology | Pujas": the switch in the top bar (components/SideToggle.js, read
+  // through utils/homeMode.js). Switching sides starts the new side from the top.
+  const homeMode = useHomeMode();
+  // The one-time tip on the Astrology | Pujas switch waits while the free-call popup is up.
+  useEffect(() => { setSideTipBlocked(freeCallVisible); }, [freeCallVisible]);
+  const homeScrollRef = useRef(null);
+  useEffect(() => {
+    try { homeScrollRef.current?.scrollTo?.({ y: 0, animated: false }); } catch (_) { /* not mounted yet */ }
+  }, [homeMode]);
 
   const [refreshing, setRefreshing] = useState(false);
   const onRefresh = () => {
@@ -1723,6 +1753,35 @@ const Home = ({navigation}) => {
     return `${day}/${month}/${year} at ${hours}:${minutes} ${ampm}`;
   };
 
+  // Next page of reviews when the row is scrolled near its end. Guarded by a ref
+  // set BEFORE the await, so a fling that fires onEndReached twice loads once.
+  const loadMoreReviews = useCallback(async () => {
+    if (!reviewsHasMoreRef.current || reviewsLoadingMoreRef.current) return;
+    reviewsLoadingMoreRef.current = true;
+    setLoadingMoreReviews(true);
+    try {
+      const token = await AsyncStorage.getItem('token');
+      const response = await Instance.get(
+        `/api/reviews/astrologers/reviews?limit=${REVIEW_PAGE}&offset=${reviewsNextOffsetRef.current}`,
+        token ? {headers: {Authorization: `Bearer ${token}`}} : undefined,
+      );
+      const page = readReviewPage(response.data);
+      reviewsNextOffsetRef.current = page.nextOffset;
+      reviewsHasMoreRef.current = page.hasMore;
+      if (page.items.length) {
+        setTopRatedReviews((prev) => {
+          const seen = new Set((prev || []).map(reviewKey));
+          return [...(prev || []), ...page.items.filter((r) => !seen.has(reviewKey(r)))];
+        });
+      }
+    } catch (_) {
+      // A failed page leaves what is already shown; the next scroll retries.
+    } finally {
+      reviewsLoadingMoreRef.current = false;
+      setLoadingMoreReviews(false);
+    }
+  }, []);
+
   const renderReviewList = ({item}) => {
     return (
       <TouchableOpacity
@@ -1757,8 +1816,13 @@ const Home = ({navigation}) => {
   };
 
   return (
-    <View style={{flex: 1, backgroundColor: COLORS.AstroMaroon}}>
+    // marginTop -3 / paddingTop 3: the stack leaves a few-pixel gap between the top bar
+    // and this screen (measured 2026-12-14: bar ends 298, screen starts 301 on a 1080px
+    // Android), and the cream behind showed as a thin line. Reaching up under the bar
+    // covers it; the padding keeps the content exactly where it was.
+    <View style={{flex: 1, backgroundColor: COLORS.AstroMaroon, marginTop: -3, paddingTop: 3}}>
       <Animated.ScrollView
+        ref={homeScrollRef}
         style={{flex: 1}}
         // flexGrow: 1 is load-bearing, not cosmetic. The cream section below has
         // flex: 1, and inside a content container of auto height that resolves to
@@ -1782,6 +1846,10 @@ const Home = ({navigation}) => {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[COLORS.AstroMaroon]} />
         }
       >
+        {homeMode === 'puja' ? (
+          <PujaHome navigation={navigation} />
+        ) : (
+        <>
         <View style={styles.searchBtnView}>
           <TouchableOpacity onPress={handleSearch} style={styles.searchBtn}>
             <MaterialIcons name="search" size={24} color="#592a19" />
@@ -2187,7 +2255,16 @@ const Home = ({navigation}) => {
               <FlatList
                 data={topRatedReviews}
                 renderItem={renderReviewList}
-                keyExtractor={(item, index) => index.toString()}
+                keyExtractor={(item, index) => reviewKey(item) || index.toString()}
+                onEndReached={loadMoreReviews}
+                onEndReachedThreshold={0.6}
+                ListFooterComponent={
+                  loadingMoreReviews ? (
+                    <View style={{justifyContent: 'center', paddingHorizontal: scale(16)}}>
+                      <ActivityIndicator color={COLORS.AstroGold} />
+                    </View>
+                  ) : null
+                }
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 removeClippedSubviews={false}
@@ -2258,6 +2335,8 @@ const Home = ({navigation}) => {
           </Modal>
         )}
         </View>
+        </>
+        )}
       </Animated.ScrollView>
       {/* Guide mascot's first-visit tip. Floats above the tab bar; box-none keeps the
           empty space around it from blocking the page. */}
@@ -2285,14 +2364,15 @@ const Home = ({navigation}) => {
         </View>
       )}
 
-      {/* Slides in and out with the scroll position (see ConsultBar). */}
-      <ConsultBar
+      {/* Slides in and out with the scroll position (see ConsultBar). Not on the
+          Book a Pandit side: chat and call are the astrologer side's actions. */}
+      {homeMode !== 'puja' && <ConsultBar
         ref={consultBarRef}
         scrollY={homeScrollY}
         onChat={openChatFromBar}
         onCall={openCallFromBar}
         t={t}
-      />
+      />}
 
       <Modal transparent={true} visible={isWaiting} animationType="fade" onRequestClose={() => cancelCall()}>
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', alignItems: 'center' }}>
@@ -2403,7 +2483,7 @@ const Home = ({navigation}) => {
       />
 
       <FreeCallGiftBubble
-        visible={!!freeCall?.enabled && !!freeCall?.eligible && !freeCallVisible}
+        visible={homeMode !== 'puja' && !!freeCall?.enabled && !!freeCall?.eligible && !freeCallVisible}
         label={t('freeCall.giftHint')}
         liftStyle={giftLiftStyle}
         onPress={() => {

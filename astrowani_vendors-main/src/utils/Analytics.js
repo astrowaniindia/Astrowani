@@ -22,9 +22,12 @@ export const posthog = new PostHog(POSTHOG_API_KEY, {
   // applySessionReplaySetting() so the admin's sample rate applies. See the customer
   // app's Analytics.js. Needs @posthog/react-native-plugin, or startSessionRecording()
   // silently does nothing.
+  // Nothing is masked (owner, 2026-12-16): recordings must show what the astrologer
+  // actually saw and typed to be any use for investigating a problem. This app has no
+  // payment screen. Password-type fields (secureTextEntry) stay masked natively.
   sessionReplayConfig: {
-    maskAllTextInputs: true,
-    maskAllImages: true,
+    maskAllTextInputs: false,
+    maskAllImages: false,
     captureLog: false,
     captureNetworkTelemetry: false,
   },

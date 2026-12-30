@@ -10,6 +10,7 @@
 // getBlocked() is the one exception — see its own note.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Instance from './ApiCall';
+import { captureEvent } from '../utils/Analytics';
 
 async function authHeaders() {
   const token = await AsyncStorage.getItem('token');
@@ -31,6 +32,7 @@ export async function reportCustomer({ customerId, reason, note, alsoBlock }) {
     await authHeaders(),
   );
   if (!res?.data?.success) throw new Error(res?.data?.message || 'Could not submit the report');
+  captureEvent('customer_reported', { reason, also_block: !!alsoBlock });
   return { blocked: !!res.data.blocked };
 }
 
@@ -45,6 +47,7 @@ export async function reportLiveComment({ sessionId, customerId, message, reason
     await authHeaders(),
   );
   if (!res?.data?.success) throw new Error(res?.data?.message || 'Could not submit the report');
+  captureEvent('live_comment_reported', { reason });
   return true;
 }
 
@@ -55,6 +58,7 @@ export async function blockCustomer({ customerId, reason }) {
     await authHeaders(),
   );
   if (!res?.data?.success) throw new Error(res?.data?.message || 'Could not block this customer');
+  captureEvent('customer_blocked', { already: !!res.data.alreadyBlocked });
   return { alreadyBlocked: !!res.data.alreadyBlocked };
 }
 
@@ -65,6 +69,7 @@ export async function unblockCustomer({ customerId }) {
     await authHeaders(),
   );
   if (!res?.data?.success) throw new Error(res?.data?.message || 'Could not unblock this customer');
+  captureEvent('customer_unblocked');
   return true;
 }
 

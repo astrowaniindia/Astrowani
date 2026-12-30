@@ -23,6 +23,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import Instance from '../api/ApiCall';
 import { getAstroServices } from '../api/astroApi';
+import { REVIEW_PAGE, readReviewPage } from './reviewPages';
 
 const CACHE_PREFIX = 'cache_v1_'; // must match utils/cacheFetch.js
 
@@ -103,10 +104,6 @@ const preloadImages = (uris) => {
   }
 };
 
-const topReviewsFrom = (list) => {
-  const sorted = [...(Array.isArray(list) ? list : [])].sort((a, b) => b.rating - a.rating);
-  return sorted.slice(0, 5);
-};
 
 let lastPrefetchAt = 0;
 let prefetchInFlight = null;
@@ -136,8 +133,9 @@ export function prefetchHomeData({ force = false } = {}) {
       saveHomeData(HOME_KEYS.blogs, { blogsToShow: all.slice(0, 6), blogs: all });
       preloadImages(all.slice(0, 6).map((b) => b.thumbnail));
     })),
-    safe(Instance.get('/api/reviews/astrologers/reviews').then((res) => {
-      const top = topReviewsFrom(res?.data);
+    // First page of "What Our Clients Say" -- Home loads the rest as it is scrolled.
+    safe(Instance.get(`/api/reviews/astrologers/reviews?limit=${REVIEW_PAGE}&offset=0`).then((res) => {
+      const top = readReviewPage(res?.data).items;
       saveHomeData(HOME_KEYS.reviews, top);
       preloadImages(top.map((r) => r.user?.profilePic));
     })),

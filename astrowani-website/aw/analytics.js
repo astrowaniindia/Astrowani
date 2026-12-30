@@ -1,5 +1,7 @@
-import { getUser, onAuthChange } from './session.js?v=84';
-import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=84';
+import { getUser, onAuthChange } from './session.js?v=135';
+import { sanitiseProps, scrubEvent } from './analytics-scrub.js?v=135';
+import { initGoogleTag, reportConversion } from './google-tag.js?v=135';
+import { BACKEND_URL } from './config.js?v=135';
 
 /**
  * Product analytics for the website: PostHog, the SAME PROJECT as both apps.
@@ -98,7 +100,7 @@ function load() {
   if (posthog || loading) return loading;
   // The filename carries the version, so this import needs no ?v= and
   // aw/bump-version.js deliberately does not rewrite it.
-  loading = import('./vendor/posthog-1.438.12.js')
+  loading = import('./vendor/posthog-full-1.438.12.js')
     .then((module) => {
       const client = module.posthog || module.default;
       client.init(POSTHOG_KEY, {
@@ -110,7 +112,19 @@ function load() {
         // We send $pageview ourselves, after the page name is known.
         capture_pageview: false,
         capture_pageleave: true,
+        // Recording is started by maybeRecord() below, only when the admin's website
+        // switch is on and this visit falls inside the admin's rate (owner, 2026-12-16).
         disable_session_recording: true,
+        // Nothing on our own pages is masked: what a customer types, their wallet and
+        // every screen around a payment are recorded (owner's call, 2026-12-16). The one
+        // place a PIN or card number is typed is Razorpay's checkout, which runs on
+        // Razorpay's own site inside a frame; a browser never lets our page record inside
+        // it, and recordCrossOriginIframes stays off, so that box shows empty in a replay.
+        session_recording: {
+          maskAllInputs: false,
+          maskTextSelector: null,
+          recordCrossOriginIframes: false,
+        },
         disable_surveys: true,
         // No /decide call: no feature flags, no surveys, and: with the
         // no-external build: nothing fetched from us-assets.i.posthog.com. The
@@ -130,6 +144,7 @@ function load() {
       posthog = client;
       identifyFromSession();
       flushQueue();
+      maybeRecord(client);
       return client;
     })
     .catch((err) => {
@@ -138,6 +153,39 @@ function load() {
       return null;
     });
   return loading;
+}
+
+// ── Session replay ─────────────────────────────────────────────────────────────
+//
+// Off unless the admin switches the WEBSITE on (admin → Analytics → Session replay),
+// separately from the two apps. One decision per browser tab session, kept in
+// sessionStorage, so a visitor picked for recording is recorded on every page of that
+// visit rather than on a random subset of them. Every recording carries app: 'website'
+// (registered above), which is what keeps website replays apart from the apps' in PostHog.
+const REPLAY_KEY = 'aw_replay';
+async function maybeRecord(client) {
+  try {
+    let pick = sessionStorage.getItem(REPLAY_KEY);
+    if (pick === null) {
+      const res = await fetch(`${BACKEND_URL}/api/web/replay-config`, { credentials: 'omit' });
+      const cfg = res.ok ? await res.json() : { enabled: false, sampleRate: 0 };
+      pick = cfg.enabled && Math.random() < Number(cfg.sampleRate || 0) ? '1' : '0';
+      sessionStorage.setItem(REPLAY_KEY, pick);
+    }
+    if (pick !== '1') return;
+    // Our own copy of the recorder; it registers itself where the SDK looks for it.
+    await import('./vendor/posthog-recorder-1.438.12.js');
+    // The SDK records only once PostHog's remote settings say replay is on, and this site
+    // never fetches them (advanced_disable_flags). Hand the recorder that setting through
+    // the SDK's own hook instead; '/s/' is PostHog's standard upload path. Without this
+    // the status sits at "awaiting_config" and nothing is ever recorded (measured).
+    if (client.sessionRecording && typeof client.sessionRecording.onRemoteConfig === 'function') {
+      client.sessionRecording.onRemoteConfig({ ok: true, config: { sessionRecording: { endpoint: '/s/' } } });
+    }
+    client.startSessionRecording(true);
+  } catch (err) {
+    console.warn('[aw/analytics] session replay did not start:', err && err.message);
+  }
 }
 
 function whenIdle(fn) {
@@ -157,15 +205,33 @@ function whenIdle(fn) {
 export function track(name, props) {
   if (!name) return;
   try {
-    const clean = sanitiseProps(props);
+    const clean = sanitiseProps({ ...pujaProps(), ...(props || {}) });
     if (posthog) posthog.capture(name, clean);
     else if (queue.length < QUEUE_LIMIT) queue.push([name, clean]);
+    reportConversion(name, clean);
   } catch (_) {}
 }
 
 /** The page itself. Called by initAnalytics(); call it again only on a real SPA-style change. */
 export function trackPageview(extra) {
   track('$pageview', { ...pageProps(), ...(extra || {}) });
+}
+
+// On a puja page (aw/puja-pages.js writes these onto <body>): which kind of page, which
+// puja, which city or country, and whether booking is open there. Every event sent from
+// a puja page carries them, so the admin's Puja Analytics can split anything by puja
+// and city without each call site having to remember.
+function pujaProps() {
+  try {
+    const d = document.body && document.body.dataset;
+    if (!d || d.section !== 'puja') return {};
+    const out = { business: 'puja' };
+    if (d.pjPage) out.puja_page = d.pjPage;
+    if (d.pjPuja) out.puja = d.pjPuja;
+    if (d.pjPlace) out.puja_place = d.pjPlace;
+    if (d.pjOpen) out.puja_place_open = d.pjOpen === '1';
+    return out;
+  } catch (_) { return {}; }
 }
 
 function pageProps() {
@@ -250,6 +316,7 @@ function cssSelector(el) {
 
 function pageType() {
   const k = pageKey();
+  try { if (document.body && document.body.dataset.section === 'puja') return 'puja'; } catch (_) {}
   if (k === 'home') return 'home';
   if (k === '404') return 'not_found';
   if (k === 'blog_article' || k === 'blog') return 'blog';
@@ -458,6 +525,79 @@ export function identifyFromSession() {
 }
 
 /** Called once per page from bootScreen(). */
+// ── First visit (where a booking came from) ───────────────────────────────────
+// A puja is rarely booked on the day somebody first lands, so the booking carries the
+// FIRST visit's campaign tags and landing page, kept here for 90 days, not this
+// visit's (src/pujaBookingRoutes.js stores them on the booking). A later visit that
+// came from a campaign replaces a first visit that had none: the ad is the better
+// answer to "what brought them". Only labels and our own paths, nothing personal.
+const FIRST_VISIT_KEY = 'aw_first_visit';
+const FIRST_VISIT_DAYS = 90;
+
+function rememberFirstVisit() {
+  try {
+    const now = sourceProps();
+    const campaign = !!(now.utm_source || now.utm_campaign || now.ad_click);
+    let prev = null;
+    try { prev = JSON.parse(localStorage.getItem(FIRST_VISIT_KEY) || 'null'); } catch (_) {}
+    const fresh = prev && prev.at && Date.now() - Date.parse(prev.at) < FIRST_VISIT_DAYS * 86400000;
+    const prevCampaign = fresh && !!(prev.utm_source || prev.utm_campaign || prev.ad_click);
+    if (fresh && (prevCampaign || !campaign)) return;
+    localStorage.setItem(FIRST_VISIT_KEY, JSON.stringify({ ...now, landing_page: safePath(), at: new Date().toISOString() }));
+  } catch (_) {}
+}
+
+// The latest Google Ads click (owner, 2026-12-15: Performance Max for puja bookings).
+// Kept apart from the first visit on purpose: the first visit answers "where did this
+// customer come from", while Google credits the LAST ad click before the booking, and
+// its click id (gclid, or gbraid / wbraid on iPhones) is what lets a completed puja be
+// reported back to Google Ads later. Google accepts a click for 90 days, and so do we.
+const AD_CLICK_KEY = 'aw_ad_click';
+const AD_CLICK_DAYS = 90;
+const CLICK_ID_RE = /^[\w-]{10,250}$/;
+function rememberAdClick() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const ids = {};
+    for (const k of ['gclid', 'gbraid', 'wbraid']) {
+      const v = q.get(k);
+      if (v && CLICK_ID_RE.test(v)) ids[k] = v;
+    }
+    if (!Object.keys(ids).length) return;
+    localStorage.setItem(AD_CLICK_KEY, JSON.stringify({ ...ids, at: new Date().toISOString() }));
+  } catch (_) {}
+}
+
+/** The latest Google ad click, shaped for a booking request. Empty when there is none. */
+export function adClick() {
+  try {
+    const v = JSON.parse(localStorage.getItem(AD_CLICK_KEY) || 'null');
+    if (!v || !v.at || Date.now() - Date.parse(v.at) > AD_CLICK_DAYS * 86400000) return {};
+    return { gclid: v.gclid || null, gbraid: v.gbraid || null, wbraid: v.wbraid || null, adClickAt: v.at };
+  } catch (_) { return {}; }
+}
+
+/** The stored first visit, shaped for a booking request. Empty when there is none. */
+export function firstVisit() {
+  try {
+    const v = JSON.parse(localStorage.getItem(FIRST_VISIT_KEY) || 'null');
+    if (!v || !v.at) return {};
+    if (Date.now() - Date.parse(v.at) > FIRST_VISIT_DAYS * 86400000) return {};
+    const w = window.innerWidth || 0;
+    return {
+      utmSource: v.utm_source || (v.ad_click ? v.ad_click : null),
+      utmMedium: v.utm_medium || (v.ad_click ? 'cpc' : null),
+      utmCampaign: v.utm_campaign || null,
+      utmContent: v.utm_content || null,
+      utmTerm: v.utm_term || null,
+      referrerHost: v.came_from || null,
+      landingPage: v.landing_page || null,
+      firstVisitAt: v.at,
+      deviceClass: w && w < 600 ? 'phone' : w && w < 1024 ? 'tablet' : 'desktop',
+    };
+  } catch (_) { return {}; }
+}
+
 export function initAnalytics() {
   // The admin's click map loads real pages with ?aw_heatmap=1 inside its own
   // frame; an admin looking at a page must never be counted as a visitor.
@@ -479,7 +619,10 @@ export function initAnalytics() {
     // Queued now, sent as soon as the SDK is up. Doing it this way rather than
     // waiting for the load means a visitor who leaves during the idle window is
     // still counted, which is most of a bounce rate.
+    rememberFirstVisit();
+    rememberAdClick();
     trackPageview(sourceProps());
+    initGoogleTag();
 
     wireDelegatedClicks();
     wireBridgedEvents();

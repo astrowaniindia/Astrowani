@@ -109,7 +109,7 @@ export function ReferralPromptHost() {
           </View>
           <Text style={styles.title}>{overrideTitle || `Invite friends, earn ₹${rewardAmount}!`}</Text>
           <Text style={styles.subtitle}>
-            {overrideMessage || `Share your code — you get ₹${rewardAmount} when a friend joins and completes their first session.`}
+            {overrideMessage || `Share your code: you get ₹${rewardAmount} when a friend joins and completes their first paid session.`}
           </Text>
 
           <View style={styles.codeBox}>

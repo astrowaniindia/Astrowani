@@ -7,6 +7,7 @@ const { checkAstrologerBusy } = require('./busyStatus');
 const { notifyWaitlistIfFree } = require('./waitlist');
 const { logError } = require('./errorLogger');
 const wallet = require('./wallet');
+const referrals = require('./referrals');
 const vendorDevices = require('./vendorDevices');
 const holds = require('./astrologerHolds');
 const livePause = require('./livePause');
@@ -1067,7 +1068,7 @@ class SessionManager {
       opts.interrupted === true);
 
     if (sessionRow.caller_id && !freeBooking) {
-      await this.maybeRewardReferral(sessionRow.caller_id);
+      await this.maybeRewardReferral(sessionRow.caller_id, sessionId);
     }
 
     // ORDER MATTERS FOR THE NEXT THREE BLOCKS.
@@ -1589,11 +1590,13 @@ class SessionManager {
   }
 
   /**
-   * Rewards a referrer the first time their referred customer completes a session — proof
-   * of genuine engagement, not just a signup. No-ops if there's no pending referral for this
-   * customer, or if this isn't their first-ever completed session (ended_at set).
+   * Rewards a referrer when their referred customer completes a PAID session: one this
+   * customer was actually charged for. Most new customers take the free intro call first,
+   * so "is this their first session ever" must never be the test: it was until 2026-12-23,
+   * and it silently withheld the reward from everybody whose friend used the free call.
+   * Once only: the referral leaves 'pending' here and the credit is idempotency-keyed.
    */
-  async maybeRewardReferral(referredCustomerId) {
+  async maybeRewardReferral(referredCustomerId, sessionId) {
     try {
       const { data: referral } = await supabase
         .from('referrals')
@@ -1603,15 +1606,25 @@ class SessionManager {
         .maybeSingle();
       if (!referral) return;
 
-      // Only need to know "is this the first or second+ completed session" —
-      // .limit(2) stops there instead of counting a long-time customer's full history.
-      const { data: completedRows } = await supabase
-        .from('chat_sessions')
+      // The customer's own debit for THIS session is the proof it was paid. A session
+      // that never connected, or ended inside the first minute, has none and does not
+      // count; the referral stays pending for their next one.
+      const { data: charges, error: chargeError } = await supabase
+        .from('wallet_transactions')
         .select('id')
-        .eq('caller_id', referredCustomerId)
-        .not('ended_at', 'is', null)
-        .limit(2);
-      if ((completedRows || []).length !== 1) return; // not their first completed session
+        .eq('session_id', sessionId)
+        .eq('user_id', referredCustomerId)
+        .eq('type', 'debit')
+        .gt('amount', 0)
+        .limit(1);
+      if (chargeError) throw chargeError;
+      if (!charges || charges.length === 0) return;
+
+      // Left pending rather than closed, and the admin's Referrals screen shows it as blocked.
+      if (await referrals.sharedPhone(referral.referrer_customer_id, referredCustomerId)) {
+        console.warn(`[SessionManager] Referral ${referral.id} not rewarded: both accounts have used the same phone.`);
+        return;
+      }
 
       const { data: referrer } = await supabase
         .from('customers').select('fcm_token').eq('id', referral.referrer_customer_id).single();
@@ -1644,7 +1657,7 @@ class SessionManager {
         referral.referrer_customer_id,
         Number(referral.reward_amount),
         {
-          description: 'Referral reward — your friend completed their first session',
+          description: 'Referral reward: your friend completed their first paid session',
           idempotencyKey: `referral:${referral.id}`,
         },
       );
@@ -1654,7 +1667,7 @@ class SessionManager {
         .update({ status: 'rewarded', rewarded_at: new Date().toISOString() })
         .eq('id', referral.id);
 
-      const referralBody = `You earned ₹${referral.reward_amount} because your friend completed their first session.`;
+      const referralBody = `You earned ₹${referral.reward_amount} because your friend completed their first paid session.`;
       if (referrer.fcm_token) {
         sendPush(referrer.fcm_token, {
           title: 'Referral Reward!',
@@ -1670,7 +1683,7 @@ class SessionManager {
       // only ever saw as a banner they swiped away is a support ticket.
       recordInAppAsync({
         type: 'referral_reward',
-        customerId: referrer.id,
+        customerId: referral.referrer_customer_id,
         title: 'Referral Reward!',
         body: referralBody,
         data: { amount: referral.reward_amount },

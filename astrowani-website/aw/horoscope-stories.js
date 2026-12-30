@@ -121,7 +121,7 @@ function buildStory(sign, lang, dateStr, date, reading) {
       meter('health'),
       { id: 'glance', eyebrow: c.glance(sign), title: `${sign.symbol} ${hi ? sign.hi : sign.name}`, text: c.glanceText(sign) },
       { id: 'more', eyebrow: c.moreEyebrow(sign), title: c.moreTitle(sign), text: c.moreText(sign), href: `${pagePrefix}${sign.file}`, cta: c.moreCta },
-      { id: 'consult', eyebrow: c.ctaEyebrow, title: c.ctaTitle, text: c.ctaText(sign), href: `${pagePrefix}consult.html?mode=chat`, cta: c.ctaButton, brand: 'Astrowani' },
+      { id: 'consult', eyebrow: c.ctaEyebrow, title: c.ctaTitle, text: c.ctaText(sign), href: `${pagePrefix}consult?mode=chat`, cta: c.ctaButton, brand: 'Astrowani' },
     ],
   });
 }

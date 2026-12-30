@@ -65,7 +65,11 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Per-user pages: behind a login, different for every visitor, nothing to index.
+# Clean addresses since 2026-12-17: /wallet is served from wallet.html. The "$"
+# ends the match (so /chaturdravya-... stays crawlable) and "?" covers query strings.
 Disallow: /wallet.html
+Disallow: /wallet$
+Disallow: /wallet?
 
 # THE LIVE CONSULTATION SCREENS: not landing pages.
 #
@@ -84,9 +88,15 @@ Disallow: /wallet.html
 # Both pages also carry <meta name="robots" content="noindex, follow"> so this
 # holds even where robots.txt is not read.
 Disallow: /chat.html
+Disallow: /chat$
+Disallow: /chat?
 Disallow: /call.html
+Disallow: /call$
+Disallow: /call?
 
 # A leftover design experiment: reachable, linked from nothing, not in the sitemap.
 Disallow: /concept-hero.html
+Disallow: /concept-hero$
+Disallow: /concept-hero?
 
 Sitemap: https://astrowani.com/sitemap.xml

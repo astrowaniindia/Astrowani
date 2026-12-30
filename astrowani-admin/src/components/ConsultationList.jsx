@@ -317,7 +317,31 @@ export function TranscriptModal({ sessionId, onClose, onDeleted }) {
                     <div className="muted" style={{ fontSize: 10.5, fontWeight: 700, marginBottom: 2 }}>
                       {m.name} · {fmt(m.at)} {m.flagged ? '· 🚩 flagged' : ''}
                     </div>
-                    <div style={{ fontSize: 13, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{m.message}</div>
+                    {m.imageUrl ? (
+                      <>
+                        {/* A photo sent in the chat. Opens full size in a new tab, so the
+                            admin can zoom into a photographed chart or document. */}
+                        <a href={m.imageUrl} target="_blank" rel="noreferrer" title="Open full size">
+                          <img
+                            src={m.imageUrl}
+                            alt="Photo sent in the chat"
+                            loading="lazy"
+                            width={m.imageWidth || undefined}
+                            height={m.imageHeight || undefined}
+                            style={{ display: 'block', width: 240, maxWidth: '100%', height: 'auto', borderRadius: 8, marginTop: 2, cursor: 'zoom-in' }}
+                          />
+                        </a>
+                        {/* `message` is "📷 Photo" or "📷 <caption>"; show only a real caption. */}
+                        {(() => {
+                          const caption = String(m.message || '').replace(/^📷\s*/, '').replace(/^Photo$/, '').trim();
+                          return caption ? (
+                            <div style={{ fontSize: 13, whiteSpace: 'pre-wrap', wordBreak: 'break-word', marginTop: 4 }}>{caption}</div>
+                          ) : null;
+                        })()}
+                      </>
+                    ) : (
+                      <div style={{ fontSize: 13, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{m.message}</div>
+                    )}
                     {/* Contact details are starred out before saving, so the flag's copy is
                         the only record of what was actually typed. */}
                     {m.originalText && (

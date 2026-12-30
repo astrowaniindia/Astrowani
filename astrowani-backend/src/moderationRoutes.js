@@ -255,3 +255,5 @@ async function endLiveSessionBetween(astrologerId, customerId) {
 };
 
 module.exports.REASONS = REASONS;
+
+module.exports.customerFromReq = customerFromReq;

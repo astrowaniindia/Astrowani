@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Without this the page is laid out at ~980px and scaled down, which is why it looked
+     like a desktop site shrunk into a phone. viewport-fit=cover lets the brown header sit
+     under the status bar notch instead of leaving a pale strip. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#592a19">
+<meta name="format-detection" content="telephone=no">
+<title>Book a Remedy — Wani Shop</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/store.css?v=ad388445">
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-row">
+    <a href="/" class="logo" aria-label="Wani Shop, home">
+      <img class="logo-mark" id="brandLogo" alt="" aria-hidden="true">
+      <span class="logo-name">Wani Shop</span>
+    </a>
+    <nav class="main">
+      <a href="/">Home</a>
+      <a href="/gemstones/">Gemstones</a>
+      <a href="/remedies/">Remedies</a>
+      <a href="/vastu/">Vastu</a>
+      <a href="/gemstones/#purpose">By Purpose</a>
+      <a href="/tools/">Calculators</a>
+      <a href="/about/">About</a>
+    </nav>
+    <div class="header-actions">
+      <!-- Only rendered inside the app (see wireAppExit): on the open web there is nothing
+           to exit to, and a dead button is worse than no button. -->
+      <button class="icon-btn hidden" id="exitBtn" title="Back to Astrowani" aria-label="Back to Astrowani">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H6.2"/>
+          <path d="M11.6 6.4 6 12l5.6 5.6"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="adminToggle" title="Admin mode: edit this catalog" aria-label="Toggle admin mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/>
+          <circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" title="Cart" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.8 3.6h1.9a1 1 0 0 1 .98.79L6.1 7"/>
+          <path d="M6.1 7h14.1l-1.62 6.65a2 2 0 0 1-1.94 1.53H9.3a2 2 0 0 1-1.95-1.56L6.1 7Z"/>
+          <circle cx="10" cy="19.4" r="1.7"/>
+          <circle cx="16.9" cy="19.4" r="1.7"/>
+        </svg>
+        <span class="cart-badge hidden" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="topstrip"><div class="marquee" id="marquee"></div></div>
+
+<section class="hero hero-ink-dark" style="--hero-img:url(&quot;/assets/pujas-banner.jpg&quot;);">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Vedic Remedies &amp; Anushthan</p>
+    <h1>Remedies, performed in your name</h1>
+    <p class="lede">The full vidhi, the right muhurat, by our own pandits.</p>
+    <a href="#puja" class="btn btn-gold">Find your remedy</a>
+  </div>
+</section>
+
+<section class="section" id="puja-purpose">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Book by Purpose</p>
+        <h2>What are you asking for?</h2>
+      </div>
+    </div>
+    <div class="purpose-grid" id="pujaPurposeGrid"></div>
+  </div>
+</section>
+
+<div class="campaign">
+  <img src="/assets/pujas-campaign.jpg" loading="lazy"
+       alt="A pandit performing a havan with a family, before a home mandir.">
+</div>
+
+<section class="section puja-section" id="puja">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Wani Remedy</p>
+        <h2>Book a remedy with our pandits</h2>
+        <p class="lede pj-lede">Sixty-four remedies, paths and sanskars, each performed by Astrowani&rsquo;s own pandits with the full vidhi. Pick one and we will confirm the muhurat, the samagri and the final cost with you before anything is paid.</p>
+      </div>
+    </div>
+    <div class="pj-controls">
+      <input class="pj-search" id="pjSearch" type="search" placeholder="Search a remedy, path or sanskar&hellip;" aria-label="Search remedies">
+      <select id="pjSort" aria-label="Sort remedies">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Sort: Price, low to high</option>
+        <option value="price-desc">Sort: Price, high to low</option>
+        <option value="dur-asc">Sort: Shortest first</option>
+        <option value="name">Sort: A to Z</option>
+      </select>
+    </div>
+    <div class="pj-chips" id="pjChips"></div>
+    <div class="toolbar"><span class="count" id="pjCount"></span><span id="pjActiveCat"></span></div>
+    <div class="product-grid" id="pujaGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="logo">
+        <!-- Same gold mark; it has a transparent background so it reads on the brown band too. -->
+        <img class="logo-mark" id="brandLogoFoot" alt="" aria-hidden="true">
+        <span class="logo-name" style="color:var(--cream);">Wani Shop</span>
+      </div>
+      <p class="foot-tag">Certified gemstones chosen against your chart, verified against their lab report, and dispatched from our Delhi workshop.</p>
+      <div class="foot-news-block">
+        <div class="foot-news-label">New stones &amp; offers</div>
+        <div class="foot-news">
+          <input type="email" placeholder="Your email address" id="newsletterInput" aria-label="Your email address">
+          <button class="btn btn-gold" id="newsletterBtn">Join</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="/gemstones/#shop" data-cat="gemstone">All Gemstones</a>
+      <a href="/remedies/">Book a Remedy</a>
+      <a href="/vastu/">Vastu Remedies</a>
+      <a href="/gemstones/#purpose">Shop by Purpose</a>
+      <a href="/tools/">Gemstone Finder</a>
+      <a href="/tools/">Moolank Calculator</a>
+    </div>
+    <div>
+      <h4>Purpose</h4>
+      <a href="/gemstones/#purpose">Wealth &amp; Money</a>
+      <a href="/gemstones/#purpose">Love &amp; Marriage</a>
+      <a href="/gemstones/#purpose">Career &amp; Business</a>
+      <a href="/gemstones/#purpose">Health &amp; Protection</a>
+    </div>
+    <div>
+      <h4>Astrowani</h4>
+      <a href="/about/">About Astrowani</a>
+      <a href="/about/#certification">Certification &amp; Sourcing</a>
+      <a href="#" onclick="return false;">Shipping &amp; Returns</a>
+      <a href="/about/#contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="wrap foot-assure">
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9.2 12.2l2 2 3.6-3.9"/></svg>
+      Independently lab certified
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11v9H3z"/><path d="M14 11h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/></svg>
+      Free insured shipping above ₹999
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 0 1 0 10h-4"/></svg>
+      7 day returns
+    </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>© 2026 Wani Shop. All stones dispatched from our Delhi workshop.</span>
+    <span>
+      <a href="#" onclick="return false;">Privacy</a>
+      <a href="#" onclick="return false;">Terms</a>
+    </span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="close-x" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="adminModal">
+  <div class="modal-scrim" data-close="adminModal"></div>
+  <div class="modal-box wide">
+    <button class="modal-close" data-close="adminModal">✕</button>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<!-- product quick view modal -->
+<div class="modal" id="pvModal">
+  <div class="modal-scrim" data-close="pvModal"></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close="pvModal">✕</button>
+    <div id="pvContent"></div>
+  </div>
+</div>
+
+<!-- checkout modal -->
+<div class="modal" id="coModal">
+  <div class="modal-scrim" data-close="coModal"></div>
+  <div class="modal-box wide">
+    <button class="modal-close" data-close="coModal">✕</button>
+    <div id="coContent"></div>
+  </div>
+</div>
+
+<!-- puja detail / booking modal -->
+<div class="modal" id="pjModal">
+  <div class="modal-scrim" data-close="pjModal"></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close="pjModal">&#10005;</button>
+    <div id="pjContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/store.js?v=a2fa884b"></script>
+</body>
+</html>

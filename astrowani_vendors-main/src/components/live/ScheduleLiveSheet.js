@@ -14,6 +14,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import Instance from '../../api/ApiCall';
 import { COLORS } from '../../Theme/Colors';
 import { LanguageContext } from '../../context/LanguageContext';
+import { captureEvent } from '../../utils/Analytics';
 
 const whenText = (iso, lang) => {
   try {
@@ -64,10 +65,12 @@ export default function ScheduleLiveSheet({ visible, onClose }) {
     setBusy(true);
     try {
       await Instance.post('/api/vendor/live-schedules', { title: title.trim(), startsAt: when.toISOString() }, { headers: await headers() });
+      captureEvent('live_scheduled', { minutes_ahead: Math.round((when.getTime() - Date.now()) / 60000), has_title: !!title.trim() });
       setTitle('');
       await loadUpcoming();
       Alert.alert(t('goLiveSheet.scheduledTitle'), t('goLiveSheet.scheduledMsg', { when: whenText(when.toISOString(), language) }));
     } catch (e) {
+      captureEvent('live_schedule_failed', { code: e?.response?.data?.code || String(e?.response?.status || 'network') });
       Alert.alert(t('login.error'), e?.response?.data?.message || t('goLiveSheet.scheduleFailed'));
     } finally {
       setBusy(false);
@@ -80,7 +83,10 @@ export default function ScheduleLiveSheet({ visible, onClose }) {
       {
         text: t('goLiveSheet.cancelConfirm'), style: 'destructive',
         onPress: async () => {
-          try { await Instance.post(`/api/vendor/live-schedules/${s.id}/cancel`, {}, { headers: await headers() }); } catch (_) {}
+          try {
+            await Instance.post(`/api/vendor/live-schedules/${s.id}/cancel`, {}, { headers: await headers() });
+            captureEvent('live_schedule_cancelled');
+          } catch (_) {}
           loadUpcoming();
         },
       },

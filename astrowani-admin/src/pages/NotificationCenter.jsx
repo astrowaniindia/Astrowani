@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import client from '../api/client';
 import ImageField from '../components/ImageField';
 import { ChipGroup } from '../components/filters';
+import NotificationHistory from '../components/NotificationHistory';
 
 // The notification panel.
 //
@@ -17,9 +18,9 @@ import { ChipGroup } from '../components/filters';
 // Compose preview states it again for the specific audience being written to —
 // before the Send button is pressed, not after.
 
-const TABS = ['Compose', 'Campaigns', 'Automations', 'Templates', 'Reach & limits'];
+const TABS = ['Compose', 'Sent history', 'Campaigns', 'Automations', 'Templates', 'Reach & limits'];
 
-const CATEGORIES = [
+export const CATEGORIES = [
   { value: 'promotional', label: 'Promotional', hint: 'Offers and marketing. Governed by quiet hours, the daily cap and opt-outs.' },
   { value: 'engagement', label: 'Engagement', hint: 'Horoscopes, win-backs, reminders. Governed, but on a separate allowance.' },
   { value: 'transactional', label: 'Transactional', hint: 'Order and session updates. NEVER held back — no quiet hours, no cap, no opt-out.' },
@@ -35,7 +36,7 @@ const AUDIENCES = [
 
 // Every filter the audience engine understands, as fields. Grouped the way an
 // admin thinks about people rather than the way the columns happen to sit.
-const FILTER_GROUPS = [
+export const FILTER_GROUPS = [
   {
     title: 'Reachability',
     fields: [
@@ -85,7 +86,7 @@ const FILTER_GROUPS = [
 // src/utils/notificationDevice.js, which is an ALLOWLIST: a name the navigator does
 // not know produces a notification that opens the app and then sits there, which is
 // the exact failure a deep link exists to fix.
-const DEEP_LINKS = [
+export const DEEP_LINKS = [
   ['', 'Notification list (default)'],
   ['Home', 'Home'],
   ['Wallet', 'Wallet / recharge'],
@@ -111,7 +112,7 @@ const DEEP_LINKS = [
   ['Settings', 'Settings'],
 ];
 
-const SUPPRESSION_LABELS = {
+export const SUPPRESSION_LABELS = {
   no_device: 'No reachable device',
   opted_out: 'Turned this category off',
   quiet_hours: 'Quiet hours right now',
@@ -143,7 +144,7 @@ function Stat({ label, value, hint, tone }) {
 
 /** What the phone will actually show. Worth having: this is the first time an
  *  admin can see the image and the two-line truncation before sending. */
-function PhonePreview({ title, body, imageUrl }) {
+export function PhonePreview({ title, body, imageUrl }) {
   return (
     <div style={{
       width: 300, borderRadius: 14, padding: 12, background: '#111',
@@ -176,7 +177,7 @@ function PhonePreview({ title, body, imageUrl }) {
   );
 }
 
-function CopyFields({ value, onChange, showImage = true }) {
+export function CopyFields({ value, onChange, showImage = true }) {
   const set = (k) => (e) => onChange({ ...value, [k]: e.target.value });
   return (
     <>
@@ -646,7 +647,7 @@ function Compose({ templates, onSent }) {
 
 // ───────────────────────────────────────────────────────────────── CAMPAIGNS ──
 
-function Campaigns({ reload }) {
+export function Campaigns({ reload }) {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(null);
@@ -778,7 +779,7 @@ function Campaigns({ reload }) {
 
 // ─────────────────────────────────────────────────────────────── AUTOMATIONS ──
 
-function Automations() {
+export function Automations() {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(null);
@@ -938,7 +939,7 @@ function Automations() {
 
 // ───────────────────────────────────────────────────────────────── TEMPLATES ──
 
-function Templates({ templates, reload }) {
+export function Templates({ templates, reload }) {
   const [draft, setDraft] = useState({ name: '', category: 'promotional', title: '', body: '' });
   const [err, setErr] = useState('');
 
@@ -995,7 +996,7 @@ function Templates({ templates, reload }) {
 
 // ───────────────────────────────────────────────────────────── REACH & LIMITS ──
 
-function Reach() {
+export function Reach() {
   const [reach, setReach] = useState(null);
   const [astro, setAstro] = useState(null);
   const [limits, setLimits] = useState(null);
@@ -1213,6 +1214,7 @@ export default function NotificationCenter() {
       </div>
 
       {tab === 'Compose' && <Compose templates={templates} onSent={() => setReload((n) => n + 1)} />}
+      {tab === 'Sent history' && <NotificationHistory reload={reload} />}
       {tab === 'Campaigns' && <Campaigns reload={reload} />}
       {tab === 'Automations' && <Automations />}
       {tab === 'Templates' && <Templates templates={templates} reload={loadTemplates} />}

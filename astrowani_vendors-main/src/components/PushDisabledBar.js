@@ -21,6 +21,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import {LanguageContext} from '../context/LanguageContext';
 import {moderateScale, scale, verticalScale} from '../utils/Scaling';
 import {probePermissionStatus, syncNotificationDevice} from '../utils/notificationDevice';
+import { captureEvent } from '../utils/Analytics';
 
 const PushDisabledBar = () => {
   const {t} = useContext(LanguageContext);
@@ -54,6 +55,13 @@ const PushDisabledBar = () => {
     });
     return () => sub.remove();
   }, [check]);
+
+  // Once per time the warning appears: how many astrologers are actually being told
+  // they will miss requests.
+  const showing = !!state && !state.reachable;
+  useEffect(() => {
+    if (showing) captureEvent('push_disabled_bar_shown', { permission: state?.permission || 'unknown' });
+  }, [showing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!state || state.reachable) return null;
 

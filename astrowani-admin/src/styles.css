@@ -443,6 +443,29 @@ button {
   color: var(--maroon);
 }
 
+/* Astrowani Puja Bookings: a mini admin inside the main one, so it is drawn as its own
+   saffron panel at the bottom of the maroon sidebar rather than one more list. */
+.nav-group-puja {
+  margin-top: 18px;
+  padding: 10px 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #f9b233 0%, #ef7d1a 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.nav-group-puja .nav-group-header:hover { background: transparent; }
+.nav-group-puja .nav-group-title { color: #4a1d06; font-size: 12px; letter-spacing: 0.6px; }
+.nav-group-om {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #4a1d06; color: #fcd34d; font-size: 13px; text-transform: none; letter-spacing: 0;
+}
+.nav-group-puja .nav-item { color: #3d1705; font-weight: 600; }
+.nav-group-puja .nav-dot { background: rgba(74, 29, 6, 0.45); }
+.nav-group-puja .nav-item:hover { background: rgba(255, 255, 255, 0.28); color: #2a0f03; }
+.nav-group-puja .nav-item:hover .nav-dot { background: #4a1d06; }
+.nav-group-puja .nav-item.active { background: #4a1d06; color: #fcd34d; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+.nav-group-puja .nav-item.active .nav-dot { background: #fcd34d; }
+
 /* Support: people waiting on us. Red on purpose — it is the one count in the
    sidebar that means somebody is being kept waiting. */
 .nav-badge-pill.nav-badge-alert,

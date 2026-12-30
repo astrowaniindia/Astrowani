@@ -20,7 +20,7 @@ import Instance from '../../api/ApiCall';
 import { deviceInfoPayload } from '../../utils/deviceId';
 import { confirmDeviceTakeover, signOutOtherDevices, abandonThisSignIn } from '../../utils/deviceSession';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {identifyVendor} from '../../utils/Analytics';
+import {identifyVendor, captureEvent} from '../../utils/Analytics';
 import {syncVoipTokenWithBackend} from '../../utils/callKeep';
 import {LanguageContext} from '../../context/LanguageContext';
 import LanguageToggle from '../../components/LanguageToggle';
@@ -109,6 +109,7 @@ const VerifyOtp = ({navigation, route}) => {
     await AsyncStorage.setItem('token', res.data.token);
     await AsyncStorage.setItem('astroId', String(res.data.user.id));
     identifyVendor(res.data.user.id);
+    captureEvent('signup_completed');
     // iOS: a PushKit token issued before login has no astrologer to attach to, so
     // upload it now that one exists. Best-effort and awaited only briefly - failing to
     // register must never block a successful login. No-op on Android.
@@ -147,12 +148,14 @@ const VerifyOtp = ({navigation, route}) => {
           // is a trap: it shows "You are Online" with every toggle green and never
           // receives a call. The astrologer has to be told, and given the choice.
           const others = Array.isArray(res.data.otherDevices) ? res.data.otherDevices : [];
+          captureEvent('login_completed', { other_devices: others.length });
           if (others.length > 0) {
             const proceed = await confirmDeviceTakeover(others, t);
             if (!proceed) {
               // They chose to keep the other device. Undo this sign-in locally, and
               // remove the row this login just created so nothing is left claiming
               // this phone is signed in.
+              captureEvent('login_kept_other_device');
               await abandonThisSignIn(res.data.token, device.deviceId);
               setVerifying(false);
               return;
@@ -173,6 +176,7 @@ const VerifyOtp = ({navigation, route}) => {
       }
     } catch (error) {
       const data = error?.response?.data;
+      captureEvent('login_otp_verify_failed', { code: data?.code || String(error?.response?.status || 'network') });
       // Past the attempt cap the server burns the code, so no further guess can
       // ever succeed — the only way forward is a new OTP. Unlock Resend at once
       // rather than leaving the astrologer waiting out a countdown for a code
@@ -202,6 +206,7 @@ const VerifyOtp = ({navigation, route}) => {
         setCode('');
         otpRef.current?.clear?.();
         setTimer(RESEND_SECONDS);
+        captureEvent('login_otp_resent');
         Alert.alert(t('otp.otpSent'), t('otp.newCodeSent'));
       } else {
         Alert.alert(t('login.error'), res?.data?.message || t('otp.resendFailed'));

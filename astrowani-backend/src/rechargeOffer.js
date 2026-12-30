@@ -114,11 +114,15 @@ function normalise(raw) {
     enabled: (parsed.enabled === true || parsed.enabled === 'true') && slabs.length > 0,
     slabs,
     title,
+    // exactAmounts: true means each slab's minAmount is the ONLY amount that earns its
+    // bonus (owner, 2026-12-15, New Year offer: "101 only, not 102 or 112"). Absent or
+    // anything but a literal true keeps the old meaning, "this amount or more".
+    exactAmounts: parsed.exactAmounts === true,
     ...parseEndsAt(parsed.endsAt),
   };
 }
 
-const OFF = { enabled: false, slabs: [], title: null, endsAt: null, endsAtInvalid: false };
+const OFF = { enabled: false, slabs: [], title: null, exactAmounts: false, endsAt: null, endsAtInvalid: false };
 
 /**
  * Current offer config.
@@ -186,7 +190,9 @@ function resolveBonus(amountRupees, offer, now = Date.now()) {
   const amount = Number(amountRupees);
   if (!Number.isFinite(amount) || amount <= 0) return none;
 
-  const slab = offer.slabs.find((s) => amount >= s.minAmount);
+  const slab = offer.exactAmounts
+    ? offer.slabs.find((s) => amount === s.minAmount)
+    : offer.slabs.find((s) => amount >= s.minAmount);
   if (!slab) return none;
 
   let bonus = slab.type === 'percent' ? (amount * slab.value) / 100 : slab.value;
@@ -221,6 +227,9 @@ function buildPublicOffer(offer, now = Date.now()) {
     enabled: true,
     title: offer.title,
     endsAt: offer.endsAt,
+    // The app mirrors this so its "Offer applied" strip shows only where a bonus is paid.
+    // Builds before 2026-12-15 ignore it and still show the strip on in-between amounts.
+    exactAmounts: !!offer.exactAmounts,
     slabs: offer.slabs
       .slice()
       .sort((a, b) => a.minAmount - b.minAmount)

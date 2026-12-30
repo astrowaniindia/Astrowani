@@ -33,6 +33,7 @@ import { COLORS } from '../../Theme/Colors';
 import { moderateScale, scale, verticalScale } from '../../utils/Scaling';
 
 import { LanguageContext } from '../../context/LanguageContext';
+import { captureEvent } from '../../utils/Analytics';
 const timeFmt = new Intl.DateTimeFormat('en-IN', {
   hour: 'numeric', minute: '2-digit', hour12: true,
 });
@@ -96,8 +97,10 @@ const WhatsAppChats = () => {
     setDraft('');
     try {
       await Instance.post(`/api/vendor/whatsapp/conversations/${open.id}/reply`, { text }, await auth());
+      captureEvent('whatsapp_reply_sent');
       loadThread(open.id);
     } catch (e) {
+      captureEvent('whatsapp_reply_failed', { code: e?.response?.data?.code || String(e?.response?.status || 'network') });
       Alert.alert(t('whatsapp.notSent'), e.response?.data?.message || e.message);
       // Put it back in the box rather than losing what they typed.
       setDraft(text);
@@ -119,6 +122,7 @@ const WhatsAppChats = () => {
           onPress: async () => {
             try {
               await Instance.post(`/api/vendor/whatsapp/conversations/${open.id}/release`, {}, await auth());
+              captureEvent('whatsapp_conversation_released');
               setOpen(null);
               loadList();
             } catch (e) {

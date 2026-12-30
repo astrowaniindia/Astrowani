@@ -138,4 +138,36 @@ async function ringAstrologer({
     .catch((e) => console.error('[Call] push lookup error:', e.message));
 }
 
-module.exports = { ringAstrologer };
+/**
+ * Tell the astrologer's phone to STOP RINGING for a request the customer cancelled.
+ *
+ * The socket `call_cancelled` / `request_cancelled` emits only reach an app whose
+ * dashboard is open with a live connection. An astrologer whose app is in the
+ * background was rung by an FCM push and has no socket, so without this push the
+ * phone rings on for a customer who left (seen 2026-12-11 on a free call cancelled
+ * from the website). The app keys its incoming notification on roomId, else
+ * callerId (incomingRequestNotifications.idKeyFor), so send the REAL room id.
+ * Data-only, never a VoIP push (see the cancel_call handler in index.js for why).
+ * Fire-and-forget: a failed push must never fail the cancel itself.
+ */
+function pushRingCancelled(db, astrologerId, { roomId, callerId } = {}) {
+  if (!astrologerId || (!roomId && !callerId)) return;
+  Promise.all([
+    db.from('astrologers').select('fcm_token').eq('id', astrologerId).maybeSingle(),
+    vendorDevices.activeDevice(astrologerId),
+  ])
+    .then(([{ data: legacy }, device]) => {
+      const token = (device && device.fcm_token) || (legacy && legacy.fcm_token);
+      if (!token) return;
+      return sendPush(token, {
+        data: {
+          type: 'cancel_incoming_request',
+          ...(roomId ? { roomId: String(roomId) } : {}),
+          ...(callerId ? { callerId: String(callerId) } : {}),
+        },
+      });
+    })
+    .catch((e) => console.error('[Call] cancel push error:', e.message));
+}
+
+module.exports = { ringAstrologer, pushRingCancelled };

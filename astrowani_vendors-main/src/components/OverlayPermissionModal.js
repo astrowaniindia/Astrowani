@@ -14,6 +14,7 @@ import { COLORS } from '../Theme/Colors';
 import { LanguageContext } from '../context/LanguageContext';
 import { checkOverlayPermission, requestOverlayPermission } from '../utils/ringingForegroundService';
 import { scale, verticalScale, moderateScale } from '../utils/Scaling';
+import { captureEvent } from '../utils/Analytics';
 
 /**
  * OverlayPermissionModal
@@ -76,6 +77,7 @@ export default function OverlayPermissionModal({ visibleOverride, onPermissionGr
   }, [visible, scaleAnim]);
 
   const handleAllow = async () => {
+    captureEvent('overlay_permission_allow_tapped');
     try {
       await requestOverlayPermission();
     } catch (e) {
@@ -84,6 +86,7 @@ export default function OverlayPermissionModal({ visibleOverride, onPermissionGr
   };
 
   const handleDismiss = () => {
+    captureEvent('overlay_permission_dismissed');
     setDismissedSession(true);
     setVisible(false);
   };

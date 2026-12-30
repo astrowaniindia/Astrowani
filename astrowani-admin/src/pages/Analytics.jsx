@@ -300,6 +300,10 @@ export default function Analytics() {
   const [replaySampleRate, setReplaySampleRate] = useState('0.1');
   const [replayBusy, setReplayBusy] = useState(false);
   const [replayLoaded, setReplayLoaded] = useState(false);
+  // The WEBSITE has its own switch and rate (owner, 2026-12-16), read through
+  // GET /api/web/replay-config, so each product can be recorded on its own.
+  const [webReplayEnabled, setWebReplayEnabled] = useState(false);
+  const [webReplaySampleRate, setWebReplaySampleRate] = useState('0.1');
 
   const loadSettings = useCallback(async () => {
     try {
@@ -307,6 +311,8 @@ export default function Analytics() {
       const s = data.settings || {};
       setReplayEnabled(s.session_replay_enabled === 'true');
       setReplaySampleRate(s.session_replay_sample_rate ?? '0.1');
+      setWebReplayEnabled(s.web_session_replay_enabled === 'true');
+      setWebReplaySampleRate(s.web_session_replay_sample_rate ?? '0.1');
       setAnalyticsEnv(s.analytics_environment === 'production' ? 'production' : 'test');
       setAnalyticsSince(s.analytics_since || '');
       setSinceInput(toLocalInput(s.analytics_since));
@@ -318,16 +324,24 @@ export default function Analytics() {
     }
   }, []);
 
-  const saveReplaySettings = async (nextEnabled, nextSampleRate) => {
+  // product: 'apps' (both mobile apps share one switch, read by the apps at launch) or
+  // 'website'. The two never touch each other's keys.
+  const saveReplaySettings = async (nextEnabled, nextSampleRate, product = 'apps') => {
     const rate = Math.max(0, Math.min(1, Number(nextSampleRate)));
+    const prefix = product === 'website' ? 'web_session_replay' : 'session_replay';
     setReplayBusy(true);
     try {
       await Promise.all([
-        client.patch('/api/admin/settings', { key: 'session_replay_enabled', value: nextEnabled ? 'true' : 'false' }),
-        client.patch('/api/admin/settings', { key: 'session_replay_sample_rate', value: rate }),
+        client.patch('/api/admin/settings', { key: `${prefix}_enabled`, value: nextEnabled ? 'true' : 'false' }),
+        client.patch('/api/admin/settings', { key: `${prefix}_sample_rate`, value: rate }),
       ]);
-      setReplayEnabled(nextEnabled);
-      setReplaySampleRate(String(rate));
+      if (product === 'website') {
+        setWebReplayEnabled(nextEnabled);
+        setWebReplaySampleRate(String(rate));
+      } else {
+        setReplayEnabled(nextEnabled);
+        setReplaySampleRate(String(rate));
+      }
     } catch (e) {
       alert(e.response?.data?.message || e.message);
     } finally {
@@ -664,42 +678,50 @@ export default function Analytics() {
     </div>
   );
 
+  const replayRow = (product, title, sub, enabled, rate, setRate) => (
+    <div style={{ borderTop: '1px solid var(--border, #eee)', paddingTop: 12, marginTop: 12 }}>
+      <div className="row-between">
+        <div>
+          <strong>{title}</strong>
+          <div className="muted" style={{ fontSize: 13 }}>{sub}</div>
+        </div>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+          <input
+            type="checkbox"
+            checked={enabled}
+            disabled={!replayLoaded || replayBusy}
+            onChange={(e) => saveReplaySettings(e.target.checked, rate, product)}
+          />
+          {enabled ? 'On' : 'Off'}
+        </label>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap', marginTop: 10 }}>
+        <div className="field" style={{ margin: 0, minWidth: 220 }}>
+          <label>Sample rate (0–1, e.g. 0.1 = record 10% of sessions)</label>
+          <input type="number" min="0" max="1" step="0.05" value={rate} onChange={(e) => setRate(e.target.value)} />
+        </div>
+        <button className="btn" disabled={replayBusy} onClick={() => saveReplaySettings(enabled, rate, product)}>
+          {replayBusy ? 'Saving…' : 'Save sample rate'}
+        </button>
+      </div>
+    </div>
+  );
+
   const replayCard = (
     <div className="card" style={{ marginBottom: 18 }}>
       <div className="row-between">
         <h3 style={{ margin: 0 }}>Session Replay</h3>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
-          <input
-            type="checkbox"
-            checked={replayEnabled}
-            disabled={!replayLoaded || replayBusy}
-            onChange={(e) => saveReplaySettings(e.target.checked, replaySampleRate)}
-          />
-          {replayEnabled ? 'On' : 'Off'}
-        </label>
+        <a className="btn" href="https://us.posthog.com/replay/home" target="_blank" rel="noreferrer">Watch replays in PostHog</a>
       </div>
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap', marginTop: 12 }}>
-        <div className="field" style={{ margin: 0, minWidth: 220 }}>
-          <label>Sample rate (0–1, e.g. 0.1 = record 10% of sessions)</label>
-          <input
-            type="number" min="0" max="1" step="0.05"
-            value={replaySampleRate}
-            onChange={(e) => setReplaySampleRate(e.target.value)}
-          />
-        </div>
-        <button
-          className="btn"
-          disabled={replayBusy}
-          onClick={() => saveReplaySettings(replayEnabled, replaySampleRate)}
-        >
-          {replayBusy ? 'Saving…' : 'Save sample rate'}
-        </button>
-        <span className="muted" style={{ alignSelf: 'center' }}>
-          Records real user sessions to watch back in PostHog. Off by default. Applies to new
-          app sessions after this is saved — free tier caps at 5,000 recordings/month, so keep
-          the sample rate low unless you're actively debugging something.
-        </span>
-      </div>
+      <p className="muted" style={{ margin: '8px 0 0' }}>
+        Each product is switched on separately. In PostHog, filter replays by the event property
+        <code> app</code>: <code>website</code>, <code>customer</code> (customer app) or <code>vendor</code> (astrologer app).
+        Free tier caps at 5,000 recordings a month across all of them, so keep the rates low unless you are investigating something.
+      </p>
+      {replayRow('apps', 'Mobile apps (customer + astrologer)', 'Applies from the next app launch. The Razorpay sheet is never recorded.',
+        replayEnabled, replaySampleRate, setReplaySampleRate)}
+      {replayRow('website', 'Website (astrowani.com)', 'Applies to new visits within a minute. Everything on our pages is recorded; card and PIN entry happen inside Razorpay and are never recorded.',
+        webReplayEnabled, webReplaySampleRate, setWebReplaySampleRate)}
     </div>
   );
 

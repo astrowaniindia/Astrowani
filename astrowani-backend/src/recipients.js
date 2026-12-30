@@ -47,7 +47,9 @@ async function buildRecipients(db, table, opts = {}) {
   // The soft-delete tag lives on `mobile` for customers and `phone_number` for
   // astrologers; both are needed to filter, so both are always selected.
   const phoneCol = isCustomers ? 'mobile' : 'phone_number';
-  const segmentCols = isCustomers ? ', acquisition_source, acquisition_raw' : '';
+  // app_removed_at lets the Quick Push preview say how many of the audience have
+  // uninstalled, instead of lumping them in with "no token" (2026-12-14).
+  const segmentCols = isCustomers ? ', acquisition_source, acquisition_raw, app_removed_at' : '';
   const cols = `${BASE_COLS}, ${phoneCol}${extraCols ? `, ${extraCols}` : ''}${segmentCols}`;
 
   let rows = [];

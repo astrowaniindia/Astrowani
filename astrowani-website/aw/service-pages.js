@@ -43,6 +43,7 @@
 const { fitTitle } = require('./seo-title');
 const fs = require('fs');
 const path = require('path');
+const { cleanHtmlLinks } = require('./clean-urls');
 
 const ROOT = path.join(__dirname, '..');
 const TEMPLATE = path.join(ROOT, 'marriage.html');
@@ -351,6 +352,7 @@ if (require.main === module) {
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${fitTitle(p.title).replace(/&(?!amp;)/g, '&amp;')}</title>`);
     let html = top + body(p) + eol + eol + chromeBottom;
     html = html.split('\n').join(eol).split(eol + eol + eol).join(eol + eol);
+    html = cleanHtmlLinks(html);
     const out = path.join(ROOT, p.file);
     const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
     // Never clobber hand edits silently: if the file exists and was not generated

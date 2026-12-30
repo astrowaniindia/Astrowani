@@ -66,8 +66,21 @@ const server = http.createServer((req, res) => {
   }
 
   const legal = fileForPath(urlPath);
+  // Clean page addresses, as nginx does (vps-deployment/nginx/astrowani-site.conf):
+  // /vastu.html 301s to /vastu, and /vastu is served from vastu.html.
+  {
+    const m = urlPath.match(/^\/((?:[a-z0-9_-]+\/)*[a-z0-9_-]+)\.html$/);
+    if (!legal && m && !/(^|\/)(blog-post|404|index)$/.test(m[1]) && !/^((hi|ta|te|kn|ml)\/)?(stories|aw)\//.test(m[1])
+      && !require('./aw/legal-paths').isLegalPage(`${m[1]}.html`)) {
+      const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      res.writeHead(301, { Location: `/${m[1]}${q}` });
+      res.end();
+      return;
+    }
+  }
   // A folder address (/, /hi/, /ta/...) serves its index.html, as nginx does.
   let filePath = path.join(ROOT, legal ? `/${legal}` : (urlPath.endsWith('/') ? `${urlPath}index.html` : urlPath));
+  if (!legal && !path.extname(urlPath) && !urlPath.endsWith('/') && fs.existsSync(`${filePath}.html`)) filePath = `${filePath}.html`;
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     res.end('Forbidden');

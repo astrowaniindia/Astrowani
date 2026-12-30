@@ -113,7 +113,7 @@ module.exports = function registerContactLeakRoutes(app) {
         .select('id, started_at, ended_at, per_minute_charge').eq('id', flag.session_id).maybeSingle();
       session = sess || null;
       const { data: msgs, error: mErr } = await db.from('chat_messages')
-        .select('id, sender_id, message, created_at')
+        .select('id, sender_id, message, created_at, image_url')
         .eq('session_id', flag.session_id).order('created_at', { ascending: true }).limit(300);
       if (mErr) throw mErr;
       messages = (msgs || []).map((m) => {
@@ -128,6 +128,9 @@ module.exports = function registerContactLeakRoutes(app) {
           // The saved copy is masked; show what was actually typed for the flagged one.
           message: isFlagged && flag.excerpt ? flag.excerpt : m.message,
           savedAs: isFlagged ? m.message : undefined,
+          // A photo sent in the chat. The pixels are never scanned for contact details
+          // (subsystem DX), so the admin has to be able to look at them.
+          imageUrl: m.image_url || null,
         };
       });
     }

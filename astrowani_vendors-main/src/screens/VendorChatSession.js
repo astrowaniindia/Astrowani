@@ -536,6 +536,7 @@ const VendorChatSession = ({ route, navigation }) => {
       });
       if (!res.data?.success || !res.data?.data) throw new Error(res.data?.message || 'send failed');
       mergeMessages([res.data.data]);
+      captureEvent('chat_message_sent', { masked: !!res.data.masked, quick_reply: typeof overrideText === 'string' });
       pushText = res.data.data.message || msg;
       // The server replaced a phone number / email / link with stars - say why.
       if (res.data.masked) {
@@ -543,6 +544,7 @@ const VendorChatSession = ({ route, navigation }) => {
       }
     } catch (e) {
       console.warn('chat message send error:', e?.message);
+      captureEvent('chat_message_failed', { code: e?.response?.data?.code || String(e?.response?.status || 'network') });
       // Let the same text be sent again straight away (the double-tap guard above
       // would otherwise swallow the retry for 2s).
       lastSentRef.current = { text: null, time: 0 };

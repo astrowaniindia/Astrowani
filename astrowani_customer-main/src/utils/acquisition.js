@@ -132,8 +132,9 @@ export async function reportFirstOpen() {
     // Nothing to report (organic install, sideload, old build): leave it for the next
     // launch until the tries run out.
     if (!acquisitionRaw && !acquisitionSource) return;
-    if (!/^qr_/.test(String(acquisitionSource || ''))) {
-      // A definite non-QR answer — no reason to ask again on later launches.
+    // qr_ = our tracking links, web_ = the "Get the app" buttons on astrowani.com.
+    if (!/^(qr|web)_/.test(String(acquisitionSource || ''))) {
+      // A definite non-QR/non-website answer — no reason to ask again on later launches.
       await AsyncStorage.setItem(FIRST_OPEN_DONE_KEY, '1');
       return;
     }

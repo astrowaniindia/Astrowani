@@ -26,6 +26,7 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import io from 'socket.io-client';
 import {SOCKET_URL} from '../../config/api';
+import {captureEvent} from '../../utils/Analytics';
 import {COLORS} from '../../Theme/Colors';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {LanguageContext} from '../../context/LanguageContext';
@@ -63,6 +64,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
   const {t} = useContext(LanguageContext);
   const [localStreamURL, setLocalStreamURL] = useState<string | null>(null);
   const [viewerCount, setViewerCount] = useState(0);
+  const liveStartedAtRef = useRef(0);
   const [feed, setFeed] = useState<any[]>([]); // comments + gift toasts
   const [muted, setMuted] = useState(false);
   const [isLive, setIsLive] = useState(false);
@@ -266,6 +268,9 @@ const GoLiveScreen = ({route, navigation}: any) => {
     endingRef.current = true;
     const sessionId = sessionIdRef.current;
     socketRef.current?.emit('end_live', {sessionId, astrologerId: astroIdRef.current});
+    captureEvent('live_ended', {
+      duration_seconds: liveStartedAtRef.current ? Math.round((Date.now() - liveStartedAtRef.current) / 1000) : 0,
+    });
     try {
       const headers = await authHeaders();
       await axios.post(`${SOCKET_URL}/api/live/${sessionId}/end`, {}, {headers});
@@ -358,6 +363,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
         sessionId = resp.data?.sessionId;
       } catch (e: any) {
         const serverMsg = e?.response?.data?.message;
+        captureEvent('live_start_failed', {code: e?.response?.data?.code || String(e?.response?.status || 'network')});
         Alert.alert(t('login.error'), serverMsg || t('goLive.couldNotStart'));
         navigation.goBack();
         return;
@@ -365,6 +371,8 @@ const GoLiveScreen = ({route, navigation}: any) => {
       if (!sessionId) { navigation.goBack(); return; }
       sessionIdRef.current = sessionId;
       setIsLive(true);
+      liveStartedAtRef.current = Date.now();
+      captureEvent('live_started', {has_title: !!(titleRef.current && String(titleRef.current).trim())});
       // Consultation screens pause this broadcast through utils/liveControl.js.
       unregisterLiveRef.current = registerLive({pause: () => pauseLiveRef.current()});
 
@@ -476,9 +484,21 @@ const GoLiveScreen = ({route, navigation}: any) => {
     setMuted(next);
     mutedRef.current = next;
     localStreamRef.current?.getAudioTracks().forEach((t: any) => { t.enabled = !next; });
+    captureEvent('live_mic_toggled', {muted: next});
   };
-  const emitHost = (event: string, payload: any) =>
-    socketRef.current?.emit(event, {sessionId: sessionIdRef.current, ...payload});
+  // Every host control (pin, unpin, slow mode, mute a viewer) goes through here, so one
+  // event covers them all. Never the pinned text itself.
+  const emitHost = (event: string, payload: any) => {
+    const p = payload || {};
+    captureEvent('live_host_action', {
+      action: event,
+      ...(p.kind ? {kind: p.kind} : {}),
+      ...('text' in p ? {pinned: p.text != null} : {}),
+      ...(typeof p.seconds === 'number' ? {seconds: p.seconds} : {}),
+      ...(typeof p.muted === 'boolean' ? {muted: p.muted} : {}),
+    });
+    return socketRef.current?.emit(event, {sessionId: sessionIdRef.current, ...payload});
+  };
 
   const pinText = (text: string, kind: 'announcement' | 'comment', name?: string) =>
     emitHost('live_pin', {text, kind, name: name || null});
@@ -499,6 +519,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
 
   const markAnswered = async (id: string) => {
     setQuestions(prev => prev.filter(q => q.id !== id));
+    captureEvent('live_question_answered');
     try {
       const headers = await authHeaders();
       await axios.post(`${SOCKET_URL}/api/live/questions/${id}/answered`, {}, {headers});
@@ -508,6 +529,7 @@ const GoLiveScreen = ({route, navigation}: any) => {
   const flipCamera = () => {
     const vt = localStreamRef.current?.getVideoTracks?.();
     if (vt && vt.length) { try { (vt[0] as any)._switchCamera(); } catch (_) {} }
+    captureEvent('live_camera_flipped');
   };
 
   return (

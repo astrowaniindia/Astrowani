@@ -137,7 +137,9 @@ function clientSlugFn() {
     const missing = refs.filter((u) => {
       const rel = decodeURIComponent(new URL(u.replace(/&amp;/g, '&'), base).pathname.slice((new URL(BASE).pathname === '/' ? 0 : new URL(BASE).pathname.length) + 1)) || 'index.html';
       if (/^(hi\/)?blog\/[a-z0-9-]+$|^astrologers\/[a-z0-9-]+$/.test(rel)) return false; // served by the backend, not a file
-      return !fs.existsSync(path.join(SITE, fileForPath(rel) || rel));
+      // A clean page address (/about) is served from about.html (nginx try_files $uri.html).
+      const f = path.join(SITE, fileForPath(rel) || rel);
+      return !fs.existsSync(f) && !fs.existsSync(`${f}.html`);
     });
     ok(refs.length > 10 && missing.length === 0, `every relative asset resolves (${refs.length})`, missing.slice(0, 4).join(','));
 

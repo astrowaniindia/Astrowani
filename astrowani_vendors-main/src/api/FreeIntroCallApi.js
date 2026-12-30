@@ -6,6 +6,7 @@
 // Never re-implement the rule here; read `canDisable` from the server and believe it.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Instance from './ApiCall';
+import { captureEvent } from '../utils/Analytics';
 
 async function authHeaders() {
   const token = await AsyncStorage.getItem('token');
@@ -48,9 +49,11 @@ export async function setFreeIntroCall(enabled) {
       { enabled: !!enabled },
       await authHeaders(),
     );
+    captureEvent('free_intro_call_toggled', { enabled: !!enabled });
     return res?.data || {};
   } catch (err) {
     const data = err?.response?.data || {};
+    captureEvent('free_intro_call_toggle_failed', { enabled: !!enabled, code: data.code || 'error' });
     const e = new Error(data.message || 'Could not change this right now.');
     e.code = data.code || null;
     e.state = data;

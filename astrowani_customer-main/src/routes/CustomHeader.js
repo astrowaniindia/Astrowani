@@ -22,12 +22,14 @@ import { LanguageContext, shortLabelFor } from '../context/LanguageContext';
 import { navTitle } from '../utils/navTitle';
 import LanguagePickerModal from '../components/LanguagePickerModal';
 import CartButton from '../components/shop/CartButton';
+import SideToggle from '../components/SideToggle';
 import { captureEvent } from '../utils/Analytics';
 
 // showCart puts the remedies cart icon on the right. Separate from showLanguage because
 // the Remedies ("Services") header shows no wallet/language/notification cluster at all,
 // so its entire right-hand block was hidden and the cart had nowhere to live.
-const CustomHeader = ({title, showLanguage, showCart}) => {
+// sideToggle (Home only) puts the "Astrology | Pujas" switch where the title would be.
+const CustomHeader = ({title, showLanguage, showCart, sideToggle}) => {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   // Shared poll (see hooks/useWalletBalance.js) — this header mounts on 6 main
@@ -117,7 +119,7 @@ const CustomHeader = ({title, showLanguage, showCart}) => {
           }}>
             <Ionicons name={isDrawerDetour ? 'arrow-back' : 'menu'} color="white" size={28} />
           </TouchableOpacity>
-          <Text style={styles.title}>{navTitle(title, t)}</Text>
+          {sideToggle ? <SideToggle /> : <Text style={styles.title}>{navTitle(title, t)}</Text>}
         </View>
         {(showLanguage || showCart) && (
           <View style={showLanguage ? styles.notificationView : styles.rightSlot}>
@@ -176,6 +178,8 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 1,
+    marginRight: scale(8),
   },
   title: {
     fontSize: moderateScale(17),

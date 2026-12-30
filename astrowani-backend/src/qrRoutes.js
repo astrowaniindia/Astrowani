@@ -28,7 +28,7 @@
 const { createClient } = require('@supabase/supabase-js');
 const { requireAdmin } = require('./adminRoutes');
 const { pagedSelect, chunkIds } = require('./pagedSelect');
-const { QR_PREFIX, normalizeSource, isQrSource } = require('./acquisition');
+const { QR_PREFIX, WEB_PREFIX, normalizeSource, isQrSource, isWebSource } = require('./acquisition');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://fxpoustnddrgumhwdcma.supabase.co';
 const db = createClient(SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -121,7 +121,9 @@ async function loadQrCustomers() {
   const { rows, truncated } = await pagedSelect(() =>
     db.from('customers')
       .select('id, name, mobile, created_at, wallet_balance, acquisition_source, acquisition_raw')
-      .like('acquisition_source', `${QR_PREFIX}%`),
+      // Website installs (web_<page>) are listed too, in their own section of the page.
+      // Both patterns are constants, never request values.
+      .or(`acquisition_source.like.${QR_PREFIX}%,acquisition_source.like.${WEB_PREFIX}%`),
   );
   return { rows, truncated };
 }
@@ -307,6 +309,7 @@ module.exports = function registerQrRoutes(app) {
         // every consumer.
         minutes: Math.round(totals.minutes),
         registered: Object.prototype.hasOwnProperty.call(registry, source),
+        kind: isWebSource(source) ? 'web' : 'qr',
       }))
       .sort((a, b) => b.signups - a.signups || (b.scans || 0) - (a.scans || 0) || a.source.localeCompare(b.source));
 
