@@ -13,4 +13,11 @@ for (const [slug, r] of Object.entries(PUJA_PHOTOS_REMOTE)) {
   PUJA_PICTURES[slug] = { cover: { uri: r.cover }, photos: r.photos.map((uri) => ({ uri })) };
 }
 
+// Pujas with no photo set of their own yet: one free photo each, kept with the website
+// (astrowani-website/aw/puja-photos-free.js, the same list).
+for (const slug of ['grahan-dosh-puja', 'guru-chandal-dosh-puja', 'buri-nazar-nivaran-puja', 'vish-dosh-puja']) {
+  const base = `https://astrowani.com/assets/pujas/${slug}/1`;
+  PUJA_PICTURES[slug] = PUJA_PICTURES[slug] || { cover: { uri: `${base}-640.webp` }, photos: [{ uri: `${base}.webp` }] };
+}
+
 export default PUJA_PICTURES;

@@ -14,6 +14,7 @@
  * 99pandit.com, the customer picks the puja and "with or without samagri", our
  * team calls back and agrees the price, and the customer pays after the puja.
  * Nothing here is charged online. Do not put a price back without the owner.
+ * Since 2027-01-01 the pujas in PRICES below do show one, at the owner's request.
  *
  * `hours` is [shortest, longest] for how long the puja usually takes.
  *
@@ -395,6 +396,27 @@ const CATEGORIES = {
 const MORE = require('./puja-more.js');
 PUJAS.push(...MORE.PUJAS);
 for (const [k, v] of Object.entries(MORE.CATEGORIES)) CATEGORIES[k] = v[0];
+
+// Prices (owner, 2027-01-01): a puja Astrotalk also sells shows a price, set to what Astrotalk
+// charges. Every other puja keeps "our team tells you the price on the call". Rupees.
+const PRICES = {
+  'rudrabhishek-puja': 5100,
+  'mahamrityunjay-jaap': 5100,
+  'navgrah-shanti-puja': 5100,
+  'mangal-dosh-puja': 5100,
+  'kaal-sarp-dosh-puja': 2500,
+  'rahu-ketu-puja': 2500,
+  'saraswati-puja': 2500,
+  'baglamukhi-puja': 5100,
+  'pitru-dosh-nivaran-puja': 5100,
+  'shani-puja': 1500,
+  'rin-mukti-puja': 2500,
+  'grahan-dosh-puja': 5100,
+  'guru-chandal-dosh-puja': 2500,
+  'buri-nazar-nivaran-puja': 2500,
+  'vish-dosh-puja': 2500,
+};
+for (const [slug, price] of Object.entries(PRICES)) PUJAS.find((p) => p.slug === slug).price = price;
 
 // `languages`: the languages pandits there most often perform in.
 // `localities`: shown on the city page so it is about THIS city, not a template.

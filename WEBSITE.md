@@ -181,6 +181,19 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
 - The backend no longer serves one: `astrowani-backend/src/noEmDash.js` cleans every text field of a blog row before the article page, archive and Web Story render it. Stored rows still hold 107 em dashes across the 8 published articles; the site shows 0.
 - The blog agent's prompt says never to use one, and `publish.js` cleans every column before the insert anyway, so nothing new is stored with one.
 - When you write copy for the site, use a comma, a colon or a full stop instead.
+### 2027-01-01: four new pujas, and prices on the pujas Astrotalk also sells
+
+Grahan Dosh, Guru Chandal Dosh, Buri Nazar Nivaran and Vish Dosh (`aw/puja-more/n-dosha.js`, EN + HI,
+185 pujas in all). Owner: match Astrotalk. So 15 pujas now show a price (`PRICES` in
+`aw/puja-content.js`); the rest still say the price is told on the call. Photos are free ones
+(`aw/puja-photos-free.js`) until the owner supplies his own.
+
+Wani Shop remedies (`astrowani-shop/store.js`): 64 to 70 (those four, Karz Mukti and Sudarshana), and
+old to new prices: Rahu Ketu 7,100 to 2,500, Kaal Sarp 11,000 to 2,500, Mangal Dosh 11,000 to 5,100,
+Navgrah 2,100 to 5,100, Rudrabhishek 4,100 to 5,100, Saraswati 4,100 to 2,500, Shani Grah 7,100 to
+1,500, Pitra Dosh 41,000 to 5,100, Maha Mrityunjaya 71,000 to 5,100, Baglamukhi 1,00,000 to 5,100.
+The days each takes were not changed: Baglamukhi still says 9 days.
+
 ## 3. Page inventory (2026-11-16)
 
 | Group | English | Hindi | Address |

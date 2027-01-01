@@ -17470,6 +17470,438 @@ const PUJA_DETAILS = {
     }
    }
   ]
+ },
+ "grahan-dosh-puja": {
+  "name": {
+   "en": "Grahan Dosh Puja",
+   "hi": "ग्रहण दोष पूजा",
+   "ta": "கிரகண தோஷ பூஜை",
+   "te": "గ్రహణ దోష పూజ",
+   "kn": "ಗ್ರಹಣ ದೋಷ ಪೂಜೆ",
+   "ml": "ഗ്രഹണ ദോഷ പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja for an eclipse yoga in a birth chart.",
+   "hi": "जन्म कुंडली में ग्रहण योग की शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "Grahan Dosh is read in a birth chart when the Sun or the Moon sits with Rahu or Ketu, the two grahas linked with eclipses. With the Sun it is called Surya Grahan Dosh, and with the Moon, Chandra Grahan Dosh. One puja covers both. Ask an astrologer on Astrowani to check your kundli first, so that the puja is done only if the yoga is really there.",
+    "hi": "ग्रहण दोष तब माना जाता है जब जन्म कुंडली में सूर्य या चंद्रमा, राहु या केतु के साथ हों। ये दोनों ग्रह ग्रहण से जुड़े माने जाते हैं। सूर्य के साथ इसे सूर्य ग्रहण दोष और चंद्रमा के साथ चंद्र ग्रहण दोष कहते हैं। एक ही पूजा में दोनों की शांति होती है। पहले Astrowani पर किसी ज्योतिषी से अपनी कुंडली दिखा लें, ताकि पूजा तभी हो जब यह योग सच में हो।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp in your name and gotra, and Ganesh puja.",
+    "hi": "आपके नाम और गोत्र से संकल्प, और गणेश पूजा।"
+   },
+   {
+    "en": "Kalash sthapana and Navagraha puja.",
+    "hi": "कलश स्थापना और नवग्रह पूजा।",
+    "ta": "கலச ஸ்தாபனமும் நவக்கிரக பூஜையும்.",
+    "te": "కలశ స్థాపన, నవగ్రహ పూజ.",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ ಮತ್ತು ನವಗ್ರಹ ಪೂಜೆ.",
+    "ml": "കലശ സ്ഥാപനവും നവഗ്രഹ പൂജയും."
+   },
+   {
+    "en": "Surya or Chandra mantra jaap, as your chart needs.",
+    "hi": "आपकी कुंडली के अनुसार सूर्य या चंद्र मंत्र जाप।"
+   },
+   {
+    "en": "Rahu and Ketu mantra jaap.",
+    "hi": "राहु और केतु मंत्र जाप।"
+   },
+   {
+    "en": "Havan, aarti and daan.",
+    "hi": "हवन, आरती और दान।",
+    "ta": "ஹோமம், ஆரத்தி, தானம்.",
+    "te": "హోమం, హారతి, దానం.",
+    "kn": "ಹೋಮ, ಆರತಿ ಮತ್ತು ದಾನ.",
+    "ml": "ഹോമം, ആരതി, ദാനം."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Surya or Chandra Jaap",
+    "hi": "सूर्य या चंद्र जाप"
+   },
+   {
+    "en": "Rahu-Ketu Jaap",
+    "hi": "राहु-केतु जाप",
+    "ta": "ராகு-கேது ஜபம்",
+    "te": "రాహు-కేతు జపం",
+    "kn": "ರಾಹು-ಕೇತು ಜಪ",
+    "ml": "രാഹു-കേതു ജപം"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Must it be done on an eclipse day?",
+     "hi": "क्या यह ग्रहण के दिन ही करनी होती है?"
+    },
+    "a": {
+     "en": "No. Amavasya and eclipse days are traditional choices, but the pandit can suggest another suitable date.",
+     "hi": "नहीं। अमावस्या और ग्रहण के दिन परंपरा से चुने जाते हैं, पर पंडित जी कोई और सही तारीख भी बता सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "Is it different for Surya and Chandra Grahan Dosh?",
+     "hi": "क्या सूर्य और चंद्र ग्रहण दोष की पूजा अलग होती है?"
+    },
+    "a": {
+     "en": "The puja is the same. Only the main mantra jaap changes, depending on your chart.",
+     "hi": "पूजा एक ही है। आपकी कुंडली के अनुसार केवल मुख्य मंत्र जाप बदलता है।"
+    }
+   }
+  ]
+ },
+ "guru-chandal-dosh-puja": {
+  "name": {
+   "en": "Guru Chandal Dosh Puja",
+   "hi": "गुरु चांडाल दोष पूजा",
+   "ta": "குரு சண்டாள தோஷ பூஜை",
+   "te": "గురు చండాల దోష పూజ",
+   "kn": "ಗುರು ಚಂಡಾಲ ದೋಷ ಪೂಜೆ",
+   "ml": "ഗുരു ചണ്ഡാല ദോഷ പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja when Jupiter sits with Rahu or Ketu.",
+   "hi": "गुरु के साथ राहु या केतु होने पर शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "Guru Chandal Dosh is read when Jupiter, the graha of wisdom, sits with Rahu or Ketu in a birth chart. The shanti puja worships Jupiter along with the shadow planet. The effect depends on the house and the sign, so have your kundli read by an astrologer before you book.",
+    "hi": "गुरु चांडाल दोष तब माना जाता है जब जन्म कुंडली में ज्ञान के ग्रह बृहस्पति, राहु या केतु के साथ हों। शांति पूजा में गुरु के साथ उस छाया ग्रह की पूजा होती है। इसका असर भाव और राशि पर निर्भर करता है, इसलिए बुक करने से पहले ज्योतिषी से कुंडली दिखा लें।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana and Navagraha puja.",
+    "hi": "कलश स्थापना और नवग्रह पूजा।",
+    "ta": "கலச ஸ்தாபனமும் நவக்கிரக பூஜையும்.",
+    "te": "కలశ స్థాపన, నవగ్రహ పూజ.",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ ಮತ್ತು ನವಗ್ರಹ ಪೂಜೆ.",
+    "ml": "കലശ സ്ഥാപനവും നവഗ്രഹ പൂജയും."
+   },
+   {
+    "en": "Guru puja with yellow flowers, yellow cloth and chana dal.",
+    "hi": "पीले फूल, पीले वस्त्र और चना दाल से गुरु पूजा।"
+   },
+   {
+    "en": "Guru and Rahu or Ketu mantra jaap.",
+    "hi": "गुरु और राहु या केतु मंत्र जाप।"
+   },
+   {
+    "en": "Havan, aarti and daan.",
+    "hi": "हवन, आरती और दान।",
+    "ta": "ஹோமம், ஆரத்தி, தானம்.",
+    "te": "హోమం, హారతి, దానం.",
+    "kn": "ಹೋಮ, ಆರತಿ ಮತ್ತು ದಾನ.",
+    "ml": "ഹോമം, ആരതി, ദാനം."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Navagraha Puja",
+    "hi": "नवग्रह पूजा",
+    "ta": "நவக்கிரக பூஜை",
+    "te": "నవగ్రహ పూజ",
+    "kn": "ನವಗ್ರಹ ಪೂಜೆ",
+    "ml": "നവഗ്രഹ പൂജ"
+   },
+   {
+    "en": "Guru Puja",
+    "hi": "गुरु पूजा"
+   },
+   {
+    "en": "Guru Mantra Jaap",
+    "hi": "गुरु मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Which day is best for this puja?",
+     "hi": "इस पूजा के लिए कौन सा दिन सबसे अच्छा है?"
+    },
+    "a": {
+     "en": "Thursday is traditional, as it is the day of Jupiter. The pandit can suggest the exact muhurat.",
+     "hi": "गुरुवार परंपरा से चुना जाता है, क्योंकि यह बृहस्पति का दिन है। सही मुहूर्त पंडित जी बता सकते हैं।"
+    }
+   },
+   {
+    "q": {
+     "en": "How do I know if I have this dosh?",
+     "hi": "मुझे कैसे पता चलेगा कि यह दोष है?"
+    },
+    "a": {
+     "en": "It is read from your birth chart. An astrologer on Astrowani can check it for you.",
+     "hi": "यह आपकी जन्म कुंडली से देखा जाता है। Astrowani पर ज्योतिषी इसे देख सकते हैं।"
+    }
+   }
+  ]
+ },
+ "buri-nazar-nivaran-puja": {
+  "name": {
+   "en": "Buri Nazar Nivaran Puja",
+   "hi": "बुरी नज़र निवारण पूजा",
+   "ta": "கண் திருஷ்டி நிவாரண பூஜை",
+   "te": "దిష్టి నివారణ పూజ",
+   "kn": "ದೃಷ್ಟಿ ನಿವಾರಣ ಪೂಜೆ",
+   "ml": "ദൃഷ്ടിദോഷ നിവാരണ പൂജ"
+  },
+  "short": {
+   "en": "Traditional puja for protection from the evil eye.",
+   "hi": "बुरी नज़र से रक्षा की पारंपरिक पूजा।"
+  },
+  "about": [
+   {
+    "en": "Many families believe that envy or an unkind glance, called buri nazar, can disturb the peace of a home. This puja is the traditional prayer for protection, usually addressed to Lord Hanuman or Maa Durga. It is done for a home, a shop or a family, often after moving, before a new start or after a happy event.",
+    "hi": "कई परिवार मानते हैं कि ईर्ष्या या बुरी नज़र से घर की शांति बिगड़ सकती है। यह पूजा रक्षा की पारंपरिक प्रार्थना है, जो अक्सर हनुमान जी या माँ दुर्गा से की जाती है। यह घर, दुकान या परिवार के लिए की जाती है, अक्सर नई जगह जाने पर, नई शुरुआत से पहले या किसी शुभ अवसर के बाद।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana and purification of the space.",
+    "hi": "कलश स्थापना और स्थान की शुद्धि।"
+   },
+   {
+    "en": "Hanuman or Durga puja with raksha mantras.",
+    "hi": "रक्षा मंत्रों के साथ हनुमान या दुर्गा पूजा।"
+   },
+   {
+    "en": "Nazar utarna, as your family custom follows.",
+    "hi": "आपके परिवार की रीति से नज़र उतारना।"
+   },
+   {
+    "en": "Havan, aarti and raksha sutra.",
+    "hi": "हवन, आरती और रक्षा सूत्र।"
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Raksha Mantra Jaap",
+    "hi": "रक्षा मंत्र जाप"
+   },
+   {
+    "en": "Nazar Utarna",
+    "hi": "नज़र उतारना"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   },
+   {
+    "en": "Raksha Sutra",
+    "hi": "रक्षा सूत्र"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Can it be done for a shop or an office?",
+     "hi": "क्या यह दुकान या दफ़्तर के लिए हो सकती है?"
+    },
+    "a": {
+     "en": "Yes. Give the address of the shop or office when you book.",
+     "hi": "हाँ। बुक करते समय दुकान या दफ़्तर का पता दें।"
+    }
+   },
+   {
+    "q": {
+     "en": "Which day is best?",
+     "hi": "कौन सा दिन सबसे अच्छा है?",
+     "ta": "எந்த நாள் சிறந்தது?",
+     "te": "ఏ రోజు ఉత్తమం?",
+     "kn": "ಯಾವ ದಿನ ಉತ್ತಮ?",
+     "ml": "ഏത് ദിവസമാണ് ഏറ്റവും നല്ലത്?"
+    },
+    "a": {
+     "en": "Tuesday and Saturday are traditional, but the pandit can perform it on any suitable day.",
+     "hi": "मंगलवार और शनिवार परंपरा से चुने जाते हैं, पर पंडित जी किसी भी उचित दिन यह पूजा कर सकते हैं।"
+    }
+   }
+  ]
+ },
+ "vish-dosh-puja": {
+  "name": {
+   "en": "Vish Dosh Puja",
+   "hi": "विष दोष पूजा",
+   "ta": "விஷ தோஷ பூஜை",
+   "te": "విష దోష పూజ",
+   "kn": "ವಿಷ ದೋಷ ಪೂಜೆ",
+   "ml": "വിഷ ദോഷ പൂജ"
+  },
+  "short": {
+   "en": "Shanti puja when Saturn and the Moon come together in a chart.",
+   "hi": "कुंडली में शनि और चंद्रमा के साथ होने पर शांति पूजा।"
+  },
+  "about": [
+   {
+    "en": "Vish Dosh, or Vish yoga, is read when Shani and Chandra sit together in a birth chart. The shanti puja worships both, along with Lord Shiva, who wears the Moon. Despite the name, it is a common yoga and often has cancelling placements. Ask an astrologer to check your chart first.",
+    "hi": "विष दोष या विष योग तब माना जाता है जब जन्म कुंडली में शनि और चंद्रमा साथ हों। शांति पूजा में दोनों के साथ चंद्रमा धारण करने वाले भगवान शिव की पूजा होती है। नाम भले ही डरावना लगे, यह एक आम योग है और कई बार अन्य ग्रहों से कट जाता है। पहले ज्योतिषी से कुंडली दिखा लें।"
+   }
+  ],
+  "vidhi": [
+   {
+    "en": "Sankalp and Ganesh puja.",
+    "hi": "संकल्प और गणेश पूजा।",
+    "ta": "சங்கல்பமும் விநாயகர் பூஜையும்.",
+    "te": "సంకల్పం, గణపతి పూజ.",
+    "kn": "ಸಂಕಲ್ಪ ಮತ್ತು ಗಣಪತಿ ಪೂಜೆ.",
+    "ml": "സങ്കൽപവും ഗണപതി പൂജയും."
+   },
+   {
+    "en": "Kalash sthapana and Navagraha puja.",
+    "hi": "कलश स्थापना और नवग्रह पूजा।",
+    "ta": "கலச ஸ்தாபனமும் நவக்கிரக பூஜையும்.",
+    "te": "కలశ స్థాపన, నవగ్రహ పూజ.",
+    "kn": "ಕಲಶ ಸ್ಥಾಪನೆ ಮತ್ತು ನವಗ್ರಹ ಪೂಜೆ.",
+    "ml": "കലശ സ്ഥാപനവും നവഗ്രഹ പൂജയും."
+   },
+   {
+    "en": "Abhishek of the Shivling with water and milk.",
+    "hi": "जल और दूध से शिवलिंग का अभिषेक।"
+   },
+   {
+    "en": "Shani and Chandra mantra jaap.",
+    "hi": "शनि और चंद्र मंत्र जाप।"
+   },
+   {
+    "en": "Havan, aarti and daan.",
+    "hi": "हवन, आरती और दान।",
+    "ta": "ஹோமம், ஆரத்தி, தானம்.",
+    "te": "హోమం, హారతి, దానం.",
+    "kn": "ಹೋಮ, ಆರತಿ ಮತ್ತು ದಾನ.",
+    "ml": "ഹോമം, ആരതി, ദാനം."
+   }
+  ],
+  "includes": [
+   {
+    "en": "Ganesh Puja",
+    "hi": "गणेश पूजा",
+    "ta": "விநாயகர் பூஜை",
+    "te": "గణపతి పూజ",
+    "kn": "ಗಣಪತಿ ಪೂಜೆ",
+    "ml": "ഗണപതി പൂജ"
+   },
+   {
+    "en": "Shiv Puja",
+    "hi": "शिव पूजा",
+    "ta": "சிவ பூஜை",
+    "te": "శివ పూజ",
+    "kn": "ಶಿವ ಪೂಜೆ",
+    "ml": "ശിവ പൂജ"
+   },
+   {
+    "en": "Shani Mantra Jaap",
+    "hi": "शनि मंत्र जाप"
+   },
+   {
+    "en": "Chandra Mantra Jaap",
+    "hi": "चंद्र मंत्र जाप"
+   },
+   {
+    "en": "Havan",
+    "hi": "हवन",
+    "ta": "ஹோமம்",
+    "te": "హోమం",
+    "kn": "ಹೋಮ",
+    "ml": "ഹോമം"
+   }
+  ],
+  "faqs": [
+   {
+    "q": {
+     "en": "Is Vish Dosh something to fear?",
+     "hi": "क्या विष दोष से डरना चाहिए?"
+    },
+    "a": {
+     "en": "No. It is one of many yogas in a chart and is often balanced by others. An astrologer can explain what it means for you.",
+     "hi": "नहीं। यह कुंडली के कई योगों में से एक है और अक्सर दूसरे योग इसे संतुलित कर देते हैं। ज्योतिषी बता सकते हैं कि आपके लिए इसका क्या अर्थ है।"
+    }
+   },
+   {
+    "q": {
+     "en": "When is this puja done?",
+     "hi": "यह पूजा कब की जाती है?"
+    },
+    "a": {
+     "en": "Monday and Saturday are the usual choices. The pandit will confirm the muhurat.",
+     "hi": "सोमवार और शनिवार आमतौर पर चुने जाते हैं। मुहूर्त पंडित जी बताएँगे।"
+    }
+   }
+  ]
  }
 };
 

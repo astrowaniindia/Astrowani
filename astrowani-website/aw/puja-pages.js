@@ -401,7 +401,7 @@ function pujaCard(p, city) {
           <div class="pj-card-title">${esc(p.name)}</div>
           <div class="pj-card-hi" lang="hi">${esc(p.hi)}</div>
           <div class="pj-card-desc">${esc(p.short)}</div>
-          <div class="pj-card-foot"><span>${hoursText(p)}</span><span class="pj-card-go">Book &rarr;</span></div>
+          <div class="pj-card-foot"><span>${p.price ? `<b>${rupees(p.price)}</b> · ` : ''}${hoursText(p)}</span><span class="pj-card-go">Book &rarr;</span></div>
         </div>
       </a>`;
 }
@@ -421,8 +421,9 @@ function bookBox(q, label) {
 }
 
 // What 99pandit.com's puja pages answer with a cost section: how the price is decided.
-// Deliberately no numbers: none have been set, and an invented "from" price is the
-// thing that was removed.
+// A number only for the pujas in PRICES (puja-content.js); for the rest none has been set,
+// and an invented "from" price is the thing that was removed.
+const rupees = (n) => '₹' + n.toLocaleString('en-IN');
 function costBand(p, q) {
   const factors = ['How many pandits perform it', 'Which rituals are added, such as a havan or a katha', 'With or without samagri', 'Your city and the date'];
   return `<div class="band" id="cost">
@@ -430,8 +431,12 @@ function costBand(p, q) {
     <div>
       <div class="eyebrow">Price</div>
       <h2 class="serif section-title" style="margin-bottom:16px;">How much does ${esc(p.name)} cost?</h2>
-      <p class="pj-p">There is no fixed price list. The cost depends on what you choose, and our team tells you the full amount on the call, before anything is fixed.</p>
-      <div class="pj-side-title" style="margin-top:20px;">The price depends on</div>
+      ${p.price
+    ? `<p class="pj-p"><b style="font-size:28px; color:var(--maroon);">${rupees(p.price)}</b></p>
+      <p class="pj-p">This is the usual price. Our team confirms the full amount with you on the call, before anything is fixed.</p>
+      <div class="pj-side-title" style="margin-top:20px;">The price can change with</div>`
+    : `<p class="pj-p">There is no fixed price list. The cost depends on what you choose, and our team tells you the full amount on the call, before anything is fixed.</p>
+      <div class="pj-side-title" style="margin-top:20px;">The price depends on</div>`}
       <ul class="pj-cost-list">${factors.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
     </div>
     <aside class="pj-cost-card aw-card">
@@ -476,7 +481,7 @@ const COUNTRY_PHOTOS = require('./puja-country-photos.js');
 const STEP_PHOTOS = require('./puja-step-photos.js');
 const { versioned } = require('./version-images.js');
 // The owner's own photos of each puja (aw/make-puja-photos.js), the same set the app shows.
-const PUJA_PHOTOS = require('./puja-photos.js');
+const PUJA_PHOTOS = { ...require('./puja-photos.js'), ...require('./puja-photos-free.js') };
 const STEP_ALT = { start: 'the start of the puja', ritual: 'the main ritual', end: 'the end of the puja' };
 const photoAlt = (p, kind, i) => (kind === 'main' ? (i === 0 ? p.name : `${p.name} with the family`) : `${p.name}: ${STEP_ALT[kind]}`);
 // The further pujas' photos are in storage, like the app's other images (aw/upload-puja-photos.js).
@@ -521,11 +526,11 @@ function pujaGallery(p) {
   <div class="block">
     <div class="pj-gallery" data-pj-gallery>
       <div class="pj-gallery-track" data-pj-gallery-track tabindex="0" aria-label="Photos of ${esc(p.name)}">${slides}</div>
-      <button type="button" class="pj-gallery-btn is-prev" data-pj-gallery-step="-1" aria-label="Previous photo" disabled>${arrow('<path d="M15 18l-6-6 6-6"/>')}</button>
+${kinds.length < 2 ? '' : `<button type="button" class="pj-gallery-btn is-prev" data-pj-gallery-step="-1" aria-label="Previous photo" disabled>${arrow('<path d="M15 18l-6-6 6-6"/>')}</button>
       <button type="button" class="pj-gallery-btn is-next" data-pj-gallery-step="1" aria-label="Next photo">${arrow('<path d="M9 18l6-6-6-6"/>')}</button>
-      <div class="pj-gallery-count" aria-hidden="true"><b data-pj-gallery-n>1</b> / ${kinds.length}</div>
+      <div class="pj-gallery-count" aria-hidden="true"><b data-pj-gallery-n>1</b> / ${kinds.length}</div>`}
     </div>
-    <div class="pj-gallery-dots" aria-hidden="true">${kinds.map((_, i) => `<span${i ? '' : ' class="is-on"'}></span>`).join('')}</div>
+    ${kinds.length < 2 ? '' : `<div class="pj-gallery-dots" aria-hidden="true">${kinds.map((_, i) => `<span${i ? '' : ' class="is-on"'}></span>`).join('')}</div>`}
   </div>
 </div>`;
 }

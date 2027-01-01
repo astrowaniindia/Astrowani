@@ -1811,6 +1811,46 @@ export const CATALOG = {
         2,
         3
       ]
+    },
+    {
+      "slug": "grahan-dosh-puja",
+      "name": "Grahan Dosh Puja",
+      "hi": "ग्रहण दोष पूजा",
+      "category": "dosha",
+      "hours": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "guru-chandal-dosh-puja",
+      "name": "Guru Chandal Dosh Puja",
+      "hi": "गुरु चांडाल दोष पूजा",
+      "category": "dosha",
+      "hours": [
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "slug": "buri-nazar-nivaran-puja",
+      "name": "Buri Nazar Nivaran Puja",
+      "hi": "बुरी नज़र निवारण पूजा",
+      "category": "dosha",
+      "hours": [
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "slug": "vish-dosh-puja",
+      "name": "Vish Dosh Puja",
+      "hi": "विष दोष पूजा",
+      "category": "dosha",
+      "hours": [
+        1.5,
+        2.5
+      ]
     }
   ],
   "cities": [

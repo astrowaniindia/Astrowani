@@ -3842,6 +3842,98 @@ const PUJA_WHY_MORE = {
     "hi": "अग्नि में पूषा का सम्मान"
    }
   }
+ ],
+ "grahan-dosh-puja": [
+  {
+   "icon": "weather-sunny",
+   "text": {
+    "en": "For an eclipse yoga in the chart",
+    "hi": "कुंडली में ग्रहण योग के लिए"
+   }
+  },
+  {
+   "icon": "moon-waning-crescent",
+   "text": {
+    "en": "Covers both Surya and Chandra",
+    "hi": "सूर्य और चंद्र दोनों के लिए"
+   }
+  },
+  {
+   "icon": "fire",
+   "text": {
+    "en": "Jaap, havan and daan",
+    "hi": "जाप, हवन और दान"
+   }
+  }
+ ],
+ "guru-chandal-dosh-puja": [
+  {
+   "icon": "book-open-variant",
+   "text": {
+    "en": "Worship of Jupiter, graha of wisdom",
+    "hi": "ज्ञान के ग्रह गुरु की पूजा"
+   }
+  },
+  {
+   "icon": "calendar-star",
+   "text": {
+    "en": "Traditionally on a Thursday",
+    "hi": "परंपरा से गुरुवार को"
+   }
+  },
+  {
+   "icon": "fire",
+   "text": {
+    "en": "Jaap, havan and daan",
+    "hi": "जाप, हवन और दान"
+   }
+  }
+ ],
+ "buri-nazar-nivaran-puja": [
+  {
+   "icon": "shield-outline",
+   "text": {
+    "en": "A prayer for protection",
+    "hi": "रक्षा की प्रार्थना"
+   }
+  },
+  {
+   "icon": "home-heart",
+   "text": {
+    "en": "For a home, a shop or a family",
+    "hi": "घर, दुकान या परिवार के लिए"
+   }
+  },
+  {
+   "icon": "hands-pray",
+   "text": {
+    "en": "Hanuman or Durga puja",
+    "hi": "हनुमान या दुर्गा पूजा"
+   }
+  }
+ ],
+ "vish-dosh-puja": [
+  {
+   "icon": "moon-waning-crescent",
+   "text": {
+    "en": "For Shani and Chandra together",
+    "hi": "शनि और चंद्र के साथ होने पर"
+   }
+  },
+  {
+   "icon": "water",
+   "text": {
+    "en": "Abhishek of the Shivling",
+    "hi": "शिवलिंग का अभिषेक"
+   }
+  },
+  {
+   "icon": "fire",
+   "text": {
+    "en": "Jaap, havan and daan",
+    "hi": "जाप, हवन और दान"
+   }
+  }
  ]
 };
 

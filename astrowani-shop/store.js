@@ -1932,7 +1932,10 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
 
 
   /* ================= WANI PUJA =================
-     Catalogue of the 64 pujas, paths and sanskars offered on astrowani.com/book-puja.
+     Catalogue of the 70 pujas, paths and sanskars. pj1-pj64 come from astrowani.com/book-puja;
+     pj65-pj70 were added 2027-01-01 at the price Astrotalk charges (owner).
+     The same day ten older items were moved to Astrotalk prices too (owner: "match them all");
+     their durations were not changed. Old prices are in WEBSITE.md.
      Read directly by renderPujas() rather than being folded into PRODUCTS/byId, because
      recomputeCatalog() replaces the entire catalogue with the live /api/remedies rows the
      moment they arrive - anything sitting in PRODUCTS is invisible in production. See the
@@ -1960,7 +1963,7 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     {"id":"pj1","n":"Gauri Ganesh Remedy","h":"गौरी गणेश उपाय","d":"2 hrs","m":120,"p":2100,"img":"Gauri-Ganesh-pooja.jpg","c":["marriage"]},
     {"id":"pj2","n":"Remedy for Early Marriage","h":"शादी फेरे","d":"4 hrs","m":240,"p":5100,"img":"pandit-ji-marriage.webp","c":["marriage"]},
     {"id":"pj3","n":"Havan / Yagya","h":"हवन/यज्ञ","d":"2 hrs","m":120,"p":2100,"img":"Hawan-2.jpeg","c":["home"]},
-    {"id":"pj4","n":"Navgrah Shanti Remedy","h":"नवग्रह शांति उपाय","d":"3 hrs","m":180,"p":2100,"img":"1776066332.webp","c":["dosh"]},
+    {"id":"pj4","n":"Navgrah Shanti Remedy","h":"नवग्रह शांति उपाय","d":"3 hrs","m":180,"p":5100,"img":"1776066332.webp","c":["dosh"]},
     {"id":"pj5","n":"Lakshmi Narayan Remedy","h":"लक्ष्मी नारायण उपाय","d":"3 hrs","m":180,"p":2100,"img":"1776066330.webp","c":["wealth"]},
     {"id":"pj6","n":"Kalash sthapna remedy","h":"कलश स्थापना/घट स्थापना उपाय","d":"2 hrs","m":120,"p":2100,"img":"kalash-sthapna-puja.webp","c":["home"]},
     {"id":"pj7","n":"Shree Khatu shyam ji remedy","h":"श्री खाटू श्याम उपाय","d":"2 hrs","m":120,"p":2100,"img":"1774709279.webp","c":["protection"]},
@@ -1969,13 +1972,13 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     {"id":"pj10","n":"Hanuman Remedy","h":"हनुमान उपाय","d":"2 hrs","m":120,"p":2100,"img":"1776066329.webp","c":["protection"]},
     {"id":"pj11","n":"Namkaran Sanskar","h":"नामकरण संस्कार","d":"2 hrs","m":120,"p":2100,"img":"1776066331.webp","c":["sanskar"]},
     {"id":"pj12","n":"Gajender moksh stoter","h":"गजेन्द्रमोक्ष स्तोत्र","d":"3 hrs","m":180,"p":3100,"img":"gajender-moksh-stoter.webp","c":["path","health"]},
-    {"id":"pj13","n":"Mangal Dosh Remedy","h":"मंगल दोष निवारण उपाय","d":"3 days","m":4320,"p":11000,"img":"1776420709.png","c":["dosh","marriage"]},
+    {"id":"pj13","n":"Mangal Dosh Remedy","h":"मंगल दोष निवारण उपाय","d":"3 days","m":4320,"p":5100,"img":"1776420709.png","c":["dosh","marriage"]},
     {"id":"pj14","n":"Gopal Sahastranaam Path","h":"गोपाल सहस्त्रनाम","d":"3 hrs","m":180,"p":3100,"img":"1776420704.webp","c":["path"]},
     {"id":"pj15","n":"Durga Saptashati Path","h":"दुर्गा सप्तशती पाठ","d":"9 days","m":12960,"p":11000,"img":"1776066327.webp","c":["path","protection"]},
     {"id":"pj16","n":"Griha Pravesh Remedy","h":"गृह प्रवेश उपाय","d":"3 hrs","m":180,"p":3100,"img":"1776066328.webp","c":["home"]},
     {"id":"pj17","n":"Lalita Sahasranama Stotram","h":"ललिता सहस्त्रनाम स्तोत्र","d":"4 hrs","m":240,"p":4100,"img":"lalita-sahasranama-stotram.png","c":["path"]},
-    {"id":"pj18","n":"Pitra Dosh nivaran Remedy Hawan","h":"पितृ दोष निवारण उपाय हवन","d":"5 days","m":7200,"p":41000,"img":"1776420710.png","c":["dosh","sanskar"]},
-    {"id":"pj19","n":"Kaal Sarp Dosh Remedy","h":"काल सर्प दोष निवारण उपाय जप","d":"3 days","m":4320,"p":11000,"img":"1776420706.png","c":["dosh"]},
+    {"id":"pj18","n":"Pitra Dosh nivaran Remedy Hawan","h":"पितृ दोष निवारण उपाय हवन","d":"5 days","m":7200,"p":5100,"img":"1776420710.png","c":["dosh","sanskar"]},
+    {"id":"pj19","n":"Kaal Sarp Dosh Remedy","h":"काल सर्प दोष निवारण उपाय जप","d":"3 days","m":4320,"p":2500,"img":"1776420706.png","c":["dosh"]},
     {"id":"pj20","n":"Vishnu Sahasrananam Path","h":"विष्णु सहस्त्रनाम पाठ","d":"3 hrs","m":180,"p":4100,"img":"1776147243.webp","c":["path"]},
     {"id":"pj21","n":"Kamya Remedy","h":"काम्य उपाय मनोकामना पूर्ण","d":"4 hrs","m":240,"p":4100,"img":"1776420706.png","c":["wealth","path"]},
     {"id":"pj22","n":"Mairt Sanjivani Anushthan","h":"मृत संजीवनी अनुष्ठान","d":"7 days","m":10080,"p":125000,"img":"Mrit-Sanjivini.jpeg","c":["health"]},
@@ -1987,14 +1990,14 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     {"id":"pj28","n":"Kanak Dhara Stotram","h":"कनक धारा स्तोत्र","d":"3 hrs","m":180,"p":4100,"img":"1776420707.png","c":["wealth","path"]},
     {"id":"pj29","n":"Satyanarayan Katha","h":"सत्यनारायण कथा","d":"3 hrs","m":180,"p":3100,"img":"1776066333.webp","c":["path","home"]},
     {"id":"pj30","n":"Mool Shanti Remedy","h":"मूल शांति","d":"3 hrs","m":180,"p":3100,"img":"1776420709.png","c":["dosh"]},
-    {"id":"pj31","n":"Rahu Ketu Mantra Jaap","h":"राहु केतु उपाय अनुष्ठान","d":"2 days","m":2880,"p":7100,"img":"1776420710.png","c":["dosh"]},
+    {"id":"pj31","n":"Rahu Ketu Mantra Jaap","h":"राहु केतु उपाय अनुष्ठान","d":"2 days","m":2880,"p":2500,"img":"1776420710.png","c":["dosh"]},
     {"id":"pj32","n":"Shani Vrat Udyapan","h":"शनि व्रत उद्यापन","d":"3 hrs","m":180,"p":3100,"img":"1776147232.webp","c":["vrat"]},
     {"id":"pj33","n":"Mangala Gauri Vrat Udyapan","h":"मंगला गौरी व्रत उद्यापन","d":"3 hrs","m":180,"p":4100,"img":"1776147533.webp","c":["vrat","marriage"]},
     {"id":"pj34","n":"Vaibhav Lakshmi Vrat Udyapan","h":"वैभव लक्ष्मी व्रत उद्यापन","d":"2 hrs","m":120,"p":3100,"img":"1776147234.webp","c":["vrat","wealth"]},
     {"id":"pj35","n":"Gayatri Mantra Jaap","h":"गायत्री मंत्र जाप","d":"5 days","m":7200,"p":51000,"img":"1776147818.webp","c":["path"]},
     {"id":"pj36","n":"Janeu Sanskar Remedy","h":"जनेऊ संस्कार उपाय","d":"3 hrs","m":180,"p":3100,"img":"1776420705.webp","c":["sanskar"]},
     {"id":"pj37","n":"Ram Raksha Stotram Path","h":"राम रक्षा स्तोत्र पाठ","d":"3 hrs","m":180,"p":4100,"img":"1776148577.png","c":["protection","path"]},
-    {"id":"pj38","n":"Rudrabhishek","h":"रुद्राभिषेक","d":"3 hrs","m":180,"p":4100,"img":"1776066332.webp","c":["path","health"]},
+    {"id":"pj38","n":"Rudrabhishek","h":"रुद्राभिषेक","d":"3 hrs","m":180,"p":5100,"img":"1776066332.webp","c":["path","health"]},
     {"id":"pj39","n":"Shiv mahapuran katha","h":"शिव महापुराण कथा","d":"7 days","m":10080,"p":71000,"img":"shiv-mahapuran-katha.png","c":["path"]},
     {"id":"pj40","n":"Surya Jaap","h":"सूर्य जाप","d":"4 hrs","m":240,"p":5100,"img":"1776420712.png","c":["dosh","path"]},
     {"id":"pj41","n":"Garud puran","h":"गरुड़ पुराण","d":"7 days","m":10080,"p":7100,"img":"Garud.png","c":["sanskar","path"]},
@@ -2009,18 +2012,24 @@ var BRAND_LOGO = "/assets/83b48ab72f6c.png";
     {"id":"pj50","n":"Gita path","h":"गीता पाठ","d":"5 days","m":7200,"p":21000,"img":"1776420704.webp","c":["path"]},
     {"id":"pj51","n":"Katyani jap","h":"कात्यानी जाप","d":"2 days","m":2880,"p":11000,"img":"1776420708.png","c":["marriage"]},
     {"id":"pj52","n":"Mangalwar Vrat Udyapan","h":"मंगलवार व्रत उद्यापन","d":"3 hrs","m":180,"p":3100,"img":"1776420977.png","c":["vrat"]},
-    {"id":"pj53","n":"Shani Grah Jaap","h":"शनि ग्रह जाप","d":"3 days","m":4320,"p":7100,"img":"1776420711.png","c":["dosh"]},
+    {"id":"pj53","n":"Shani Grah Jaap","h":"शनि ग्रह जाप","d":"3 days","m":4320,"p":1500,"img":"1776420711.png","c":["dosh"]},
     {"id":"pj54","n":"Vishakrma remedy","h":"विश्कर्मा उपाय","d":"2 hrs","m":120,"p":2100,"img":"vishakrma-puja.png","c":["home","wealth"]},
     {"id":"pj55","n":"Akhand Ramayan Path","h":"अखंड रामायण पाठ","d":"2 days","m":2880,"p":11000,"img":"1776066325.webp","c":["path"]},
-    {"id":"pj56","n":"Baglamukhi Jaap","h":"बगलामुखी जाप","d":"9 days","m":12960,"p":100000,"img":"1776066326.webp","c":["protection"]},
+    {"id":"pj56","n":"Baglamukhi Jaap","h":"बगलामुखी जाप","d":"9 days","m":12960,"p":5100,"img":"1776066326.webp","c":["protection"]},
     {"id":"pj57","n":"Batuk Bharab Stotram","h":"बटुक भैरव स्तोत्र","d":"3 hrs","m":180,"p":5100,"img":"1776420700.png","c":["protection"]},
-    {"id":"pj58","n":"Maha Mrityunjaya Jaap","h":"महा मृत्युंजय जाप","d":"7 days","m":10080,"p":71000,"img":"1776066330.webp","c":["health"]},
+    {"id":"pj58","n":"Maha Mrityunjaya Jaap","h":"महा मृत्युंजय जाप","d":"7 days","m":10080,"p":5100,"img":"1776066330.webp","c":["health"]},
     {"id":"pj59","n":"Purnima Virat Udyapan","h":"पूर्णिमा व्रत उद्यापन","d":"2 hrs","m":120,"p":3100,"img":"1776421300.png","c":["vrat"]},
     {"id":"pj60","n":"Santoshi Mata Vrat Udyapan","h":"संतोषी माता व्रत उद्यापन","d":"3 hrs","m":180,"p":3100,"img":"1776147146.webp","c":["vrat"]},
-    {"id":"pj61","n":"Saraswati Remedy","h":"सरस्वती उपाय","d":"2 days","m":2880,"p":4100,"img":"1776066333.webp","c":["path"]},
+    {"id":"pj61","n":"Saraswati Remedy","h":"सरस्वती उपाय","d":"2 days","m":2880,"p":2500,"img":"1776066333.webp","c":["path"]},
     {"id":"pj62","n":"Shradh aur Tarpan","h":"श्राद्ध एवं तर्पण","d":"3 hrs","m":180,"p":3100,"img":"Tarpan.png","c":["sanskar"]},
     {"id":"pj63","n":"Shrimad Bhagwat Mool Path","h":"श्रीमद् भागवत मूल पाठ","d":"7 days","m":10080,"p":51000,"img":"1776420702.png","c":["path"]},
-    {"id":"pj64","n":"Tulsi Vivah","h":"तुलसी विवाह","d":"4 hrs","m":240,"p":5100,"img":"1776066334.webp","c":["marriage","path"]}
+    {"id":"pj64","n":"Tulsi Vivah","h":"तुलसी विवाह","d":"4 hrs","m":240,"p":5100,"img":"1776066334.webp","c":["marriage","path"]},
+    {"id":"pj65","n":"Grahan Dosh Remedy","h":"ग्रहण दोष निवारण उपाय","d":"3 hrs","m":180,"p":5100,"img":"grahan-dosh.webp","c":["dosh"]},
+    {"id":"pj66","n":"Guru Chandal Dosh Remedy","h":"गुरु चांडाल दोष निवारण उपाय","d":"2 hrs","m":120,"p":2500,"img":"guru-chandal-dosh.webp","c":["dosh"]},
+    {"id":"pj67","n":"Buri Nazar Nivaran Remedy","h":"बुरी नज़र निवारण उपाय","d":"2 hrs","m":120,"p":2500,"img":"buri-nazar-nivaran.webp","c":["protection"]},
+    {"id":"pj68","n":"Karz Mukti Remedy","h":"कर्ज़ मुक्ति उपाय","d":"2 hrs","m":120,"p":2500,"img":"karz-mukti.webp","c":["wealth"]},
+    {"id":"pj69","n":"Vish Dosh Remedy","h":"विष दोष निवारण उपाय","d":"2 hrs","m":120,"p":2500,"img":"vish-dosh.webp","c":["dosh"]},
+    {"id":"pj70","n":"Sudarshana Remedy","h":"सुदर्शन उपाय","d":"2 hrs","m":120,"p":2500,"img":"sudarshana.webp","c":["protection"]}
   ];
 
   var PUJA_BANDS = [
