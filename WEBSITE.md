@@ -194,6 +194,9 @@ Navgrah 2,100 to 5,100, Rudrabhishek 4,100 to 5,100, Saraswati 4,100 to 2,500, S
 1,500, Pitra Dosh 41,000 to 5,100, Maha Mrityunjaya 71,000 to 5,100, Baglamukhi 1,00,000 to 5,100.
 Time shown, to fit the lower price: Baglamukhi 9 days, Maha Mrityunjaya 7 days and Pitra Dosh 5 days
 are all 4 hrs now (the website already said 3 to 4 hours).
+Later the same day: Mangal Dosh 3 days to 4 hrs, Kaal Sarp 3 days to 4, Rahu Ketu 2 days to 3, Shani
+Grah 3 days to 2, Saraswati 2 days to 2, the upper time the website gives. Maha Mrityunjaya had the
+Lakshmi photo; it now uses the website's own Shivling photo.
 
 ### 2027-01-01: photos for the 11 newer puja cities
 
