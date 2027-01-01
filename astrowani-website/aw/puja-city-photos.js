@@ -162,5 +162,93 @@ module.exports = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Rumi_Darwaza_-_DSC2797-01.jpg"
+  },
+  "udaipur": {
+    "place": "City Palace",
+    "file": "20191207 City Palace, Udaipur 1701 7325.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg"
+  },
+  "jodhpur": {
+    "place": "Mehrangarh Fort",
+    "file": "20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg"
+  },
+  "ajmer": {
+    "place": "Ana Sagar Lake",
+    "file": "Anasagar Lake, Ajmer.JPG",
+    "author": "Hemant Shesh",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anasagar_Lake,_Ajmer.JPG"
+  },
+  "bikaner": {
+    "place": "Junagarh Fort",
+    "file": "20191211 Junagarh Fort, Bikaner, India 1547 8077 DxO.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191211_Junagarh_Fort,_Bikaner,_India_1547_8077_DxO.jpg"
+  },
+  "sikar": {
+    "place": "Harshnath Temple",
+    "file": "Harshnath Temple-Sikar-Rajasthan-DSC0007.jpg",
+    "author": "Raj Jalindra @sikarkabanjara",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harshnath_Temple-Sikar-Rajasthan-DSC0007.jpg"
+  },
+  "indore": {
+    "place": "Rajwada Palace",
+    "file": "Indore Rajwada01.jpg",
+    "author": "DeepakNigam",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Indore_Rajwada01.jpg"
+  },
+  "bhopal": {
+    "place": "Bhojpur Shiva Temple",
+    "file": "Shiva Temple, Bhojpur 01.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shiva_Temple,_Bhojpur_01.jpg"
+  },
+  "surat": {
+    "place": "Bridge over the Tapi River",
+    "file": "ONGCbridge.jpg",
+    "author": "Urva222",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ONGCbridge.jpg"
+  },
+  "vadodara": {
+    "place": "Laxmi Vilas Palace",
+    "file": "Laxmi Vilas Palace (Maratha Palace), Vadodara cropped.jpg",
+    "author": "Tanay Bhatt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laxmi_Vilas_Palace_(Maratha_Palace),_Vadodara_cropped.jpg"
+  },
+  "nagpur": {
+    "place": "Hanuman statue, Ramtek",
+    "file": "Statue of Lord Hanumana, Ishwar Bhoomi, Ramtek. - panoramio.jpg",
+    "author": "Kailash Mohankar",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Lord_Hanumana,_Ishwar_Bhoomi,_Ramtek._-_panoramio.jpg"
+  },
+  "chandigarh": {
+    "place": "Rock Garden",
+    "file": "Rock Garden, Chandigarh 2.jpg",
+    "author": "Slyronit",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_Garden,_Chandigarh_2.jpg"
   }
 };

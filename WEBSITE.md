@@ -181,6 +181,12 @@ The 2026-10-30 gap analysis found the whole site was only 56 URLs. Today:
 - The backend no longer serves one: `astrowani-backend/src/noEmDash.js` cleans every text field of a blog row before the article page, archive and Web Story render it. Stored rows still hold 107 em dashes across the 8 published articles; the site shows 0.
 - The blog agent's prompt says never to use one, and `publish.js` cleans every column before the insert anyway, so nothing new is stored with one.
 - When you write copy for the site, use a comma, a colon or a full stop instead.
+### 2027-01-01: photos for the 11 newer puja cities
+
+Udaipur, Jodhpur, Ajmer, Bikaner, Sikar, Indore, Bhopal, Surat, Vadodara, Nagpur and Chandigarh
+showed a plain Om card. Each now has a Wikimedia Commons photo (CC BY / CC BY-SA, credited like
+the others in `aw/puja-city-photos.js`), on the city cards and behind the header of its pages.
+
 ## 3. Page inventory (2026-11-16)
 
 | Group | English | Hindi | Address |
