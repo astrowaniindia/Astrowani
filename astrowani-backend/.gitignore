@@ -10,3 +10,7 @@ logs/
 # Local-only DB backups taken before destructive migrations. Contain PII and
 # money records — never commit.
 backups/
+
+# Free-chat model test reports. They contain real customers' messages and
+# birth details, and this repo is public. Never commit.
+eval-reports/

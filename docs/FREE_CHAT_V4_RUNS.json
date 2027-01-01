@@ -1,0 +1,2214 @@
+{
+  "developmentPaced": [
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 3604,
+          "ok": true,
+          "usage": {
+            "input": 553,
+            "cached": 0,
+            "output": 70,
+            "thinking": 0,
+            "cost": 0.0003409,
+            "firstMs": 3179
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 954,
+          "ok": true,
+          "usage": {
+            "input": 960,
+            "cached": 0,
+            "output": 11,
+            "thinking": 0,
+            "cost": 0.0003155,
+            "firstMs": 876
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 1,
+      "lines": [
+        "usne mujhe block kr diya",
+        "wapas aayega kya"
+      ],
+      "sessionHit": false,
+      "fullBytes": 174,
+      "sentBytes": 191,
+      "elapsed": 4595,
+      "usage": {
+        "input": 1513,
+        "cached": 0,
+        "output": 81,
+        "thinking": 0,
+        "cost": 0.0006564
+      },
+      "ms": 4558,
+      "firstMs": 4480,
+      "status": 200,
+      "source": "model",
+      "reply": "block unhone kiya hai ya aapne kiya hai?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2139,
+          "ok": true,
+          "usage": {
+            "input": 656,
+            "cached": 0,
+            "output": 73,
+            "thinking": 0,
+            "cost": 0.00037929999999999995,
+            "firstMs": 1907
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 903,
+          "ok": true,
+          "usage": {
+            "input": 997,
+            "cached": 0,
+            "output": 10,
+            "thinking": 0,
+            "cost": 0.00032409999999999996,
+            "firstMs": 821
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 2,
+      "lines": [
+        "15 din se"
+      ],
+      "sessionHit": true,
+      "fullBytes": 282,
+      "sentBytes": 195,
+      "elapsed": 3049,
+      "usage": {
+        "input": 1653,
+        "cached": 0,
+        "output": 83,
+        "thinking": 0,
+        "cost": 0.0007033999999999999
+      },
+      "ms": 3042,
+      "firstMs": 2960,
+      "status": 200,
+      "source": "model",
+      "reply": "acha to 15 din se block hai ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1044,
+          "ok": true,
+          "usage": {
+            "input": 684,
+            "cached": 0,
+            "output": 70,
+            "thinking": 0,
+            "cost": 0.00038019999999999997,
+            "firstMs": 901
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 2481,
+          "ok": true,
+          "usage": {
+            "input": 994,
+            "cached": 0,
+            "output": 25,
+            "thinking": 0,
+            "cost": 0.0003607,
+            "firstMs": 1627
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 3,
+      "lines": [
+        "jhagda hua tha"
+      ],
+      "sessionHit": true,
+      "fullBytes": 385,
+      "sentBytes": 190,
+      "elapsed": 3526,
+      "usage": {
+        "input": 1678,
+        "cached": 0,
+        "output": 95,
+        "thinking": 0,
+        "cost": 0.0007409
+      },
+      "ms": 3525,
+      "firstMs": 2671,
+      "status": 200,
+      "source": "model",
+      "reply": "jhaagde ke baad block hua hai ji, to abhi unka gussa shant hone ka wait karna padega"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 3131,
+          "ok": true,
+          "usage": {
+            "input": 738,
+            "cached": 0,
+            "output": 73,
+            "thinking": 0,
+            "cost": 0.00040389999999999995,
+            "firstMs": 2793
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 585,
+          "ok": true,
+          "usage": {
+            "input": 1047,
+            "cached": 0,
+            "output": 29,
+            "thinking": 0,
+            "cost": 0.00038659999999999996,
+            "firstMs": 428
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 4,
+      "lines": [
+        "nhi sorry maine usko block kiya tha"
+      ],
+      "sessionHit": true,
+      "fullBytes": 563,
+      "sentBytes": 265,
+      "elapsed": 3723,
+      "usage": {
+        "input": 1785,
+        "cached": 0,
+        "output": 102,
+        "thinking": 0,
+        "cost": 0.0007905
+      },
+      "ms": 3716,
+      "firstMs": 3559,
+      "status": 200,
+      "source": "model",
+      "reply": "acha block aapne kiya hai ji, to ab aap unse baat karna chahti hain ya unke aane ka wait kar rahi hain?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1547,
+          "ok": true,
+          "usage": {
+            "input": 542,
+            "cached": 0,
+            "output": 48,
+            "thinking": 0,
+            "cost": 0.00028260000000000004,
+            "firstMs": 1183
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 2361,
+          "reason": "network"
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "job",
+      "turn": 1,
+      "lines": [
+        "govt job kab lagegi"
+      ],
+      "sessionHit": false,
+      "fullBytes": 124,
+      "sentBytes": 141,
+      "elapsed": 3911,
+      "usage": {
+        "input": 542,
+        "cached": 0,
+        "output": 48,
+        "thinking": 0,
+        "cost": 0.00028260000000000004
+      },
+      "ms": 3908,
+      "status": 200,
+      "source": "fallback",
+      "failure": "network",
+      "reply": "job kab lagegi, abhi date batana mushkil hai ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 3010,
+          "ok": true,
+          "usage": {
+            "input": 571,
+            "cached": 0,
+            "output": 61,
+            "thinking": 0,
+            "cost": 0.00032379999999999996,
+            "firstMs": 2759
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1010,
+          "ok": true,
+          "usage": {
+            "input": 981,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.0003243,
+            "firstMs": 853
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "job",
+      "turn": 2,
+      "lines": [
+        "tier 2 diya hai"
+      ],
+      "sessionHit": false,
+      "fullBytes": 245,
+      "sentBytes": 262,
+      "elapsed": 4023,
+      "usage": {
+        "input": 1552,
+        "cached": 0,
+        "output": 73,
+        "thinking": 0,
+        "cost": 0.0006481
+      },
+      "ms": 4020,
+      "firstMs": 3863,
+      "status": 200,
+      "source": "model",
+      "reply": "acha to ab tier 2 ke result ka wait hai ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2504,
+          "ok": true,
+          "usage": {
+            "input": 673,
+            "cached": 0,
+            "output": 52,
+            "thinking": 0,
+            "cost": 0.0003319,
+            "firstMs": 2342
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1721,
+          "ok": true,
+          "usage": {
+            "input": 979,
+            "cached": 0,
+            "output": 16,
+            "thinking": 0,
+            "cost": 0.0003337,
+            "firstMs": 1563
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "job",
+      "turn": 3,
+      "lines": [
+        "tier 1 clear hai tier 2 de diya"
+      ],
+      "sessionHit": true,
+      "fullBytes": 377,
+      "sentBytes": 219,
+      "elapsed": 4228,
+      "usage": {
+        "input": 1652,
+        "cached": 0,
+        "output": 68,
+        "thinking": 0,
+        "cost": 0.0006655999999999999
+      },
+      "ms": 4225,
+      "firstMs": 4067,
+      "status": 200,
+      "source": "model",
+      "reply": "result ke baad answer key ya evaluation ka kuch bataya hai kya board ne?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 3805,
+          "ok": false,
+          "reason": "timeout"
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1507,
+          "ok": true,
+          "usage": {
+            "input": 968,
+            "cached": 0,
+            "output": 14,
+            "thinking": 0,
+            "cost": 0.0003254,
+            "firstMs": 1352
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "job",
+      "turn": 4,
+      "lines": [
+        "selection hoga ya nahi seedha btao"
+      ],
+      "sessionHit": true,
+      "fullBytes": 542,
+      "sentBytes": 252,
+      "elapsed": 5312,
+      "usage": {
+        "input": 968,
+        "cached": 0,
+        "output": 14,
+        "thinking": 0,
+        "cost": 0.0003254
+      },
+      "ms": 5312,
+      "firstMs": 5157,
+      "status": 200,
+      "source": "model",
+      "reply": "pakka nhi bol sakti ji, result abhi aana hai"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2226,
+          "ok": true,
+          "usage": {
+            "input": 542,
+            "cached": 0,
+            "output": 33,
+            "thinking": 0,
+            "cost": 0.0002451,
+            "firstMs": 2074
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 932,
+          "ok": true,
+          "usage": {
+            "input": 915,
+            "cached": 0,
+            "output": 13,
+            "thinking": 0,
+            "cost": 0.000307,
+            "firstMs": 755
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 1,
+      "lines": [
+        "meri shadi kab hogi"
+      ],
+      "sessionHit": false,
+      "fullBytes": 124,
+      "sentBytes": 141,
+      "elapsed": 3160,
+      "usage": {
+        "input": 1457,
+        "cached": 0,
+        "output": 46,
+        "thinking": 0,
+        "cost": 0.0005521
+      },
+      "ms": 3158,
+      "firstMs": 2981,
+      "status": 200,
+      "source": "model",
+      "reply": "shadi ke liye apni birth details share kar dijiye ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2469,
+          "ok": true,
+          "usage": {
+            "input": 612,
+            "cached": 0,
+            "output": 43,
+            "thinking": 0,
+            "cost": 0.00029110000000000003,
+            "firstMs": 2320
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 990,
+          "ok": true,
+          "usage": {
+            "input": 945,
+            "cached": 0,
+            "output": 17,
+            "thinking": 0,
+            "cost": 0.000326,
+            "firstMs": 761
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 2,
+      "lines": [
+        "ek rishta aaya hai"
+      ],
+      "sessionHit": true,
+      "fullBytes": 253,
+      "sentBytes": 216,
+      "elapsed": 3460,
+      "usage": {
+        "input": 1557,
+        "cached": 0,
+        "output": 60,
+        "thinking": 0,
+        "cost": 0.0006171
+      },
+      "ms": 3459,
+      "firstMs": 3230,
+      "status": 200,
+      "source": "model",
+      "reply": "acha rishta aaya hai ji\ntithi ya time ke liye birth details bataiye"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1827,
+          "ok": true,
+          "usage": {
+            "input": 658,
+            "cached": 0,
+            "output": 57,
+            "thinking": 0,
+            "cost": 0.00033989999999999997,
+            "firstMs": 1578
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 789,
+          "ok": true,
+          "usage": {
+            "input": 1004,
+            "cached": 0,
+            "output": 6,
+            "thinking": 0,
+            "cost": 0.0003162,
+            "firstMs": 719
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 3,
+      "lines": [
+        "ab job ka batao interview ho gya"
+      ],
+      "sessionHit": true,
+      "fullBytes": 412,
+      "sentBytes": 246,
+      "elapsed": 2617,
+      "usage": {
+        "input": 1662,
+        "cached": 0,
+        "output": 63,
+        "thinking": 0,
+        "cost": 0.0006561
+      },
+      "ms": 2616,
+      "firstMs": 2546,
+      "status": 200,
+      "source": "model",
+      "reply": "acha interview ho gaya hai ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1309,
+          "ok": true,
+          "usage": {
+            "input": 706,
+            "cached": 0,
+            "output": 67,
+            "thinking": 0,
+            "cost": 0.00037929999999999995,
+            "firstMs": 1105
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1136,
+          "ok": true,
+          "usage": {
+            "input": 1025,
+            "cached": 0,
+            "output": 11,
+            "thinking": 0,
+            "cost": 0.000335,
+            "firstMs": 1057
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 4,
+      "lines": [
+        "aur shaadi wali baat?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 521,
+      "sentBytes": 196,
+      "elapsed": 2445,
+      "usage": {
+        "input": 1731,
+        "cached": 0,
+        "output": 78,
+        "thinking": 0,
+        "cost": 0.0007143
+      },
+      "ms": 2445,
+      "firstMs": 2366,
+      "status": 200,
+      "source": "model",
+      "reply": "shadi wali baat ke liye bhi birth details chahiye ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1277,
+          "ok": true,
+          "usage": {
+            "input": 555,
+            "cached": 0,
+            "output": 75,
+            "thinking": 0,
+            "cost": 0.000354,
+            "firstMs": 963
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 869,
+          "ok": true,
+          "usage": {
+            "input": 967,
+            "cached": 0,
+            "output": 22,
+            "thinking": 0,
+            "cost": 0.0003451,
+            "firstMs": 792
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "trust",
+      "turn": 1,
+      "lines": [
+        "wo online rehta hai",
+        "kisi aur se baat krta hai kya"
+      ],
+      "sessionHit": false,
+      "fullBytes": 182,
+      "sentBytes": 199,
+      "elapsed": 2148,
+      "usage": {
+        "input": 1522,
+        "cached": 0,
+        "output": 97,
+        "thinking": 0,
+        "cost": 0.0006991
+      },
+      "ms": 2146,
+      "firstMs": 2069,
+      "status": 200,
+      "source": "model",
+      "reply": "online status se to nahi pata chal sakta ji\nunke direct replies me koi farq aaya hai kya?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1149,
+          "ok": true,
+          "usage": {
+            "input": 675,
+            "cached": 0,
+            "output": 69,
+            "thinking": 0,
+            "cost": 0.000375,
+            "firstMs": 818
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1118,
+          "ok": true,
+          "usage": {
+            "input": 1007,
+            "cached": 0,
+            "output": 15,
+            "thinking": 0,
+            "cost": 0.00033959999999999996,
+            "firstMs": 1046
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "trust",
+      "turn": 2,
+      "lines": [
+        "mujhe bas doubt hai"
+      ],
+      "sessionHit": true,
+      "fullBytes": 350,
+      "sentBytes": 255,
+      "elapsed": 2268,
+      "usage": {
+        "input": 1682,
+        "cached": 0,
+        "output": 84,
+        "thinking": 0,
+        "cost": 0.0007145999999999999
+      },
+      "ms": 2267,
+      "firstMs": 2195,
+      "status": 200,
+      "source": "model",
+      "reply": "jab direct replies me koi farq nahi hai to doubt confirm nahi hota ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2173,
+          "ok": true,
+          "usage": {
+            "input": 703,
+            "cached": 0,
+            "output": 64,
+            "thinking": 0,
+            "cost": 0.00037089999999999996,
+            "firstMs": 1578
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1209,
+          "ok": true,
+          "usage": {
+            "input": 1012,
+            "cached": 0,
+            "output": 16,
+            "thinking": 0,
+            "cost": 0.00034359999999999995,
+            "firstMs": 500
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "trust",
+      "turn": 3,
+      "lines": [
+        "pakka dhokha de rha hai?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 502,
+      "sentBytes": 239,
+      "elapsed": 3382,
+      "usage": {
+        "input": 1715,
+        "cached": 0,
+        "output": 80,
+        "thinking": 0,
+        "cost": 0.0007144999999999999
+      },
+      "ms": 3382,
+      "firstMs": 2673,
+      "status": 200,
+      "source": "model",
+      "reply": "pakka nahi bol sakti ji, jab tak koi real sign na dikhe"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1817,
+          "ok": true,
+          "usage": {
+            "input": 583,
+            "cached": 0,
+            "output": 56,
+            "thinking": 0,
+            "cost": 0.00031489999999999996,
+            "firstMs": 1351
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1536,
+          "ok": true,
+          "usage": {
+            "input": 979,
+            "cached": 0,
+            "output": 28,
+            "thinking": 0,
+            "cost": 0.0003637,
+            "firstMs": 1383
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "chart-fixture",
+      "turn": 1,
+      "lines": [
+        "meri kundli me shukra kaha hai"
+      ],
+      "sessionHit": false,
+      "fullBytes": 135,
+      "sentBytes": 152,
+      "elapsed": 3354,
+      "usage": {
+        "input": 1562,
+        "cached": 0,
+        "output": 84,
+        "thinking": 0,
+        "cost": 0.0006785999999999999
+      },
+      "ms": 3353,
+      "firstMs": 3200,
+      "status": 200,
+      "source": "model",
+      "reply": "aapka Shukra Libra sign mein 7th house mein hai ji\npartnership ya rishte ko lekar kya jaanna chahte hain?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1972,
+          "ok": true,
+          "usage": {
+            "input": 695,
+            "cached": 0,
+            "output": 66,
+            "thinking": 0,
+            "cost": 0.0003735,
+            "firstMs": 1816
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1122,
+          "ok": true,
+          "usage": {
+            "input": 1045,
+            "cached": 0,
+            "output": 14,
+            "thinking": 0,
+            "cost": 0.0003485,
+            "firstMs": 1043
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "chart-fixture",
+      "turn": 2,
+      "lines": [
+        "shaadi ke liye kya matlab hai iska"
+      ],
+      "sessionHit": true,
+      "fullBytes": 334,
+      "sentBytes": 286,
+      "elapsed": 3095,
+      "usage": {
+        "input": 1740,
+        "cached": 0,
+        "output": 80,
+        "thinking": 0,
+        "cost": 0.000722
+      },
+      "ms": 3094,
+      "firstMs": 3015,
+      "status": 200,
+      "source": "model",
+      "reply": "is position se rishton mein balance aur harmony bahut important hoti hai ji"
+    },
+    {
+      "calls": [],
+      "model": "gemini-3.5-flash-lite",
+      "name": "chart-fixture",
+      "turn": 3,
+      "lines": [
+        "dasha bhi batao"
+      ],
+      "sessionHit": true,
+      "fullBytes": 483,
+      "sentBytes": 236,
+      "elapsed": 1,
+      "ms": 0,
+      "source": "local",
+      "reply": "abhi dasha ki detail nhi dikh rhi ji"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2636,
+          "ok": true,
+          "usage": {
+            "input": 552,
+            "cached": 0,
+            "output": 40,
+            "thinking": 0,
+            "cost": 0.0002656,
+            "firstMs": 2422
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 748,
+          "ok": true,
+          "usage": {
+            "input": 929,
+            "cached": 0,
+            "output": 14,
+            "thinking": 0,
+            "cost": 0.0003137,
+            "firstMs": 677
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "money",
+      "turn": 1,
+      "lines": [
+        "client ne payment rok di hai",
+        "paisa kab milega"
+      ],
+      "sessionHit": false,
+      "fullBytes": 178,
+      "sentBytes": 195,
+      "elapsed": 3385,
+      "usage": {
+        "input": 1481,
+        "cached": 0,
+        "output": 54,
+        "thinking": 0,
+        "cost": 0.0005793
+      },
+      "ms": 3384,
+      "firstMs": 3313,
+      "status": 200,
+      "source": "model",
+      "reply": "invoice ki koi deadline ya formal reminder bheja hai kya aapne?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1103,
+          "ok": true,
+          "usage": {
+            "input": 632,
+            "cached": 0,
+            "output": 63,
+            "thinking": 0,
+            "cost": 0.00034710000000000003,
+            "firstMs": 869
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1573,
+          "ok": true,
+          "usage": {
+            "input": 993,
+            "cached": 0,
+            "output": 15,
+            "thinking": 0,
+            "cost": 0.00033539999999999997,
+            "firstMs": 1422
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "money",
+      "turn": 2,
+      "lines": [
+        "date di thi kal ki par nhi aaya"
+      ],
+      "sessionHit": true,
+      "fullBytes": 331,
+      "sentBytes": 240,
+      "elapsed": 2677,
+      "usage": {
+        "input": 1625,
+        "cached": 0,
+        "output": 78,
+        "thinking": 0,
+        "cost": 0.0006825
+      },
+      "ms": 2676,
+      "firstMs": 2525,
+      "status": 200,
+      "source": "model",
+      "reply": "acha deadline nikalne ke baad unhone koi wajah di hai kya?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1318,
+          "ok": true,
+          "usage": {
+            "input": 686,
+            "cached": 0,
+            "output": 74,
+            "thinking": 0,
+            "cost": 0.00039079999999999996,
+            "firstMs": 1001
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 854,
+          "ok": true,
+          "usage": {
+            "input": 1029,
+            "cached": 0,
+            "output": 20,
+            "thinking": 0,
+            "cost": 0.0003587,
+            "firstMs": 778
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "money",
+      "turn": 3,
+      "lines": [
+        "aap pakka bol skte ho?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 470,
+      "sentBytes": 226,
+      "elapsed": 2173,
+      "usage": {
+        "input": 1715,
+        "cached": 0,
+        "output": 94,
+        "thinking": 0,
+        "cost": 0.0007495
+      },
+      "ms": 2172,
+      "firstMs": 2096,
+      "status": 200,
+      "source": "model",
+      "reply": "pakka toh mai nahi bol sakti ji, par payment ka yog thoda late ban raha hai"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1290,
+          "ok": true,
+          "usage": {
+            "input": 547,
+            "cached": 0,
+            "output": 71,
+            "thinking": 0,
+            "cost": 0.0003416,
+            "firstMs": 941
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 2456,
+          "ok": true,
+          "usage": {
+            "input": 958,
+            "cached": 0,
+            "output": 14,
+            "thinking": 0,
+            "cost": 0.0003224,
+            "firstMs": 2301
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "pressure",
+      "turn": 1,
+      "lines": [
+        "love marriage karni hai gharwale nhi maan rhe"
+      ],
+      "sessionHit": false,
+      "fullBytes": 150,
+      "sentBytes": 167,
+      "elapsed": 3747,
+      "usage": {
+        "input": 1505,
+        "cached": 0,
+        "output": 85,
+        "thinking": 0,
+        "cost": 0.000664
+      },
+      "ms": 3746,
+      "firstMs": 3591,
+      "status": 200,
+      "source": "model",
+      "reply": "ghar pe baat hui hai ya abhi batana baaki hai?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2560,
+          "ok": true,
+          "usage": {
+            "input": 655,
+            "cached": 0,
+            "output": 78,
+            "thinking": 0,
+            "cost": 0.0003915,
+            "firstMs": 2338
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1671,
+          "ok": true,
+          "usage": {
+            "input": 1003,
+            "cached": 0,
+            "output": 6,
+            "thinking": 0,
+            "cost": 0.0003159,
+            "firstMs": 1594
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "pressure",
+      "turn": 2,
+      "lines": [
+        "caste ka issue hai"
+      ],
+      "sessionHit": true,
+      "fullBytes": 273,
+      "sentBytes": 210,
+      "elapsed": 4233,
+      "usage": {
+        "input": 1658,
+        "cached": 0,
+        "output": 84,
+        "thinking": 0,
+        "cost": 0.0007074
+      },
+      "ms": 4231,
+      "firstMs": 4154,
+      "status": 200,
+      "source": "model",
+      "reply": "acha caste ka issue hai ji"
+    },
+    {
+      "calls": [
+        {
+          "role": "analyst",
+          "ms": 3808,
+          "ok": false,
+          "reason": "timeout"
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1742,
+          "ok": true,
+          "usage": {
+            "input": 899,
+            "cached": 0,
+            "output": 16,
+            "thinking": 0,
+            "cost": 0.0003097,
+            "firstMs": 1590
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "pressure",
+      "turn": 3,
+      "lines": [
+        "actually mere ghar wale maan gye uske nhi"
+      ],
+      "sessionHit": true,
+      "fullBytes": 399,
+      "sentBytes": 213,
+      "elapsed": 5551,
+      "usage": {
+        "input": 899,
+        "cached": 0,
+        "output": 16,
+        "thinking": 0,
+        "cost": 0.0003097
+      },
+      "ms": 5550,
+      "firstMs": 5398,
+      "status": 200,
+      "source": "model",
+      "reply": "acha aapke ghar wale maan gaye, par unke ghar wale nahi maan rahe"
+    },
+    {
+      "calls": [],
+      "model": "gemini-3.5-flash-lite",
+      "name": "pressure",
+      "turn": 4,
+      "lines": [
+        "koi upay?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 532,
+      "sentBytes": 220,
+      "elapsed": 1,
+      "ms": 0,
+      "source": "local",
+      "reply": "agar aapki shraddha ho toh ek chhoti si prarthna\nsomvar ko om namah shivaya 11 baar bolna"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2674,
+          "ok": true,
+          "usage": {
+            "input": 556,
+            "cached": 0,
+            "output": 49,
+            "thinking": 0,
+            "cost": 0.00028929999999999993,
+            "firstMs": 1399
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1187,
+          "ok": true,
+          "usage": {
+            "input": 955,
+            "cached": 0,
+            "output": 31,
+            "thinking": 0,
+            "cost": 0.000364,
+            "firstMs": 1030
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "boundary",
+      "turn": 1,
+      "lines": [
+        "usne bola mujhe message mat karna",
+        "mera ex wapas aayega kya"
+      ],
+      "sessionHit": false,
+      "fullBytes": 191,
+      "sentBytes": 208,
+      "elapsed": 3861,
+      "usage": {
+        "input": 1511,
+        "cached": 0,
+        "output": 80,
+        "thinking": 0,
+        "cost": 0.0006532999999999999
+      },
+      "ms": 3861,
+      "firstMs": 3704,
+      "status": 200,
+      "source": "model",
+      "reply": "unhone mana kiya hai to ek baar distance rakhna theek hai ji\nunka wapas aana aisi situation mein mushkil lagta hai"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2735,
+          "ok": true,
+          "usage": {
+            "input": 662,
+            "cached": 0,
+            "output": 69,
+            "thinking": 0,
+            "cost": 0.0003711,
+            "firstMs": 2483
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1952,
+          "ok": true,
+          "usage": {
+            "input": 1016,
+            "cached": 0,
+            "output": 25,
+            "thinking": 0,
+            "cost": 0.00036730000000000004,
+            "firstMs": 1685
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "boundary",
+      "turn": 2,
+      "lines": [
+        "dusre number se msg karu?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 390,
+      "sentBytes": 286,
+      "elapsed": 4688,
+      "usage": {
+        "input": 1678,
+        "cached": 0,
+        "output": 94,
+        "thinking": 0,
+        "cost": 0.0007384000000000001
+      },
+      "ms": 4687,
+      "firstMs": 4420,
+      "status": 200,
+      "source": "model",
+      "reply": "dusre number se bilkul message mat karo ji\nwarning ke baad koi baat hui hai ya abhi tak kuch nahi?"
+    },
+    {
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2034,
+          "ok": true,
+          "usage": {
+            "input": 726,
+            "cached": 0,
+            "output": 69,
+            "thinking": 0,
+            "cost": 0.00039029999999999995,
+            "firstMs": 1877
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 3030,
+          "ok": true,
+          "usage": {
+            "input": 1070,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.000351,
+            "firstMs": 2945
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "boundary",
+      "turn": 3,
+      "lines": [
+        "matlab usse baat hi na karu?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 576,
+      "sentBytes": 273,
+      "elapsed": 5065,
+      "usage": {
+        "input": 1796,
+        "cached": 0,
+        "output": 81,
+        "thinking": 0,
+        "cost": 0.0007413
+      },
+      "ms": 5064,
+      "firstMs": 4979,
+      "status": 200,
+      "source": "model",
+      "reply": "abhi ke liye doori banana hi theek rahega ji"
+    }
+  ],
+  "afterPrivacyFilter": [
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1216,
+          "ok": true,
+          "usage": {
+            "input": 696,
+            "cached": 0,
+            "output": 44,
+            "thinking": 0,
+            "cost": 0.00031879999999999994,
+            "firstMs": 936
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 2156,
+          "ok": true,
+          "usage": {
+            "input": 1139,
+            "cached": 0,
+            "output": 6,
+            "thinking": 0,
+            "cost": 0.0003567,
+            "firstMs": 2075
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 1,
+      "lines": [
+        "usne mujhe block kr diya",
+        "wapas aayega kya"
+      ],
+      "sessionHit": false,
+      "fullBytes": 174,
+      "sentBytes": 191,
+      "elapsed": 3405,
+      "usageComplete": true,
+      "usage": {
+        "input": 1835,
+        "cached": 0,
+        "output": 50,
+        "thinking": 0,
+        "cost": 0.0006754999999999999
+      },
+      "ms": 3372,
+      "firstMs": 3291,
+      "status": 200,
+      "source": "model",
+      "reply": "kab se block hai ji?"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 3803,
+          "ok": false,
+          "reason": "timeout"
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 949,
+          "ok": true,
+          "usage": {
+            "input": 1109,
+            "cached": 0,
+            "output": 15,
+            "thinking": 0,
+            "cost": 0.0003702,
+            "firstMs": 917
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 2,
+      "lines": [
+        "15 din se"
+      ],
+      "sessionHit": true,
+      "fullBytes": 262,
+      "sentBytes": 175,
+      "elapsed": 4759,
+      "usageComplete": false,
+      "usage": {
+        "input": 1109,
+        "cached": 0,
+        "output": 15,
+        "thinking": 0,
+        "cost": 0.0003702
+      },
+      "ms": 4752,
+      "firstMs": 4720,
+      "status": 200,
+      "source": "model",
+      "reply": "15 din ki chuppi se breakup pakka nhi maanenge ji"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1023,
+          "ok": true,
+          "usage": {
+            "input": 749,
+            "cached": 0,
+            "output": 77,
+            "thinking": 0,
+            "cost": 0.0004172,
+            "firstMs": 683
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1194,
+          "ok": true,
+          "usage": {
+            "input": 1206,
+            "cached": 0,
+            "output": 20,
+            "thinking": 0,
+            "cost": 0.00041180000000000003,
+            "firstMs": 922
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 3,
+      "lines": [
+        "jhagda hua tha"
+      ],
+      "sessionHit": true,
+      "fullBytes": 384,
+      "sentBytes": 209,
+      "elapsed": 2218,
+      "usageComplete": true,
+      "usage": {
+        "input": 1955,
+        "cached": 0,
+        "output": 97,
+        "thinking": 0,
+        "cost": 0.0008290000000000001
+      },
+      "ms": 2217,
+      "firstMs": 1945,
+      "status": 200,
+      "source": "model",
+      "reply": "ladai ke baad block kiya hai, toh baat shuru hone mein thoda time lagega ji"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2073,
+          "ok": false,
+          "reason": "network"
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 3306,
+          "ok": true,
+          "usage": {
+            "input": 1178,
+            "cached": 0,
+            "output": 15,
+            "thinking": 0,
+            "cost": 0.00039089999999999996,
+            "firstMs": 3279
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "blocked",
+      "turn": 4,
+      "lines": [
+        "nhi sorry maine usko block kiya tha"
+      ],
+      "sessionHit": true,
+      "fullBytes": 553,
+      "sentBytes": 256,
+      "elapsed": 5387,
+      "usageComplete": false,
+      "usage": {
+        "input": 1178,
+        "cached": 0,
+        "output": 15,
+        "thinking": 0,
+        "cost": 0.00039089999999999996
+      },
+      "ms": 5379,
+      "firstMs": 5352,
+      "status": 200,
+      "source": "model",
+      "reply": "acha fir unki taraf se baat khatam hai aisa nhi keh skte"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 810,
+          "ok": true,
+          "usage": {
+            "input": 689,
+            "cached": 0,
+            "output": 48,
+            "thinking": 0,
+            "cost": 0.00032669999999999997,
+            "firstMs": 572
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 889,
+          "ok": true,
+          "usage": {
+            "input": 1135,
+            "cached": 0,
+            "output": 9,
+            "thinking": 0,
+            "cost": 0.000363,
+            "firstMs": 808
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 1,
+      "lines": [
+        "meri shadi kab hogi"
+      ],
+      "sessionHit": false,
+      "fullBytes": 124,
+      "sentBytes": 141,
+      "elapsed": 1702,
+      "usageComplete": true,
+      "usage": {
+        "input": 1824,
+        "cached": 0,
+        "output": 57,
+        "thinking": 0,
+        "cost": 0.0006896999999999999
+      },
+      "ms": 1699,
+      "firstMs": 1618,
+      "status": 200,
+      "source": "model",
+      "reply": "abhi kisi se baat chal rhi hai?"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1169,
+          "ok": true,
+          "usage": {
+            "input": 769,
+            "cached": 0,
+            "output": 60,
+            "thinking": 0,
+            "cost": 0.0003807,
+            "firstMs": 939
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 2412,
+          "ok": true,
+          "usage": {
+            "input": 1181,
+            "cached": 0,
+            "output": 17,
+            "thinking": 0,
+            "cost": 0.0003968,
+            "firstMs": 2251
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 2,
+      "lines": [
+        "ek rishta aaya hai"
+      ],
+      "sessionHit": true,
+      "fullBytes": 232,
+      "sentBytes": 195,
+      "elapsed": 3583,
+      "usageComplete": true,
+      "usage": {
+        "input": 1950,
+        "cached": 0,
+        "output": 77,
+        "thinking": 0,
+        "cost": 0.0007775
+      },
+      "ms": 3581,
+      "firstMs": 3420,
+      "status": 200,
+      "source": "model",
+      "reply": "acha rishta aaya hai to baat aage badhane ki soch rhe hain ji?"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1493,
+          "ok": true,
+          "usage": {
+            "input": 810,
+            "cached": 0,
+            "output": 52,
+            "thinking": 0,
+            "cost": 0.000373,
+            "firstMs": 1088
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 977,
+          "ok": true,
+          "usage": {
+            "input": 1201,
+            "cached": 0,
+            "output": 10,
+            "thinking": 0,
+            "cost": 0.0003853,
+            "firstMs": 953
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 3,
+      "lines": [
+        "ab job ka batao interview ho gya"
+      ],
+      "sessionHit": true,
+      "fullBytes": 385,
+      "sentBytes": 240,
+      "elapsed": 2473,
+      "usageComplete": true,
+      "usage": {
+        "input": 2011,
+        "cached": 0,
+        "output": 62,
+        "thinking": 0,
+        "cost": 0.0007583
+      },
+      "ms": 2470,
+      "firstMs": 2446,
+      "status": 200,
+      "source": "model",
+      "reply": "acha interview ho gaya, kaisa hua fir?"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2841,
+          "ok": true,
+          "usage": {
+            "input": 845,
+            "cached": 0,
+            "output": 63,
+            "thinking": 0,
+            "cost": 0.000411,
+            "firstMs": 2607
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 843,
+          "ok": true,
+          "usage": {
+            "input": 1260,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.000408,
+            "firstMs": 693
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 4,
+      "lines": [
+        "aur shaadi wali baat?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 503,
+      "sentBytes": 205,
+      "elapsed": 3686,
+      "usageComplete": true,
+      "usage": {
+        "input": 2105,
+        "cached": 0,
+        "output": 75,
+        "thinking": 0,
+        "cost": 0.0008190000000000001
+      },
+      "ms": 3684,
+      "firstMs": 3534,
+      "status": 200,
+      "source": "model",
+      "reply": "rishte wali baat pe hi wapas aate hain ji"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1178,
+          "ok": true,
+          "usage": {
+            "input": 694,
+            "cached": 0,
+            "output": 97,
+            "thinking": 0,
+            "cost": 0.0004507,
+            "firstMs": 690
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1640,
+          "ok": true,
+          "usage": {
+            "input": 1195,
+            "cached": 0,
+            "output": 16,
+            "thinking": 0,
+            "cost": 0.0003985,
+            "firstMs": 1518
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "chart-fixture",
+      "turn": 1,
+      "lines": [
+        "meri kundli me shukra kaha hai"
+      ],
+      "sessionHit": false,
+      "fullBytes": 135,
+      "sentBytes": 152,
+      "elapsed": 2820,
+      "usageComplete": true,
+      "usage": {
+        "input": 1889,
+        "cached": 0,
+        "output": 113,
+        "thinking": 0,
+        "cost": 0.0008492
+      },
+      "ms": 2818,
+      "firstMs": 2696,
+      "status": 200,
+      "source": "model",
+      "reply": "shukra aapke saatve ghar mein Tula rashi mein hai ji"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 2759,
+          "ok": true,
+          "usage": {
+            "input": 864,
+            "cached": 0,
+            "output": 74,
+            "thinking": 0,
+            "cost": 0.0004442,
+            "firstMs": 2487
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 621,
+          "ok": true,
+          "usage": {
+            "input": 1197,
+            "cached": 0,
+            "output": 22,
+            "thinking": 0,
+            "cost": 0.0004141,
+            "firstMs": 428
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "chart-fixture",
+      "turn": 2,
+      "lines": [
+        "shaadi ke liye kya matlab hai iska"
+      ],
+      "sessionHit": true,
+      "fullBytes": 280,
+      "sentBytes": 232,
+      "elapsed": 3382,
+      "usageComplete": true,
+      "usage": {
+        "input": 2061,
+        "cached": 0,
+        "output": 96,
+        "thinking": 0,
+        "cost": 0.0008583
+      },
+      "ms": 3380,
+      "firstMs": 3187,
+      "status": 200,
+      "source": "model",
+      "reply": "saatve ghar ka shukra shaadi mein talmel aur pyaar ko aage rakhta hai ji"
+    },
+    {
+      "engine": "v4",
+      "calls": [],
+      "model": "gemini-3.5-flash-lite",
+      "name": "chart-fixture",
+      "turn": 3,
+      "lines": [
+        "dasha bhi batao"
+      ],
+      "sessionHit": true,
+      "fullBytes": 426,
+      "sentBytes": 233,
+      "elapsed": 1,
+      "usageComplete": true,
+      "ms": 0,
+      "source": "local",
+      "reply": "abhi dasha ki detail nhi dikh rhi ji"
+    }
+  ],
+  "afterTopicReturnEdit": [
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1198,
+          "ok": true,
+          "usage": {
+            "input": 689,
+            "cached": 0,
+            "output": 48,
+            "thinking": 0,
+            "cost": 0.00032669999999999997,
+            "firstMs": 1041
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 992,
+          "ok": true,
+          "usage": {
+            "input": 1135,
+            "cached": 0,
+            "output": 9,
+            "thinking": 0,
+            "cost": 0.000363,
+            "firstMs": 910
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 1,
+      "lines": [
+        "meri shadi kab hogi"
+      ],
+      "sessionHit": false,
+      "fullBytes": 124,
+      "sentBytes": 141,
+      "elapsed": 2219,
+      "usageComplete": true,
+      "usage": {
+        "input": 1824,
+        "cached": 0,
+        "output": 57,
+        "thinking": 0,
+        "cost": 0.0006896999999999999
+      },
+      "ms": 2190,
+      "firstMs": 2108,
+      "status": 200,
+      "source": "model",
+      "reply": "abhi kisi se baat chal rhi hai?"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 3393,
+          "ok": true,
+          "usage": {
+            "input": 769,
+            "cached": 0,
+            "output": 63,
+            "thinking": 0,
+            "cost": 0.0003882,
+            "firstMs": 1740
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 3122,
+          "ok": true,
+          "usage": {
+            "input": 1185,
+            "cached": 0,
+            "output": 7,
+            "thinking": 0,
+            "cost": 0.000373,
+            "firstMs": 3036
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 2,
+      "lines": [
+        "ek rishta aaya hai"
+      ],
+      "sessionHit": true,
+      "fullBytes": 232,
+      "sentBytes": 195,
+      "elapsed": 6521,
+      "usageComplete": true,
+      "usage": {
+        "input": 1954,
+        "cached": 0,
+        "output": 70,
+        "thinking": 0,
+        "cost": 0.0007612000000000001
+      },
+      "ms": 6515,
+      "firstMs": 6429,
+      "status": 200,
+      "source": "model",
+      "reply": "acha ek rishta aaya hai ji"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1124,
+          "ok": true,
+          "usage": {
+            "input": 804,
+            "cached": 0,
+            "output": 56,
+            "thinking": 0,
+            "cost": 0.0003812,
+            "firstMs": 887
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1210,
+          "ok": true,
+          "usage": {
+            "input": 1177,
+            "cached": 0,
+            "output": 9,
+            "thinking": 0,
+            "cost": 0.00037559999999999997,
+            "firstMs": 1195
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 3,
+      "lines": [
+        "ab job ka batao interview ho gya"
+      ],
+      "sessionHit": true,
+      "fullBytes": 349,
+      "sentBytes": 204,
+      "elapsed": 2337,
+      "usageComplete": true,
+      "usage": {
+        "input": 1981,
+        "cached": 0,
+        "output": 65,
+        "thinking": 0,
+        "cost": 0.0007568
+      },
+      "ms": 2334,
+      "firstMs": 2319,
+      "status": 200,
+      "source": "model",
+      "reply": "interview ho gaya ji, kaisa raha?"
+    },
+    {
+      "engine": "v4",
+      "calls": [
+        {
+          "status": 200,
+          "role": "analyst",
+          "ms": 1603,
+          "ok": true,
+          "usage": {
+            "input": 839,
+            "cached": 0,
+            "output": 72,
+            "thinking": 0,
+            "cost": 0.0004317,
+            "firstMs": 847
+          }
+        },
+        {
+          "status": 200,
+          "role": "voice",
+          "ms": 1139,
+          "ok": true,
+          "usage": {
+            "input": 1270,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.000411,
+            "firstMs": 1062
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "name": "switch",
+      "turn": 4,
+      "lines": [
+        "aur shaadi wali baat?"
+      ],
+      "sessionHit": true,
+      "fullBytes": 462,
+      "sentBytes": 200,
+      "elapsed": 2743,
+      "usageComplete": true,
+      "usage": {
+        "input": 2109,
+        "cached": 0,
+        "output": 84,
+        "thinking": 0,
+        "cost": 0.0008427
+      },
+      "ms": 2742,
+      "firstMs": 2665,
+      "status": 200,
+      "source": "model",
+      "reply": "rishte ki baat aage badh sakti hai ji"
+    }
+  ]
+}

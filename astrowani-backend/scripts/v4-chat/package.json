@@ -1,0 +1,21 @@
+{
+  "name": "v4-chat",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=D:/secrets/gemini.env server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@openuidev/react-headless": "^0.20.8",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

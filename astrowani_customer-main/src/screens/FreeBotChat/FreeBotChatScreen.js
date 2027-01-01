@@ -8,7 +8,7 @@
 // the Gemini keys on one request. When that still fails, this screen shows a short
 // holding line and ASKS AGAIN: keys that just failed are skipped for a minute, so the
 // second ask reaches the keys not tried yet. Only when both fail does THAT message get
-// a scripted reply (utils/freeChatBotEngine.js); the next message asks Gemini again.
+// a scripted reply (utils/freeChatFallback.js); the next message asks Gemini again.
 // After GIVE_UP_AFTER failed messages in a row - Gemini really is down - the rest of
 // the chat is scripted, so the customer is not left waiting 30s on every message.
 // Reasons the server will keep giving all chat (AI off, not in audience, chat window
@@ -41,48 +41,48 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import Instance from '../../api/ApiCall';
 import useElapsedSeconds from '../../hooks/useElapsedSeconds';
 import { FREE_CHAT_PERSONA } from '../../data/freeBotChatPersona';
-import { getOpeningMessage, getBotReply, resetChatSession } from '../../utils/freeChatBotEngine';
+import { getOpeningMessage, getOfflineFreeChatReply } from '../../utils/freeChatFallback';
 import { captureEvent } from '../../utils/Analytics';
 import { askWithRetry } from '../../utils/freeChatAsk';
+import { sendConversation, persistNewMessages } from '../../utils/freeChatSync';
+import { createReplyQueue, conversationHistory, deliverBurst, isUrgentReply, waitForTurn, IDLE_MS } from '../../utils/freeChatQueue';
 import { showReferralPrompt } from '../../components/ReferralPromptHost';
 import { showStatusPopup } from '../../components/StatusPopup';
 import { LanguageContext } from '../../context/LanguageContext';
 import {useModalPresence} from '../../utils/modalPresentation';
 
 const CHAT_DURATION_SECONDS = 300;
+// Follow-ups to a silent customer per chat (see followUpIfQuiet).
+const MAX_FOLLOW_UPS = 1;
 // Longer than the backend's own 15s budget across its model list, so normally the
 // backend answers "fall back" first; this only catches the backend being slow.
 const AI_REQUEST_TIMEOUT_MS = 18000;
 // Shown while the second ask is in flight. Not sent to Gemini as history.
-function holdingLine(language, gender) {
-  if (language === 'Hindi') {
-    return gender === 'male'
-      ? 'एक पल दीजिए, मैं ध्यान से देख रहा हूँ…'
-      : 'एक पल दीजिए, मैं ध्यान से देख रही हूँ…';
-  }
-  return 'One moment, let me look at this properly…';
+function holdingLine(language) {
+  return language === 'Hindi' ? 'एक मिनट जी' : 'ek min ji';
 }
 
 /**
  * One AI reply, or null when this chat should switch to the scripted engine.
  * Never throws.
  */
-async function fetchAiReply({ history, opening, secondsLeft, language, retry = false }) {
+async function fetchAiReply({ syncRef, history, opening, secondsLeft, language, retry = false, quietSeconds = 0, signal }) {
   try {
     const token = await AsyncStorage.getItem('token');
-    const { data } = await Instance.post(
+    const data = await sendConversation(syncRef, history, async (payload) => (await Instance.post(
       '/api/free-bot-chat/reply',
       {
-        history: history.filter((m) => !m.holding).map((m) => ({ sender: m.sender, message: m.message })),
+        ...payload,
         opening,
         secondsLeft,
         language: language === 'Hindi' ? 'hi' : 'en',
         retry,
+        ...(quietSeconds > 0 ? { quietSeconds } : {}),
       },
-      { headers: token ? { Authorization: `Bearer ${token}` } : {}, timeout: AI_REQUEST_TIMEOUT_MS },
-    );
-    if (data?.reply && typeof data.reply === 'string') {
-      return { reply: data.reply, typingMs: Number(data.typingMs) || 0 };
+      { headers: token ? { Authorization: `Bearer ${token}` } : {}, timeout: AI_REQUEST_TIMEOUT_MS, signal },
+    )).data, signal);
+    if (data?.reply && typeof data.reply === 'string' && data.reply.trim()) {
+      return { reply: data.reply, typingMs: Number(data.typingMs) || 0, allowIdle: data.allowIdle === true };
     }
     return { reply: null, reason: data?.reason || 'no_reply' };
   } catch (e) {
@@ -93,10 +93,11 @@ async function fetchAiReply({ history, opening, secondsLeft, language, retry = f
 // An instant reply reads as a machine, not a pandit typing. The backend says how
 // long this reply "takes to type" (admin-set, scaled by length); whatever the AI
 // call already took counts toward it, and it never runs past the chat's end.
-async function waitForTyping(typingMs, startedAt, secondsLeft) {
-  const ceiling = Math.max(0, (secondsLeft - 2) * 1000);
-  const wait = Math.min(typingMs - (Date.now() - startedAt), ceiling, 30000);
-  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+async function waitForTyping(typingMs, startedAt, secondsLeft, signal) {
+  const elapsed = Date.now() - startedAt;
+  const ceiling = Math.max(0, (secondsLeft - 2) * 1000 - elapsed);
+  const wait = Math.min(typingMs - elapsed, ceiling, 30000);
+  if (wait > 0) await waitForTurn(wait, signal);
 }
 
 const FreeBotChatScreen = ({ navigation, route }) => {
@@ -107,6 +108,8 @@ const FreeBotChatScreen = ({ navigation, route }) => {
   // Kept between messages by utils/freeChatAsk.js: failures in a row, given up, any scripted yet.
   const askStateRef = useRef({ streak: 0, gaveUp: false, anyScripted: false });
   const messagesRef = useRef([]);
+  const syncRef = useRef(null);
+  const savedRef = useRef(0);
   const askStartRef = useRef(0); // when the current reply was first asked for
   const secondsRef = useRef(0);
   // Admin-editable persona passed from Home.js's FreeChatOfferPopup — falls
@@ -114,7 +117,11 @@ const FreeBotChatScreen = ({ navigation, route }) => {
   const persona = route?.params?.persona;
   const personaName = persona?.name || FREE_CHAT_PERSONA.name;
   const personaImage = persona?.image ? { uri: persona.image } : FREE_CHAT_PERSONA.image;
-  const [sessionStartMs] = useState(Date.now());
+  // The 5 minutes start when the chat actually starts (the greeting appears, or the
+  // customer writes first), not when the screen mounts: the greeting can take several
+  // seconds, and those used to come off the customer's free time.
+  const [sessionStartMs, setSessionStartMs] = useState(null);
+  const sessionStartRef = useRef(null);
   const [chatActive, setChatActive] = useState(true);
   const seconds = useElapsedSeconds(sessionStartMs, chatActive);
   const [messages, setMessages] = useState([]);
@@ -128,25 +135,47 @@ const FreeBotChatScreen = ({ navigation, route }) => {
   const flatListRef = useRef(null);
   const msgIdRef = useRef(0);
   const sentCountRef = useRef(0); // customer messages sent, for the admin's free chat funnel
+  // The latest replyToPending (it closes over language/persona); the queue is made once.
+  const replyFnRef = useRef(null);
+  const idleFnRef = useRef(null);
+  const canFollowUpRef = useRef(null);
+  const queueRef = useRef(null);
+  const makeQueue = () => createReplyQueue({
+    reply: (signal) => replyFnRef.current?.(signal),
+    onIdle: (signal) => idleFnRef.current?.(signal),
+    canIdle: () => (canFollowUpRef.current ? canFollowUpRef.current() : false),
+    setBusy: (b) => setBotTyping(b),
+  });
+  // Only a server-approved follow-up to a delivered answer can break silence.
+  const followUpsRef = useRef(0);
+  const allowIdleRef = useRef(false);
+  const draftingRef = useRef(false);
+  if (!queueRef.current) queueRef.current = makeQueue();
 
   const pad = (n) => n.toString().padStart(2, '0');
   const nextId = () => `local-${++msgIdRef.current}`;
 
   const appendMessage = (sender, message, extra = {}) => {
+    if (!sessionStartRef.current) {
+      sessionStartRef.current = Date.now();
+      setSessionStartMs(sessionStartRef.current);
+    }
     const m = { id: nextId(), sender, message, created_at: new Date().toISOString(), ...extra };
     messagesRef.current = [...messagesRef.current, m];
     setMessages((prev) => [...prev, m]);
   };
 
   /** Gemini's reply (asked up to twice), or null for "scripted reply for this one". */
-  const askAi = async ({ history, opening, secondsLeft, onHolding }) => {
+  const askAi = async ({ history, opening, secondsLeft, onHolding, signal }) => {
     const ai = await askWithRetry({
       state: askStateRef.current,
-      fetchReply: ({ retry }) => fetchAiReply({ history, opening, secondsLeft, language, retry }),
+      // Let an ordinary request settle before asking again, even if superseded.
+      // A greeting can be dropped immediately when the customer speaks.
+      fetchReply: ({ retry }) => fetchAiReply({ syncRef, history, opening, secondsLeft, language, retry, signal: opening ? signal : undefined }),
       capture: captureEvent,
       onHolding,
       secondsLeftNow: () => secondsLeft - (Date.now() - askStartRef.current) / 1000,
-      ended: () => hasEndedRef.current,
+      ended: () => hasEndedRef.current || signal.aborted,
     });
     if (askStateRef.current.gaveUp) useAiRef.current = false;
     return ai;
@@ -156,12 +185,8 @@ const FreeBotChatScreen = ({ navigation, route }) => {
   // show it afterwards. Until this existed, these messages lived only in component
   // state and died with the screen — there was nothing to show.
   //
-  // The WHOLE transcript is posted after each message rather than just the new one.
-  // The endpoint is idempotent on (customer, chatId + message id), so a post lost
-  // to a flaky connection is repaired by the next message instead of leaving a hole
-  // in the middle of the conversation — which also means no flush is needed on the
-  // way out, and the app being killed mid-chat still keeps everything said so far.
-  //
+  // Re-send only the unacknowledged tail. Upsert by client ID repairs
+  // dropped writes and tolerates overlap while a previous POST is in flight.
   // Fire-and-forget, and deliberately silent on failure: a chat must never stall or
   // show an error because of history bookkeeping.
   const chatIdRef = useRef(`${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
@@ -170,11 +195,11 @@ const FreeBotChatScreen = ({ navigation, route }) => {
     (async () => {
       try {
         const token = await AsyncStorage.getItem('token');
-        await Instance.post(
+        await persistNewMessages(savedRef, messages, async (pending) => (await Instance.post(
           '/api/free-bot-chat/messages',
           {
             chatId: chatIdRef.current,
-            messages: messages.map((m) => ({
+            messages: pending.map((m) => ({
               clientId: m.id,
               sender: m.sender === 'me' ? 'customer' : 'bot',
               message: m.message,
@@ -182,31 +207,31 @@ const FreeBotChatScreen = ({ navigation, route }) => {
             })),
           },
           { headers: token ? { Authorization: `Bearer ${token}` } : {} },
-        );
+        )).data);
       } catch (_) {
-        // Self-correcting: the next message re-posts everything.
+        // The next write retries every unacknowledged message.
       }
     })();
   }, [messages]);
 
   useEffect(() => {
     captureEvent('free_bot_chat_started');
-    // The engine keeps per-conversation memory (which topics it has already
-    // probed, which lines it has used). Clearing it here means a second chat
-    // starts fresh instead of resuming halfway through the first one's script.
-    resetChatSession();
-    let cancelled = false;
-    const openingTimer = setTimeout(async () => {
-      setBotTyping(true);
-      const startedAt = Date.now();
-      askStartRef.current = startedAt;
-      // No holding line before a greeting: the typing dots simply stay up while it asks again.
-      const ai = await askAi({ history: [], opening: true, secondsLeft: CHAT_DURATION_SECONDS });
-      if (cancelled) return;
-      if (ai) await waitForTyping(ai.typingMs, startedAt, CHAT_DURATION_SECONDS);
-      if (cancelled) return;
-      setBotTyping(false);
-      if (!hasEndedRef.current) appendMessage('bot', ai?.reply || getOpeningMessage());
+    // A fresh queue per mount: the cleanup below disposes it, and a remount (StrictMode
+    // in development) must not inherit a dead one.
+    queueRef.current = makeQueue();
+    // The greeting is the first reply in the queue: anything the customer types while it
+    // loads waits for it and is answered next, so there is never a second greeting.
+    const openingTimer = setTimeout(() => {
+      queueRef.current.start(async (signal) => {
+        // Already typed before the greeting could start: answer that instead.
+        if (messagesRef.current.some((m) => m.sender === 'me')) return;
+        const startedAt = Date.now();
+        askStartRef.current = startedAt;
+        // No holding line before a greeting: the typing dots simply stay up while it asks again.
+        const ai = await askAi({ history: [], opening: true, secondsLeft: CHAT_DURATION_SECONDS, signal });
+        if (ai) await waitForTyping(ai.typingMs, startedAt, CHAT_DURATION_SECONDS, signal);
+        await deliverBurst(ai?.reply || getOpeningMessage(), signal, appendBot);
+      });
     }, 600);
     // Marks the free chat as used the instant the customer actually enters it —
     // not on completion — so it can't be re-offered no matter how they leave.
@@ -223,8 +248,8 @@ const FreeBotChatScreen = ({ navigation, route }) => {
       }
     })();
     return () => {
-      cancelled = true;
       clearTimeout(openingTimer);
+      queueRef.current.dispose();
     };
     // Mount-only: one greeting per chat, in the language the chat opened with.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -233,6 +258,7 @@ const FreeBotChatScreen = ({ navigation, route }) => {
   const finishNaturally = () => {
     if (hasEndedRef.current) return;
     hasEndedRef.current = true;
+    queueRef.current.dispose();
     setChatActive(false);
     captureEvent('free_bot_chat_ended', { completed: true, messages_sent: sentCountRef.current });
     setCompletedVisible(true);
@@ -249,6 +275,7 @@ const FreeBotChatScreen = ({ navigation, route }) => {
   const manualEnd = () => {
     if (hasEndedRef.current) return;
     hasEndedRef.current = true;
+    queueRef.current.dispose();
     captureEvent('free_bot_chat_ended', { completed: false, messages_sent: sentCountRef.current });
     if (navigation.canGoBack()) navigation.goBack();
     else navigation.replace('Home');
@@ -283,6 +310,7 @@ const FreeBotChatScreen = ({ navigation, route }) => {
       askToEnd(() => {
         if (hasEndedRef.current) return;
         hasEndedRef.current = true;
+        queueRef.current.dispose();
         captureEvent('free_bot_chat_ended', { completed: false, messages_sent: sentCountRef.current });
         navigation.dispatch(e.data.action);
         showReferralPrompt();
@@ -292,45 +320,77 @@ const FreeBotChatScreen = ({ navigation, route }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigation]);
 
-  const sendMessage = async () => {
+  const sendMessage = () => {
     if (!text.trim() || hasEndedRef.current) return;
     const msg = text.trim();
     setText('');
     appendMessage('me', msg);
     sentCountRef.current += 1;
+    allowIdleRef.current = false;
+    draftingRef.current = false;
     // Once per chat: enough for the "Sent a message" funnel stage without an event per message.
     if (sentCountRef.current === 1) captureEvent('free_bot_chat_message_sent');
-    setBotTyping(true);
-    // Both the AI and the engine need the clock: under a minute left they stop
-    // opening new threads and move to the closing turn, which names that a remedy
-    // exists for what was discussed without giving it away.
-    const secondsLeft = Math.max(0, CHAT_DURATION_SECONDS - secondsRef.current);
+    // Answered by the queue: once, after the customer pauses, together with anything
+    // else they send meanwhile (utils/freeChatQueue.js).
+    queueRef.current.nudge();
+  };
 
-    // History from the ref, not the render's `messages`: a second message sent while
-    // the first reply was still coming used to be answered without the first one.
-    const history = messagesRef.current;
-    const earlier = history.slice(0, -1).filter((m) => !m.holding);
+  const appendBot = (line) => appendMessage('bot', line);
+
+  // An interrupted request cannot append any more bubbles. Thus if no answer
+  // appeared, the newly arrived lines stay grouped with the original question.
+  const replyToPending = async (signal) => {
+    if (hasEndedRef.current) return;
+    const history = conversationHistory(messagesRef.current);
+    if (history[history.length - 1]?.sender !== 'me') return;
+    allowIdleRef.current = false;
+    const secondsLeft = Math.max(0, CHAT_DURATION_SECONDS - secondsRef.current);
     let reply = null;
     if (useAiRef.current) {
       const startedAt = Date.now();
       askStartRef.current = startedAt;
       const ai = await askAi({
         history,
+        signal,
         opening: false,
         secondsLeft,
         onHolding: () => {
-          if (!hasEndedRef.current) appendMessage('bot', holdingLine(language, persona?.gender), { holding: true });
+          const latest = messagesRef.current[messagesRef.current.length - 1];
+          if (!signal.aborted && !latest?.holding) {
+            appendMessage('bot', holdingLine(language), { holding: true });
+          }
         },
       });
       if (ai) {
         reply = ai.reply;
-        await waitForTyping(ai.typingMs, startedAt, secondsLeft);
+        if (!isUrgentReply(reply)) await waitForTyping(ai.typingMs, startedAt, secondsLeft, signal);
+        if (!signal.aborted) allowIdleRef.current = ai.allowIdle;
       }
     }
-    if (!reply) reply = await getBotReply(msg, earlier, { secondsLeft });
+    if (signal.aborted) return;
+    const answer = reply || getOfflineFreeChatReply(history);
+    // Two pauses can take nine seconds. Near the cutoff show the whole answer.
+    if (CHAT_DURATION_SECONDS - secondsRef.current <= 10) appendBot(answer);
+    else await deliverBurst(answer, signal, appendBot);
+  };
+  replyFnRef.current = replyToPending;
 
-    setBotTyping(false);
-    if (!hasEndedRef.current) appendMessage('bot', reply);
+  const canFollowUp = () => allowIdleRef.current && !draftingRef.current &&
+    !hasEndedRef.current && useAiRef.current && followUpsRef.current < MAX_FOLLOW_UPS &&
+    CHAT_DURATION_SECONDS - secondsRef.current > 60;
+  canFollowUpRef.current = canFollowUp;
+  idleFnRef.current = async (signal) => {
+    if (!canFollowUp()) return;
+    allowIdleRef.current = false;
+    const history = conversationHistory(messagesRef.current);
+    const secondsLeft = CHAT_DURATION_SECONDS - secondsRef.current;
+    const startedAt = Date.now();
+    const ai = await fetchAiReply({ syncRef, history, opening: false, secondsLeft, language, signal, quietSeconds: Math.round(IDLE_MS / 1000) });
+    if (!ai?.reply || signal.aborted || draftingRef.current) return;
+    await waitForTyping(ai.typingMs, startedAt, secondsLeft, signal);
+    if (signal.aborted || draftingRef.current || CHAT_DURATION_SECONDS - secondsRef.current <= 60) return;
+    followUpsRef.current += 1;
+    appendBot(ai.reply.trim().replace(/\n+/g, ' '));
   };
 
   const remaining = Math.max(0, CHAT_DURATION_SECONDS - seconds);
@@ -370,7 +430,7 @@ const FreeBotChatScreen = ({ navigation, route }) => {
         <Image source={personaImage} style={styles.headerAvatar} />
 
         <View style={styles.headerCenter}>
-          <Text style={styles.astroName} numberOfLines={1}>{personaName}</Text>
+          <Text style={styles.astroName} numberOfLines={1}>AI · {personaName}</Text>
           {botTyping ? (
             <Text style={[styles.charge, { color: '#88ffa8', fontStyle: 'italic' }]}>{t('chatSession.typing')}</Text>
           ) : (
@@ -411,7 +471,10 @@ const FreeBotChatScreen = ({ navigation, route }) => {
         <TextInput
           style={styles.input}
           value={text}
-          onChangeText={setText}
+          onChangeText={(value) => {
+            draftingRef.current = !!value.trim();
+            setText(value);
+          }}
           placeholder={t('freeBotChat.messagePlaceholder')}
           placeholderTextColor="#aaa"
           multiline

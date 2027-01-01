@@ -42,6 +42,7 @@ export async function askWithRetry({ state, fetchReply, capture, onHolding, seco
 
   try {
     const first = await fetchReply({ retry: false });
+    if (ended()) return null;
     if (first && first.reply) { state.streak = 0; return first; }
     let reason = (first && first.reason) || 'no_reply';
     if (PERMANENT_REASONS.has(reason)) return scripted(reason, true);
@@ -49,6 +50,7 @@ export async function askWithRetry({ state, fetchReply, capture, onHolding, seco
     if (!ended() && secondsLeftNow() > MIN_SECONDS_FOR_RETRY) {
       if (onHolding) onHolding();
       const second = await fetchReply({ retry: true });
+      if (ended()) return null;
       if (second && second.reply) {
         state.streak = 0;
         capture('free_bot_chat_ai_retry_ok', { first_reason: reason });
@@ -60,6 +62,7 @@ export async function askWithRetry({ state, fetchReply, capture, onHolding, seco
     state.streak += 1;
     return scripted(reason, state.streak >= GIVE_UP_AFTER);
   } catch (_) {
+    if (ended()) return null;
     state.streak += 1;
     return scripted('client_error', state.streak >= GIVE_UP_AFTER);
   }

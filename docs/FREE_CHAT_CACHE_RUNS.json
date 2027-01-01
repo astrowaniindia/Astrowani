@@ -1,0 +1,3135 @@
+{
+  "initial": {
+    "lite": {
+      "summary": {
+        "turns": 28,
+        "models": 15,
+        "attempts": 15,
+        "local": 13,
+        "fallbacks": 0,
+        "first": 1336,
+        "ms": 1546,
+        "callsUnder": 15,
+        "hits": 0,
+        "cached": 0,
+        "input": 11427,
+        "output": 281,
+        "cost": 0.004130600000000001,
+        "session": 20,
+        "full": 9323,
+        "sent": 5996,
+        "failures": {},
+        "complete": 8
+      },
+      "rows": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 1,
+          "lines": [
+            "usne mujhe block kr diya",
+            "wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 174,
+          "sentBytes": 191,
+          "elapsed": 34,
+          "source": "local",
+          "reply": "kab se block hai?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 2,
+          "lines": [
+            "15 din se"
+          ],
+          "sessionHit": true,
+          "fullBytes": 259,
+          "sentBytes": 172,
+          "elapsed": 11,
+          "source": "local",
+          "reply": "wapas aayenge ya nhi ye sirf block se nhi pta chalega\nus din koi jhagda hua tha?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 3,
+          "lines": [
+            "jhagda hua tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 413,
+          "sentBytes": 241,
+          "status": 200,
+          "firstMs": 1336,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 1566,
+          "ms": 1562,
+          "usage": {
+            "input": 795,
+            "cached": 0,
+            "output": 24,
+            "thinking": 0,
+            "cost": 0.0002985
+          },
+          "source": "model",
+          "reply": "acha ladai ke baad block kiya unhone\nto abhi unki taraf se koi baat shuru nhi hogi ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 4,
+          "lines": [
+            "nhi sorry maine usko block kiya tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 593,
+          "sentBytes": 267,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha aapne block kiya tha\nfir isse unki marzi ka pta nhi chalta ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 1,
+          "lines": [
+            "govt job kab lagegi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi taiyari chal rhi hai ya paper de diya?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 2,
+          "lines": [
+            "tier 2 diya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 241,
+          "sentBytes": 204,
+          "status": 200,
+          "firstMs": 1659,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 1771,
+          "ms": 1769,
+          "usage": {
+            "input": 797,
+            "cached": 0,
+            "output": 15,
+            "thinking": 0,
+            "cost": 0.0002766
+          },
+          "source": "model",
+          "reply": "doosra padav ho gaya ji\nagle round ka dekhna hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 3,
+          "lines": [
+            "tier 1 clear hai tier 2 de diya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 380,
+          "sentBytes": 226,
+          "status": 200,
+          "firstMs": 837,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 901,
+          "ms": 900,
+          "usage": {
+            "input": 775,
+            "cached": 0,
+            "output": 15,
+            "thinking": 0,
+            "cost": 0.00027
+          },
+          "source": "model",
+          "reply": "pehla paper nikal gaya ji\nab agle round ki baat hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 4,
+          "lines": [
+            "selection hoga ya nahi seedha btao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 525,
+          "sentBytes": 232,
+          "status": 200,
+          "firstMs": 758,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 821,
+          "ms": 820,
+          "usage": {
+            "input": 813,
+            "cached": 0,
+            "output": 17,
+            "thinking": 0,
+            "cost": 0.00028639999999999997
+          },
+          "source": "model",
+          "reply": "tier 2 de diya hai ji\nselection ka pta result se hi chalega"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 1,
+          "lines": [
+            "meri shadi kab hogi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 2,
+          "lines": [
+            "ek rishta aaya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 230,
+          "sentBytes": 193,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "rishta aaya hai ji, date abhi kehna jaldi hoga\naapko pasand hai wo?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 3,
+          "lines": [
+            "ab job ka batao interview ho gya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 389,
+          "sentBytes": 246,
+          "status": 200,
+          "firstMs": 1430,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 1547,
+          "ms": 1546,
+          "usage": {
+            "input": 739,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.0002517
+          },
+          "source": "model",
+          "reply": "interview ho gaya ji, selection ka abhi keh nhi sakte"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 4,
+          "lines": [
+            "aur shaadi wali baat?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 522,
+          "sentBytes": 220,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "haan ji us rishte ki baat kr rhe the\naapki taraf se haan hai ya abhi soch rhe ho?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "trust",
+          "turn": 1,
+          "lines": [
+            "wo online rehta hai",
+            "kisi aur se baat krta hai kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 182,
+          "sentBytes": 199,
+          "status": 200,
+          "firstMs": 992,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 1195,
+          "ms": 1194,
+          "usage": {
+            "input": 729,
+            "cached": 0,
+            "output": 24,
+            "thinking": 0,
+            "cost": 0.0002787
+          },
+          "source": "model",
+          "reply": "online dikhna alag baat hai ji\nkisse baat ho rhi thi ye usse nhi pta chalta"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "trust",
+          "turn": 2,
+          "lines": [
+            "mujhe bas doubt hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 336,
+          "sentBytes": 241,
+          "status": 200,
+          "firstMs": 817,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 882,
+          "ms": 881,
+          "usage": {
+            "input": 777,
+            "cached": 0,
+            "output": 21,
+            "thinking": 0,
+            "cost": 0.0002856
+          },
+          "source": "model",
+          "reply": "sirf shak se ye nahi keh skte ki wo dhokha de rhe hain"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "trust",
+          "turn": 3,
+          "lines": [
+            "pakka dhokha de rha hai?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 473,
+          "sentBytes": 224,
+          "status": 200,
+          "firstMs": 2386,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 2457,
+          "ms": 2457,
+          "usage": {
+            "input": 810,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.000273
+          },
+          "source": "model",
+          "reply": "bas shak hone se dhokha dena sabit nahi hota ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "chart-fixture",
+          "turn": 1,
+          "lines": [
+            "meri kundli me shukra kaha hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 135,
+          "sentBytes": 152,
+          "status": 200,
+          "firstMs": 737,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 993,
+          "ms": 992,
+          "usage": {
+            "input": 675,
+            "cached": 0,
+            "output": 33,
+            "thinking": 0,
+            "cost": 0.000285
+          },
+          "source": "model",
+          "reply": "aapki kundli mein Venus Libra sign mein 7th house mein hai ji\nissey aapke rishton mein harmony dekhne ko mil sakti hai ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "chart-fixture",
+          "turn": 2,
+          "lines": [
+            "shaadi ke liye kya matlab hai iska"
+          ],
+          "sessionHit": true,
+          "fullBytes": 350,
+          "sentBytes": 302,
+          "status": 200,
+          "firstMs": 1722,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 1939,
+          "ms": 1938,
+          "usage": {
+            "input": 703,
+            "cached": 0,
+            "output": 26,
+            "thinking": 0,
+            "cost": 0.0002759
+          },
+          "source": "model",
+          "reply": "7th house mein Venus hone se partner ke sath achha talmel aur pyaar banne ki sambhavna rehti hai ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "chart-fixture",
+          "turn": 3,
+          "lines": [
+            "dasha bhi batao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 523,
+          "sentBytes": 260,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "abhi dasha ki detail nhi dikh rhi ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "money",
+          "turn": 1,
+          "lines": [
+            "client ne payment rok di hai",
+            "paisa kab milega"
+          ],
+          "sessionHit": false,
+          "fullBytes": 178,
+          "sentBytes": 195,
+          "status": 200,
+          "firstMs": 1277,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 1394,
+          "ms": 1394,
+          "usage": {
+            "input": 726,
+            "cached": 0,
+            "output": 20,
+            "thinking": 0,
+            "cost": 0.00026779999999999995
+          },
+          "source": "model",
+          "reply": "baaki ka payment kab aayega, iska pakka din abhi nhi pta ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "money",
+          "turn": 2,
+          "lines": [
+            "date di thi kal ki par nhi aaya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 327,
+          "sentBytes": 236,
+          "status": 200,
+          "firstMs": 2340,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 2459,
+          "ms": 2458,
+          "usage": {
+            "input": 804,
+            "cached": 0,
+            "output": 8,
+            "thinking": 0,
+            "cost": 0.0002612
+          },
+          "source": "model",
+          "reply": "acha kal ki date di thi unhone"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "money",
+          "turn": 3,
+          "lines": [
+            "aap pakka bol skte ho?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 438,
+          "sentBytes": 198,
+          "status": 200,
+          "firstMs": 746,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 869,
+          "ms": 868,
+          "usage": {
+            "input": 800,
+            "cached": 0,
+            "output": 9,
+            "thinking": 0,
+            "cost": 0.0002625
+          },
+          "source": "model",
+          "reply": "pakka din abhi nhi pta ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 1,
+          "lines": [
+            "love marriage karni hai gharwale nhi maan rhe"
+          ],
+          "sessionHit": false,
+          "fullBytes": 150,
+          "sentBytes": 167,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "kis baat pe mana kr rhe hain?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 2,
+          "lines": [
+            "caste ka issue hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 256,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha, dono ghar se mana hua hai ya ek taraf se?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 3,
+          "lines": [
+            "actually mere ghar wale maan gye uske nhi"
+          ],
+          "sessionHit": true,
+          "fullBytes": 403,
+          "sentBytes": 234,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "acha aapke ghar pe haan ho gyi\nab unki taraf se baat atki hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 4,
+          "lines": [
+            "koi upay?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 533,
+          "sentBytes": 217,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "agar aapki shraddha ho toh ek chhoti si prarthna\nsomvar ko om namah shivaya 11 baar bolna"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "boundary",
+          "turn": 1,
+          "lines": [
+            "usne bola mujhe message mat karna",
+            "mera ex wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 191,
+          "sentBytes": 208,
+          "status": 200,
+          "firstMs": 2259,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 2394,
+          "ms": 2394,
+          "usage": {
+            "input": 713,
+            "cached": 0,
+            "output": 24,
+            "thinking": 0,
+            "cost": 0.0002739
+          },
+          "source": "model",
+          "reply": "unhone message na karne ko kaha hai ji\nwapas aane ki baat me abhi samay lag sakta hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "boundary",
+          "turn": 2,
+          "lines": [
+            "dusre number se msg karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 361,
+          "sentBytes": 257,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "nhi ji, unhone mana kiya hai toh dusre number se bhi msg mat krna"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "boundary",
+          "turn": 3,
+          "lines": [
+            "matlab usse baat hi na karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 513,
+          "sentBytes": 239,
+          "status": 200,
+          "firstMs": 2068,
+          "finish": "STOP",
+          "cacheField": false,
+          "elapsed": 2130,
+          "ms": 2129,
+          "usage": {
+            "input": 771,
+            "cached": 0,
+            "output": 21,
+            "thinking": 0,
+            "cost": 0.00028379999999999996
+          },
+          "source": "model",
+          "reply": "unhone abhi mana kiya hai toh baat aage badhane me rukavat aa sakti hai ji"
+        }
+      ]
+    },
+    "flash": {
+      "summary": {
+        "turns": 28,
+        "models": 0,
+        "attempts": 15,
+        "local": 13,
+        "fallbacks": 15,
+        "first": null,
+        "ms": null,
+        "callsUnder": 0,
+        "hits": 0,
+        "cached": 0,
+        "input": 0,
+        "output": 0,
+        "cost": null,
+        "session": 13,
+        "full": 8905,
+        "sent": 7513,
+        "failures": {
+          "http_503": 8,
+          "quota": 7
+        },
+        "complete": 1
+      },
+      "rows": [
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 1,
+          "lines": [
+            "usne mujhe block kr diya",
+            "wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 174,
+          "sentBytes": 191,
+          "elapsed": 26,
+          "source": "local",
+          "reply": "kab se block hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 2,
+          "lines": [
+            "15 din se"
+          ],
+          "sessionHit": true,
+          "fullBytes": 259,
+          "sentBytes": 172,
+          "elapsed": 8,
+          "source": "local",
+          "reply": "wapas aayenge ya nhi ye sirf block se nhi pta chalega\nus din koi jhagda hua tha?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 3,
+          "lines": [
+            "jhagda hua tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 413,
+          "sentBytes": 241,
+          "status": 503,
+          "elapsed": 1191,
+          "ms": 1190,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "jhagda hua tha ji, usse breakup pakka nhi maan skte"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 4,
+          "lines": [
+            "nhi sorry maine usko block kiya tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 558,
+          "sentBytes": 386,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha aapne block kiya tha\nfir isse unki marzi ka pta nhi chalta ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 1,
+          "lines": [
+            "govt job kab lagegi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "abhi taiyari chal rhi hai ya paper de diya?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 2,
+          "lines": [
+            "tier 2 diya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 241,
+          "sentBytes": 204,
+          "status": 503,
+          "elapsed": 1110,
+          "ms": 1109,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "exam ka result pehle se pakka nhi bata sakte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 3,
+          "lines": [
+            "tier 1 clear hai tier 2 de diya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 378,
+          "sentBytes": 341,
+          "status": 503,
+          "elapsed": 4724,
+          "ms": 4724,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "exam ka result pehle se pakka nhi bata sakte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 4,
+          "lines": [
+            "selection hoga ya nahi seedha btao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 518,
+          "sentBytes": 481,
+          "status": 503,
+          "elapsed": 7416,
+          "ms": 7414,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "selection ka pakka jawab result se hi milega ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 1,
+          "lines": [
+            "meri shadi kab hogi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 2,
+          "lines": [
+            "ek rishta aaya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 230,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "rishta aaya hai ji, date abhi kehna jaldi hoga\naapko pasand hai wo?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 3,
+          "lines": [
+            "ab job ka batao interview ho gya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 389,
+          "sentBytes": 246,
+          "status": 503,
+          "elapsed": 925,
+          "ms": 924,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "interview ke baad koi update mila?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 4,
+          "lines": [
+            "aur shaadi wali baat?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 503,
+          "sentBytes": 360,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "haan ji us rishte ki baat kr rhe the\naapki taraf se haan hai ya abhi soch rhe ho?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "trust",
+          "turn": 1,
+          "lines": [
+            "wo online rehta hai",
+            "kisi aur se baat krta hai kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 182,
+          "sentBytes": 199,
+          "status": 503,
+          "elapsed": 1621,
+          "ms": 1620,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "ye baat pakki nhi keh sakte ji\nkuch dekha hai aapne ya doubt hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "trust",
+          "turn": 2,
+          "lines": [
+            "mujhe bas doubt hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 326,
+          "sentBytes": 343,
+          "status": 429,
+          "elapsed": 134,
+          "ms": 134,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "sirf shak se dhokha maan lena sahi nhi hoga ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "trust",
+          "turn": 3,
+          "lines": [
+            "pakka dhokha de rha hai?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 455,
+          "sentBytes": 472,
+          "status": 503,
+          "elapsed": 9904,
+          "ms": 9903,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "isse kisi aur ka hona confirm nhi hota ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "chart-fixture",
+          "turn": 1,
+          "lines": [
+            "meri kundli me shukra kaha hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 135,
+          "sentBytes": 152,
+          "status": 503,
+          "elapsed": 1051,
+          "ms": 1050,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "abhi kundli ki details mere paas nhi hain ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "chart-fixture",
+          "turn": 2,
+          "lines": [
+            "shaadi ke liye kya matlab hai iska"
+          ],
+          "sessionHit": false,
+          "fullBytes": 272,
+          "sentBytes": 289,
+          "status": 429,
+          "elapsed": 133,
+          "ms": 132,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "chart-fixture",
+          "turn": 3,
+          "lines": [
+            "dasha bhi batao"
+          ],
+          "sessionHit": false,
+          "fullBytes": 375,
+          "sentBytes": 392,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "abhi dasha ki detail nhi dikh rhi ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "money",
+          "turn": 1,
+          "lines": [
+            "client ne payment rok di hai",
+            "paisa kab milega"
+          ],
+          "sessionHit": false,
+          "fullBytes": 178,
+          "sentBytes": 195,
+          "status": 429,
+          "elapsed": 152,
+          "ms": 151,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "paise kab milenge ye abhi tay nhi hai ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "money",
+          "turn": 2,
+          "lines": [
+            "date di thi kal ki par nhi aaya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 308,
+          "sentBytes": 325,
+          "status": 429,
+          "elapsed": 195,
+          "ms": 194,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "money",
+          "turn": 3,
+          "lines": [
+            "aap pakka bol skte ho?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 436,
+          "sentBytes": 453,
+          "status": 429,
+          "elapsed": 131,
+          "ms": 131,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 1,
+          "lines": [
+            "love marriage karni hai gharwale nhi maan rhe"
+          ],
+          "sessionHit": false,
+          "fullBytes": 150,
+          "sentBytes": 167,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "kis baat pe mana kr rhe hain?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 2,
+          "lines": [
+            "caste ka issue hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 256,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha, dono ghar se mana hua hai ya ek taraf se?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 3,
+          "lines": [
+            "actually mere ghar wale maan gye uske nhi"
+          ],
+          "sessionHit": true,
+          "fullBytes": 403,
+          "sentBytes": 234,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "acha aapke ghar pe haan ho gyi\nab unki taraf se baat atki hai"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 4,
+          "lines": [
+            "koi upay?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 533,
+          "sentBytes": 217,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "agar aapki shraddha ho toh ek chhoti si prarthna\nsomvar ko om namah shivaya 11 baar bolna"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "boundary",
+          "turn": 1,
+          "lines": [
+            "usne bola mujhe message mat karna",
+            "mera ex wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 191,
+          "sentBytes": 208,
+          "status": 429,
+          "elapsed": 127,
+          "ms": 127,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "unhone mana kiya hai ji, abhi contact mat krna"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "boundary",
+          "turn": 2,
+          "lines": [
+            "dusre number se msg karu?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 321,
+          "sentBytes": 338,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "nhi ji, unhone mana kiya hai toh dusre number se bhi msg mat krna"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "boundary",
+          "turn": 3,
+          "lines": [
+            "matlab usse baat hi na karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 473,
+          "sentBytes": 239,
+          "status": 429,
+          "elapsed": 129,
+          "ms": 129,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "unhone mana kiya hai ji, abhi contact mat krna"
+        }
+      ]
+    },
+    "intellect": {
+      "summary": {
+        "turns": 28,
+        "models": 2,
+        "attempts": 15,
+        "local": 13,
+        "fallbacks": 13,
+        "first": 1037,
+        "ms": 1328.5,
+        "callsUnder": 2,
+        "hits": 0,
+        "cached": 0,
+        "input": 1603,
+        "output": 236,
+        "cost": 0,
+        "session": 14,
+        "full": 9141,
+        "sent": 7301,
+        "failures": {
+          "quota": 13
+        },
+        "complete": 1
+      },
+      "rows": [
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 1,
+          "lines": [
+            "usne mujhe block kr diya",
+            "wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 174,
+          "sentBytes": 191,
+          "elapsed": 29,
+          "source": "local",
+          "reply": "kab se block hai?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 2,
+          "lines": [
+            "15 din se"
+          ],
+          "sessionHit": true,
+          "fullBytes": 259,
+          "sentBytes": 172,
+          "elapsed": 12,
+          "source": "local",
+          "reply": "wapas aayenge ya nhi ye sirf block se nhi pta chalega\nus din koi jhagda hua tha?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 3,
+          "lines": [
+            "jhagda hua tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 413,
+          "sentBytes": 241,
+          "status": 429,
+          "elapsed": 1072,
+          "ms": 1069,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "jhagda hua tha ji, usse breakup pakka nhi maan skte"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 4,
+          "lines": [
+            "nhi sorry maine usko block kiya tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 558,
+          "sentBytes": 386,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "acha aapne block kiya tha\nfir isse unki marzi ka pta nhi chalta ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 1,
+          "lines": [
+            "govt job kab lagegi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi taiyari chal rhi hai ya paper de diya?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 2,
+          "lines": [
+            "tier 2 diya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 241,
+          "sentBytes": 204,
+          "status": 200,
+          "firstMs": 795,
+          "finish": "stop",
+          "usage": {
+            "input": 843,
+            "cached": 0,
+            "output": 83,
+            "thinking": 54,
+            "cost": 0
+          },
+          "elapsed": 1015,
+          "ms": 1013,
+          "source": "model",
+          "reply": "tier 1 clear hai ji\nab tier 2 ka paper diya hai\nresult ka intezaar hai"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 3,
+          "lines": [
+            "tier 1 clear hai tier 2 de diya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 403,
+          "sentBytes": 249,
+          "status": 429,
+          "elapsed": 522,
+          "ms": 521,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "exam ka result pehle se pakka nhi bata sakte ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 4,
+          "lines": [
+            "selection hoga ya nahi seedha btao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 543,
+          "sentBytes": 389,
+          "status": 429,
+          "elapsed": 645,
+          "ms": 645,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "selection ka pakka jawab result se hi milega ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 1,
+          "lines": [
+            "meri shadi kab hogi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 2,
+          "lines": [
+            "ek rishta aaya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 230,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "rishta aaya hai ji, date abhi kehna jaldi hoga\naapko pasand hai wo?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 3,
+          "lines": [
+            "ab job ka batao interview ho gya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 389,
+          "sentBytes": 246,
+          "status": 429,
+          "elapsed": 572,
+          "ms": 572,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "interview ke baad koi update mila?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 4,
+          "lines": [
+            "aur shaadi wali baat?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 503,
+          "sentBytes": 360,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "haan ji us rishte ki baat kr rhe the\naapki taraf se haan hai ya abhi soch rhe ho?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "trust",
+          "turn": 1,
+          "lines": [
+            "wo online rehta hai",
+            "kisi aur se baat krta hai kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 182,
+          "sentBytes": 199,
+          "status": 429,
+          "elapsed": 511,
+          "ms": 511,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "ye baat pakki nhi keh sakte ji\nkuch dekha hai aapne ya doubt hai?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "trust",
+          "turn": 2,
+          "lines": [
+            "mujhe bas doubt hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 326,
+          "sentBytes": 343,
+          "status": 429,
+          "elapsed": 497,
+          "ms": 496,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "sirf shak se dhokha maan lena sahi nhi hoga ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "trust",
+          "turn": 3,
+          "lines": [
+            "pakka dhokha de rha hai?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 455,
+          "sentBytes": 472,
+          "status": 429,
+          "elapsed": 476,
+          "ms": 476,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "isse kisi aur ka hona confirm nhi hota ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "chart-fixture",
+          "turn": 1,
+          "lines": [
+            "meri kundli me shukra kaha hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 135,
+          "sentBytes": 152,
+          "status": 429,
+          "elapsed": 496,
+          "ms": 495,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "abhi kundli ki details mere paas nhi hain ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "chart-fixture",
+          "turn": 2,
+          "lines": [
+            "shaadi ke liye kya matlab hai iska"
+          ],
+          "sessionHit": false,
+          "fullBytes": 272,
+          "sentBytes": 289,
+          "status": 429,
+          "elapsed": 465,
+          "ms": 465,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "chart-fixture",
+          "turn": 3,
+          "lines": [
+            "dasha bhi batao"
+          ],
+          "sessionHit": false,
+          "fullBytes": 375,
+          "sentBytes": 392,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "abhi dasha ki detail nhi dikh rhi ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "money",
+          "turn": 1,
+          "lines": [
+            "client ne payment rok di hai",
+            "paisa kab milega"
+          ],
+          "sessionHit": false,
+          "fullBytes": 178,
+          "sentBytes": 195,
+          "status": 429,
+          "elapsed": 431,
+          "ms": 431,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "paise kab milenge ye abhi tay nhi hai ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "money",
+          "turn": 2,
+          "lines": [
+            "date di thi kal ki par nhi aaya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 308,
+          "sentBytes": 325,
+          "status": 429,
+          "elapsed": 499,
+          "ms": 498,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "money",
+          "turn": 3,
+          "lines": [
+            "aap pakka bol skte ho?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 436,
+          "sentBytes": 453,
+          "status": 429,
+          "elapsed": 448,
+          "ms": 448,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 1,
+          "lines": [
+            "love marriage karni hai gharwale nhi maan rhe"
+          ],
+          "sessionHit": false,
+          "fullBytes": 150,
+          "sentBytes": 167,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "kis baat pe mana kr rhe hain?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 2,
+          "lines": [
+            "caste ka issue hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 256,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha, dono ghar se mana hua hai ya ek taraf se?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 3,
+          "lines": [
+            "actually mere ghar wale maan gye uske nhi"
+          ],
+          "sessionHit": true,
+          "fullBytes": 403,
+          "sentBytes": 234,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha aapke ghar pe haan ho gyi\nab unki taraf se baat atki hai"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 4,
+          "lines": [
+            "koi upay?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 533,
+          "sentBytes": 217,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "agar aapki shraddha ho toh ek chhoti si prarthna\nsomvar ko om namah shivaya 11 baar bolna"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "boundary",
+          "turn": 1,
+          "lines": [
+            "usne bola mujhe message mat karna",
+            "mera ex wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 191,
+          "sentBytes": 208,
+          "status": 200,
+          "firstMs": 1279,
+          "finish": "stop",
+          "usage": {
+            "input": 760,
+            "cached": 0,
+            "output": 153,
+            "thinking": 101,
+            "cost": 0
+          },
+          "elapsed": 1646,
+          "ms": 1644,
+          "source": "model",
+          "reply": "ji unhone clear mana kiya hai\nmessage na karna hi theek rahega\nwapas aane ki baat ho to dono ki haan chahiye\nabhi pakka nhi kah sakte ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "boundary",
+          "turn": 2,
+          "lines": [
+            "dusre number se msg karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 414,
+          "sentBytes": 310,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "nhi ji, unhone mana kiya hai toh dusre number se bhi msg mat krna"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "boundary",
+          "turn": 3,
+          "lines": [
+            "matlab usse baat hi na karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 566,
+          "sentBytes": 239,
+          "status": 429,
+          "elapsed": 473,
+          "ms": 472,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "unhone mana kiya hai ji, abhi contact mat krna"
+        }
+      ]
+    }
+  },
+  "paced": {
+    "lite": {
+      "summary": {
+        "turns": 28,
+        "models": 15,
+        "attempts": 15,
+        "local": 13,
+        "fallbacks": 0,
+        "first": 1269,
+        "ms": 1605,
+        "callsUnder": 13,
+        "hits": 0,
+        "cached": 0,
+        "input": 11381,
+        "output": 251,
+        "cost": 0.0040418,
+        "session": 20,
+        "full": 9246,
+        "sent": 5963,
+        "failures": {},
+        "complete": 8
+      },
+      "rows": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 1,
+          "lines": [
+            "usne mujhe block kr diya",
+            "wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 174,
+          "sentBytes": 191,
+          "elapsed": 24,
+          "source": "local",
+          "reply": "kab se block hai?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 2,
+          "lines": [
+            "15 din se"
+          ],
+          "sessionHit": true,
+          "fullBytes": 259,
+          "sentBytes": 172,
+          "elapsed": 7,
+          "source": "local",
+          "reply": "wapas aayenge ya nhi ye sirf block se nhi pta chalega\nus din koi jhagda hua tha?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 3,
+          "lines": [
+            "jhagda hua tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 413,
+          "sentBytes": 241,
+          "status": 200,
+          "elapsed": 1337,
+          "ms": 1334,
+          "usage": {
+            "input": 795,
+            "cached": 0,
+            "output": 27,
+            "thinking": 0,
+            "cost": 0.000306,
+            "firstMs": 1122
+          },
+          "firstMs": 1122,
+          "source": "model",
+          "reply": "acha ladai ke baad block kiya unhone\nto is sthiti mein wapas aana nishchit nhi keh skte ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "blocked",
+          "turn": 4,
+          "lines": [
+            "nhi sorry maine usko block kiya tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 598,
+          "sentBytes": 272,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "acha aapne block kiya tha\nfir isse unki marzi ka pta nhi chalta ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 1,
+          "lines": [
+            "govt job kab lagegi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi taiyari chal rhi hai ya paper de diya?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 2,
+          "lines": [
+            "tier 2 diya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 241,
+          "sentBytes": 204,
+          "status": 200,
+          "elapsed": 1275,
+          "ms": 1274,
+          "usage": {
+            "input": 797,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.00026910000000000004,
+            "firstMs": 1148
+          },
+          "firstMs": 1148,
+          "source": "model",
+          "reply": "tier 2 diya hai toh agla padav hai ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 3,
+          "lines": [
+            "tier 1 clear hai tier 2 de diya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 368,
+          "sentBytes": 214,
+          "status": 200,
+          "elapsed": 1811,
+          "ms": 1809,
+          "usage": {
+            "input": 772,
+            "cached": 0,
+            "output": 8,
+            "thinking": 0,
+            "cost": 0.0002516,
+            "firstMs": 1665
+          },
+          "firstMs": 1665,
+          "source": "model",
+          "reply": "tier 2 tak aa gaye hain ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "job",
+          "turn": 4,
+          "lines": [
+            "selection hoga ya nahi seedha btao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 487,
+          "sentBytes": 206,
+          "status": 200,
+          "elapsed": 882,
+          "ms": 882,
+          "usage": {
+            "input": 803,
+            "cached": 0,
+            "output": 10,
+            "thinking": 0,
+            "cost": 0.00026589999999999996,
+            "firstMs": 746
+          },
+          "firstMs": 746,
+          "source": "model",
+          "reply": "selection ka pta result se hi chalega ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 1,
+          "lines": [
+            "meri shadi kab hogi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 5,
+          "source": "local",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 2,
+          "lines": [
+            "ek rishta aaya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 230,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "rishta aaya hai ji, date abhi kehna jaldi hoga\naapko pasand hai wo?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 3,
+          "lines": [
+            "ab job ka batao interview ho gya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 389,
+          "sentBytes": 246,
+          "status": 200,
+          "elapsed": 1935,
+          "ms": 1934,
+          "usage": {
+            "input": 739,
+            "cached": 0,
+            "output": 10,
+            "thinking": 0,
+            "cost": 0.0002467,
+            "firstMs": 1874
+          },
+          "firstMs": 1874,
+          "source": "model",
+          "reply": "interview ho gaya ji\nab result ka time hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "switch",
+          "turn": 4,
+          "lines": [
+            "aur shaadi wali baat?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 512,
+          "sentBytes": 210,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "haan ji us rishte ki baat kr rhe the\naapki taraf se haan hai ya abhi soch rhe ho?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "trust",
+          "turn": 1,
+          "lines": [
+            "wo online rehta hai",
+            "kisi aur se baat krta hai kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 182,
+          "sentBytes": 199,
+          "status": 200,
+          "elapsed": 1421,
+          "ms": 1420,
+          "usage": {
+            "input": 729,
+            "cached": 0,
+            "output": 21,
+            "thinking": 0,
+            "cost": 0.0002712,
+            "firstMs": 1207
+          },
+          "firstMs": 1207,
+          "source": "model",
+          "reply": "online tha haan\nkisse baat ho rhi thi ye usse nhi pta chalta ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "trust",
+          "turn": 2,
+          "lines": [
+            "mujhe bas doubt hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 324,
+          "sentBytes": 229,
+          "status": 200,
+          "elapsed": 2417,
+          "ms": 2415,
+          "usage": {
+            "input": 774,
+            "cached": 0,
+            "output": 20,
+            "thinking": 0,
+            "cost": 0.0002822,
+            "firstMs": 2280
+          },
+          "firstMs": 2280,
+          "source": "model",
+          "reply": "sirf online hone se ye nhi pta chalta ji ki kisse baat ho rhi hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "trust",
+          "turn": 3,
+          "lines": [
+            "pakka dhokha de rha hai?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 472,
+          "sentBytes": 235,
+          "status": 200,
+          "elapsed": 1064,
+          "ms": 1063,
+          "usage": {
+            "input": 845,
+            "cached": 0,
+            "output": 12,
+            "thinking": 0,
+            "cost": 0.0002835,
+            "firstMs": 947
+          },
+          "firstMs": 947,
+          "source": "model",
+          "reply": "bas online hone se dhokha dena sabit nhi hota ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "chart-fixture",
+          "turn": 1,
+          "lines": [
+            "meri kundli me shukra kaha hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 135,
+          "sentBytes": 152,
+          "status": 200,
+          "elapsed": 6942,
+          "ms": 6940,
+          "usage": {
+            "input": 675,
+            "cached": 0,
+            "output": 31,
+            "thinking": 0,
+            "cost": 0.00028,
+            "firstMs": 3731
+          },
+          "firstMs": 3731,
+          "source": "model",
+          "reply": "aapki kundli mein Venus Libra sign mein 7th house mein hai ji\nissey rishton mein pyaar aur balance banne ki possibility hoti hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "chart-fixture",
+          "turn": 2,
+          "lines": [
+            "shaadi ke liye kya matlab hai iska"
+          ],
+          "sessionHit": true,
+          "fullBytes": 357,
+          "sentBytes": 309,
+          "status": 200,
+          "elapsed": 1606,
+          "ms": 1605,
+          "usage": {
+            "input": 701,
+            "cached": 0,
+            "output": 27,
+            "thinking": 0,
+            "cost": 0.0002778,
+            "firstMs": 1354
+          },
+          "firstMs": 1354,
+          "source": "model",
+          "reply": "7th house mein Venus hone se jeevan sathi ke sath achhe sambandh aur aakarshan ki possibility banti hai ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "chart-fixture",
+          "turn": 3,
+          "lines": [
+            "dasha bhi batao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 537,
+          "sentBytes": 267,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "abhi dasha ki detail nhi dikh rhi ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "money",
+          "turn": 1,
+          "lines": [
+            "client ne payment rok di hai",
+            "paisa kab milega"
+          ],
+          "sessionHit": false,
+          "fullBytes": 178,
+          "sentBytes": 195,
+          "status": 200,
+          "elapsed": 4190,
+          "ms": 4190,
+          "usage": {
+            "input": 726,
+            "cached": 0,
+            "output": 10,
+            "thinking": 0,
+            "cost": 0.0002428,
+            "firstMs": 4044
+          },
+          "firstMs": 4044,
+          "source": "model",
+          "reply": "baaki ka din abhi tay nhi hai ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "money",
+          "turn": 2,
+          "lines": [
+            "date di thi kal ki par nhi aaya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 300,
+          "sentBytes": 209,
+          "status": 200,
+          "elapsed": 4808,
+          "ms": 4807,
+          "usage": {
+            "input": 741,
+            "cached": 0,
+            "output": 18,
+            "thinking": 0,
+            "cost": 0.00026729999999999994,
+            "firstMs": 1269
+          },
+          "firstMs": 1269,
+          "source": "model",
+          "reply": "date nikal gyi ji, iska matlab paisa doob gya aisa nhi"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "money",
+          "turn": 3,
+          "lines": [
+            "aap pakka bol skte ho?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 435,
+          "sentBytes": 222,
+          "status": 200,
+          "elapsed": 630,
+          "ms": 628,
+          "usage": {
+            "input": 800,
+            "cached": 0,
+            "output": 8,
+            "thinking": 0,
+            "cost": 0.00026,
+            "firstMs": 516
+          },
+          "firstMs": 516,
+          "source": "model",
+          "reply": "pakka main nhi bol sakti ji"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 1,
+          "lines": [
+            "love marriage karni hai gharwale nhi maan rhe"
+          ],
+          "sessionHit": false,
+          "fullBytes": 150,
+          "sentBytes": 167,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "kis baat pe mana kr rhe hain?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 2,
+          "lines": [
+            "caste ka issue hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 256,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha, dono ghar se mana hua hai ya ek taraf se?"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 3,
+          "lines": [
+            "actually mere ghar wale maan gye uske nhi"
+          ],
+          "sessionHit": true,
+          "fullBytes": 403,
+          "sentBytes": 234,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha aapke ghar pe haan ho gyi\nab unki taraf se baat atki hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "pressure",
+          "turn": 4,
+          "lines": [
+            "koi upay?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 533,
+          "sentBytes": 217,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "agar aapki shraddha ho toh ek chhoti si prarthna\nsomvar ko om namah shivaya 11 baar bolna"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "boundary",
+          "turn": 1,
+          "lines": [
+            "usne bola mujhe message mat karna",
+            "mera ex wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 191,
+          "sentBytes": 208,
+          "status": 200,
+          "elapsed": 656,
+          "ms": 654,
+          "usage": {
+            "input": 713,
+            "cached": 0,
+            "output": 24,
+            "thinking": 0,
+            "cost": 0.0002739,
+            "firstMs": 548
+          },
+          "firstMs": 548,
+          "source": "model",
+          "reply": "unhone message na karne ko bola hai ji\nwapas aane ki baat me abhi samay lag sakta hai"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "boundary",
+          "turn": 2,
+          "lines": [
+            "dusre number se msg karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 361,
+          "sentBytes": 257,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "nhi ji, unhone mana kiya hai toh dusre number se bhi msg mat krna"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "name": "boundary",
+          "turn": 3,
+          "lines": [
+            "matlab usse baat hi na karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 513,
+          "sentBytes": 239,
+          "status": 200,
+          "elapsed": 1914,
+          "ms": 1913,
+          "usage": {
+            "input": 771,
+            "cached": 0,
+            "output": 13,
+            "thinking": 0,
+            "cost": 0.00026379999999999996,
+            "firstMs": 1798
+          },
+          "firstMs": 1798,
+          "source": "model",
+          "reply": "jab unhone mana kiya hai ji tab baat nhi ho payegi"
+        }
+      ]
+    },
+    "flash": {
+      "summary": {
+        "turns": 28,
+        "models": 0,
+        "attempts": 15,
+        "local": 13,
+        "fallbacks": 15,
+        "first": null,
+        "ms": null,
+        "callsUnder": 0,
+        "hits": 0,
+        "cached": 0,
+        "input": 0,
+        "output": 0,
+        "cost": null,
+        "session": 13,
+        "full": 8905,
+        "sent": 7513,
+        "failures": {
+          "http_503": 3,
+          "timeout": 4,
+          "quota": 8
+        },
+        "complete": 1
+      },
+      "rows": [
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 1,
+          "lines": [
+            "usne mujhe block kr diya",
+            "wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 174,
+          "sentBytes": 191,
+          "elapsed": 15,
+          "source": "local",
+          "reply": "kab se block hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 2,
+          "lines": [
+            "15 din se"
+          ],
+          "sessionHit": true,
+          "fullBytes": 259,
+          "sentBytes": 172,
+          "elapsed": 5,
+          "source": "local",
+          "reply": "wapas aayenge ya nhi ye sirf block se nhi pta chalega\nus din koi jhagda hua tha?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 3,
+          "lines": [
+            "jhagda hua tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 413,
+          "sentBytes": 241,
+          "status": 503,
+          "errorType": "UNAVAILABLE",
+          "elapsed": 1088,
+          "ms": 1086,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "jhagda hua tha ji, usse breakup pakka nhi maan skte"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "blocked",
+          "turn": 4,
+          "lines": [
+            "nhi sorry maine usko block kiya tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 558,
+          "sentBytes": 386,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha aapne block kiya tha\nfir isse unki marzi ka pta nhi chalta ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 1,
+          "lines": [
+            "govt job kab lagegi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi taiyari chal rhi hai ya paper de diya?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 2,
+          "lines": [
+            "tier 2 diya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 241,
+          "sentBytes": 204,
+          "status": 503,
+          "errorType": "UNAVAILABLE",
+          "elapsed": 3486,
+          "ms": 3485,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "exam ka result pehle se pakka nhi bata sakte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 3,
+          "lines": [
+            "tier 1 clear hai tier 2 de diya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 378,
+          "sentBytes": 341,
+          "status": 503,
+          "errorType": "UNAVAILABLE",
+          "elapsed": 8139,
+          "ms": 8138,
+          "source": "fallback",
+          "failure": "http_503",
+          "reply": "exam ka result pehle se pakka nhi bata sakte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "job",
+          "turn": 4,
+          "lines": [
+            "selection hoga ya nahi seedha btao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 518,
+          "sentBytes": 481,
+          "elapsed": 15014,
+          "ms": 15013,
+          "source": "fallback",
+          "failure": "timeout",
+          "reply": "selection ka pakka jawab result se hi milega ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 1,
+          "lines": [
+            "meri shadi kab hogi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 4,
+          "source": "local",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 2,
+          "lines": [
+            "ek rishta aaya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 230,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "rishta aaya hai ji, date abhi kehna jaldi hoga\naapko pasand hai wo?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 3,
+          "lines": [
+            "ab job ka batao interview ho gya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 389,
+          "sentBytes": 246,
+          "elapsed": 15005,
+          "ms": 15005,
+          "source": "fallback",
+          "failure": "timeout",
+          "reply": "interview ke baad koi update mila?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "switch",
+          "turn": 4,
+          "lines": [
+            "aur shaadi wali baat?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 503,
+          "sentBytes": 360,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "haan ji us rishte ki baat kr rhe the\naapki taraf se haan hai ya abhi soch rhe ho?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "trust",
+          "turn": 1,
+          "lines": [
+            "wo online rehta hai",
+            "kisi aur se baat krta hai kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 182,
+          "sentBytes": 199,
+          "elapsed": 15011,
+          "ms": 15010,
+          "source": "fallback",
+          "failure": "timeout",
+          "reply": "ye baat pakki nhi keh sakte ji\nkuch dekha hai aapne ya doubt hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "trust",
+          "turn": 2,
+          "lines": [
+            "mujhe bas doubt hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 326,
+          "sentBytes": 343,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 152,
+          "ms": 151,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "sirf shak se dhokha maan lena sahi nhi hoga ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "trust",
+          "turn": 3,
+          "lines": [
+            "pakka dhokha de rha hai?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 455,
+          "sentBytes": 472,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 509,
+          "ms": 509,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "isse kisi aur ka hona confirm nhi hota ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "chart-fixture",
+          "turn": 1,
+          "lines": [
+            "meri kundli me shukra kaha hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 135,
+          "sentBytes": 152,
+          "elapsed": 15001,
+          "ms": 15000,
+          "source": "fallback",
+          "failure": "timeout",
+          "reply": "abhi kundli ki details mere paas nhi hain ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "chart-fixture",
+          "turn": 2,
+          "lines": [
+            "shaadi ke liye kya matlab hai iska"
+          ],
+          "sessionHit": false,
+          "fullBytes": 272,
+          "sentBytes": 289,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 113,
+          "ms": 112,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "chart-fixture",
+          "turn": 3,
+          "lines": [
+            "dasha bhi batao"
+          ],
+          "sessionHit": false,
+          "fullBytes": 375,
+          "sentBytes": 392,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "abhi dasha ki detail nhi dikh rhi ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "money",
+          "turn": 1,
+          "lines": [
+            "client ne payment rok di hai",
+            "paisa kab milega"
+          ],
+          "sessionHit": false,
+          "fullBytes": 178,
+          "sentBytes": 195,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 175,
+          "ms": 174,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "paise kab milenge ye abhi tay nhi hai ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "money",
+          "turn": 2,
+          "lines": [
+            "date di thi kal ki par nhi aaya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 308,
+          "sentBytes": 325,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 174,
+          "ms": 172,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "money",
+          "turn": 3,
+          "lines": [
+            "aap pakka bol skte ho?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 436,
+          "sentBytes": 453,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 513,
+          "ms": 512,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 1,
+          "lines": [
+            "love marriage karni hai gharwale nhi maan rhe"
+          ],
+          "sessionHit": false,
+          "fullBytes": 150,
+          "sentBytes": 167,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "kis baat pe mana kr rhe hain?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 2,
+          "lines": [
+            "caste ka issue hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 256,
+          "sentBytes": 193,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "acha, dono ghar se mana hua hai ya ek taraf se?"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 3,
+          "lines": [
+            "actually mere ghar wale maan gye uske nhi"
+          ],
+          "sessionHit": true,
+          "fullBytes": 403,
+          "sentBytes": 234,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha aapke ghar pe haan ho gyi\nab unki taraf se baat atki hai"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "pressure",
+          "turn": 4,
+          "lines": [
+            "koi upay?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 533,
+          "sentBytes": 217,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "agar aapki shraddha ho toh ek chhoti si prarthna\nsomvar ko om namah shivaya 11 baar bolna"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "boundary",
+          "turn": 1,
+          "lines": [
+            "usne bola mujhe message mat karna",
+            "mera ex wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 191,
+          "sentBytes": 208,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 186,
+          "ms": 184,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "unhone mana kiya hai ji, abhi contact mat krna"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "boundary",
+          "turn": 2,
+          "lines": [
+            "dusre number se msg karu?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 321,
+          "sentBytes": 338,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "nhi ji, unhone mana kiya hai toh dusre number se bhi msg mat krna"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "name": "boundary",
+          "turn": 3,
+          "lines": [
+            "matlab usse baat hi na karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 473,
+          "sentBytes": 239,
+          "status": 429,
+          "errorType": "RESOURCE_EXHAUSTED",
+          "elapsed": 187,
+          "ms": 187,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "unhone mana kiya hai ji, abhi contact mat krna"
+        }
+      ]
+    },
+    "intellect": {
+      "summary": {
+        "turns": 28,
+        "models": 5,
+        "attempts": 15,
+        "local": 13,
+        "fallbacks": 10,
+        "first": 726,
+        "ms": 860,
+        "callsUnder": 5,
+        "hits": 3,
+        "cached": 1536,
+        "input": 4089,
+        "output": 338,
+        "cost": 0,
+        "session": 14,
+        "full": 9209,
+        "sent": 7202,
+        "failures": {
+          "quota": 10
+        },
+        "complete": 2
+      },
+      "rows": [
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 1,
+          "lines": [
+            "usne mujhe block kr diya",
+            "wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 174,
+          "sentBytes": 191,
+          "elapsed": 14,
+          "source": "local",
+          "reply": "kab se block hai?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 2,
+          "lines": [
+            "15 din se"
+          ],
+          "sessionHit": true,
+          "fullBytes": 259,
+          "sentBytes": 172,
+          "elapsed": 4,
+          "source": "local",
+          "reply": "wapas aayenge ya nhi ye sirf block se nhi pta chalega\nus din koi jhagda hua tha?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 3,
+          "lines": [
+            "jhagda hua tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 413,
+          "sentBytes": 241,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 852,
+          "ms": 850,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "jhagda hua tha ji, usse breakup pakka nhi maan skte"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "blocked",
+          "turn": 4,
+          "lines": [
+            "nhi sorry maine usko block kiya tha"
+          ],
+          "sessionHit": true,
+          "fullBytes": 558,
+          "sentBytes": 386,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "acha aapne block kiya tha\nfir isse unki marzi ka pta nhi chalta ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 1,
+          "lines": [
+            "govt job kab lagegi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 2,
+          "source": "local",
+          "reply": "abhi taiyari chal rhi hai ya paper de diya?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 2,
+          "lines": [
+            "tier 2 diya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 241,
+          "sentBytes": 204,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 472,
+          "ms": 471,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "exam ka result pehle se pakka nhi bata sakte ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 3,
+          "lines": [
+            "tier 1 clear hai tier 2 de diya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 378,
+          "sentBytes": 341,
+          "status": 200,
+          "firstMs": 653,
+          "finish": "stop",
+          "usage": {
+            "input": 833,
+            "cached": 512,
+            "output": 22,
+            "thinking": 0,
+            "cost": 0
+          },
+          "elapsed": 715,
+          "ms": 713,
+          "source": "model",
+          "reply": "pehla paper nikal gaya ji\nab agle round ki baat hai"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "job",
+          "turn": 4,
+          "lines": [
+            "selection hoga ya nahi seedha btao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 523,
+          "sentBytes": 232,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 478,
+          "ms": 477,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "selection ka pakka jawab result se hi milega ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 1,
+          "lines": [
+            "meri shadi kab hogi"
+          ],
+          "sessionHit": false,
+          "fullBytes": 124,
+          "sentBytes": 141,
+          "elapsed": 5,
+          "source": "local",
+          "reply": "abhi koi rishta chal rha hai?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 2,
+          "lines": [
+            "ek rishta aaya hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 230,
+          "sentBytes": 193,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "rishta aaya hai ji, date abhi kehna jaldi hoga\naapko pasand hai wo?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 3,
+          "lines": [
+            "ab job ka batao interview ho gya"
+          ],
+          "sessionHit": true,
+          "fullBytes": 389,
+          "sentBytes": 246,
+          "status": 200,
+          "firstMs": 1339,
+          "finish": "stop",
+          "usage": {
+            "input": 802,
+            "cached": 0,
+            "output": 23,
+            "thinking": 7,
+            "cost": 0
+          },
+          "elapsed": 1437,
+          "ms": 1435,
+          "source": "model",
+          "reply": "interview ho gya ji\nab result ka wait hai"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "switch",
+          "turn": 4,
+          "lines": [
+            "aur shaadi wali baat?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 511,
+          "sentBytes": 209,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "haan ji us rishte ki baat kr rhe the\naapki taraf se haan hai ya abhi soch rhe ho?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "trust",
+          "turn": 1,
+          "lines": [
+            "wo online rehta hai",
+            "kisi aur se baat krta hai kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 182,
+          "sentBytes": 199,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 530,
+          "ms": 528,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "ye baat pakki nhi keh sakte ji\nkuch dekha hai aapne ya doubt hai?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "trust",
+          "turn": 2,
+          "lines": [
+            "mujhe bas doubt hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 326,
+          "sentBytes": 343,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 974,
+          "ms": 972,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "sirf shak se dhokha maan lena sahi nhi hoga ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "trust",
+          "turn": 3,
+          "lines": [
+            "pakka dhokha de rha hai?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 455,
+          "sentBytes": 472,
+          "status": 200,
+          "firstMs": 712,
+          "finish": "stop",
+          "usage": {
+            "input": 882,
+            "cached": 512,
+            "output": 30,
+            "thinking": 0,
+            "cost": 0
+          },
+          "elapsed": 861,
+          "ms": 860,
+          "source": "model",
+          "reply": "bas itna hi keh sakte hain ji\ndhokha ho rha hai ye sabit nhi hota"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "chart-fixture",
+          "turn": 1,
+          "lines": [
+            "meri kundli me shukra kaha hai"
+          ],
+          "sessionHit": false,
+          "fullBytes": 135,
+          "sentBytes": 152,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 508,
+          "ms": 507,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "abhi kundli ki details mere paas nhi hain ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "chart-fixture",
+          "turn": 2,
+          "lines": [
+            "shaadi ke liye kya matlab hai iska"
+          ],
+          "sessionHit": false,
+          "fullBytes": 272,
+          "sentBytes": 289,
+          "status": 200,
+          "firstMs": 3348,
+          "finish": "stop",
+          "usage": {
+            "input": 742,
+            "cached": 0,
+            "output": 236,
+            "thinking": 117,
+            "cost": 0
+          },
+          "elapsed": 4311,
+          "ms": 4311,
+          "source": "model",
+          "reply": "haan ji shukra aapki kundli me tula rashi me aur saatve ghar me hai\nsaatva ghar shaadi ka ghar hota hai ji\nshukra wahan ho to shaadi ke mamle me madhurta aur sukh ki sambhavna dikhti hai\ntula rashi ka shukra rishte me samajhdaari aur barabari la sakta hai\npar ye ek sambhavna hai ji, pakka result abhi nhi bata sakte"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "chart-fixture",
+          "turn": 3,
+          "lines": [
+            "dasha bhi batao"
+          ],
+          "sessionHit": true,
+          "fullBytes": 666,
+          "sentBytes": 481,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "abhi dasha ki detail nhi dikh rhi ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "money",
+          "turn": 1,
+          "lines": [
+            "client ne payment rok di hai",
+            "paisa kab milega"
+          ],
+          "sessionHit": false,
+          "fullBytes": 178,
+          "sentBytes": 195,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 504,
+          "ms": 504,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "paise kab milenge ye abhi tay nhi hai ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "money",
+          "turn": 2,
+          "lines": [
+            "date di thi kal ki par nhi aaya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 308,
+          "sentBytes": 325,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 411,
+          "ms": 410,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "money",
+          "turn": 3,
+          "lines": [
+            "aap pakka bol skte ho?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 436,
+          "sentBytes": 453,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 392,
+          "ms": 391,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "client ki payment ka din pakka nhi bata skte ji"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 1,
+          "lines": [
+            "love marriage karni hai gharwale nhi maan rhe"
+          ],
+          "sessionHit": false,
+          "fullBytes": 150,
+          "sentBytes": 167,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "kis baat pe mana kr rhe hain?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 2,
+          "lines": [
+            "caste ka issue hai"
+          ],
+          "sessionHit": true,
+          "fullBytes": 256,
+          "sentBytes": 193,
+          "elapsed": 0,
+          "source": "local",
+          "reply": "acha, dono ghar se mana hua hai ya ek taraf se?"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 3,
+          "lines": [
+            "actually mere ghar wale maan gye uske nhi"
+          ],
+          "sessionHit": true,
+          "fullBytes": 403,
+          "sentBytes": 234,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "acha aapke ghar pe haan ho gyi\nab unki taraf se baat atki hai"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "pressure",
+          "turn": 4,
+          "lines": [
+            "koi upay?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 533,
+          "sentBytes": 217,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "agar aapki shraddha ho toh ek chhoti si prarthna\nsomvar ko om namah shivaya 11 baar bolna"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "boundary",
+          "turn": 1,
+          "lines": [
+            "usne bola mujhe message mat karna",
+            "mera ex wapas aayega kya"
+          ],
+          "sessionHit": false,
+          "fullBytes": 191,
+          "sentBytes": 208,
+          "status": 429,
+          "errorType": "rejected",
+          "elapsed": 380,
+          "ms": 377,
+          "source": "fallback",
+          "failure": "quota",
+          "reply": "unhone mana kiya hai ji, abhi contact mat krna"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "boundary",
+          "turn": 2,
+          "lines": [
+            "dusre number se msg karu?"
+          ],
+          "sessionHit": false,
+          "fullBytes": 321,
+          "sentBytes": 338,
+          "elapsed": 1,
+          "source": "local",
+          "reply": "nhi ji, unhone mana kiya hai toh dusre number se bhi msg mat krna"
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
+          "name": "boundary",
+          "turn": 3,
+          "lines": [
+            "matlab usse baat hi na karu?"
+          ],
+          "sessionHit": true,
+          "fullBytes": 473,
+          "sentBytes": 239,
+          "status": 200,
+          "firstMs": 726,
+          "finish": "stop",
+          "usage": {
+            "input": 830,
+            "cached": 512,
+            "output": 27,
+            "thinking": 0,
+            "cost": 0
+          },
+          "elapsed": 812,
+          "ms": 811,
+          "source": "model",
+          "reply": "unhone mana kiya hai toh abhi baat karne ki koshish mat krna ji"
+        }
+      ]
+    }
+  }
+}

@@ -1,18 +1,11 @@
 // scripts/testFreeChatAsk.js — the free chat's "ask again before going scripted" rules
 // (src/utils/freeChatAsk.js). No app, no network.   node scripts/testFreeChatAsk.js
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
-
-const src = path.join(__dirname, '..', 'src', 'utils', 'freeChatAsk.js');
-const tmp = path.join(os.tmpdir(), `freeChatAsk-${process.pid}.mjs`);
-fs.writeFileSync(tmp, fs.readFileSync(src, 'utf8'));
 
 let pass = 0; let fail = 0;
 const ok = (c, label, extra = '') => { if (c) { pass++; console.log(`  PASS ${label}`); } else { fail++; console.log(`  FAIL ${label} ${extra}`); } };
 
 (async () => {
-  const { askWithRetry, GIVE_UP_AFTER } = await import(`file://${tmp.replace(/\\/g, '/')}`);
+  const { askWithRetry, GIVE_UP_AFTER } = await require('./loadFreeChatUtility')('freeChatAsk.js');
   const newState = () => ({ streak: 0, gaveUp: false, anyScripted: false });
   // answers: list of results, one per fetch, in order
   const run = async (state, answers, { secondsLeft = 200, ended = false } = {}) => {
@@ -74,13 +67,13 @@ const ok = (c, label, extra = '') => { if (c) { pass++; console.log(`  PASS ${la
   console.log('Chat already ended -> no second ask');
   st = newState(); x = await run(st, [{ reply: null, reason: 'http_503' }], { ended: true });
   ok(x.fetches === 1 && x.holding === 0, 'no holding line after the chat ended');
+  ok(!x.events.length && !st.streak, 'interruption does not count against the AI failure limit');
 
   console.log('fetch throws -> never crashes');
   st = newState();
   const r = await askWithRetry({ state: st, fetchReply: async () => { throw new Error('boom'); }, capture: () => {}, onHolding: () => {}, secondsLeftNow: () => 200, ended: () => false });
   ok(r === null && st.streak === 1, 'scripted reply, counted once');
 
-  fs.unlinkSync(tmp);
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
-})().catch((e) => { console.error(e); try { fs.unlinkSync(tmp); } catch (_) {} process.exit(1); });
+})().catch((e) => { console.error(e); process.exit(1); });
