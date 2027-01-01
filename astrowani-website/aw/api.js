@@ -1,5 +1,5 @@
-import { BACKEND_URL } from './config.js?v=136';
-import { getToken, signOut } from './session.js?v=136';
+import { BACKEND_URL } from './config.js?v=137';
+import { getToken, signOut } from './session.js?v=137';
 
 /**
  * One fetch wrapper for every backend call.

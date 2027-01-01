@@ -464,6 +464,20 @@ section.block, .block { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 #site-nav-floating .nav-inner > a:first-child { flex: 0 0 auto; }
 #site-nav-floating .logo-mark { width: 36px; height: 36px; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { #site-nav-floating { transition: none; } }
+/* Phone header. The id selectors above beat the .nav-inner rule in the MOBILE NAV block,
+   so its smaller gap never applied and the menu button was cut off on a 360px phone. */
+@media (max-width: 1000px) {
+  #site-nav .nav-inner, #site-nav-floating .nav-inner { gap: 10px; padding-left: 16px; padding-right: 12px; }
+}
+@media (max-width: 380px) {
+  #site-nav .nav-inner, #site-nav-floating .nav-inner { gap: 6px; padding-left: 12px; padding-right: 6px; }
+  /* !important: the wordmark's size is inline. */
+  #site-nav .nav-inner > a:first-child > span, #site-nav-floating .nav-inner > a:first-child > span { font-size: 19px !important; }
+  #site-nav .logo-mark, #site-nav-floating .logo-mark { width: 34px; height: 34px; }
+}
+@media (max-width: 340px) {
+  #site-nav .nav-inner > a:first-child > span, #site-nav-floating .nav-inner > a:first-child > span { display: none !important; }
+}
 /* Desktop bar between 961 and 1199px: see the MOBILE NAV block for why. These
    must stay AFTER the base #site-nav / .nav-links rules above: same specificity,
    so whichever comes later in the file wins. */
@@ -818,8 +832,11 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
   padding: 28px 24px 24px;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 70%, transparent), 0 18px 34px -22px var(--shadow-color);
   position: relative;
+  /* Column, so .astro-actions can sit at the bottom: cards in a row share one height. */
+  display: flex; flex-direction: column;
   transition: box-shadow .28s ease, border-color .28s ease;
 }
+.astro-card > .astro-rating-row { align-self: flex-start; }
 .astro-card:hover { border-color: color-mix(in srgb, var(--gold-deep) 55%, var(--border-softer)); box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 70%, transparent), 0 24px 44px -20px var(--shadow-color); }
 .astro-online, .astro-badge-chip {
   position: absolute; top: 18px; right: 18px;
@@ -847,11 +864,13 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
   padding: 5px 11px; border-radius: 999px;
 }
 .astro-card > div[style*="color:var(--ink-soft)"] { margin-bottom: 18px !important; margin-top: 2px; }
-.astro-actions { display: flex; gap: 10px; }
-.astro-actions a, .astro-actions span { flex: 1; text-align: center; font-size: 13px; font-weight: 800; padding: 12px 4px; border-radius: 999px; white-space: nowrap; transition: transform .2s ease, filter .2s ease, box-shadow .2s ease; }
+.astro-actions { display: flex; gap: 10px; margin-top: auto; }
+/* button too: Chat / Call are real buttons, and were left with the browser's own look. */
+.astro-actions a, .astro-actions button, .astro-actions span { flex: 1; min-width: 0; line-height: 1.35; text-align: center; font-size: 13px; font-weight: 800; padding: 12px 4px; border-radius: 999px; white-space: nowrap; transition: transform .2s ease, filter .2s ease, box-shadow .2s ease; }
 .btn-ghost { color: var(--maroon); border: 1.5px solid var(--border-soft); background: transparent; }
-.astro-actions a.btn-ghost:hover { border-color: var(--maroon); background: color-mix(in srgb, var(--maroon) 6%, transparent); }
-.astro-actions a.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px var(--shadow-color); filter: brightness(1.04); }
+.astro-actions a.btn-ghost:hover, .astro-actions button.btn-ghost:hover { border-color: var(--maroon); background: color-mix(in srgb, var(--maroon) 6%, transparent); }
+.astro-actions button.btn-gold { border: 1.5px solid transparent; }
+.astro-actions a.btn-gold:hover, .astro-actions button.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px var(--shadow-color); filter: brightness(1.04); }
 .astro-actions span.btn-ghost, .astro-actions span.btn-gold {
   background: color-mix(in srgb, var(--ink-faint) 12%, var(--paper) 88%) !important;
   color: var(--ink-soft) !important; border: 1.5px dashed var(--border-soft) !important;
@@ -883,6 +902,7 @@ h2.section-title { margin: 0; font-size: 36px; font-weight: 400; color: var(--ma
 .astro-marquee-track .astro-card .astro-rating-row svg { width: 12px; height: 12px; }
 .astro-marquee-track .astro-card > div[style*="color:var(--ink-soft)"] { font-size: 10.5px !important; margin-bottom: 10px !important; }
 .astro-marquee-track .astro-card .astro-actions a,
+.astro-marquee-track .astro-card .astro-actions button,
 .astro-marquee-track .astro-card .astro-actions span { font-size: 11px; padding: 8px 0; }
 
 .cat-tile {

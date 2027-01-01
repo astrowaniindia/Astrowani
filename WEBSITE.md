@@ -201,6 +201,16 @@ Udaipur, Jodhpur, Ajmer, Bikaner, Sikar, Indore, Bhopal, Surat, Vadodara, Nagpur
 showed a plain Om card. Each now has a Wikimedia Commons photo (CC BY / CC BY-SA, credited like
 the others in `aw/puja-city-photos.js`), on the city cards and behind the header of its pages.
 
+### 2027-01-01: uneven cards, and a phone menu button that was cut off
+
+- Cards in one row share a height, so **the price and button must be pinned to the bottom**
+  (`margin-top: auto` in a flex column). Without it one taller card leaves a gap in its neighbours.
+  Fixed on the shop's remedy, gemstone and contact cards, the astrologer cards and the free-call cards.
+- Astrologer cards: Chat and Call are `<button>`s, but `.astro-actions` styled only `a` and `span`, so
+  they had the browser's own look. The live status also covered the photo and "Online" showed twice.
+- Phone header: `#site-nav .nav-inner` (an id) beat the smaller gap written for phones, so the menu
+  button was cut off at 360px on nearly every page.
+
 ## 3. Page inventory (2026-11-16)
 
 | Group | English | Hindi | Address |

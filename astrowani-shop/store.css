@@ -387,7 +387,9 @@
   .rating-row{display:flex; align-items:center; gap:6px; font-size:12px;}
   .rating-row .stars-sm{color:var(--ink); letter-spacing:1px; font-size:12px;}
   .rating-row .rcount{color:var(--ink-faint);}
-  .card-price-row{display:flex; align-items:baseline; gap:8px;}
+  /* margin-top:auto here and on .pj-meta: cards in a row share one height, so the price and
+     button must sit at the bottom or a taller neighbour leaves a gap under them. */
+  .card-price-row{display:flex; align-items:baseline; gap:8px; margin-top:auto;}
   .card-price{font-size:16px; font-weight:700;}
   .card-mrp{font-size:12.5px; color:var(--ink-faint); text-decoration:line-through;}
   .stock-line{font-size:11.5px; font-weight:600; color:var(--ink-soft);}
@@ -917,10 +919,11 @@
 
   .pj-card .card-body{gap:4px;}
   .pj-hi{font-size:13px; color:var(--ink-faint); line-height:1.35; min-height:18px;}
-  .pj-meta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap;}
-  .pj-dur{display:inline-flex; align-items:center; gap:5px; font-size:12px; color:var(--ink-soft);
+  .pj-meta{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:auto; padding-top:8px;}
+  .pj-dur{display:inline-flex; align-items:center; gap:5px; white-space:nowrap; font-size:12px; color:var(--ink-soft);
     background:color-mix(in srgb, var(--brown) 8%, transparent); border-radius:999px; padding:4px 10px;}
-  .pj-price{font-size:16px; font-weight:600; color:var(--ink);}
+  /* Body font, not .price's mono: narrower, so a price like 1,25,000 stays beside the time. */
+  .pj-price{font-family:var(--font-body); font-size:16px; font-weight:700; color:var(--ink); white-space:nowrap;}
   .pj-book{margin-top:10px; width:100%;}
   .pj-empty{grid-column:1/-1; text-align:center; padding:40px 10px; color:var(--ink-faint);}
   .pj-modal-media{border-radius:var(--radius); overflow:hidden; aspect-ratio:5/3; background:var(--bg-elev); margin-bottom:16px;}
@@ -933,7 +936,18 @@
   @media (max-width:520px){
     .pj-hi{font-size:12px;}
     .pj-price{font-size:15px;}
+    .pj-dur{font-size:11.5px; gap:3px; padding:4px 7px;}
     .pj-book{font-size:13px; padding:9px 12px;}
+  }
+  /* Two cards across: keep a six-figure price on the same line as the time. */
+  @media (max-width:400px){
+    .pj-card .pj-price{font-size:14px;}
+    .pj-card .pj-dur{font-size:10.5px; padding:4px 5px; gap:2px;}
+    .pj-card .pj-meta{gap:3px;}
+  }
+  @media (max-width:345px){
+    .pj-card .pj-price{font-size:13px;}
+    .pj-card .pj-dur{font-size:10px; padding:3px 4px;}
   }
   /* ================= STORE ENTRY (landing page) =================
      Two doors, nothing else to decide. Built on the same photo-tile pattern as the
@@ -1073,7 +1087,9 @@
   }
   .about-col h3{font-family:var(--font-display); font-size:19px; margin:0 0 10px;}
   .about-col p{font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0;}
-  .about-col .btn{margin-top:14px;}
+  .about-col{display:flex; flex-direction:column; align-items:flex-start;}
+  .about-col .btn{margin-top:auto;}
+  .about-col p:has(+ .btn), .about-col p:has(+ .play-badge){margin-bottom:14px;}
 
   /* Numbered, because "four steps" should look like four steps. <ol> keeps that true for a
      screen reader too, so the marker is hidden rather than the list being a stack of divs. */
@@ -1155,7 +1171,7 @@
   .play-badge-sm{padding:8px 16px 8px 13px; gap:9px;}
   .play-badge-sm .play-badge-mark{width:21px; height:21px;}
   .play-badge-sm .play-badge-text strong{font-size:14.5px;}
-  .about-col .play-badge{margin-top:14px;}
+  .about-col .play-badge{margin-top:auto;}
 
   /* The About hero holds the whole first screen, so nothing cream shows until the reader
      scrolls. --chrome-h is the measured header + ticker (see store.js); the fallback only

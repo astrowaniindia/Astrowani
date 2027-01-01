@@ -361,6 +361,14 @@ body.is-video-call .aw-call-peer .aw-ring-avatar { width: 54px; height: 54px; ma
 .astro-status.is-live { background: #B3261E; color: #fff; }
 .astro-status.is-offline { background: color-mix(in srgb, var(--maroon) 12%, var(--cream)); color: var(--ink-faint); }
 .astro-card { position: relative; }
+/* The live status takes the top-right corner, clear of the photo, and replaces the plain
+   "Online" chip (which only means a service is switched on). A Verified / Celebrity chip
+   stays, with the status under it. */
+.astro-card > .astro-online:has(+ .astro-status:is(.is-online, .is-busy, .is-offline, .is-live)) { display: none; }
+.astro-card > .astro-status { left: auto; right: 18px; top: 18px; }
+.astro-card > .astro-badge-chip + .astro-status { top: 52px; }
+.astro-marquee-track .astro-card > .astro-status { right: 12px; top: 12px; }
+.astro-marquee-track .astro-card > .astro-badge-chip + .astro-status { top: 42px; }
 [data-aw-action] { cursor: pointer; font: inherit; }
 [data-aw-action].is-unavailable { opacity: .55; }
 
@@ -1400,7 +1408,8 @@ video.pj-proof-item { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: con
 .aw-free-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
 .aw-free-name { font-family: 'Marcellus', 'Marcellus Fallback', serif; font-size: 19px; color: var(--maroon); margin-top: 4px; }
 .aw-free-meta { font-size: 13px; color: var(--ink-soft); }
-.aw-free-card .aw-btn { margin-top: 8px; }
+.aw-free-card .aw-free-meta:last-of-type { margin-bottom: 8px; }
+.aw-free-card .aw-btn { margin-top: auto; }
 .aw-free-small { text-align: center; font-size: 13px; color: var(--ink-soft); margin: 22px 0 0; }
 @media (max-width: 480px) { .aw-free-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .aw-free-photo { width: 72px; height: 72px; } }
 /* Phones (most of this page's visitors): the astrologers must be on the first
