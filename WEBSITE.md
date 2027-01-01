@@ -192,7 +192,14 @@ Wani Shop remedies (`astrowani-shop/store.js`): 64 to 70 (those four, Karz Mukti
 old to new prices: Rahu Ketu 7,100 to 2,500, Kaal Sarp 11,000 to 2,500, Mangal Dosh 11,000 to 5,100,
 Navgrah 2,100 to 5,100, Rudrabhishek 4,100 to 5,100, Saraswati 4,100 to 2,500, Shani Grah 7,100 to
 1,500, Pitra Dosh 41,000 to 5,100, Maha Mrityunjaya 71,000 to 5,100, Baglamukhi 1,00,000 to 5,100.
-The days each takes were not changed: Baglamukhi still says 9 days.
+Time shown, to fit the lower price: Baglamukhi 9 days, Maha Mrityunjaya 7 days and Pitra Dosh 5 days
+are all 4 hrs now (the website already said 3 to 4 hours).
+
+### 2027-01-01: photos for the 11 newer puja cities
+
+Udaipur, Jodhpur, Ajmer, Bikaner, Sikar, Indore, Bhopal, Surat, Vadodara, Nagpur and Chandigarh
+showed a plain Om card. Each now has a Wikimedia Commons photo (CC BY / CC BY-SA, credited like
+the others in `aw/puja-city-photos.js`), on the city cards and behind the header of its pages.
 
 ## 3. Page inventory (2026-11-16)
 
